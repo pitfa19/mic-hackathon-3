@@ -14,7 +14,8 @@ The laptop has all data and per-task venvs. The mini has code, small files and r
 | P7 trust | 3.19, 3.20, 1.18 | laptop |
 | P8b gyms | 3.18, 3.25, 2.8 | laptop (Opus 5.5) |
 | P8c tracks | 2.11, 1.26 | laptop (Codex gpt-6.3-astra, see bio note) |
-| P9 bio and data | 1.11, 1.19, 1.21, 1.17, 1.22, 1.23, 1.24, 1.1, 1.4, dossier 1.16 | laptop |
+| F1 lung membranes | 1.11 | Frane's laptop (claimed 2026-12-15 17:17, work in `bio-seg/bm111/`) |
+| P9 bio and data | 1.19, 1.21, 1.17, 1.22, 1.23, 1.24, 1.1, 1.4, dossier 1.16 | laptop |
 | P10 MLM3 physics | 2.4, 2.5, 3.11, 3.23, 3.24 | laptop (moved from mini) |
 | P11 TEM twins | 3.7, 3.8, 1.9, 1.10, 3.9, 3.6 | laptop (moved from mini) |
 | P12 physics and active | 2.1, 2.2, 2.6, 2.7, 2.9, 2.10, 3.21, 3.14, 3.10, 3.5 | laptop (moved from mini) |

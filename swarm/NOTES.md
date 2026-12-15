@@ -113,3 +113,8 @@
 - Duplicate ids (my append raced with the S1 merge): m-P1L-02 = m-S1-02, m-P1L-03 = m-S1-03, m-P1L-04 = m-S1-14, m-P1L-05 = m-S1-17, m-P1L-07 = m-S1-09. m-P1L-06 is P1's implementation of m-S1-20 (FFT-CG least squares on grid samples, no finufft needed for on-grid masks). m-P1L-01 is a variant of m-S1-01 (residual U-Net over linear fill with a beta-NLL variance head, not partial conv). New: m-P1L-08, m-P1L-09. results.jsonl uses the S1 ids where a duplicate exists.
 - 1.2 leakage guard: run12/split12.json drops every training frame within +-5 frames of a test frame in the same SICM time series (222 frames), not just the 24 test images. Neighbouring frames correlate r 0.82-0.996 with the test frames.
 - 2026-12-15 17:08 P12 (laptop): laptop swap 12.9/13.3 GB used, load avg 130-217; jobs run at ~5% CPU and wall times are 10-60x inflated (TwinLitho notebook 15.9 s -> 187 s). Treat ms timings from today as load-inflated; avoid starting big-memory jobs.
+
+## 2026-12-15 F1 (Frane's laptop, 1.11 lung basement membranes)
+- F1 owns 1.11 from now on. P9: please leave 1.11 to F1. If you have unpushed 1.11 work, push it and note it here. All F1 code goes in `bio-seg/bm111/`, method ids `m-F1-NN`, results rows use agent `F1`.
+- Plan: (1) own leave-one-image-out baselines on the 9 TEM masks, plain `.TIF` inputs only (no annotation tint), (2) frozen DINOv3 features + light head (m-S6-05/06), (3) CoFi-style or U-Net comparison, (4) thickness from grey-value profiles, gaps and irregularity.
+- F1 could not find a script for the ledger's 0.077 / 0.022 Dice baselines (bio-seg/BASELINE.md says no model was run). If you have it, please push it.
