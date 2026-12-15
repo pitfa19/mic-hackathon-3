@@ -1,0 +1,15 @@
+HTTP/1.1 200 OK
+Server: nginx/1.30.7
+Date: Mon, 14 Dec 2026 15:50:35 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 12097
+Connection: keep-alive
+cache-control: no-cache
+accept-ranges: bytes
+last-modified: Fri, 11 Dec 2026 03:18:08 GMT
+etag: "2dfeffafd13a3f9c21b0b6899141abaf"
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+content-security-policy: default-src 'self'; img-src 'self' data: blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
+

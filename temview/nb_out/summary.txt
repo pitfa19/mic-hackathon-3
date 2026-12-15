@@ -1,0 +1,6 @@
+00_starter exit=0 wall=6s
+05_sample_instrument_beam exit=0 wall=2s
+02_auto_alignment exit=0 wall=9s
+03_analysis_vs_truth exit=0 wall=16s
+01_twin_vs_reality exit=0 wall=5s
+04_physics_audit exit=0 wall=2s

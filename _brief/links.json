@@ -1,0 +1,518 @@
+[
+ {
+  "id": "1.1",
+  "title": "1.1. Resolving Indexing Ambiguity in Electron Diffraction Patterns (Stavros Nicolopoulos, Partha Pratim Das, NanoMEGAS SPRL)",
+  "urls": [
+   "https://1drv.ms/f/c/ba639cd8e887b925/IgCcDTa2Y0RDRpmfPffYI9_JAXcnDdrRjUmpL0NwVzAiv0E?e=ihzXDK",
+   "mailto:stavros@nanomegas.com",
+   "mailto:partha@nanomegas.com"
+  ]
+ },
+ {
+  "id": "1.2",
+  "title": "1.2. Fill the Gaps: Probabilistic Microscopy Inpainting and Scan Prediction (Zahra Ayar Dulabi, EPFL) ",
+  "urls": [
+   "https://github.com/KalininGroup/2026_ML_for_Microscopy/tree/main/1.%20Data%20Analysis%20%26%20Reconstruction/1.3_Fill%20the%20Gaps%3A%20Probabilistic%20Microscopy%20Inpainting%20and%20Scan%20Prediction",
+   "https://zenodo.org/records/24306933"
+  ]
+ },
+ {
+  "id": "1.3",
+  "title": "1.3. Decision-Making Forensics  (Kamyar Barakati, UTK)",
+  "urls": [
+   "https://github.com/KalininGroup/2026_ML_for_Microscopy/tree/main/1.%20Data%20Analysis%20%26%20Reconstruction/1.4_Decision-making%20forensic",
+   "mailto:kbarakati@vols.utk.edu"
+  ]
+ },
+ {
+  "id": "1.4",
+  "title": "1.4. Molecular Structure Determination by High-resolution Scanning Probe Microscopy (Eric Altman, Yale; Percy Zahl, BNL)",
+  "urls": [
+   "https://bnlbox.sdcc.bnl.gov/index.php/s/KYHRaHm9jJLqWpr",
+   "https://www.bnl.gov/newsroom/news.php?a=123172",
+   "https://pubs.acs.org/jpcafh/article/127/29/6116/327876",
+   "https://pubs.acs.org/enfuem/article/31/7/6856/1461129/",
+   "https://pubs.acs.org/aamick/article/15/18/22692/1245292",
+   "https://github.com/Probe-Particle/ppafm"
+  ]
+ },
+ {
+  "id": "1.5",
+  "title": "1.5. Sub-Diffraction Photoluminescence Prediction (Rajiv Giridharagopal, UW) ",
+  "urls": [
+   "https://doi.org/10.5281/zenodo.24968106",
+   "https://doi.org/10.1021/acsnano.5c05425",
+   "https://github.com/rajgiriUW/Hackathon2026_Support"
+  ]
+ },
+ {
+  "id": "1.6",
+  "title": "1.6. Multiscale Registration for Electron Tomograms (Michele Darrow, Mark Basham, Angus Kirkland, Rosalind Franklin Institute)",
+  "urls": [
+   "https://github.com/rosalindfranklininstitute/ML4MicroscopyHackathon3",
+   "https://zenodo.org/communities/vcc01/records?q=&l=list&p=1&s=10&sort=newest",
+   "mailto:michele.darrow@rfi.ac.uk",
+   "https://mark.basham@rfi.ac.uk/",
+   "mailto:angus.kirkland@materials.ox.ac.uk"
+  ]
+ },
+ {
+  "id": "1.7",
+  "title": "1.7. Cross-Modal Image Registration of CryoSXT and CryoET (Michele Darrow, Mark Basham, Angus Kirkland, Rosalind Franklin Institute)",
+  "urls": [
+   "https://github.com/rosalindfranklininstitute/ML4MicroscopyHackathon3",
+   "https://zenodo.org/records/25072419",
+   "https://zenodo.org/records/25104872",
+   "https://zenodo.org/records/25104929",
+   "mailto:michele.darrow@rfi.ac.uk",
+   "https://mark.basham@rfi.ac.uk/",
+   "mailto:angus.kirkland@materials.ox.ac.uk"
+  ]
+ },
+ {
+  "id": "1.8",
+  "title": "1.8. Segmentation Quality Assessment Without Ground Truth (Michele Darrow, Mark Basham, Angus Kirkland, Rosalind Franklin Institute)",
+  "urls": [
+   "https://zenodo.org/records/24830753",
+   "https://zenodo.org/records/24831145",
+   "https://zenodo.org/records/24786597",
+   "mailto:michele.darrow@rfi.ac.uk",
+   "https://mark.basham@rfi.ac.uk/",
+   "mailto:angus.kirkland@materials.ox.ac.uk"
+  ]
+ },
+ {
+  "id": "1.9",
+  "title": "1.9. TEM Image and Diffraction Analysis. (Roberto dos Reis, Northwestern University)",
+  "urls": [
+   "https://github.com/Advanced-EM/TEM-view-hackathon-2026/tree/main/challenges/03-analysis-ground-truth"
+  ]
+ },
+ {
+  "id": "1.10",
+  "title": "1.10. Distinguishing real features from artifacts: Sample, Instrument or Beam? (Roberto dos Reis, Northwestern University)",
+  "urls": [
+   "https://github.com/Advanced-EM/TEM-view-hackathon-2026/tree/main/challenges/05-sample-instrument-beam"
+  ]
+ },
+ {
+  "id": "1.11",
+  "title": "1.11. AI-Powered Basement Membrane Segmentation and Quantification (Sara Timm, Charite; Christoph Koch, Humboldt University of Berlin)",
+  "urls": [
+   "https://nomad.physik.hu-berlin.de/projects/NE1mfyAZTMGXYMzBg_bhCQ",
+   "mailto:christoph.koch@hu-berlin.de"
+  ]
+ },
+ {
+  "id": "1.12",
+  "title": "1.12. Data quality (H\u00e9ctor Corte-Le\u00f3n, Hans Gunstheimer, Nanosurf)",
+  "urls": [
+   "https://nanosurfag-my.sharepoint.com/:f:/r/personal/corte_nanosurf_com/Documents/Hackathon%20challenges%20data/Roughness%20silicon?d=w6c96a968dfc844d6a7798ae0747b331e&csf=1&web=1&e=V2yoLg",
+   "https://pypi.org/project/nanosurf/",
+   "mailto:corte@nanosurf.com"
+  ]
+ },
+ {
+  "id": "1.13",
+  "title": "1.13. Data segmentation in force spectroscopy (H\u00e9ctor Corte-Le\u00f3n, Hans Gunstheimer, Nanosurf)",
+  "urls": [
+   "https://nanosurfag-my.sharepoint.com/:f:/r/personal/corte_nanosurf_com/Documents/Hackathon%20challenges%20data/Polzmer%20WMNMA?d=wd476e2b90d434bb89f31890a5c33bb65&csf=1&web=1&e=9P9JCJ",
+   "https://pypi.org/project/nanosurf/",
+   "mailto:corte@nanosurf.com"
+  ]
+ },
+ {
+  "id": "1.14",
+  "title": "1.14. Force curve reconstruction (H\u00e9ctor Corte-Le\u00f3n, Hans Gunstheimer, Nanosurf)",
+  "urls": [
+   "https://nanosurfag-my.sharepoint.com/:f:/r/personal/corte_nanosurf_com/Documents/Hackathon%20challenges%20data/Polzmer%20WMNMA?d=wd476e2b90d434bb89f31890a5c33bb65&csf=1&web=1&e=9P9JCJ",
+   "https://pypi.org/project/nanosurf/",
+   "mailto:corte@nanosurf.com"
+  ]
+ },
+ {
+  "id": "1.15",
+  "title": "1.15. Contact point detection in force curves (H\u00e9ctor Corte-Le\u00f3n, Hans Gunstheimer, Nanosurf)",
+  "urls": [
+   "https://nanosurfag-my.sharepoint.com/:f:/r/personal/corte_nanosurf_com/Documents/Hackathon%20challenges%20data/Polzmer%20WMNMA?d=wd476e2b90d434bb89f31890a5c33bb65&csf=1&web=1&e=9P9JCJ",
+   "https://pypi.org/project/nanosurf/",
+   "mailto:corte@nanosurf.com"
+  ]
+ },
+ {
+  "id": "1.16",
+  "title": "1.16. SPARE \u2014 SEM Pattern and Anomaly Recovery with limited Exposure (Fadwa El Mellouhi, AISCIA)",
+  "urls": [
+   "https://www.imec-int.com/en/articles/advancing-lithography-through-ai-and-accelerated-computing",
+   "https://github.com/AiSciA-Informatics/spare-sem-challenge"
+  ]
+ },
+ {
+  "id": "1.17",
+  "title": "1.17. Grain Segmentation in HfO2-Based Thin Films Using Scanning Dielectric Microscopy (Yunseok Kim, Sungkyunkwan University)",
+  "urls": [
+   "https://github.com/yunseokAFM/Machine-Learning-for-Microscopy-Hackathon-3"
+  ]
+ },
+ {
+  "id": "1.18",
+  "title": "1.18. Can we trust the atoms? (Bashir Kazimi, Forschungszentrum J\u00fclich)",
+  "urls": [
+   "https://github.com/DL4EM/michack3-trustworthy-atoms",
+   "https://colab.research.google.com/github/DL4EM/michack3-trustworthy-atoms/blob/main/notebooks/01_getting_started.ipynb",
+   "https://zenodo.org/records/10887716",
+   "https://doi.org/10.18126/E73H-3W6N"
+  ]
+ },
+ {
+  "id": "1.19",
+  "title": "1.19 TileBac: Automated Quantification of Bacterial Cell Envelope Integrity (Sita Sirisha. Madugula, Lynnicia N. Massenburg, Alexis N. Williams, ORNL)",
+  "urls": [
+   "https://huggingface.co/LynnMass",
+   "https://huggingface.co/LynnMass",
+   "https://doi.org/10.64898/2026.06.08.731030",
+   "mailto:williamsan@ornl.gov"
+  ]
+ },
+ {
+  "id": "1.20",
+  "title": "1.20. Accurate Interatomic Distance Measurement in STEM Images of Quintuple-Layer Materials",
+  "urls": [
+   "https://drive.google.com/drive/folders/1wsxEU55OP1QJIsK5rneBGxkC72Rs1HbX?usp=sharing",
+   "https://github.com/KalininGroup/2026_ML_for_Microscopy/tree/main/1.%20Data%20Analysis%20%26%20Reconstruction/1.21_Accurate%20Interatomic%20Distance%20Measurement%20in%20STEM%20Images%20of%20Quintuple-Layer%20Materials",
+   "mailto:lwb0908@g.skku.edu"
+  ]
+ },
+ {
+  "id": "1.21",
+  "title": "1.21. Agent-Guided Model Design and Optimization for Phase Segmentation in Multiphase Steels (Heeju Ahn, SKKU)",
+  "urls": [
+   "https://zenodo.org/records/11224127",
+   "https://doi.org/10.1016/j.matdes.2024.113031",
+   "https://github.com/KalininGroup/2026_ML_for_Microscopy/tree/main/1.%20Data%20Analysis%20%26%20Reconstruction/1.22_Agent-Guided%20Model%20Design%20and%20Optimization%20for%20Phase%20Segmentation%20in%20Multiphase%20Steels",
+   "mailto:hjahn8395@g.skku.edu"
+  ]
+ },
+ {
+  "id": "1.22",
+  "title": "1.22. Find It, Measure It: AI-Guided Correlative Microscopy (Jeff Gardiner, Satyam Ladva, Quantum Design USA)",
+  "urls": [
+   "https://www.dropbox.com/scl/fo/6orwbrak4x9rzu7ra9oow/AO_6vu6x-vV7Pq35u73GOyw?rlkey=rp8pf744c1x9i0fmv44z8eymk&st=3j72kxb2&dl=0",
+   "https://github.com/KalininGroup/2026_ML_for_Microscopy/tree/main/1.%20Data%20Analysis%20%26%20Reconstruction/1.23_Find%20It%2C%20Measure%20It%3A%20AI-Guided%20Correlative%20Microscopy",
+   "mailto:jeffgardiner@qdusa.com"
+  ]
+ },
+ {
+  "id": "1.23",
+  "title": "1.23. AI-Based Displacement and Strain Measurement as a Fast Alternative to Digital Image Correlation (Johannes Niegisch,",
+  "urls": [
+   "https://cloud.hiz-saarland.de/s/3F67NqaZit7ErjP",
+   "mailto:j.luksch@matsci.uni-saarland.de"
+  ]
+ },
+ {
+  "id": "1.24",
+  "title": "1.24. Defect-Induced Electronic States in MoS\u2082 Using Conductive Atomic Force Microscopy (Kevin Sutherland, UC Merced)",
+  "urls": [
+   "https://github.com/joshers1998/MicroscopyHackathonProblem2026_UCMerced",
+   "https://ucmerced.box.com/s/spb7ag52o64ahdscqbahuyvs6evp7nsm",
+   "mailto:Ksutherland6@ucmerced.edu"
+  ]
+ },
+ {
+  "id": "1.25",
+  "title": "1.25. Reconstruction-Free Defect Detection from Sparse STEM Measurements (Jie Fan, Hairong Qi, UTK)",
+  "urls": [
+   "https://github.com/icthrm/Sparse-Sampling-Reconstruction",
+   "https://huggingface.co/datasets/gary23ai/EMSeek/tree/main/atomic_defects"
+  ]
+ },
+ {
+  "id": "1.26",
+  "title": "1.26. Fingerprinting and characterisation of viral attachment (Horacio Andr\u00e9s Vargas Guzman, ICMAB))",
+  "urls": [
+   "https://zenodo.org/records/24957323"
+  ]
+ },
+ {
+  "id": "2.1",
+  "title": "2.1. Physics of Ferroelectric Domain Dynamics (Sergei Kalinin, UTK; Roger Proksch, Oxford Instruments Asylum Research)",
+  "urls": [
+   "https://github.com/KalininGroup/2026_ML_for_Microscopy/tree/main/2.%20Physics%20Discovery/2.1%20Physics%20of%20Ferroelectric%20Domain%20Dynamics"
+  ]
+ },
+ {
+  "id": "2.2",
+  "title": "2.2. Graphene Force-Field Discovery (Aditya Raghavan, UTK)",
+  "urls": [
+   "https://github.com/KalininGroup/2026_ML_for_Microscopy/tree/b85e25454eb803710b9c7a911a8737e70e462cf0/2.%20Physics%20Discovery/2.2%20Graphen%20Force-Field%20Discovery"
+  ]
+ },
+ {
+  "id": "2.3",
+  "title": "2.3. Cascade hunters: Teaching AI to Read Magic-Angle Graphene (Andrey Ustyuzhanin, Constructor)",
+  "urls": [
+   "https://github.com/omniscale-ai/cascade-hunters"
+  ]
+ },
+ {
+  "id": "2.4",
+  "title": "2.4. Reverse Engineering of a 300 keV Microscope Column (Christoph Koch, Manish Kumar, Meng Zhao, H\u00fcseyin Celik, Tolga Wagner, Humboldt University of Berlin)",
+  "urls": [
+   "https://github.com/christophys/MLM3_Challenges/tree/main/titan_column_L1",
+   "https://github.com/christophys/MLM3_Challenges/tree/main/titan_column_L2",
+   "https://github.com/christophys/MLM3_Challenges/tree/main/titan_column_L3"
+  ]
+ },
+ {
+  "id": "2.5",
+  "title": "2.5. Fast Physics-Aware TEM Sample Simulation (Christoph Koch, Manish Kumar, Meng Zhao)",
+  "urls": [
+   "https://nomad.physik.hu-berlin.de/projects/i_n2aBjSSZS7o2lFk0Q63A/files",
+   "https://nomad.physik.hu-berlin.de/projects/i_n2aBjSSZS7o2lFk0Q63A/files/FeOx_core_shell",
+   "https://github.com/christophys/MLM3_Challenges/tree/main/tem_hrtem_surrogate"
+  ]
+ },
+ {
+  "id": "2.6",
+  "title": "2.6 Automated learning of atomic or mesoscale descriptors (Rama Vasudevan, ORNL)",
+  "urls": [
+   "https://github.com/pycroscopy/IMC21-Workshop/blob/main/notebooks/13_00_Knowledge_Extraction_FeSeTe.ipynb"
+  ]
+ },
+ {
+  "id": "2.7",
+  "title": "2.7. Build a Physics-Based AFM Digital Twin (Boris Slautin, UTK)",
+  "urls": []
+ },
+ {
+  "id": "2.8",
+  "title": "2.8. Atomic structure from STEM images (Kamal Choudhary, Johns Hopkins University)",
+  "urls": [
+   "https://atomgptlab.github.io/jarvis_leaderboard/AI/AtomGen/",
+   "https://huggingface.co/datasets/knc6/microscopygpt-c2db-stem"
+  ]
+ },
+ {
+  "id": "2.9",
+  "title": "2.9. How does pulse width change laser heating in a TEM? (Ben Wolf, Waviks, Inc.)",
+  "urls": [
+   "https://www.dropbox.com/scl/fi/ynxfs1le1iz0feqhw4zgu/Vesta-Physics-Discovery-Starter.zip?rlkey=x16n0q3glvn1f43w3f5p9m112&st=1omvj8w8&dl=0",
+   "https://acs.figshare.com/collections/Understanding_Substrate-Guided_Assembly_in_van_der_Waals_Epitaxy_by_i_in_Situ_i_Laser_Crystallization_within_a_Transmission_Electron_Microscope/5409492"
+  ]
+ },
+ {
+  "id": "2.10",
+  "title": "2.10. When Heat Bends the Image: A digital twin of thermal drift in atomic force microscopy (Denis Alikin, University of Aveiro)",
+  "urls": [
+   "https://github.com/KalininGroup/2026_ML_for_Microscopy/tree/main/2.%20Physics%20Discovery/2.10%20When%20Heat%20Bends%20the%20Image%3A%20A%20digital%20twin%20of%20thermal%20drift%20in%20atomic%20force%20microscopy",
+   "mailto:denis.alikin@ua.pt"
+  ]
+ },
+ {
+  "id": "2.11",
+  "title": "2.11. Single-Bond Kinetics from Particle Diffusion (Horacio Andr\u00e9s Vargas Guzman, ICMAB)",
+  "urls": [
+   "https://zenodo.org/records/24957323"
+  ]
+ },
+ {
+  "id": "3.1",
+  "title": "3.1. Optimizing AC mode imaging with a Digital Twin (Roger Proksch, Oxford Instruments Asylum Research)",
+  "urls": [
+   "https://ar.discourse.group/invites/HPrrWpMRdR",
+   "https://smartafm.com/"
+  ]
+ },
+ {
+  "id": "3.2",
+  "title": "3.2. Universal SEM Defect Hunt Agent (Diogo Aguiam, Joana Santos, INL)",
+  "urls": [
+   "https://virtual-sem-hackathon.bracara-photonics.com/guide?competition=sem-defect-hunt",
+   "https://virtual-sem-hackathon.bracara-photonics.com/docs",
+   "https://virtual-sem-hackathon.bracara-photonics.com/leaderboard?competition=sem-defect-hunt"
+  ]
+ },
+ {
+  "id": "3.3",
+  "title": "3.3. Universal SEM Metrology Agent (Diogo Aguiam, Joana Santos, INL)",
+  "urls": [
+   "https://virtual-sem-hackathon.bracara-photonics.com/guide?competition=universal-sem-metrology",
+   "https://virtual-sem-hackathon.bracara-photonics.com/docs",
+   "https://virtual-sem-hackathon.bracara-photonics.com/leaderboard?competition=universal-sem-metrology"
+  ]
+ },
+ {
+  "id": "3.4",
+  "title": "3.4. RAINBOT: Match a Target Color (Fadwa El Mellouhi, AISCIA)",
+  "urls": [
+   "https://arxiv.org/abs/2607.20662"
+  ]
+ },
+ {
+  "id": "3.5",
+  "title": "3.5. Chemical Interaction Mapping of Surfaces with Atomic Force Microscopy (Eric Altman, Yunus Dogan, Yale)",
+  "urls": [
+   "https://github.com/yunusedogan/TipVoxel",
+   "https://doi.org/10.5281/zenodo.25105350"
+  ]
+ },
+ {
+  "id": "3.6",
+  "title": "3.6. Sample-Efficient Carbon Nanotube Characterization Using Autonomous TEM",
+  "urls": [
+   "https://github.com/cab-ucf/tem_sim",
+   "https://cab-ucf.github.io/tem/",
+   "https://github.com/cab-ucf/tem_cnt_data",
+   "https://github.com/cab-ucf/tem_sim",
+   "https://github.com/cab-ucf/tem_cnt_data"
+  ]
+ },
+ {
+  "id": "3.7",
+  "title": "3.7. TEM/STEM Instrument Calibration (Roberto dos Reis, Northwestern University)",
+  "urls": [
+   "https://github.com/Advanced-EM/TEM-view-hackathon-2026/tree/main/challenges/01-twin-vs-reality"
+  ]
+ },
+ {
+  "id": "3.8",
+  "title": "3.8. Autonomous TEM/STEM Alignment (Roberto dos Reis, Northwestern University)",
+  "urls": [
+   "https://github.com/Advanced-EM/TEM-view-hackathon-2026/tree/main/challenges/02-auto-alignment"
+  ]
+ },
+ {
+  "id": "3.9",
+  "title": "3.9. TEM-view Physics Audit (Roberto dos Reis, Northwestern University)",
+  "urls": [
+   "https://github.com/Advanced-EM/TEM-view-hackathon-2026/tree/main/challenges/04-physics-audit"
+  ]
+ },
+ {
+  "id": "3.10",
+  "title": "3.10. SPM Tip Degradation Detection (Mohtadin Hashemi, Auburn University)",
+  "urls": [
+   "https://auburn.box.com/shared/static/zx0ykai4grtyyp7w9atx21nwoxdhcuyn.zip",
+   "mailto:hashemi@auburn.edu"
+  ]
+ },
+ {
+  "id": "3.11",
+  "title": "3.11. Autonomous Nanoparticle Search and Zone-Axis Alignment (Christoph Koch, Manish Kumar and Meng Zhao, Humboldt University of Berlin)",
+  "urls": [
+   "https://github.com/christophys/MLM3_Challenges/tree/main/tem_zone_axis"
+  ]
+ },
+ {
+  "id": "3.12",
+  "title": "3.12. Universal Agent for GUI Instrument Control (Christoph Koch, Manish Kumar and Meng Zhao, Humboldt University of Berlin)",
+  "urls": [
+   "https://github.com/christophys/MLM3_Challenges/tree/main/gui_agent"
+  ]
+ },
+ {
+  "id": "3.13",
+  "title": "3.13. AI Skill Factory for Autonomous Microscopy (Christoph Koch, Manish Kumar and Meng Zhao, Humboldt University of Berlin)",
+  "urls": [
+   "https://github.com/christophys/MLM3_Challenges/tree/main/skill_factory"
+  ]
+ },
+ {
+  "id": "3.14",
+  "title": "3.14. Active Novelty Discovery vs. Quality Control (Yongtao Liu, ORNL)",
+  "urls": [
+   "https://github.com/yongtaoliu/notebooks/blob/main/mexpsimu_quickstart.ipynb"
+  ]
+ },
+ {
+  "id": "3.15",
+  "title": "3.15. Imaging optimization in WaveMode (H\u00e9ctor Corte-Le\u00f3n, Hans Gunstheimer, Nanosurf)",
+  "urls": [
+   "https://pypi.org/project/nanosurf/",
+   "mailto:corte@nanosurf.com"
+  ]
+ },
+ {
+  "id": "3.16",
+  "title": "3.16. Real tip position (H\u00e9ctor Corte-Le\u00f3n, Hans Gunstheimer, Nanosurf)",
+  "urls": [
+   "https://pypi.org/project/nanosurf/",
+   "mailto:corte@nanosurf.com"
+  ]
+ },
+ {
+  "id": "3.17",
+  "title": "3.17. Navigation in 3D (H\u00e9ctor Corte-Le\u00f3n, Hans Gunstheimer, Nanosurf)",
+  "urls": [
+   "https://pypi.org/project/nanosurf/",
+   "mailto:corte@nanosurf.com"
+  ]
+ },
+ {
+  "id": "3.18",
+  "title": "3.18. Reinforcement learning for atomic fabrication ",
+  "urls": [
+   "https://github.com/glorenz1/atomfab-gym",
+   "https://github.com/glorenz1/atomfab-gym/tree/main/hackathon"
+  ]
+ },
+ {
+  "id": "3.19",
+  "title": "3.19. Know when to stop ",
+  "urls": [
+   "https://github.com/DL4EM/michack3-reliable-sem",
+   "https://colab.research.google.com/github/DL4EM/michack3-reliable-sem/blob/main/notebooks/01_getting_started.ipynb",
+   "https://zenodo.org/records/21931379"
+  ]
+ },
+ {
+  "id": "3.20",
+  "title": "3.20. Trust the field",
+  "urls": [
+   "https://github.com/DL4EM/michack3-trustworthy-holography",
+   "https://colab.research.google.com/github/DL4EM/michack3-trustworthy-holography/blob/main/notebooks/01_getting_started.ipynb",
+   "https://zenodo.org/records/22226804",
+   "https://zenodo.org/records/15222400",
+   "https://zenodo.org/records/21108532"
+  ]
+ },
+ {
+  "id": "3.21",
+  "title": "3.21. TwinLitho: Machine Learning for Forward, Inverse, and Digital Twin-Driven Electron-Beam Lithography in SEM and STEM (Kenan Elibol)",
+  "urls": [
+   "https://github.com/KenanElibol/TwinLitho",
+   "mailto:k.elibol@fkf.mpg.de"
+  ]
+ },
+ {
+  "id": "3.22",
+  "title": "3.22. Autonomous TEM Operation Through a Browser Interface",
+  "urls": [
+   "https://cab-ucf.github.io/tem/"
+  ]
+ },
+ {
+  "id": "3.23",
+  "title": "3.23. SEM: 3-D Surfaces: In Focus Everywhere, and 3-D Models from Tilt Series (Christoph Koch, Manish Kumar and Meng Zhao, Humboldt University of Berlin)",
+  "urls": [
+   "https://paperproject.org/semgallery/semgallery4c.html",
+   "https://github.com/christophys/MLM3_Challenges/tree/main/sem_3d_surface"
+  ]
+ },
+ {
+  "id": "3.24",
+  "title": "3.24. SEM: An Image of a Given Resolution, Sampled and Dosed Right (Christoph Koch, Manish Kumar and Meng Zhao, Humboldt University of Berlin)",
+  "urls": [
+   "https://github.com/christophys/MLM3_Challenges/tree/main/sem_resolution_dose"
+  ]
+ },
+ {
+  "id": "3.25",
+  "title": "3.25. Fast and Robust Autofocus\u2013Autostigmation Adjustment on SEM",
+  "urls": [
+   "https://github.com/zzy-kevin/SEM-FASTGym",
+   "https://zenodo.org/records/25042491"
+  ]
+ }
+]

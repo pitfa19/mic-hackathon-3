@@ -1,0 +1,578 @@
+
+Virtual SEM: player guide
+Skip to the content
+Virtual SEM: player guidePlay in the browserAPI referenceLeaderboard
+Contents
+SEM digital twin: participant guide
+1. Register and keep your key
+2. Challenges, runs and the clock
+3. The instrument
+4. Python client
+5. MCP server (LLM agents)
+6. Gymnasium environment
+7. Answers and scoring
+8. Rules
+9. Feedback on challenges
+10. If you are a tester
+Playing in the browser: the viewer
+1. Connect from the standalone simulator
+2. Register or enter your key
+3. The menu: competition, track, sandbox
+4. The briefing
+5. Play
+6. Submit
+7. Feedback and leaderboard
+Errors you may meet
+Details worth knowing
+The status line
+For organisers
+SEM digital twin: participant guide
+1. Register and keep your key
+2. Challenges, runs and the clock
+3. The instrument
+4. Python client
+5. MCP server (LLM agents)
+6. Gymnasium environment
+7. Answers and scoring
+8. Rules
+9. Feedback on challenges
+10. If you are a tester
+Playing in the browser: the viewer
+1. Connect from the standalone simulator
+2. Register or enter your key
+3. The menu: competition, track, sandbox
+4. The briefing
+5. Play
+6. Submit
+7. Feedback and leaderboard
+Errors you may meet
+Details worth knowing
+The status line
+For organisers
+Virtual SEM
+Operate a scanning electron microscope from your browser or from your code
+This server runs a simulated scanning electron microscope and a set of scored challenges. You find a
+defect, align the column or measure a structure. A person can play in the browser. A program or an AI agent can play
+through the API.
+Play in the browser
+Install nothing. Use Chrome, Firefox or Edge. You need an invite code
+from the organisers, or the team code of your team.
+Open the viewer
+Play with Python
+Install Python 3.10 or later and the semtwin client. Register,
+start a challenge, read images and submit an answer with a few lines of code.
+Register Python client
+Connect an AI agent
+The client includes an MCP server for language-model agents and a
+Gymnasium environment for reinforcement learning.
+MCP server Gymnasium
+SEM digital twin: participant guide
+You operate a simulated field-emission SEM. The simulation runs on the server of the organisers.
+Your agent is a Python script, an RL policy, or an LLM through MCP. The agent sees what a
+human operator sees: the image, the status read-outs and the controls. The specimens, the
+seeds, the defects and the answers stay on the server.
+In this guide, <server> is the address that the organisers give you (for example
+https://virtual-sem-hackathon.bracara-photonics.com). <invite> is the invite code of your team.
+This guide tells you what the instrument is, how a run works, and the rules. For each endpoint,
+field, error and limit, see the API reference. The server also shows the API reference at
+<server>/docs. Scripts and notebooks that you can use are in examples/.
+1. Register and keep your key
+Each operator (a person or an agent) registers one time and gets an API key. The server
+shows the key only once. Keep the key in a password manager or an environment variable.
+Do not keep it in a notebook, a repository or a chat.
+pip install "semtwin[mcp,gym] @ git+https://github.com/daguiam/semtwin-hackathon"
+# prints the key, then the team code (shown once, when your call created the team)
+python -c "from semtwin import Client; r = Client.register('<server>', '<team>', '<operator>', invite='<invite>'); print(r, r.team_code)"
+# a teammate joins the same team with its team code (no invite):
+python -c "from semtwin import Client; print(Client.register('<server>', '<team>', '<operator2>', team_code='<team code>'))"
+Client.register gives the key as a text object (str), with the team code in .team_code. Keep the key and
+  make the client with Client('<server>', str(key)). The server shows the key one time only.
+Registration is complete when the call answers. If your script fails after that line, do not run the registration
+  again with the same team name: the name is taken. Use the key that you got, or join with the team code.
+Names: letters, digits, - and _, at most 32 characters. A team has at most
+  4 operators. The organisers can change this number.
+Team code. The first person who registers a team (with the invite) gets a team code in the answer.
+  The server shows the team code once. Keep it and give it to your teammates. Your teammates register with the
+  same team name and team_code='<code>' (--team-code in examples/00_register.py), and not with an invite.
+  This does not use the invite. If a team name exists and the team code is wrong or absent, the server refuses
+  the registration (403 team_code_required). If you lose the team code, ask the organisers for a new one.
+  The old team code then stops.
+Competitions. A server can have many competitions. Each competition has its own teams and its own
+  leaderboard. Some competitions have their own track and dates. The invite code selects the competition that you
+  join. GET /v1/me gives its name. You can start a scored run only while the competition is open and between
+  its dates (409 competition_closed or competition_not_started). The sandbox always works.
+Use kind='human' for a person who uses the viewer. Use 'agent' (the default) for all others.
+  The leaderboard shows the kind.
+Persons can also register in the browser: open <server>/?remote.
+If you lose a key, or a different person gets it, ask the organisers to revoke it. Then register a new operator.
+Set the key one time for each shell:
+export SEMTWIN_URL=<server>
+export SEMTWIN_KEY=<your key>
+Before you have a key, you can read the data of a server. The data is the version, the registration mode, the
+limits that apply, and the location of the documentation. You do not need a key:
+curl -s <server>/v1/info
+python -c "from semtwin import Client; print(Client.info('<server>'))"
+2. Challenges, runs and the clock
+The track is an ordered list of challenges. It is the same for all operators. A challenge
+  opens when the previous challenge is done (solved, failed, given up or out of
+  budget).
+When you start a challenge, the server opens a run. There is one run for each operator and
+  challenge. You can stop your script and continue the run later:
+  start returns the same session again.
+Attempts. By default, a challenge has no attempt limit. A challenge can set a limit of
+  attempts submissions (1 to 1000). In the replies, budget.attempts and attempts_left are an
+  integer, or null if there is no limit.
+A sandbox session has no score. You can use any public specimen and seed. Use it for
+  practice and to train an agent. By default, each operator can have one sandbox session. By default,
+  a sandbox session closes after 15 min without requests.
+The organisers set the limits. GET /v1/info (limits) gives the limits that apply:
+  the number of sessions and sandbox sessions, the team size, the idle time of the sandbox and the request rate.
+  Do not assume the defaults. At the limit, you get
+  429 session_limit: close a sandbox session first.
+The server can recover a session. The server stores a session that is not in use. If the
+  machine that rendered the session fails, the server continues the session from its last stored state on
+  a different machine. If a call answers 503, you lose only that call. Wait
+  Retry-After seconds, then do the call again. The Python client gives this number as TwinError.retry_after.
+  If the server cannot recover a run, it removes the run and you can start the challenge again
+  (409 session_lost).
+Start state. A challenge or a sandbox session starts with the chamber pumped, the sample loaded and the beam
+  on, unless the challenge says otherwise. Then pump answers "Chamber is already pumped." and beamOn answers
+  "Beam is already on." (422). Read the state first (vacuum, beam in the read-outs). Some challenges (for example
+  "first light") start vented with the beam off: then pump, wait about 30 s until the vacuum is ready, and switch
+  the beam on.
+Clock. Most challenges use the simulated clock: instrument time increases only
+  when you call wait (or acquire / acquire_image). The time that you use to think has no cost.
+  Instrument time has a cost. A realtime challenge runs continuously. wait is then
+  not available: read the state at intervals.
+Which time counts. In most challenges the time budget and the score use wall-clock time. The server
+  measures it from the start of the run. The server subtracts the time that it waited for the engine page, thus a
+  slow or far machine does not cost you. You cannot stop this time: thinking time counts. The challenge description
+  has the field timing (wall or simulated) and says which time counts. The microscope's own clock is a different
+  clock. It moves only when you wait or acquire (for example, the pump-down needs wait). Organisers can set a
+  challenge to count the instrument time instead (timing: "simulated").
+The time fields. In a run, the state reply has run.time_used (the time that counts, as timing says),
+  run.wall_used (wall-clock time since the start, minus the time that the server waited for the engine page) and
+  run.sim_used (instrument time since the start). wall_used grows while you think; it can be slightly less than
+  the real time on your clock, because each request that waits for the engine does not count. sim_used grows only
+  with wait and acquisition.
+Budgets for each run: time since the start [s] (see above), beam dose [C] (some
+  challenges), number of writes (set, act, submit; wait is not a write), and attempts (only if the
+  challenge sets a limit). Each submission counts as one action.
+  When a budget is spent, the run ends with the status budget-time, budget-dose or
+  budget-actions.
+3. The instrument
+All values are SI: m, s, V, A, C, rad, Pa. Get the controls of a session with
+schema(). For each control it gives the key, the kind (number, bool, select, int), the unit, the
+range, the current value and the options. The instrument clamps values outside the range. A challenge can lock
+some controls and actions. The locked controls and actions are not in the schema.
+Control
+Meaning
+hv [V]
+accelerating voltage
+mag
+magnification (field of view hfw = 0.127 m / mag)
+focus [m]
+working distance at which the beam is in focus; change it in steps (or use autoFocus) to get the sharpest image
+spot, dwell [s]
+step of probe size and current; time for each pixel (noise against dose)
+contrast, brightness [%]
+gain and offset of the detector amplifier
+stigX, stigY
+stigmator (astigmatism correction)
+stageX, stageY [m], wd [m], tilt, rot [rad]
+stage
+detector
+etd (SE), bse (backscattered, Z contrast), inlens, lvd (low vacuum)
+apX/apY, scX/scY, gtX/gtY, gsX/gsY
+aperture, stigmator centring, source tilt and shift (column alignment)
+reduced, rsize
+reduced-area scan (faster frames)
+res
+scan resolution, the pixels of a frame: 1024x768 (full), 512x384, 256x192, 128x96, 64x48, 32x24, 16x12. The frame time is proportional to the number of pixels, so a lower resolution gives faster frames and a faster stream (one pixel of each block; the stream carries only those)
+tvScan, tvres
+tvScan on: the scan uses the resolution tvres (default 128x96) instead of res, with the dwell time as you set it. Use it to move and search fast, then switch it off for a good image. Nothing switches it on by itself
+fastMove
+true: while the stage moves, the page scans full frames at TV rate. In a server session it is false until you set it: moving the stage never changes the dwell, the frame size or the scan rate by itself
+Actions (act/press): vent, pump, load, unload, beamOn, beamOff,
+freeze, resume, autoFocus, autoStig, zeroStig, autoCB, autoContrast,
+autoBrightness, photo (slow frame of high quality), home, beamShiftReset,
+autoLens, autoStigCentre, autoSource, misalign, clearHistory.
+If the instrument refuses an action, the server returns HTTP 422 with the reason of the instrument
+(for example "Vent the chamber first."). If the instrument refuses a controls call, it can apply
+the valid values of the same request. The 422 body lists the values that are applied and the values that
+are refused (API.md).
+Automatic procedures. In a scored challenge, these actions are locked by default: autoFocus,
+autoStig, autoContrast, autoBrightness, autoCB, autoLens, autoStigCentre, autoSource.
+They are in the locked list of the challenge and they are not in the actions of the session schema.
+The server refuses them (422 unknown_action). A challenge can permit them. autoFocus and autoStig are locked in every
+challenge by default, also when it permits the others. A sandbox session has all of them.
+In the browser viewer, the locked buttons are disabled.
+Read-outs (readouts()): t (instrument clock [s]), vacuum and pressure, beam,
+probeCurrent [A], mag, hfw [m], pixel [m], focus, frameTime [s],
+stage {x, y, wd, tilt, rot}, touchAlarm (the stage is too near the lens: this decreases
+the score), charging, gunTransmission, scan {frame, progress, tv, frozen} and the
+panel texts that a person reads.
+Image. The image has 1024 × 768 pixels, 16-bit unsigned. The values are the detector signal after contrast
+and brightness, as the ADC of a controller gives it. The values saturate at 0 and 65535. Row 0
+is the top. The instrument scans the image line by line. After a change, the rows above the beam
+show the old settings until the next frame. acquire() waits for one full frame.
+The stage moves the specimen. If you increase stageX, the image content moves to the
+right. If you increase stageY, the image content moves down. To centre a feature at pixel (u, v),
+change the stage by (−(u − 512)·pixel, −(v − 384)·pixel) in X and Y (with scan
+rotation srot = 0 and no tilt).
+Dust. A challenge sets the fraction of the incidental dust and debris of a built-in specimen
+(0 to 1, default 0). With 0, the specimen has no loose dust, no debris and no stray fibre. Then the
+defect of the challenge is the only defect. With 1, the specimen is the same as in the standalone simulator.
+A sandbox session and the standalone simulator have all the dust.
+4. Python client
+from semtwin import Client, view8
+print(Client.info(URL)['limits'])     # no key needed
+c = Client(URL, KEY)
+print(c.me(), [(ch['id'], ch['status']) for ch in c.challenges()])
+print(c.challenge('find-particle'))   # brief, budgets, answer format, tolerance, scoring, locked actions
+s = c.start('find-particle')          # scored run (or c.session('mems', seed=7) for the sandbox)
+print(s.challenge['brief'], s.challenge['budget'])
+s.set(mag=2000, dwell=1e-6)           # → {'ok', 'applied', 'errors'}
+s.act('autoFocus')
+s.wait(2.0)                           # simulated seconds, ≤ 60 per call
+img, ro = s.acquire()                 # one fresh frame: (768, 1024) uint16 and read-outs
+v8, k = view8(img, crop=(256, 192, 512, 384), max_size=256)   # 8-bit view
+for hdr, rows in s.stream():          # scan lines as they are acquired (WebSocket)
+    break
+print(s.submit(x=200e-6, y=-400e-6))  # → {correct, reason, score, attempts_left, status}
+If the challenge locks autoFocus, the line s.act('autoFocus') gives 422 unknown_action. Then set
+focus with s.set(focus=...). attempts_left is None if the challenge has no attempt limit.
+Call
+HTTP
+Client.info(url)
+GET /v1/info (no key)
+Client.register(url, team, operator, invite, kind)
+POST /v1/register
+me(), challenges(), challenge(id), scores(), leaderboard(), plays(limit)
+GET /v1/me, /v1/challenges, /v1/challenges/{id}, /v1/scores/me, /v1/leaderboard, /v1/plays
+feedback(id, rating, difficulty, comment)
+POST /v1/challenges/{id}/feedback
+start(id)
+POST /v1/challenges/{id}/start
+session(specimen, seed), sessions()
+POST /v1/sessions, GET /v1/sessions
+schema(), get(), set(**v)
+GET …/schema, GET/POST …/controls
+act(name), readouts(), state(), wait(s)
+POST …/actions, GET …/readouts, GET …/state, POST …/wait
+image(), stream()
+GET …/image (16-bit PNG), WS …/stream
+submit(**answer), give_up(), close()
+POST …/submit, POST …/give-up, DELETE … (sandbox)
+Each request has the header X-API-Key. The OpenAPI description is at
+<server>/v1/openapi.json.
+Errors. Each answer that is not 2xx is {"code": ..., "message": ..., "detail": ...}. Use
+code to select what your program does. Show message to the user. The most frequent errors are:
+401 unauthorized (bad key)
+404 session_not_found
+409 run_over, budget_spent or challenge_locked
+422 invalid, instrument_refused or unknown_action (also for a locked action)
+429 rate_limited (wait Retry-After) or session_limit (no Retry-After: close a session)
+503 busy or capacity (wait Retry-After)
+The full list is in API.md. The client
+raises TwinError with status, code, detail and retry_after:
+import time
+from semtwin import TwinError
+try:
+    s.wait(2.0)
+except TwinError as e:
+    if e.status == 503 or (e.status == 429 and e.retry_after):
+        time.sleep(e.retry_after or 2.0)       # then repeat the call
+    else:
+        raise
+The example scripts in examples/ wait and try again on 429 and 503.
+5. MCP server (LLM agents)
+semtwin-mcp is an MCP server. It runs on your machine over stdio and connects to
+the twin with your key. It reads the key from the environment. It does not show the key to the
+model.
+Claude Code:
+claude mcp add sem --env SEMTWIN_URL=<server> --env SEMTWIN_KEY=<your key> -- semtwin-mcp
+Claude Desktop or any MCP client (claude_desktop_config.json or equivalent):
+{"mcpServers": {"sem": {"command": "semtwin-mcp",
+                        "env": {"SEMTWIN_URL": "<server>", "SEMTWIN_KEY": "<your key>"}}}}
+Tool
+Does
+list_challenges
+gives the track, and the status, budget and answer type of each challenge
+start_challenge(challenge_id)
+starts or continues the scored run; the run becomes the current session
+start_sandbox(specimen?, seed?)
+starts a practice session without a score
+get_schema
+gives the controls and actions of the current session
+set_controls(values)
+sets controls, for example {"mag": 2000, "focus": 0.0105}
+press(action)
+does an action, for example autoFocus
+wait(seconds)
+increases the instrument time and returns the read-outs
+readouts
+gives the status read-outs
+acquire_image(new_frame, stretch, x0, y0, width, height, max_size)
+gives a PNG image (8-bit view, optional crop and binning) and the scale: pixel size, HFW, stage, mag, focus
+submit(x?, y?, value?)
+sends the answer of the current run
+give_up
+ends the run with a score of zero
+Images use model context. If you can, crop the image and use max_size (for example 256-512).
+6. Gymnasium environment
+from semtwin.gym import TwinEnv
+env = TwinEnv(URL, KEY, specimen='mems', obs_size=(192, 256), max_steps=200)   # sandbox: new seed each reset; timeout=120.0 is the request timeout [s]
+obs, info = env.reset()
+obs, reward, terminated, truncated, info = env.step(env.action_space.sample())
+Action Dict:
+focus (1), stig (2), stage (2), mag (1) in [−1, 1]. These are relative steps:
+    focus_step [m], stig_step, stage_step × HFW, magnification × 2^a.
+act (Discrete, 0 = none, else env.actions[i − 1]).
+submit (Discrete(2)). For locate, it submits the current stage position. For
+    align, it submits nothing. For measure, send the answer with env.submit(value=...).
+Observation Dict: image (H, W) uint8 (auto contrast) or uint16
+  (bits=16), and the readouts vector (names in semtwin.gym.READOUTS).
+Each step scans one frame, and the instrument time increases. Reward = score / 1000 on
+  an accepted submission, minus step_cost for each step. You can add reward shaping with
+  wrappers. The server does not show the ground truth.
+A challenge has one run for each operator. Train in the sandbox. Then evaluate one time
+  with TwinEnv(URL, KEY, challenge='…'). The constructor starts the run. A
+  sandbox episode ends at max_steps. A challenge episode ends when the run is over.
+Each operator has one sandbox session. For parallel environments, register many operators
+  (not more than the team limit) and give each environment its own key.
+7. Answers and scoring
+Answer
+Submit
+Accepted when
+locate
+x, y [m]: the stage position that centres the target
+the position is within the tolerance of the true position; most challenges also require that, at submission, the target is in view, ≥ 15 px and sharp
+align
+nothing
+the residual errors of astigmatism, aperture and stigmator centre are below their limits, and the source is aligned
+measure
+value [SI]
+the relative error is within the tolerance
+The server answers only correct or a general reason ("not at the target", "target
+not sharp", "column not aligned", "value out of tolerance").
+score = 1000 · q · exp(−t / t_ref) · exp(−charge / dose_ref) − 50 · touch_alarms − 100 · (attempt − 1)
+q is the answer quality (0.5–1).
+t is the time that the challenge counts: wall-clock time since the start of the run without the server's waiting time (timing wall, the default), or instrument time (timing simulated). wall and sim give each of the two times.
+charge is the beam charge that the instrument delivered. It applies only to challenges with a dose term.
+Each challenge has its own t_ref, dose_ref and penalties.
+The score is never below 0.
+A wrong submission scores 0 and counts as an attempt and as one action. The default formula subtracts
+attempt_penalty for each attempt after the first. If the challenge has an attempt limit, the run is failed
+after the last attempt. If there is no attempt limit, a wrong answer does not close the run, and the run does
+not become failed because of attempts.
+Your score is the sum of the scores of your runs. For a team, the server takes the best operator for each
+challenge and adds these scores. leaderboard() gives the current data.
+The formula above is the default. A challenge can set its own formula (for example a linear decrease over the
+time budget, or accuracy only). Read scoring.formula and scoring.custom in the challenge description
+(GET /v1/challenges/{id}, Client.challenge(id)). The scoring notes of the challenge description and the API
+reference list the names that a formula uses (q, t, wall, sim, t_ref, charge, alarms, attempt, ...). In a
+formula, attempts is infinite if the challenge has no attempt limit. For each formula, a score is never below 0
+and never above 10 times base.
+Leaderboard and latest plays. <server>/leaderboard shows the latest plays, the best score
+for each player, the team scores and the best runs for each challenge. The page gets new data every 10 s. It is
+public only if the organisers permit it. If it is not public, it asks for your API key and keeps the key in that
+browser tab. leaderboard() and plays(limit) (GET /v1/leaderboard,
+GET /v1/plays) give the same data. A run that an organiser ends (stopped) scores 0.
+If there are many competitions, you see the board of your own competition. The top of the page shows the title
+and the state. The address ?competition=<slug> selects a different competition, if the organisers made it
+readable.
+8. Rules
+Use only the API (REST, WebSocket, client, MCP, viewer). Do not try to find
+  the sessions of other operators, the challenge files or the engine on the server.
+One person or agent for each key. Teams do not share keys.
+Rate limit: 20 requests/s for each key (bursts of 40). The server records each request of a run.
+  The organisers replay the runs on the simulated clock to make sure that the scores are correct.
+The public simulator (index.html) is for practice. It does not contain the challenge specimens, seeds and
+  defects.
+After the event, the organisers publish the runs, the action logs and the challenges as an open dataset
+  (with the team and operator names as registered).
+9. Feedback on challenges
+After you start a challenge, you can rate it. Give a rating and a difficulty, each from 1 to 5. You can add
+a comment of up to 2000 characters. There is one feedback for each challenge. If you send it again, the new
+feedback replaces the old one. The organisers read it.
+c.feedback('find-particle', rating=4, difficulty=3, comment='The brief was clear; the particle is tiny.')
+curl -s -X POST <server>/v1/challenges/find-particle/feedback -H "X-API-Key: $SEMTWIN_KEY" \
+     -H 'Content-Type: application/json' -d '{"rating":4,"difficulty":3,"comment":"..."}'
+GET /v1/challenges/{id}/feedback returns your own feedback. If you have no run on the challenge, the answer is
+409 no_run.
+10. If you are a tester
+If the organisers gave you a tester invite, your key can also start challenges that are in playtest. These
+are drafts that are not on the track. They are after the track in challenges(), with playtest: true, in any
+order.
+Playtest runs do not go to the leaderboard.
+The server can delete playtest runs when the challenge changes state.
+The challenge can change or go away while you test it.
+Your runs on the normal track count as usual. If you want only to test, ask for a separate key.
+Send feedback (section 9). Feedback is the purpose of the playtest.
+Playing in the browser: the viewer
+A competition server also gives you the simulator page. A human player does not need scripts. The viewer has the
+same interface as the standalone simulator: the 3D chamber, the SEM image and the control panel. With it you
+operate a session on the server. A small challenge panel accepts your answers. This guide shows the steps of one
+player, from the standalone page to the leaderboard. For scripts, agents and the API, see the
+participant guide and the API reference.
+You need these items from the organisers:
+the server address, for example virtual-sem-hackathon.bracara-photonics.com;
+to start a team: an invite code;
+to join a team that exists: its team code;
+to come back later: your API key (the server shows it once, when you register).
+The screenshots have the names img/<name>.png.
+1. Connect from the standalone simulator
+Open the simulator (the file index.html, or any copy of it). The welcome screen and the side panel each have
+a ⇄ Connect to a server button.
+Type the server address and press Connect. The dialog accepts these forms: virtual-sem-hackathon.bracara-photonics.com and
+https://virtual-sem-hackathon.bracara-photonics.com, with an optional port (virtual-sem-hackathon.bracara-photonics.com:8443) and an optional / at the end.
+The dialog accepts http:// only for localhost, 127.0.0.1 and [::1]. localhost:8881 without a scheme
+means http://. The dialog refuses user names and passwords (user@host), paths, queries and fragments, and
+shows a message:
+Then the browser leaves this page and opens the same simulator on the server at /?remote. Before that, the
+standalone page sends nothing to the server. The standalone page makes no network requests, because its
+Content-Security-Policy does not permit them. Thus the connection is a normal page change. This browser
+keeps the last address. It keeps only the address and not a key.
+On the page of a server (https://virtual-sem-hackathon.bracara-photonics.com/ without ?remote), the same button has the text
+⇄ Play on this server and opens the viewer immediately. another server… opens the dialog.
+When you visit a server for the first time, the page offers the tutorial Play on a competition server once.
+The tutorial is always available from ▶ Tutorial. In the standalone page, it tells you what a server is,
+where to connect and what to ask the organisers. On the server, it shows all the steps below. The tutorial
+only gives information: it does not press a button for you.
+2. Register or enter your key
+The viewer asks what you have:
+I have a key: paste the key and press Connect.
+New team: type the team name, your operator name (letters, digits, _, -, up to 32) and the invite code.
+  You create the team and you are its first operator.
+Join a team: type the team name, the operator name and the team code. You do not need an invite code.
+If you try to create a team with a name that exists, the viewer changes to Join a team and asks for the team code.
+A team has a limited number of operators (4 by default).
+Save the key and the team code
+After the registration, you see the key. If you created a team, you also see the team code:
+The server shows each of them once: the server keeps only a hash of each. Use Copy and keep them in a
+password manager. Tick I have saved them and press Continue. You cannot continue if you do not tick. While
+they are on the screen, the browser gives a warning before you load the page again or close the tab.
+After that, the page keeps the key only in its memory. The page does not store the key and does not put it in
+the address. After you load the page again, paste the key again (tab I have a key).
+If you lose the key, the organisers revoke it and you register as a new operator.
+The team code is for your teammates. They join the team with it (tab Join a team).
+The bar at the bottom of the side panel always shows the server that you are connected to. It has the links to the
+leaderboard and the documentation (these open in a new tab). It also has ⇄ Leave server, which goes back to the
+standalone page. When you leave, a run stays open on the server.
+3. The menu: competition, track, sandbox
+The menu shows your team and operator. It shows your competition: the name, open or closed, and the start and the
+end if they are set. It also shows the track. The track is an ordered list of challenges, with your status for
+each: Ready, In progress, Solved with its score, Failed, Given up, Out of time/actions, Locked. A
+challenge opens when the previous challenge is done. If the competition is not open (not started, over, closed),
+you can read the briefings and use the sandbox, but you cannot start a run.
+The Sandbox is an instrument without a score, for practice. You select the specimen and the seed. Each
+operator has one sandbox session. The sandbox session closes after some time without use. Leaderboard shows
+the best scores in the page. The Leaderboard page link opens the full page in a new tab. If the leaderboard is
+not public, that page asks for your key again.
+4. The briefing
+Briefing shows all that the rules permit you to know before you start:
+the task (what to do, in the words of a laboratory task);
+the budget: instrument time, actions, attempts (only if the challenge sets an attempt limit), and sometimes
+  a beam dose. Each control change, button press and submission counts as one action. The wait time is not an
+  action;
+how the server judges the answer (accepted when; tolerance) and how it scores the answer (the formula). Faster
+  and more accurate answers score more. Touch alarms, more attempts and beam dose decrease the score;
+the controls and actions that the challenge locks. In a scored challenge, the automatic procedures (the Auto
+  buttons) are locked by default. A challenge can permit them.
+Press Start to open your run (one for each challenge). The start takes some seconds, because the server
+prepares an instrument. If the server is busy, the viewer tells you and tries again automatically.
+5. Play
+The panel operates as in the standalone simulator:
+Drag the image to move the stage.
+Scroll to change the magnification.
+Press W/S to focus.
+Use the number fields on the Navigation and Beam pages.
+Use the Auto buttons. The buttons that the challenge locks are disabled. A sandbox session has all of them.
+The viewer sends each change to the server. To learn the controls, do ▶ Tutorial → Operate the SEM in the
+standalone page.
+The challenge panel (bottom left) shows the brief and the remaining budget, as the server counts it. The budget
+is the instrument time, the actions and the attempts. The actions are the control changes, the button presses and
+the submissions. The wait time is not an action. If the challenge has no attempt limit, there is no limit on the
+number of submissions.
+The clock. The instrument time increases while this page is attached to the instrument and open. It increases
+by approximately one second each second, also while you think. The instrument time is part of the score. When the
+time budget is spent, the run ends.
+☰ Challenges detaches the page and stops the clock. The run stays open and you continue it from the menu.
+A tab in the background does not increase the clock.
+Dust. A challenge sets the quantity of incidental dust and debris on a built-in specimen. By default, a
+challenge specimen has no loose dust, no debris and no stray fibre. Then the defect of the challenge is the only
+defect. The sandbox and the standalone simulator have all the dust.
+6. Submit
+Challenge
+What you submit
+locate
+the stage position that the panel shows (the viewer first makes sure that the server has your last change)
+align
+nothing: the server examines the column at that moment
+measure
+one number in SI units, which you type in the panel
+The viewer first asks you to confirm, because each submission counts as an attempt and as one action.
+A correct answer ends the run with its score. A wrong answer scores nothing, shows the reason from the server
+and counts as an attempt. If the challenge has an attempt limit and no attempt remains, the run is over. If the
+challenge has no attempt limit, the run stays open after a wrong answer. After the run, the menu shows that the
+next challenge is open.
+Give up… (with a confirmation) ends the challenge: zero points, and you cannot start it again.
+If a budget is spent, the run ends with Out of time / actions / beam dose and the viewer tells you.
+7. Feedback and leaderboard
+After a solved or finished run, you can rate the challenge (1 to 5), give its difficulty (1 to 5) and write a comment
+(up to 2000 characters). The menu also has this function next to each finished challenge. If you send feedback
+again, the new feedback replaces the old one.
+Errors you may meet
+Message
+What it means
+The key was not accepted
+The key is wrong, incomplete or revoked.
+invalid invite code
+The invite code is wrong or has no uses left (new team), or the team code is wrong (join).
+this team is already registered: join it with its team code
+The name exists: use Join a team.
+team is full / name taken
+The team has its maximum of operators. / The operator name exists in the team.
+Server busy: trying again…
+No instrument is free (503). The viewer tries again after the delay that the server gives.
+Too many requests
+The rate limit applies (429). Wait for the number of seconds that the viewer shows.
+this competition is over / has not started yet
+You cannot do a scored run before the start or after the end of the competition.
+at most N session(s) per operator
+You have the maximum of open sessions. If the server refuses a start for this reason, the viewer offers Close my sandbox and retry.
+this competition does not take registrations
+The competition is closed or over (registration).
+Session ended
+The session does not exist on the server: the organisers closed it, it was idle too long, or the run is over.
+Details worth knowing
+Resume. A run that you leave stays open (☰ Challenges, or when you close the tab). Resume ▶ in the menu
+  attaches the page to the same session. The panel shows the budget that the server counted. This is also true for a
+  run that you continue in a different tab or browser.
+Submitting a locate answer. The viewer first waits until the server confirms your last control change (stage,
+  magnification). Thus the server judges the position that you see.
+Keyboard. The hotkeys of the simulator are off while you type in a dialog or in the answer field of the panel.
+Tutorial while connected. The page does not offer Operate the SEM on a server, because its steps use your
+  budget. Do it on the standalone page.
+The status line
+The server bar shows a status line, for example Server: online · 120 ms · rendered in US East, Virginia. The time is
+the round trip from your browser to the server plus the time of the image calls on the worker. The page checks it
+every 10 seconds. The dot is green below 150 ms, amber below 400 ms, and red above that or when the server does not
+answer. After 3 failed checks, the line tells you to check your network or to contact the organisers. When no engine
+page and no worker is available, the connect dialog says so.
+For organisers
+The viewer is the same index.html. The server sends it with connect-src 'self'. The server does not start if
+  the Content-Security-Policy of the page is different from PAGE_CSP. Do not edit that meta tag.
+The time counter of the viewer shows the time that the challenge counts: wall-clock time of the server by default (timing = "wall"), or instrument time (timing = "simulated").
+The viewer steps the simulated clock each 0.5 s of real time. Each step is one action of the budget. For
+  challenges that humans play in the browser, set an action budget of at least 2 × (time budget in seconds). The
+  default of 2000 for 600 s is the minimum that is sufficient.
+If the leaderboard is not public, players type their key again on /leaderboard. The viewer shows a copy of the
+  leaderboard in the page.
+In a scored challenge, the automatic procedures are locked by default, and the viewer disables their buttons. To
+  permit them, set helpers = true in the challenge (autoFocus and autoStig stay locked unless the challenge lists them in allow).
+The staff cookie has the Secure flag. Safari does not accept a Secure cookie from http://localhost or
+  http://127.0.0.1, thus the staff login goes back to the login page. For a local test of the staff pages, use
+  Chrome or Firefox, or use HTTPS. The player pages use an API key and no cookie.
+Virtual SEM · Diogo Aguiam and Joana Santos (INL)
