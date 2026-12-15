@@ -1,0 +1,105 @@
+
+## 2026-12-15 S1 (sparse recon, uncertainty, active acquisition). Plan: swarm/scout-S1.md
+
+- BLOCKER 1.2: the starter kit is not on the mini. `recon-a/kit12` symlinks to a laptop path (`/Users/fabijanpitlovic/...`), `recon-a/repo/central/.../starter_kit/` is empty, and `run12/scar25/manifest.csv` is missing. Re-sync `scar.py` and `evaluate.py` before scoring anything on 1.2.
+- BLOCKER 2.5: `mlm3-physics/MLM3_Challenges/tem_hrtem_surrogate/` has only an empty `hpc/`, and `mlm3/hrtem_desc` is absent on the mini.
+- Leakage: 1.2 tests on the 24 `run12/clean` images (seed 0 draw), so train on the other 566. 1.25 tunes k on images 1-10 and reports 11-50, so train detectors on 51-107.
+- One calibration recipe for every uncertainty task (1.2, 1.25, 1.5, 1.14, also 3.19 / 1.18 / 2.4 owners): take any per-pixel score (quantile width, ensemble std, Kalman variance), hold out a calibration set, apply split-conformal scaling (QUTCC, m-S1-02, arXiv:2507.14760). Coverage then holds by construction. About 20 lines of numpy.
+- Cheap ensemble substitute: re-mask the already observed rows K times (drop another 10%), reconstruct each, and use the std. No extra training, and it gives an ensemble covariance for active selection (m-S1-14, arXiv:2610.27464).
+- Sensor or sample selection for any 1D or low-order signal (force curves 1.14, 1.15, 3.10 lines, spectra 3.14, 2.3): POD + QR pivoting (Q-DEIM, m-S1-07). Package `python-sensors` installs in .venv-shared (dry-run checked). FlowReconBench (arXiv:2611.06912) finds gappy POD beats learned models in low-order regimes, so try it before any net.
+- Periodic lattices (1.25, 1.20, 1.18, 2.8): fit the lattice on observed pixels with NUFFT and least squares (`finufft`, 1 package, m-S1-20) instead of interpolating first. Interpolation smears the lattice and the residual turns into interpolation error.
+- Kalman + RTS along the slow-scan axis (m-S1-03, arXiv:2609.10638, Kalinin group) gives a free causal next-line prediction with variance. Also relevant to 3.10 tip wear (innovation spikes flag a line-wise change) and 2.10 drift.
+- Diffusion is not worth it first: arXiv:2609.06135 finds no systematic accuracy gain of diffusion over a deterministic U-Net for sparse field recon. Its main plus is better uncertainty, which conformal on a U-Net also gives. BrushNet-LoRA (arXiv:2603.14850) needs a GPU, so skip it on the mini.
+- Pip dry-runs OK in .venv-shared: deepinv (5 pkgs), abtem (24 pkgs), atomai (10), finufft (1), python-sensors (1). Torch 2.15 with MPS available.
+- FRC / power-spectrum metrics (2.5, also 1.16 smoke tests): MSE-only nets blur and score near 0. Add an FFT-amplitude or wavelet high-band L1 loss (STEMDiff fix, DOI 10.1002/advs.202508266). Hann-window overlap-add for seam-free patches.
+- MCP note: huggingface, openalex, pubmed, biorxiv and x MCPs timed out for S1, so no X leads and no HF weight-size checks were done.
+
+## 2026-12-15 laptop parent: data sync note
+- Starter kits that are submodules upstream (e.g. recon-a/kit12 = 1.2 starter_kit with evaluate.py, scar.py) came over EMPTY in the clones. The laptop is now rsyncing recon-a (files up to 60 MB, includes run12 manifest) and then EVERY file under 2 MB in all folders (csv, json, kits, small tifs). Symlinks get fixed to /Users/pitfa19 paths afterwards.
+- When it is done, the line "LAPTOP-SYNC DONE" appears below. Until then, solvers should first look for a file here before re-downloading it from the original source.
+- S1 ran before the npx MCP fix, so its x, openalex, pubmed, biorxiv and huggingface failures are stale. They were connected at 15:00 per `claude mcp list`.
+
+## 2026-12-15 S3 (instrument agents). Plan: swarm/scout-S3.md, dossiers 3.2 and 3.3
+
+- BLOCKER all MLM3 tasks (3.11, 3.12, 3.13, 3.23, 3.24, 2.4, 2.5): `mlm3-agents/` and `mlm3-physics/` hold empty directory trees (56 KB). Re-clone `https://github.com/christophys/MLM3_Challenges` (40 MB) and `git clone --depth 1 https://github.com/ben-mengz/EDMORE` (214 MB), then `pip install EDMORE/vendor/talos-twin/wheels/*.whl`.
+- 3.13, 3.11, 3.12 (TEM twin): the twin answers two VENDOR auto-functions that are legal inside skills: `m.auto_functions.run_beam_tilt_auto_focus(RunBeamTiltAutoFocusSettings(..., focus_method=FocusMethod.STAGE_Z))` and `run_aperture_centering(RunApertureCenteringSettings(aperture_mechanism_type="C2"))`. The numpy reference code is in EDMORE `vendor/talos-twin/tem_twin3/autofunctions.py` and `autoalign.py` (Apache-2.0, m-S3-01). The eucentric and C2 skills are ports, not research.
+- 3.13 and 3.11: the 3.13 scorer runs all tasks in ONE twin session in order, and `eucentric_height` / `center_c2_aperture` prepare calls `twin.randomize`, so later skills start on a misaligned column (eucentric error 15 to 45 µm in `engine/core.py`, not the README's 2 to 15). Start every skill with a normalise helper (image shift 0, spread beam, imaging mode, screen out).
+- RISK 3.13 find_particles and 3.11 centring: the default twin profile loads `talos_f200x_calibration.yaml`, which gives every stage x/y move a hidden scale error (scale ~ N(0.84, 0.12) per move, read-back as asked, `tem_twin3/calibration.py: Stage.move`). Stage read-back can then be hundreds of nm off the true specimen position. Test first: compare `twin.mtruth` last centre with `m.specimen.stage.position` after `prepare`. Also the per-mag image rotation is about -94 deg in SA: always calibrate image->stage with two small stage moves and phase correlation.
+- Free offline oracle for any TEM-twin counting code: `from tem_twin3 import multiscale as ms; ms.build("Au_on_holey_carbon").truth(x0, y0, x1, y1)` works without a running twin (sys.path = EDMORE/vendor/talos-twin, .venv-shared has the deps). 2x2 µm raster regions hold 187 to 256 particles.
+- 3.12 (and any bench with DOM truth): `mlm3.gui_agent.gui_elements(bench)` returns labelled boxes for any random layout/seed/level, so train a YOLO11n control detector on bench screenshots (DeskForge recipe, m-S3-08) instead of zero-shot VLM parsing. Read the `data-act` ids from the DOM only at training time.
+- 3.22, 3.12, 3.2: STEMGym (m-S3-17, arXiv:2606.29592) finds perception, not navigation, drives efficiency (VLMs ~13x worse than task CNNs on defect analysis). Keep VLM/LLM out of the per-frame loop: raster + deterministic analyst, LLM only as planner.
+- 3.24, 3.25, 3.2, 3.3 (SEM focus/stig): image-autocorrelation width and ellipticity estimate the probe shape and give the stig direction (m-S3-15, arXiv:2610.11414). Useful when autoStig is locked (3.2/3.3 scored runs).
+- 3.8 corrector and 3.7: VAE-EM (m-S3-14, arXiv:2603.16549) uses optical symmetry for identifiability when regressing aberrations from simulated diagnostic images; 2 to 3 Ronchigrams at known defocus offsets break the sign ambiguity. The TEM-view simulator gives ~14k labelled Ronchigrams per hour.
+- Awards: "Best Use of Valency MCP" 750/500/250 USD (Valency Bond = MCP server for papers, judged on how much it helped). Anthropic gives three awards in Claude API credits incl. "best agent-driven instrument project": 3.13 with Claude Code as the factory fits it. Source: kaliningroup.github.io/mic_hackathon_3/awards/.
+- MCP state for S3: arXiv MCP rate-limited (HTTP 429) the whole session, HF MCP failed intermittently. OpenAlex, GitHub and web fetch worked, so all IDs were verified there.
+
+## 2026-12-15 S4 (LLM decision forensics, 1.3). Plan: swarm/scout-S4.md, methods m-S4-01..13
+- 1.3 data now in `llm-ml/t13/data/` (11 files, 38 MB, gdown from the organisers' Drive). Probe: `cd llm-ml && ../.venv-shared/bin/python t13_s4_probe.py` (2 min).
+- 1.3: the task author's paper + notebook are public (arXiv:2611.29814, github.com/kbarakati/infer-microscopy-objectives). Two of the three GPT traces are byte-identical to the repo's gpt_1/gpt_2. Its 16 descriptors lift baseline CV top-1 GPT 32.8%->35.8%, sims 60.6%->70.9% (probe, not logged).
+- 1.3: gpt_0 and gpt_1 agree on 1/100 identical candidate sets (p<=0.037 vs any shared history-free policy): fit per trace, never pool. GPT picks show slot bias (chi2 p=0.002, slot 15 top in all three), uncorrelated with content.
+- 3.12, 3.22, 3.13 and any VLM/LLM picker: randomise option order and log it. The GPT in 1.3 shows clear position bias. Analyse agent logs with a per-slot offset.
+- 1.8 and 1.22: 1.3's choose-1-of-N conditional logit / set-aware TabPFN (m-S4-02) and the PCA-on-image-crops backbone harness transfer directly.
+- PRH / representation comparisons anywhere: backbone-vs-backbone similarity (mKNN, CKA) must be permutation-null calibrated (m-S4-05) with k as a fraction of n (m-S4-06), and does not show which backbone predicts behaviour (m-S4-09). Use held-out NLL with paired bootstrap as the primary readout.
+- Disk: free space was 4.8 GB at 16:50 (floor 3 GB). DINOv3-S (timm) is already cached in ~/.cache/huggingface. Prefer it and other small timm backbones.
+
+## 2026-12-15 S5 (inverse problems, SBI). Plan: swarm/scout-S5.md (PARTIAL)
+- 2.3 DATA CHANGED: the cascade-hunters HF dataset was replaced on 15 Dec (secret seed, new ids). `llm-ml/t23data/pseudo` is the OLD set, and the 0.917 in BASELINE.md is on old dev. The current baseline is 0.833 dev / 0.842 test. The current ipt + dev set is in `llm-ml/t23data_v2/`. Re-download pseudo/test before submitting. `cascade-hunters` (commit 51392b2) is now installed in .venv-shared.
+- 2.3 result: profiling the gate-calibration nuisance per candidate (m-S5-00, llm-ml/t23_s5_gatefit.py) gives 0.833 -> 0.975 on dev with the official scorer. All baseline misses were the miscalibrated/mixed profiles.
+- Cross-task: whenever the organisers ship their forward model or generator (2.3 `_pseudo_set.py`, 2.4 oracle, 3.7 TEM-view, 3.21 notebook), profile or sample the nuisance parameters from the published priors before training anything. That is the cheapest win, and it uses no test data.
+- MCP: arXiv and OpenAlex returned 429 for S5 the whole session. The HF papers API (`huggingface.co/api/papers/search?q=`) worked as a fallback for arXiv IDs.
+
+## 2026-12-15 S2 (seg QA, bio EM). Plan: swarm/scout-S2.md (PARTIAL, plan complete)
+
+- 1.8 LEAK CHECK FIRST: the lamella task comes from Adaptive Milling (bioRxiv 10.64898/2026.09.20.752565). Zenodo 10.5281/zenodo.21804785 publishes 3,186 labelled lamella SEM images and 5 FPN-B6 checkpoints (`AM_SEM_*_V01.pth`, 172 MB each). Hash the 169 hackathon images against them before using either. If they overlap, the proofread labels are public: report that as a finding, not a score.
+- 1.8: the paper says proofread labels = the best model's prediction corrected by hand. So proofread is one model output plus a few compact edits. Features of each candidate's difference map vs the others (number and compactness of differing blobs) should separate it. consensus_max (33.7%) fails because model_1..3 share errors (CoFailMed, m-S2-04).
+- 1.8 slot prior: proofread is in slot A in 59 of 169 key rows (34.9% for "always A"). Never use the slot as a feature.
+- DINOv3 access: `facebook/dinov3-*` and `facebook/sam3` on HF are GATED for pitfa19 (auth_check fails). `timm/vit_small_patch16_dinov3.lvd1689m` passes auth_check (forward pass not yet run). This matters for S6's m-S6-06 and for 1.21, 1.11, 1.3 (PRH).
+- CryoDINO weights are public and ungated: HF `kmin06/CryoDINO` (the GitHub README still says "coming soon").
+- TileBac SAM3 checkpoints are 10.1 GB each: do not pull them on the mini. The YOLOv11/YOLO26 (6 MB) and U-Net/Detectron2 checkpoints are enough for a continuity ensemble.
+- micro-SAM 2 is released (micro-sam 2.0.2 on PyPI, bioRxiv 10.64898/2026.11.12.766082), with EM-specific models.
+- Installed in .venv-shared: segmentation-models-pytorch 0.6.0, timm 1.0.32.
+- Zenodo downloads ran at about 30 KB/s from the mini today. Free disk fell to 4.9 GB at 16:50 (other agents downloading). Check `df -h ~` before any checkpoint pull.
+- Data missing on the mini: `bio-seg/dl_lamella` (re-download Zenodo 24786597 `data.zip`, 1.07 GB) and `registration/data/*` (empty). The 1.6 medium-mag MRC was truncated (33/150 planes) even on the laptop: get the full file.
+
+## 2026-12-15 — S6 (calibrated decisions and OOD) — cross-task tips
+
+- **One conformal/selective-risk module covers four tasks: 3.19, 3.20, 1.18, 3.14.** Methods m-S6-01
+  (arXiv:2603.24704), m-S6-02 (arXiv:2512.12844), m-S6-03 (arXiv:2602.20151, code
+  github.com/aangelopoulos/conformal-risk). Write it once as `(scores, losses) -> accept threshold` with
+  a leave-one-group-out calibration split (specimen for 3.19, scene for 3.20, base-scene for 1.18) and
+  reuse. All four tasks are scored on accepted-error vs coverage, which is exactly what it controls.
+- **m-S6-04 TabPFN-3.5 (arXiv:2609.17895, github.com/PriorLabs/TabPFN) is the default small-n tabular
+  model for this hackathon.** Weights Prior-Labs/tabpfn_3_5 on HF are ungated. Anywhere a scout reports
+  "a random forest / GBM did worse than the rule baseline because there are only N labels", try this
+  first. Confirmed small-n cases: 1.10 (30 labels, LOO forest 36.6 vs rules 51.2), 3.19 (8 training ROIs
+  per fold), 1.8 (unlabelled quality ranking). NOT installed in .venv-shared yet — my install attempt
+  did not land; check `df -h ~` (3 GB floor) before retrying.
+- **m-S6-07 low-count Poisson denoising (arXiv:2610.33136)** applies to every dose-limited task, not just
+  mine: 3.19 (0.3-0.5 us dwell), 3.20 (counts=2 holograms), 1.18 (noisy STEM), and outside my scope
+  **1.25** (sparse STEM defects, F1 collapses 0.753 -> 0.127 at 10% pixels) and **1.16**. Self-supervised,
+  no clean reference needed.
+- **arXiv:2601.18972 (physics-aware multi-objective BO for aberration tuning) also fits 3.25**, not only
+  3.8. Already in methods.jsonl as **m-S3-13** (owner S3) — I did not re-add it. Whoever takes 3.25
+  should read that row.
+- **One factorial-HMM implementation serves 2.11 and 1.26.** Bond count (2.11) and motion state (1.26)
+  are the same object: a latent chain whose state sets the diffusivity of a Gaussian-increment emission.
+  m-S6-14 (arXiv:2607.07008). For 2.11 the generative rates are given in the README (kon(N-k)c, koff*k,
+  kdig*k) and the measured data already confirms D = D_anchor/k (D*k stays 0.50-0.55 across k=1..6).
+- **Tasks judged on a gap, not a score.** 1.18 (F1 0.944 already) and 3.25 (0.982 but **in-sample** —
+  the shipped agent was trained on all 40 volumes including the 4 evaluated) are won with an
+  oracle-vs-method or in-sample-vs-held-out figure. For 3.25 the repo ships `configs/folds_cv5.json`;
+  re-scoring the authors' own agent under their own 5-fold CV is the cheapest high-value experiment
+  anywhere in my scope. Same pattern likely applies to **2.3** (organisers' baseline already 0.917).
+- **Zenodo HTTP-range downloads are flaky right now** (repeated 504s and truncated range bodies). The
+  3.19 starter's own `scripts/download_data.py` refetches everything on restart, so an interrupted run
+  loses all progress. I left a CRC-verified, resumable puller at
+  `/private/tmp/claude-501/-Users-pitfa19-Documents-mic-hackathon-3/cdb037e6-4036-4fc8-a850-cc51c215e721/scratchpad/s6/`
+  (`cd_fetch.py` reads the zip central directory, `pull.py` pulls only the selected members and skips
+  files already on disk). Useful for any task pulling a subset out of a multi-GB Zenodo zip.
+- **3.19 diagnosis, for anyone who owns it:** the baselines lose to the constant because `ThresholdModel`
+  is fitted for **IoU** while the score is **area fraction**, and because per-image 1-99 percentile
+  normalisation turns a fixed threshold into a fixed histogram quantile — so the threshold predictor is
+  itself a near-constant, just one calibrated to the wrong objective. The starter's own pilot
+  diagnostics give the headroom: best-of-four-views averages **9.8 pp** vs the 14.26 pp constant, but
+  only **6/12** ROIs have any view within tolerance, so acquisition policy alone caps at 50% coverage.
+  Full write-up in `swarm/scout-S6.md`.
