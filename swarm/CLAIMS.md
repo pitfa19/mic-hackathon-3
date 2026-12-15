@@ -27,4 +27,4 @@ Rules for two machines:
 - On each machine, a single committer pushes (mini: the coordinator, laptop: the parent session). Always `git pull --rebase` before pushing, and never force.
 - Laptop solvers use their folder's own `.venv` (it already exists), not `.venv-shared`.
 
-Bio safeguard note (2026-12-15): Opus 5.5's biology safeguards blocked an agent on 2.11 (phage) and 1.26 (SARS-CoV-2 tracks). The owner's rule: any task an Opus 5.5 agent gets blocked on moves to a Codex agent (gpt-6.3-astra, reasoning high). Do not rephrase prompts to get past the safeguard. On the mini, the coordinator spawns a Codex T3 delegate (or logs the task as blocked if it can't) and records that in the ledger.
+Bio safeguard note (2026-12-15): Opus 5.5's biology safeguards blocked an agent on 2.11 (phage) and 1.26 (SARS-CoV-2 tracks). The owner's rule: any task an Opus 5.5 agent gets blocked on moves to a Codex agent (gpt-6.3-astra, reasoning medium). Do not rephrase prompts to get past the safeguard. On the mini, the coordinator spawns a Codex T3 delegate (or logs the task as blocked if it can't) and records that in the ledger.
