@@ -47,3 +47,4 @@ recon-a/repo/central/
 .rust/
 .cargo/
 !.keep
+!.gitattributes

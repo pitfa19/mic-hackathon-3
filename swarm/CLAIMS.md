@@ -1,0 +1,27 @@
+# Who runs what (two machines, synced through GitHub)
+
+The laptop has all data and per-task venvs. The mini has code, small files and re-downloads its own data.
+
+| group | tasks | machine |
+|---|---|---|
+| S1 to S6 scouts | all | mini |
+| P1 recon | 1.2, 1.25, 1.5, 1.20 | laptop |
+| P2 skills | 3.13 | mini |
+| P3 seg QA | 1.8 | laptop |
+| P4 GUI agents | 3.12, 3.22, dossiers 3.2, 3.3, 3.1, 3.4 | mini |
+| P5 cascade | 2.3 | mini |
+| P6 forensics | 1.3 | mini |
+| P7 trust | 3.19, 3.20, 1.18 | laptop |
+| P8 gyms | 2.11, 1.26, 3.18, 3.25, 2.8 | laptop |
+| P9 bio and data | 1.11, 1.19, 1.21, 1.17, 1.22, 1.23, 1.24, 1.1, 1.4, dossier 1.16 | laptop |
+| P10 MLM3 physics | 2.4, 2.5, 3.11, 3.23, 3.24 | mini |
+| P11 TEM twins | 3.7, 3.8, 1.9, 1.10, 3.9, 3.6 | mini |
+| P12 physics and active | 2.1, 2.2, 2.6, 2.7, 2.9, 2.10, 3.21, 3.14, 3.10, 3.5 | mini |
+| P13 registration and AFM | 1.6, 1.7, 1.13, 1.14, 1.15, 1.12, dossiers 3.15, 3.16, 3.17 | laptop |
+| V1, V2 verifiers | all | mini, after both machines push |
+
+Rules for two machines:
+- `results.jsonl`, `methods.jsonl` and `NOTES.md` merge by union (see .gitattributes), so append-only lines from both machines merge cleanly.
+- Only the mini coordinator edits `LEDGER.md`. Laptop solvers report in `<folder>/RESULTS.md` and `results.jsonl` (with `"machine":"laptop"`), and the coordinator folds those into the ledger.
+- On each machine, a single committer pushes (mini: the coordinator, laptop: the parent session). Always `git pull --rebase` before pushing, and never force.
+- Laptop solvers use their folder's own `.venv` (it already exists), not `.venv-shared`.

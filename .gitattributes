@@ -1,0 +1,2 @@
+*.jsonl merge=union
+swarm/NOTES.md merge=union
