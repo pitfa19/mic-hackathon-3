@@ -75,14 +75,34 @@ def build():
         z = np.load(f, allow_pickle=False); return {k: z[k] for k in z.files}
     T = load_all(os.path.join(HERE, 't13/data')); img = load_image(); out = {'img': img}
     for k, tr in T.items():
-        st = sorted(tr); P = np.stack([np.asarray(tr[s]['patches'], np.float32) for s in st])
-        y = np.array([int(tr[s]['selected_candidate']) for s in st])
-        locs, res = locate_all(img, P.reshape(-1, 20, 20)); locs = locs.reshape(len(st), 20, 2)
-        pos = np.array([tuple(tr[s]['position']) for s in st])
-        assert (locs[np.arange(len(st)), y] == pos).all() and res < 1e-3, (k, res)
-        hand = np.array([[patch_feats(p) for p in pp] for pp in P])
-        out[k + '/P'] = P; out[k + '/y'] = y; out[k + '/locs'] = locs; out[k + '/hand'] = hand
+        st = sorted(tr); out[k + '/P'] = np.stack([np.asarray(tr[s]['patches'], np.float32) for s in st])
+        out[k + '/y'] = np.array([int(tr[s]['selected_candidate']) for s in st])
+        out[k + '/pos'] = np.array([tuple(tr[s]['position']) for s in st])
+    U, inv, keys = unique_patches(out)            # 9 of 10 traces share one candidate set: locate unique patches only
+    locs, res = locate_all(img, U); assert res < 1e-3, res
+    hand = np.array([patch_feats(p) for p in U]); d16 = np.array([desc16(p) for p in U]); off = 0
+    for kk in keys:
+        k = kk[:-2]; n = out[kk].shape[0] * 20; ii = inv[off:off + n].reshape(-1, 20); off += n
+        out[k + '/locs'] = locs[ii]; out[k + '/hand'] = hand[ii]; out[k + '/desc16'] = d16[ii]
+        y = out[k + '/y']; assert (out[k + '/locs'][np.arange(len(y)), y] == out[k + '/pos']).all(), k
     np.savez_compressed(f, **out); return out
+
+
+def desc16(p):   # the task author's 16 patch descriptors (arXiv:2611.29814), as transcribed in t13_s4_probe.py
+    from scipy.stats import skew, kurtosis
+    a = np.asarray(p, float); z = (a - a.mean()) / (a.std() + 1e-9)
+    gx, gy = ndi.sobel(z, 1) / 8, ndi.sobel(z, 0) / 8; g = np.hypot(gx, gy)
+    F = np.abs(np.fft.fftshift(np.fft.fft2(z))) ** 2
+    f = np.hypot(*np.meshgrid(np.fft.fftshift(np.fft.fftfreq(a.shape[1])), np.fft.fftshift(np.fft.fftfreq(a.shape[0]))))
+    h = np.histogram(z, 32, (-4, 4))[0]; q = h[h > 0] / h.sum(); p05, p95 = np.percentile(a, [5, 95])
+    return [a.mean(), a.std(), p05, p95, p95 - p05, skew(a.ravel()), kurtosis(a.ravel()), g.mean(), g.std(), (g ** 2).mean(),
+            np.abs(ndi.laplace(z)).mean(), -(q * np.log(q)).sum() / np.log(32), F[f > 0.25].sum() / (F.sum() + 1e-9),
+            np.abs(gx).mean() - np.abs(gy).mean(), (z[:, :-1] * z[:, 1:]).mean(), (z[:-1] * z[1:]).mean()]
+
+
+DESC16 = ['d_mean', 'd_std', 'd_p05', 'd_p95', 'd_range', 'd_skew', 'd_kurt', 'd_gmean', 'd_gstd', 'd_genergy',
+          'd_lapl', 'd_entropy', 'd_hf', 'd_aniso', 'd_acx', 'd_acy']
+SLOTS = [f'slot_{i}' for i in range(20)]
 
 
 def features(D, k):
@@ -90,7 +110,8 @@ def features(D, k):
     locs, y = D[k + '/locs'], D[k + '/y']; T = len(y)
     sp = np.concatenate([locs, np.hypot(locs[..., :1] - 128, locs[..., 1:] - 128)], 2).astype(float)
     return {'hand': D[k + '/hand'], 'spatial': sp, 'history': history_feats(locs, y),
-            'position': np.broadcast_to(pos_feats(), (T, 20, len(POS))).copy()}
+            'position': np.broadcast_to(pos_feats(), (T, 20, len(POS))).copy(),
+            'desc16': D[k + '/desc16'], 'slots': np.broadcast_to(np.eye(20), (T, 20, 20)).copy()}
 
 
 # ---------------- frozen encoders ----------------
@@ -116,10 +137,13 @@ def embed_all(D, names=None):
     import torch, timm
     torch.set_num_threads(4)
     U, inv, keys = unique_patches(D); out = {}
+    img = D['img']; rng = np.random.default_rng(0); cx = rng.integers(0, 237, 4000); cy = rng.integers(0, 237, 4000)
+    Cr = np.stack([img[b:b + 20, a:a + 20] for a, b in zip(cx, cy)]).astype(np.float32)   # label-free AFM crops for PCA
+    nU = len(U); U = np.concatenate([U, Cr])
     dev = 'mps' if torch.backends.mps.is_available() else 'cpu'
     for name, tid in ENCODERS.items():
         if names and name not in names: continue
-        f = os.path.join(CACHE, f'emb_{name}.npy')
+        f = os.path.join(CACHE, f'emb2_{name}.npy')
         if not os.path.exists(f):
             t0 = time.time(); m = timm.create_model(tid, pretrained=True, num_classes=0).eval().to(dev)
             cfg = timm.data.resolve_data_config({}, model=m); S = cfg['input_size'][-1]
@@ -133,7 +157,8 @@ def embed_all(D, names=None):
             np.save(f, np.concatenate(E)); print(f'embedded {name} ({tid}) {len(U)} patches in {time.time()-t0:.0f}s', flush=True)
         out[name] = np.load(f)
     out['pixels'] = U.reshape(len(U), -1)
-    out['hand'] = np.array([patch_feats(p) for p in U])
+    out['hand'] = np.array([patch_feats(p) for p in U]); out['desc16'] = np.array([desc16(p) for p in U])
+    out = {k: (v[:nU], v[nU:]) for k, v in out.items()}      # (candidate patches, image crops)
     # map back to per-trace (T,20,d)
     per = {}; off = 0
     for k in keys:

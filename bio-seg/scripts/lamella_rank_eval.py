@@ -39,10 +39,16 @@ X = pd.concat([C.add_suffix("_c"), Rk.add_suffix("_r")], axis=1).fillna(0)
 batches = sorted(F.batch.unique())
 
 
+SHUF = np.random.default_rng(1234 + a.seed)
+
+
 def evaluate(score, name):
+    """Slots are shuffled inside every image before argmax, so ties never favour slot A
+    (proofread sits in slot A for 59/169 images)."""
     G = F.assign(s=score)
     top1, rho = [], []
     for _, g in G.groupby("image_id"):
+        g = g.iloc[SHUF.permutation(len(g))]
         top1.append(g.y.values[np.argmax(g.s.values)] == 1)
         rho.append(spearmanr(g.s, g.true_acc)[0])
     acc = float(np.mean(top1)); se = (acc * (1 - acc) / len(top1)) ** 0.5

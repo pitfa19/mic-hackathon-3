@@ -153,8 +153,10 @@ def main():
     for name,pred in predictions.items():
         mae = np.mean([abs(s[0][0]-t[0][0]) for s,t in zip(pred,truth,strict=True)])
         err = np.array([rmsd(s,t) for s,t in zip(pred,truth)])
-        print(name, "MAE",mae, "comparable",np.isfinite(err).sum(), "of",len(err),
-              "mean conditional RMSD",np.nanmean(err), "median",np.nanmedian(err),
+        valid = err[np.isfinite(err)]
+        print(name, "MAE",mae, "comparable",len(valid), "of",len(err),
+              "mean conditional RMSD",valid.mean() if len(valid) else None,
+              "median",np.median(valid) if len(valid) else None,
               "under 0.1",np.sum(err<.1),"out of all",len(err))
     print("seconds",time.perf_counter()-tic)
 

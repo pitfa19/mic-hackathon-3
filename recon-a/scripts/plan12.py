@@ -35,6 +35,16 @@ def adaptive_mask(shape, s, frac):
         skip[r] = True
     m = np.zeros(shape, bool); m[skip] = True; return m
 
+def blockwise_mask(shape, s, k=4):
+    """one skipped row per block of k rows (budget 1/k), placed at the row with the lowest score in the block,
+    never adjacent to the previous skipped row."""
+    H = shape[0]; skip = np.zeros(H, bool); last = -10
+    for b in range(0, H, k):
+        cand = [r for r in range(b, min(b + k, H)) if r - last > 1 and np.isfinite(s[r])]
+        if not cand: continue
+        r = min(cand, key=lambda r: s[r]); skip[r] = True; last = r
+    m = np.zeros(shape, bool); m[skip] = True; return m
+
 def write_set(out, rows):
     (out / "masks").mkdir(parents=True, exist_ok=True)
     with open(out / "manifest.csv", "w", newline="") as fh:
@@ -47,7 +57,7 @@ def write_set(out, rows):
 def main(a):
     sp = L.get_split(); inv = {v: k for k, v in sp["test_sources"].items()}
     off = {r["source"]: r for r in csv.DictReader(open(L.ROOT / "run12" / "scar25" / "manifest.csv"))}
-    sets = {"random": [], "regular": [], "adaptive": []}; info = []
+    sets = {"random": [], "regular": [], "adaptive": [], "adaptive_block": [], "oracle_block": []}; info = []
     for tname in sorted(inv):
         src = f"run12/clean/{tname}"; img = L.load(L.ROOT / src); pn = predecessor(inv[tname])
         if pn is None: info.append((tname, None)); continue
@@ -58,8 +68,11 @@ def main(a):
         mo = L.load(L.ROOT / "run12" / "scar25" / off[src]["mask"]); mo = (mo[..., 0] if mo.ndim == 3 else mo) > 127
         H = img.shape[0]; mr = np.zeros(img.shape[:2], bool); mr[np.arange(H) % 4 == 2] = True
         ma = adaptive_mask(img.shape[:2], row_scores(prev, a.frac, seed=7), a.frac)
+        sc = row_scores(prev, a.frac, seed=7); mb = blockwise_mask(img.shape[:2], sc)
+        cur = np.mean(L.channels(img), 0); so = np.full(H, np.inf)       # ORACLE: scores from the current frame itself
+        so[1:-1] = np.abs(cur[1:-1] - 0.5 * (cur[:-2] + cur[2:])).mean(1); mob = blockwise_mask(img.shape[:2], so)
         stem = Path(tname).stem
-        for k, m in (("random", mo), ("regular", mr), ("adaptive", ma)): sets[k].append((src, f"{stem}__{k}", img, m, k))
+        for k, m in (("random", mo), ("regular", mr), ("adaptive", ma), ("adaptive_block", mb), ("oracle_block", mob)): sets[k].append((src, f"{stem}__{k}", img, m, k))
     for k, rows in sets.items(): write_set(Path(a.out) / k, rows)
     print(json.dumps(info)); print({k: len(v) for k, v in sets.items()})
 

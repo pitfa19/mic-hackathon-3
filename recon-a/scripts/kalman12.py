@@ -37,12 +37,12 @@ def rts(img, miss, q, r):
     mean = np.where(miss, mean, img)
     return mean, np.sqrt(np.maximum(var, 1e-12))
 
-def fit_qr(frac, seed=0, n=40):
+def fit_qr(frac, seed=0, n=15):
     sp = L.get_split(); rng = np.random.default_rng(seed); best = None
     chans = [L.channels(L.load(L.IMG_DIR / nm))[0] for nm in rng.choice(sp["train"], n, replace=False)]
     masks = [scar.make_mask(c.shape, [("random_rows", {"fraction": frac})], seed=int(rng.integers(1 << 31))) for c in chans]
-    for q in 10.0 ** np.arange(-7, -1.9, 0.5):
-        for r in (1e-6, 1e-5, 1e-4, 1e-3):
+    for q in 10.0 ** np.arange(-7, -1.9, 1.0):
+        for r in (1e-6, 1e-4):
             mse = np.mean([np.mean((rts(c, m, q, r)[0] - c)[m] ** 2) for c, m in zip(chans, masks)])
             if best is None or mse < best[0]: best = (mse, q, r)
     return best

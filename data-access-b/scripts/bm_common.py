@@ -35,8 +35,8 @@ def down(x, ds=2):
 
 
 def log_result(task, method_id, metric, baseline, new, cmd, seed, runtime_s, extra=None):
-    row = {"task": task, "method_id": method_id, "metric": metric, "baseline": round(baseline, 4), "new": round(new, 4),
-           "delta": round(new - baseline, 4), "cmd": cmd, "seed": seed, "runtime_s": round(runtime_s, 1),
+    row = {"task": task, "method_id": method_id, "metric": metric, "baseline": round(float(baseline), 4), "new": round(float(new), 4),
+           "delta": round(float(new) - float(baseline), 4), "cmd": cmd, "seed": seed, "runtime_s": round(runtime_s, 1),
            "agent": "P9", "machine": "laptop"}
     if extra: row.update(extra)
     root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "swarm", "results.jsonl"))
