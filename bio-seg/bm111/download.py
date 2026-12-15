@@ -1,6 +1,6 @@
 """Download the NOMAD 1.11 data (no login). Resumable: skips files whose size already matches.
 Usage: python bm111/download.py   (from bio-seg/, writes to dl_nomad/<same layout>)"""
-import re, sys, urllib.parse, urllib.request
+import os, re, sys, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 BASE = "https://nomad.physik.hu-berlin.de/backend/api/v1/uploads/NE1mfyAZTMGXYMzBg_bhCQ/raw/"
@@ -27,5 +27,6 @@ def get(a):
         except Exception as e: print("retry", t, p, e, flush=True)
     print("FAILED", p, flush=True)
 print(len(want), "files", sum(s for _, s in want) / 1e6, "MB", flush=True)
+if os.environ.get('TEM_ONLY'): want = [w for w in want if w[0].startswith('TEM_')]
 with ThreadPoolExecutor(6) as ex: list(ex.map(get, want))
 print("DONE", flush=True)

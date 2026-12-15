@@ -6,7 +6,8 @@ from common import *
 ap = argparse.ArgumentParser(); A = ap.add_argument
 A("--model", default="unet34"); A("--steps", type=int, default=1500); A("--bs", type=int, default=8); A("--crop", type=int, default=384)
 A("--lr", type=float, default=5e-4); A("--seed", type=int, default=0); A("--name"); A("--cldice", type=float, default=0.); A("--folds", default=""); A("--selftrain", type=int, default=0)
-a = ap.parse_args(); a.name = a.name or f"{a.model}_s{a.seed}"; dev = "mps" if torch.backends.mps.is_available() else "cpu"
+a = ap.parse_args(); a.name = a.name or f"{a.model}_s{a.seed}"; dev = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+CUDA = dev == "cuda"; amp = lambda: torch.autocast("cuda", torch.float16, enabled=CUDA)
 torch.manual_seed(a.seed); rng = np.random.default_rng(a.seed)
 W = {i: work_pair(i) for i in IDS}; MU, SD = 0.449, 0.226
 class Dino(nn.Module):
@@ -26,7 +27,8 @@ class Dino(nn.Module):
         up = lambda t, r: F.interpolate(t, size=r.shape[2:], mode="bilinear"); e1 = s.s1(x); e2 = s.s2(e1); e3 = s.s3(e2); p = s.pr(f)
         y = s.d3(torch.cat([up(p, e3), e3], 1)); y = s.d2(torch.cat([up(y, e2), e2], 1)); return s.o(s.d1(torch.cat([up(y, e1), e1], 1)))
 def build():
-    return (smp.Unet("resnet34", encoder_weights="imagenet", in_channels=1, classes=1) if a.model == "unet34" else Dino(a.model[-1])).to(dev)
+    if a.model.startswith("dino"): return Dino(a.model[-1]).to(dev)
+    return smp.Unet("resnet34" if a.model == "unet34" else a.model.split(":")[1], encoder_weights="imagenet", in_channels=1, classes=1).to(dev)
 def sample(ids, src=None):
     i = ids[rng.integers(len(ids))]; im, m = (src or W)[i]; H, Wd = im.shape; c = a.crop
     if rng.random() < 0.6 and len(PTS.get(i, ())): y, x = PTS[i][rng.integers(len(PTS[i]))] + rng.integers(-c // 3, c // 3, 2)
@@ -68,13 +70,13 @@ def predict(net, im, c=512, st=256, tta=8):
     H, Wd = im.shape; ph, pw = max(c, int(np.ceil((H - c) / st)) * st + c if H > c else c), max(c, int(np.ceil((Wd - c) / st)) * st + c if Wd > c else c)
     x = np.pad(im, ((0, ph - H), (0, pw - Wd)), mode="reflect"); P = np.zeros_like(x); N = np.zeros_like(x)
     w = np.outer(np.hanning(c + 2)[1:-1], np.hanning(c + 2)[1:-1]).astype(np.float32) + 1e-3; net.eval()
-    with torch.no_grad():
+    with torch.no_grad(), amp():
         for y in range(0, ph - c + 1, st):
             for z in range(0, pw - c + 1, st):
                 t = torch.from_numpy((x[y:y + c, z:z + c][None, None] - MU) / SD).to(dev); q = 0
                 for k in range(4 if tta == 8 else 1):
                     for fl in ((0, 1) if tta == 8 else (0,)):
-                        u = torch.rot90(t, k, (2, 3)); u = u.flip(3) if fl else u; o = net(u).sigmoid(); o = o.flip(3) if fl else o; q = q + torch.rot90(o, -k, (2, 3)) / tta
+                        u = torch.rot90(t, k, (2, 3)); u = u.flip(3) if fl else u; o = net(u).float().sigmoid(); o = o.flip(3) if fl else o; q = q + torch.rot90(o, -k, (2, 3)) / tta
                 P[y:y + c, z:z + c] += w * q[0, 0].float().cpu().numpy(); N[y:y + c, z:z + c] += w
     return (P / N)[:H, :Wd]
 PTS = {i: np.argwhere(W[i][1]) for i in IDS}
@@ -83,11 +85,12 @@ if __name__ == "__main__":
     for k, f in enumerate(use):
         tr = [i for i in IDS if i not in f]; net = build(); ps = [p for p in net.parameters() if p.requires_grad]
         def fit(steps, lr, pseudo=None):
-            opt = torch.optim.AdamW(ps, lr, weight_decay=1e-2); sch = torch.optim.lr_scheduler.OneCycleLR(opt, lr, steps, pct_start=0.1); net.train()
+            opt = torch.optim.AdamW(ps, lr, weight_decay=1e-2); sch = torch.optim.lr_scheduler.OneCycleLR(opt, lr, steps, pct_start=0.1); net.train(); scaler = torch.amp.GradScaler("cuda", enabled=CUDA)
             for s in range(steps):
                 g, t, w = zip(*[sample(list(pseudo), pseudo) if pseudo and j % 2 else sample(tr) for j in range(a.bs)])
                 x = torch.from_numpy((np.stack(g)[:, None] - MU) / SD).to(dev); t, w = (torch.from_numpy(np.stack(v)[:, None]).to(dev) for v in (t, w))
-                l = loss_fn(net(x), t, w); opt.zero_grad(); l.backward(); nn.utils.clip_grad_norm_(ps, 1.0); opt.step(); sch.step()
+                with amp(): o = net(x)
+                l = loss_fn(o.float(), t, w); opt.zero_grad(); scaler.scale(l).backward(); scaler.unscale_(opt); nn.utils.clip_grad_norm_(ps, 1.0); scaler.step(opt); scaler.update(); sch.step()
                 if s % 100 == 0: print(f"{a.name} fold{k} {'self ' if pseudo else ''}step{s} loss {l.item():.3f} {time.time()-t0:.0f}s", flush=True)
         fit(a.steps, a.lr)
         if a.selftrain:
