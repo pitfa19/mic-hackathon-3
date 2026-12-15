@@ -5,7 +5,7 @@ import segmentation_models_pytorch as smp, timm
 from common import *
 ap = argparse.ArgumentParser(); A = ap.add_argument
 A("--model", default="unet34"); A("--steps", type=int, default=1500); A("--bs", type=int, default=8); A("--crop", type=int, default=384)
-A("--lr", type=float, default=5e-4); A("--seed", type=int, default=0); A("--name"); A("--cldice", type=float, default=0.); A("--folds", default="")
+A("--lr", type=float, default=5e-4); A("--seed", type=int, default=0); A("--name"); A("--cldice", type=float, default=0.); A("--folds", default=""); A("--selftrain", type=int, default=0)
 a = ap.parse_args(); a.name = a.name or f"{a.model}_s{a.seed}"; dev = "mps" if torch.backends.mps.is_available() else "cpu"
 torch.manual_seed(a.seed); rng = np.random.default_rng(a.seed)
 W = {i: work_pair(i) for i in IDS}; MU, SD = 0.449, 0.226
@@ -27,9 +27,9 @@ class Dino(nn.Module):
         y = s.d3(torch.cat([up(p, e3), e3], 1)); y = s.d2(torch.cat([up(y, e2), e2], 1)); return s.o(s.d1(torch.cat([up(y, e1), e1], 1)))
 def build():
     return (smp.Unet("resnet34", encoder_weights="imagenet", in_channels=1, classes=1) if a.model == "unet34" else Dino(a.model[-1])).to(dev)
-def sample(ids):
-    i = ids[rng.integers(len(ids))]; im, m = W[i]; H, Wd = im.shape; c = a.crop
-    if rng.random() < 0.6: y, x = PTS[i][rng.integers(len(PTS[i]))] + rng.integers(-c // 3, c // 3, 2)
+def sample(ids, src=None):
+    i = ids[rng.integers(len(ids))]; im, m = (src or W)[i]; H, Wd = im.shape; c = a.crop
+    if rng.random() < 0.6 and len(PTS.get(i, ())): y, x = PTS[i][rng.integers(len(PTS[i]))] + rng.integers(-c // 3, c // 3, 2)
     else: y, x = rng.integers(H), rng.integers(Wd)
     s = np.exp(rng.uniform(-0.4, 0.4)); th = rng.uniform(0, 360); M = cv2.getRotationMatrix2D((float(x), float(y)), th, s); M[:, 2] += c / 2 - np.array([x, y])
     if rng.random() < 0.5: M = np.array([[-1, 0, c - 1], [0, 1, 0]]) @ np.vstack([M, [0, 0, 1]])
@@ -38,17 +38,33 @@ def sample(ids):
     g = np.sign(g) * np.abs(g) ** np.exp(rng.uniform(-0.35, 0.35)); g = (g - 0.5) * rng.uniform(0.7, 1.3) + 0.5 + rng.uniform(-0.15, 0.15)
     if rng.random() < 0.4: g = cv2.GaussianBlur(g, (0, 0), rng.uniform(0.4, 1.6))
     if rng.random() < 0.5: g = g + rng.normal(0, rng.uniform(0.01, 0.1), g.shape)
-    return g.astype(np.float32), t.astype(np.float32)
+    if src is None: return g.astype(np.float32), t.astype(np.float32), np.ones((c, c), np.float32)
+    w = cv2.warpAffine(SURE[i].astype(np.float32), M, (c, c), flags=cv2.INTER_NEAREST, borderMode=cv2.BORDER_REFLECT_101)
+    return g.astype(np.float32), t.astype(np.float32), w
+def unlabelled():
+    """Plain TIFs without a mask, <= 16 nm/px, as {id: normalised work-scale image}."""
+    import glob, logging, re, tifffile; logging.disable(50); U = {}
+    for f in sorted(glob.glob(str(R / "dl_nomad/TEM_TIF_files/*.TIF"))):
+        k = re.search(r"_(\d+)\.TIF", f)[1]
+        if k in IDS: continue
+        with tifffile.TiffFile(f) as t: n, d = t.pages[0].tags["XResolution"].value; px = d / n * 1e7; im = t.pages[0].asarray()[:2048]
+        if px <= 16: U[k] = norm(to_work(im, px))
+    return U
+def allowed(U, held, thr=0.2):
+    """Leak guard: drop every unlabelled image that directly shows tissue of a held-out image (overlap_verify.py full-area NCC >= thr).
+    Pseudo-labels come from a teacher that never saw the held-out mask, so this only removes exposure to its pixels."""
+    bad = {q for r, _, _, x, y, _ in json.load(open(B / "overlap_verified.json")) if r >= thr and (x in held or y in held) for q in (x, y)}
+    return [k for k in U if k not in bad]
 def skel(x, n=8):
     er = lambda z: -F.max_pool2d(-z, 3, 1, 1); op = lambda z: F.max_pool2d(er(z), 3, 1, 1); s = F.relu(x - op(x))
     for _ in range(n): x = er(x); d = F.relu(x - op(x)); s = s + F.relu(d - s * d)
     return s
-def loss_fn(o, t):
-    p = o.sigmoid(); l = F.binary_cross_entropy_with_logits(o, t) + 1 - (2 * (p * t).sum() + 1) / (p.sum() + t.sum() + 1)
+def loss_fn(o, t, w=None):
+    w = torch.ones_like(t) if w is None else w; p = o.sigmoid() * w; t = t * w; l = (F.binary_cross_entropy_with_logits(o, t, reduction='none') * w).sum() / w.sum().clamp(min=1) + 1 - (2 * (p * t).sum() + 1) / (p.sum() + t.sum() + 1)
     if a.cldice:
         sp, st = skel(p), skel(t); tp, ts = ((sp * t).sum() + 1) / (sp.sum() + 1), ((st * p).sum() + 1) / (st.sum() + 1); l = l + a.cldice * (1 - 2 * tp * ts / (tp + ts))
     return l
-def predict(net, im, c=512, st=256):
+def predict(net, im, c=512, st=256, tta=8):
     H, Wd = im.shape; ph, pw = max(c, int(np.ceil((H - c) / st)) * st + c if H > c else c), max(c, int(np.ceil((Wd - c) / st)) * st + c if Wd > c else c)
     x = np.pad(im, ((0, ph - H), (0, pw - Wd)), mode="reflect"); P = np.zeros_like(x); N = np.zeros_like(x)
     w = np.outer(np.hanning(c + 2)[1:-1], np.hanning(c + 2)[1:-1]).astype(np.float32) + 1e-3; net.eval()
@@ -56,21 +72,32 @@ def predict(net, im, c=512, st=256):
         for y in range(0, ph - c + 1, st):
             for z in range(0, pw - c + 1, st):
                 t = torch.from_numpy((x[y:y + c, z:z + c][None, None] - MU) / SD).to(dev); q = 0
-                for k in range(4):
-                    for fl in (0, 1):
-                        u = torch.rot90(t, k, (2, 3)); u = u.flip(3) if fl else u; o = net(u).sigmoid(); o = o.flip(3) if fl else o; q = q + torch.rot90(o, -k, (2, 3)) / 8
+                for k in range(4 if tta == 8 else 1):
+                    for fl in ((0, 1) if tta == 8 else (0,)):
+                        u = torch.rot90(t, k, (2, 3)); u = u.flip(3) if fl else u; o = net(u).sigmoid(); o = o.flip(3) if fl else o; q = q + torch.rot90(o, -k, (2, 3)) / tta
                 P[y:y + c, z:z + c] += w * q[0, 0].float().cpu().numpy(); N[y:y + c, z:z + c] += w
     return (P / N)[:H, :Wd]
 PTS = {i: np.argwhere(W[i][1]) for i in IDS}
 if __name__ == "__main__":
-    out, t0 = {}, time.time(); use = [FOLDS[int(k)] for k in a.folds.split(",")] if a.folds else FOLDS
+    out, base, U, SURE, t0 = {}, {}, None, {}, time.time(); use = [FOLDS[int(k)] for k in a.folds.split(",")] if a.folds else FOLDS
     for k, f in enumerate(use):
         tr = [i for i in IDS if i not in f]; net = build(); ps = [p for p in net.parameters() if p.requires_grad]
-        opt = torch.optim.AdamW(ps, a.lr, weight_decay=1e-2); sch = torch.optim.lr_scheduler.OneCycleLR(opt, a.lr, a.steps, pct_start=0.1); net.train(); L = []
-        for s in range(a.steps):
-            g, t = zip(*[sample(tr) for _ in range(a.bs)]); x = torch.from_numpy((np.stack(g)[:, None] - MU) / SD).to(dev); t = torch.from_numpy(np.stack(t)[:, None]).to(dev)
-            l = loss_fn(net(x), t); opt.zero_grad(); l.backward(); nn.utils.clip_grad_norm_(ps, 1.0); opt.step(); sch.step()
-            if s % 100 == 0: L.append(round(l.item(), 3)); print(f"{a.name} fold{k} step{s} loss {L[-1]} {time.time()-t0:.0f}s", flush=True)
+        def fit(steps, lr, pseudo=None):
+            opt = torch.optim.AdamW(ps, lr, weight_decay=1e-2); sch = torch.optim.lr_scheduler.OneCycleLR(opt, lr, steps, pct_start=0.1); net.train()
+            for s in range(steps):
+                g, t, w = zip(*[sample(list(pseudo), pseudo) if pseudo and j % 2 else sample(tr) for j in range(a.bs)])
+                x = torch.from_numpy((np.stack(g)[:, None] - MU) / SD).to(dev); t, w = (torch.from_numpy(np.stack(v)[:, None]).to(dev) for v in (t, w))
+                l = loss_fn(net(x), t, w); opt.zero_grad(); l.backward(); nn.utils.clip_grad_norm_(ps, 1.0); opt.step(); sch.step()
+                if s % 100 == 0: print(f"{a.name} fold{k} {'self ' if pseudo else ''}step{s} loss {l.item():.3f} {time.time()-t0:.0f}s", flush=True)
+        fit(a.steps, a.lr)
+        if a.selftrain:
+            for i in f: base[i] = predict(net, W[i][0])
+            U = U or unlabelled(); ok = allowed(U, f); SURE, PL = {}, {}
+            for u in ok: q = predict(net, U[u], tta=1); PL[u] = (U[u], q > 0.5); SURE[u] = (q < 0.2) | (q > 0.8); PTS[u] = np.argwhere(q > 0.8)
+            print(f"  fold{k} held {f}: {len(ok)} of {len(U)} unlabelled images used: {ok}", flush=True)
+            if ok: fit(a.selftrain, a.lr / 2, PL)
         for i in f: out[i] = predict(net, W[i][0]); print("  ", i, "dice@0.5 work", round(float(dice(out[i] > 0.5, W[i][1])), 3), flush=True)
-    if not a.folds: evaluate(a.name, out)
+    if not a.folds:
+        evaluate(a.name, out)
+        if base: evaluate(a.name + '_teacher', base)
     print("total s", round(time.time() - t0))
