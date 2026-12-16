@@ -15,6 +15,7 @@ The laptop has all data and per-task venvs. The mini has code, small files and r
 | P8b gyms | 3.18, 3.25, 2.8 | laptop (Opus 5.5) |
 | P8c tracks | 2.11, 1.26 | laptop (Codex gpt-6.3-astra, see bio note) |
 | F1 lung membranes | 1.11 | Frane's laptop (claimed 2026-12-15 17:17, work in `bio-seg/bm111/`, pushed to branch `frane`) |
+| F1 agents | 3.12, 3.13 | Frane's Mac mini + Kaggle (claimed 2026-12-16 ~15:30, work in `agents-f1/`, pushed to branch `frane`). P4 and P2 results so far: 0.173 and 0.184 |
 | P9 bio and data | 1.19, 1.21, 1.17, 1.22, 1.23, 1.24, 1.1, 1.4, dossier 1.16 | laptop |
 | P10 MLM3 physics | 2.4, 2.5, 3.11, 3.23, 3.24 | laptop (moved from mini) |
 | P11 TEM twins | 3.7, 3.8, 1.9, 1.10, 3.9, 3.6 | laptop (moved from mini) |
