@@ -2,7 +2,8 @@
 hypot(1.1, 2/2.355)), exported JSON -> forward simulation round trip, and a virtual lithography recipe ('drive')
 with dwell quantisation. Kept separate from the benchmark table."""
 import sys, json, numpy as np
-sys.path.insert(0, "../ext/TwinLitho")
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "ext" / "TwinLitho"))
 import twinlitho_workflows as W
 from solver import plan, Process
 from dataclasses import replace

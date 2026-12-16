@@ -1,6 +1,7 @@
 """Development helpers (factory side; may use twin truth). Not used by the skills."""
 import sys, os, json, math, time
-sys.path.insert(0, "/Users/lovroblagic/Documents/hackatons/FELMI/all/ext/MLM3_Challenges")
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "ext" / "MLM3_Challenges"))
 from mlm3 import skills as bench
 import numpy as np
 from autoscript_tem_microscope_client.structures import StagePosition, Point

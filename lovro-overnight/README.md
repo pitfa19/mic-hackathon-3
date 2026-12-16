@@ -20,6 +20,9 @@ instrument, an account or invitation, or multi-GB downloads (3.1, 3.2, 3.3, 3.10
 
 ## Environment
 
+Paths are relative to each script's file: the code expects `ext/` and `tv/` (below) next to the task folders, so put them
+next to `t3.*` (or symlink them there). Scripts can be run from any working directory.
+
 * `.venv/` (uv, Python 3.13): numpy, scipy, scikit-image, torch (CPU), abtem, matplotlib, …
 * `tv/TEM-view` (commit 54f8bba, the hackathon pin, with the kit's patch) and `tv/TEM-view-hackathon-2026` (kit and
   challenges). These are copies, so the team's 3.8 folder is untouched.

@@ -1,6 +1,7 @@
 """Write submission.ipynb: the official starter with the three EDIT cells switched to the risk planner."""
 import json, sys
-src = "../ext/atomfab/src/hackathon/starter.ipynb"
+from pathlib import Path
+src = Path(__file__).resolve().parent.parent / "ext" / "atomfab" / "src" / "hackathon" / "starter.ipynb"
 example = sys.argv[1] if len(sys.argv) > 1 else "hexagon"
 episodes = int(sys.argv[2]) if len(sys.argv) > 2 else 16
 eval_seed = int(sys.argv[3]) if len(sys.argv) > 3 else 845319

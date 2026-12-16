@@ -1,7 +1,8 @@
 import csv, numpy as np
 from scipy.ndimage import median_filter, gaussian_filter
 from feats import polar_psd
-D = '../tv/TEM-view-hackathon-2026/challenges/05-sample-instrument-beam/data'
+from pathlib import Path
+D = str(Path(__file__).resolve().parent.parent / 'tv' / 'TEM-view-hackathon-2026' / 'challenges' / '05-sample-instrument-beam' / 'data')
 cases = {c['case']: c for c in csv.DictReader(open(D + '/cases.csv'))}
 labels = {r['case']: r['origin'] for r in csv.DictReader(open(D + '/dev_labels.csv'))}
 

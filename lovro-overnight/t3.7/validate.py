@@ -1,7 +1,8 @@
 """Blind test: draw random instruments from the allowed ranges, render the same three datasets with Poisson noise
 (200 e/px mean, like mystery-A), run the pipeline, and score with the official score_profile.py."""
 import json, os, sys, numpy as np
-sys.path.insert(0, "/Users/lovroblagic/Documents/hackatons/FELMI/all/tv/TEM-view-hackathon-2026/challenges/01-twin-vs-reality")
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tv" / "TEM-view-hackathon-2026" / "challenges" / "01-twin-vs-reality"))
 from score_profile import score
 from pipeline import Fitter, run
 RANGES = {"CsUnc": (0.8, 2.8), "Cc": (1.0, 3.0), "dE": (0.3, 1.2), "convTEM": (0.03, 0.15), "magCal": (0.92, 1.08), "camLCal": (0.9, 1.1),

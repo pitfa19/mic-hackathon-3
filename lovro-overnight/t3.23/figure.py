@@ -2,7 +2,8 @@ import numpy as np, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot 
 from scipy import ndimage as ndi
 from spheres import fuse, segment, disks, render
 from dff import depth
-SP = "/private/tmp/claude-501/s/406865741606/scratchpad"
+from pathlib import Path
+SP = str(Path(__file__).resolve().parent / "scratch")   # stacks written by collect.py
 fig, ax = plt.subplots(2, 4, figsize=(20, 8.5))
 for row, (t, sd, mag) in enumerate([("S2-a", 5, 40000), ("S2-b", 3, 80000)]):
     d = np.load(f"{SP}/stack_{t}_{sd}_r3.npz"); st, wds, WD0 = d["stack"], d["wds"], float(d["WD0"])

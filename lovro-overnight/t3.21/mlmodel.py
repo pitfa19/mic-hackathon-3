@@ -15,7 +15,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-sys.path.insert(0, "/Users/lovroblagic/Documents/hackatons/FELMI/all/ext/TwinLitho")
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "ext" / "TwinLitho"))
 from twinlitho import geometry, PRESETS  # noqa: E402
 
 DEV = torch.device("cpu")

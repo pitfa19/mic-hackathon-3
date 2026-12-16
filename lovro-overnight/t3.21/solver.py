@@ -10,7 +10,8 @@ import sys
 from dataclasses import replace
 import numpy as np
 from scipy.optimize import minimize
-sys.path.insert(0, "/Users/lovroblagic/Documents/hackatons/FELMI/all/ext/TwinLitho")
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "ext" / "TwinLitho"))
 from twinlitho import TwinLitho, Process, PRESETS, geometry, metrics, shift  # noqa: E402
 
 

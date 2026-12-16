@@ -1,4 +1,6 @@
 import os, sys
-os.environ.setdefault("EDMORE", "/Users/lovroblagic/Documents/hackatons/FELMI/all/ext/EDMORE")
-sys.path.insert(0, "/Users/lovroblagic/Documents/hackatons/FELMI/all/ext/MLM3_Challenges")
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent          # the folder that holds this task folder and ext/
+os.environ.setdefault("EDMORE", str(ROOT / "ext" / "EDMORE"))
+sys.path.insert(0, str(ROOT / "ext" / "MLM3_Challenges"))
 import warnings; warnings.filterwarnings("ignore")
