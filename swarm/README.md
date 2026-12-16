@@ -1,5 +1,7 @@
 # Methods swarm (Graz MIC Hackathon 3)
 
+**16 December** · [Frane’s handoff and deferred tasks by blocker](DEFERRED.md) · [Karla research board](karla-reports/README.md)
+
 Goal: for every runnable task, try at least one AI method from Dec 2025 to Dec 2026 and score it against the measured baseline. Run on the Mac mini.
 
 ## Shared files (everyone reads all of them before starting)
