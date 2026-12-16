@@ -12,7 +12,7 @@ def claude(prompt):
     if d.get("is_error"): raise SystemExit("claude: " + str(d.get("result"))[:300])
     return d["result"], dict(seconds=round(time.time() - t), input_tokens=sum(u.get(k, 0) or 0 for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")), output_tokens=u.get("output_tokens"))
 def main():
-    p = argparse.ArgumentParser(); p.add_argument("task"); p.add_argument("--port", type=int, default=7531); p.add_argument("--iters", type=int, default=10); p.add_argument("--host", default=""); p.add_argument("--start", default=""); a = p.parse_args()
+    p = argparse.ArgumentParser(); p.add_argument("task"); p.add_argument("--port", type=int, default=7531); p.add_argument("--iters", type=int, default=10); p.add_argument("--host", default=""); p.add_argument("--start", default=""); p.add_argument("--resume", action="store_true"); a = p.parse_args()
     (R / "logs").mkdir(exist_ok=True); (R / "skills").mkdir(exist_ok=True); (R / "work").mkdir(exist_ok=True); lg = open(R / f"logs/{a.task}.jsonl", "a"); T0 = time.time()
     def log(**k): k["t"] = round(time.time() - T0); lg.write(json.dumps(k) + "\n"); lg.flush(); print(a.task, {q: (str(v)[:260]) for q, v in k.items()}, flush=True)
     W = "mic-agents/agents-f1/factory313"; py = "$HOME/mic-agents/.venv/bin/python"
@@ -31,7 +31,11 @@ def main():
         if sc > best[0]: best = (sc, code); (R / f"skills/{a.task}.py").write_text(code)
         return sc, len(ok), "\n".join(l[:3600] for l in o.splitlines())[-14000:]
     if a.start: cur = open(a.start).read(); sc, n, o = test(cur, "start"); hist.append(("the starting skill", cur, o))
-    for i in range(a.iters):
+    if a.resume:                                               # moved to another machine: repeat the earlier measurements, then go on
+        for f in sorted((R / "work").glob(f"{a.task}_probe*.py"), key=lambda f: int(re.findall(r"\d+", f.stem)[-1])):
+            n = int(re.findall(r"\d+", f.stem)[-1]); o = bench("probe", f, [DEV[(n - 1) % 4]]); hist.append(("measurement", f.read_text(), o[-9000:])); log(kind="replayed probe", step=n)
+    i0 = len(hist) if a.resume else 0
+    for i in range(i0, a.iters):
         h = "\n\n".join(f"### Step {k + 1}: {t}\n```python\n{c if k >= len(hist) - 2 else c[:700] + ' ...(shortened)'}\n```\nOutcome:\n{o if k >= len(hist) - 3 else o[:900]}" for k, (t, c, o) in enumerate(hist))
         q = f"""# Task
 {spec}
@@ -46,7 +50,7 @@ Score of a skill = success rate over unseen seeds / (1 + mean time / 300 s): it 
 
 # Your move (step {i + 1} of {a.iters}; best so far {best[0]:.3f})
 Either a measurement: a block that starts with the line `# PROBE` (a script with `m` and `params` defined, on seed {DEV[i % 4]}; print compact numbers, under 150 lines; it also may not read the truth), when a fact about the instrument is missing.
-Or the complete skill file: a block that starts with the line `# SKILL`, with SKILL = {{...}} and run(microscope, **params). Print compact diagnostics inside run: they come back to you. Never tune to one seed."""
+Or the complete skill file: a block that starts with the line `# SKILL`, with SKILL = {{"name": "{a.task}", "task": "{a.task}", "instrument": "TEM", "description": ..., "parameters": {{...}}}} and run(microscope, **params). Print compact diagnostics inside run: they come back to you. Never tune to one seed."""
         ans, use = claude(q); m = re.search(r"```(?:python)?\s*\n(.*?)```", ans, re.S); code = m.group(1) if m else ""; log(kind="llm", step=i + 1, **use, prompt_chars=len(q), what="probe" if "# PROBE" in code[:200] else "skill", reasoning=ans.split("```")[0][:900])
         if not code: hist.append(("no code block", "", "The reply had no code block.")); continue
         if "# PROBE" in code[:200]:

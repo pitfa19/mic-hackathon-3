@@ -79,6 +79,9 @@ GROUP = {"TEM": dict(magUp="mag", magDn="mag", mag="mag", fUp="focus", fDn="focu
                      bright="illum", valve="beam", ht="gun", acq="camera", live="camera", stageGo="stage", x="stage", y="stage", stage="stage", stL="stage", stR="stage", stU="stage", stD="stage", stHome="stage"),
          "SEM": {"magUp": "mag", "magDn": "mag", "mag": "mag", "set:mag": "mag", "set:wd": "focus", "wd": "focus", "fUp": "focus", "fDn": "focus", "gvOpen": "gun", "gv": "gun", "kv": "gun", "acq": "scan",
                  "go": "stage", "sx": "stage", "sy": "stage", "stage": "stage", "auto:focus_only": "auto", "auto:focus": "auto", "auto:focus_coarse": "auto", "auto": "auto", "unfreeze": "scan"}}
+RX = {"mag": r"\d[\d.,]*\s*[kM]?\s*[x×X]", "wd": r"\d\.\d+\s*mm", "kv": r"\d\s*kV", "ht": r"\d\s*kV", ("SEM", "stage"): r"\d+\.\d+.*\d+\.\d+", ("TEM", "stage"): r"\d.*m.*\d.*m", "focus": r"\d\s*.?m", "gv": r"(?i)open|clos"}
+FALL = {("SEM", "kv"): [r"EHT\D{0,4}(\d+\.?\d*\s*kV)", r"(\d+\.\d+\s*kV)"], ("SEM", "mag"): [r"Mag\W{0,4}(\d[\d,]*\s*x)"], ("SEM", "wd"): [r"WD\D{0,4}(\d\.\d+\s*mm)"], ("SEM", "stage"): [r"Stage\D{0,4}(\d+\.\d+\s*,\s*\d+\.\d+)"],
+        ("TEM", "mag"): [r"(\d[\d.,]*\s*k?\s*x)"], ("TEM", "ht"): [r"(\d{2,3}\s*kV)"]}
 mid = lambda b: ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
 
 
@@ -147,14 +150,20 @@ class UI:
         return [self.get(n, .2) for n in names]
 
     def read(self, name, rx=None):
-        """Text of a read-out; opens its panel when it is not on the screen."""
+        """Text of a read-out: every copy on the screen is tried (one may be cut by a panel edge), then its panel, then the status line."""
+        rx = RX.get((self.kind, name), RX.get(name, rx or r"\S"))
         for t in range(3):
-            d = self.get("val:" + name, .3) or self.need("val:" + name)[0]
-            if d:
-                s = self.ocr.line(self.im, d["box"], 2 if t else 0)
-                if rx is None or re.search(rx, s): return s
-                log("read", name, repr(s), "does not match")
-            self.look(.5)
+            c = sorted([d for d in self.d if d["cls"] == "val:" + name and d["conf"] > .25], key=lambda d: -d["conf"])
+            for d in c:
+                for p in (0, 2, 5):
+                    s = self.ocr.line(self.im, d["box"], p)
+                    if re.search(rx, s): return s
+            if c: log("read", name, "unclear", len(c))
+            for f in FALL.get((self.kind, name), []):          # the same quantity on the page's status line or the picture's caption
+                m = re.search(f, "  ".join(self.overlay()).replace("×", "x").replace("μ", "µ"))
+                if m: log("read", name, "from the status line", m.group(1)); return m.group(1)
+            if t == 0: self.need("val:" + name)
+            else: self.look(.6)
         return ""
 
     def overlay(self): return [t for t, _ in self.ocr.page(self.im)]
@@ -163,7 +172,9 @@ class UI:
         """Type values into fields and press their Set / Go button."""
         r = self.need(*["in:" + k for k, _ in pairs], "act:" + go)
         if not all(r): return False
-        for d, (_, v) in zip(r, pairs): self.s.double_click(*mid(d["box"])); self.s.key("ControlOrMeta+a"); self.s.key("Delete"); self.s.type(v); self.s.wait(.1)
+        for d, (_, v) in zip(r, pairs):                        # click the left end: a button can cover the rest of the field
+            b = d["box"]; self.s.click(b[0] + min(10, (b[2] - b[0]) / 2), (b[1] + b[3]) / 2)
+            self.s.key("ControlOrMeta+a"); self.s.key("Delete"); self.s.type(v); self.s.wait(.1)
         self.click(r[-1], .8); self.look(); return True
 
 
@@ -401,12 +412,20 @@ def _tem_stage_to(u, x, y):
         if not u.fill([("x", "%.3f" % x), ("y", "%.3f" % y)], "stageGo"): break
         u.look(1.5); a, b = _stage_um(u); log("stage", a, b, "asked", x, y)
         if abs(a - x) < .1 and abs(b - y) < .1: return
-    for _ in range(60):                                        # a look without X / Y fields: arrows
-        a, b = _stage_um(u); dx, dy = x - a, y - b
-        if abs(dx) < .1 and abs(dy) < .1: return
-        k, = u.need("act:" + (("stR" if dx > 0 else "stL") if abs(dx) >= abs(dy) else ("stU" if dy > 0 else "stD")))
-        if not k: return
-        u.click(k, .3); u.look(.3)
+    J = {}                                                     # a look without X / Y fields: arrows, whose directions are measured (the stage axes are turned and may be reversed)
+    for k in ("stR", "stU"):
+        p = np.array(_stage_um(u)); q, = u.need("act:" + k)
+        if not q: return
+        u.click(q, .4); u.look(.4); J[k] = np.array(_stage_um(u)) - p
+    M = np.column_stack([J["stR"], J["stU"]]); log("arrow steps um", M.round(4).tolist())
+    for _ in range(6):
+        d = np.array([x, y]) - _stage_um(u)
+        if np.abs(d).max() < .08 or abs(np.linalg.det(M)) < 1e-9: return
+        n = np.linalg.solve(M, d)
+        for k, o, v in (("stR", "stL", n[0]), ("stU", "stD", n[1])):
+            q, = u.need("act:" + (k if v > 0 else o))
+            for _ in range(min(int(round(abs(v))), 150) if q else 0): u.click(q, .06)
+        u.look(.6)
 
 
 def run_api_sequence(screen, info, calls):
