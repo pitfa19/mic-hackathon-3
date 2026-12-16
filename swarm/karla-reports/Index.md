@@ -608,3 +608,8 @@ The scope and checkpoint supersede earlier FOCUS41 and 78229af overlap instructi
 ## DISCOVERY-1734 • 16 December 18:53 CET • coordinator evidence
 
 Method and storage checkpoint • Trial and cost records • Checksums. Seven of twelve fresh assignments recorded discovery and score sensitivity, five preparation assignments lacked these markers. Three earlier reviews closed. Zero new primary winners or independent confirmations. No new scores or credit. The ten-minute post-change interval lacked ordinary admissions.
+
+
+## FOCUS47 · BOUNDS-1903 · 16 December 2026 19:07 CET
+
+FOCUS47 checkpoint · board · current snapshot · verified public input status · shared methods supplement. All 62 tasks retained. 47 in scope, 15 deferred, 27 existing outcomes. Worker-only review hold is effective. No new starts, scientific scores or method uptake.
