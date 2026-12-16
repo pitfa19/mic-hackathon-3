@@ -613,3 +613,30 @@ Method and storage checkpoint • Trial and cost records • Checksums. Seven of
 ## FOCUS47 · BOUNDS-1903 · 16 December 2026 19:07 CET
 
 FOCUS47 checkpoint · board · current snapshot · verified public input status · shared methods supplement. All 62 tasks retained. 47 in scope, 15 deferred, 27 existing outcomes. Worker-only review hold is effective. No new starts, scientific scores or method uptake.
+
+
+## Worker-only migration · 72–82 · 16 Dec 2026 19:18:14 CET
+
+Worker-only checkpoint · actual dispatches and compute · live board. Thirty-two sealed preliminary versions, 27 existing qualifying outcomes, no new reviews or credit. All eleven new assignments are development audits with zero newly funded evaluations.
+
+
+## Worker-only 72 → 83 · 16 December 2026
+
+[3.13-r2](experiments/3.13-r2.md) archived once with 11 verified hashes. Six saved records lack the pre-stop information needed to validate a safe fallback. P2 retains its historical score. No new evaluation or credit. Slot 2 moved to the 1.23-r3 development audit on aggregate BMP losses only. Receipt.
+
+
+## Worker-only 73, 75–78 and 81 · 16 December 2026
+
+Settlement evidence. All six completed notices matched one dispatch each. 80 integrity checks passed. Six preliminary diagnostics, zero candidate evaluations and zero new credits. Wave 77 disclosed initial brief reads before CPU affinity. Dispatches 84–89 explicitly require the low-priority pin from the first command. All slots matched. Refill took 73.5–131.9 seconds per slot.
+
+- [3.12-r2](experiments/3.12-r2.md) — Symmetric pixel-change control cannot resolve direction. Retain single click.
+- [1.10-r3](experiments/1.10-r3.md) — Joint F1 ceiling without graphene 46.57 below H2 54.86.
+- [1.3-r3](experiments/1.3-r3.md) — GPT0 loss strictly increases. Retain H3.
+- [2.3-r4](experiments/2.3-r4.md) — Separated intervals rule out two needed reversals. Initial brief read before CPU pin.
+- [1.15-r3](experiments/1.15-r3.md) — Fixed-histogram gap floor 0.9438 samples. Retain H2.
+- [1.24-r3](experiments/1.24-r3.md) — Omitted cost exceeds break-even value. Field two untouched.
+
+
+## Worker-only 83 → 90 · 16 December 2026
+
+[Wave 83](experiments/1.23-r3.md) retained LK. Mixing 38.422% toward the adverse quadrant removes the small BMP advantage. This is a preliminary bound with zero fresh evaluations. Wave 90 now owns slot 2 for a separate position-response identifiability audit from published development summaries. Archive to dispatch took 124.3 seconds against a 60-second target. Matched 12 workers with no new reviewers. Qualifying count remains 27. Receipt.
