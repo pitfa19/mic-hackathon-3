@@ -2,16 +2,30 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Mini simulation, mean absolute pair error 6.702 → 0.567 pm over 100,365 shared pairs.
+On ten simulated geometries, mean spacing error was 0.373 pm clean and 0.559 pm noisy, versus 0.571 and 0.750 pm for Atomap with the same fit.
 
-Image-fitted symmetry reached 0.699 pm across all 122,455 pairs with no missing or extra columns. It recovered 3.049 pm of a 5 pm injected change. A fixed template scored 0.093 pm yet recovered effectively none. The earlier 3.798 pm pilot measured column position, a different endpoint.
+Averaging across repeated rows helps estimate periodic spacings. In a separate test, it retained only 0.400 pm of an isolated 7 pm shift. The local fit before averaging recovered 6.941 pm. The independent synthetic review gave 0.255 pm vs 0.448 pm over 40,417 shared pairs. No experimental or α-phase validation.
 
-No independent review in this snapshot.
+[Independent synthetic review](../../tasks/1.20-fabijan/solutions/metrology/evidence/audit/summary.csv) · Separate from the archived review counts.
 
 ## Sources for this handover
 
 [Baseline](../../tasks/1.20-fabijan/baseline) · [Solutions](../../tasks/1.20-fabijan/solutions) · [Data](../../tasks/1.20-fabijan/data) · [Research](../../tasks/1.20-fabijan/research) · [recon-a notes](../../shared/recon-a/BASELINE.md)
 
+- [tasks/1.20-fabijan/solutions/metrology/evidence/stress_metrics.csv](../../tasks/1.20-fabijan/solutions/metrology/evidence/stress_metrics.csv)
+- [tasks/1.20-fabijan/solutions/metrology/evidence/stress_local.csv](../../tasks/1.20-fabijan/solutions/metrology/evidence/stress_local.csv)
+- [tasks/1.20-fabijan/solutions/metrology/evidence/stress_contrasts.csv](../../tasks/1.20-fabijan/solutions/metrology/evidence/stress_contrasts.csv)
+- [tasks/1.20-fabijan/solutions/metrology/evidence/stress_curves.csv](../../tasks/1.20-fabijan/solutions/metrology/evidence/stress_curves.csv)
+- [tasks/1.20-fabijan/solutions/metrology/evidence/replay_diff.txt](../../tasks/1.20-fabijan/solutions/metrology/evidence/replay_diff.txt)
+- [tasks/1.20-fabijan/solutions/metrology/evidence/replay_m4.sha256](../../tasks/1.20-fabijan/solutions/metrology/evidence/replay_m4.sha256)
+- [tasks/1.20-fabijan/solutions/metrology/README.md](../../tasks/1.20-fabijan/solutions/metrology/README.md)
+- [tasks/1.20-fabijan/solutions/metrology/evidence/metrics.csv](../../tasks/1.20-fabijan/solutions/metrology/evidence/metrics.csv)
+- [tasks/1.20-fabijan/solutions/metrology/evidence/curves.csv](../../tasks/1.20-fabijan/solutions/metrology/evidence/curves.csv)
+- [tasks/1.20-fabijan/solutions/metrology/evidence/audit/summary.csv](../../tasks/1.20-fabijan/solutions/metrology/evidence/audit/summary.csv)
+- [tasks/1.20-fabijan/solutions/metrology/evidence/audit/contrasts.csv](../../tasks/1.20-fabijan/solutions/metrology/evidence/audit/contrasts.csv)
+- [tasks/1.20-fabijan/solutions/metrology/evidence/response.png](../../tasks/1.20-fabijan/solutions/metrology/evidence/response.png)
+- [tasks/1.20-fabijan/solutions/metrology/audit.py](../../tasks/1.20-fabijan/solutions/metrology/audit.py)
+- [tasks/1.20-fabijan/solutions/metrology/run.sh](../../tasks/1.20-fabijan/solutions/metrology/run.sh)
 - [shared/recon-a/BASELINE.md](../../shared/recon-a/BASELINE.md)
 - [shared/recon-a/RESULTS.md](../../shared/recon-a/RESULTS.md)
 - [tasks/1.20-fabijan/baseline/scripts/peaks120.py](../../tasks/1.20-fabijan/baseline/scripts/peaks120.py)

@@ -8,9 +8,9 @@ Estimate defocus and astigmatism from TEM images and identify specimens and latt
 
 [Baseline](../../tasks/1.9-lovro/baseline) · [Solutions](../../tasks/1.9-lovro/solutions) · [Results](../../tasks/1.9-lovro/results) · [Research](../../tasks/1.9-lovro/research) · [Lovro](../../tasks/1.9-lovro/solutions/lovro) · [temview notes](../../shared/temview/BASELINE.md)
 
-**Local evidence** · 82.7 → 84.8 combined on 64 locally simulated cases. All 92 organizer cases remain unscored.
+**Local evidence** · 82.7 → 84.8 combined on 64 locally simulated cases. All 92 organizer cases remain unscored. On the held-out synthetic set s1 (160 cases) Lovro’s combined fitter scores 94.2 against 92.8 for the bias-corrected reference.
 
-Quadratic peak refinement raised diffraction from 81.7 to 85.9 with optics fixed at 83.6. One noise-free gold pattern explains most of the gain. Three of six geometry averages worsened. Lovro reports stronger optics on separate synthetic panels.
+Quadratic peak refinement raised diffraction from 81.7 to 85.9 with optics fixed at 83.6. One noise-free gold pattern explains most of the gain. Three of six geometry averages worsened. Lovro reports stronger optics on separate synthetic panels. By dose on s1 the combination gains +1.7 at 50, 0.0 at 200, −0.6 at 1000 e/px and +4.4 noise-free, only through fewer failures. Lovro’s fitter alone scores 92.0, below the corrected reference, so its lead on s0 was partly tuned. The +1.1 nm bias correction carries most of the gain (+4.1).
 
 No independent review in this snapshot.
 
@@ -24,13 +24,13 @@ The 8.6 MB release has 60 optics images and 32 diffraction cases. Organizers ret
 
 ## Reproduction
 
-Given saved local outputs, use python3 repo/challenges/03-analysis-ground-truth/score_analysis.py c3_local/predictions.csv c3_local/truth.csv --by-dose c3_local/cases.csv from temview. The external kit and local truth are required.
+Given saved local outputs, use python3 repo/challenges/03-analysis-ground-truth/score_analysis.py c3_local/predictions.csv c3_local/truth.csv --by-dose c3_local/cases.csv from temview. The external kit and local truth are required. For the by-dose fitter table run solutions/lovro/compare_fitters.py on the saved fits.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.9 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 
-1. Compare optics fitters on identical saved synthetic cases by dose.
+1. Target the near-focus and −155 nm alias failures, which limit every fitter more than dose does.
 2. Remove each diffraction geometry in turn and check whether the gain depends on gold.
 3. Validate all 92 prediction rows and units offline, keeping the organizer score unknown.
 

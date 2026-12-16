@@ -2,9 +2,9 @@
 
 [Team](../TEAM.md) · [All tasks](../README.md)
 
-## Paused tasks by priority
+## Tasks by priority
 
-No paused tasks on this list.
+No tasks in this group.
 
 ## Reserved, deferred or held
 

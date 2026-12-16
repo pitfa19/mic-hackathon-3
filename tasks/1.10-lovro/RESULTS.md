@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-30 labelled series, 51.2 → 58.0 verified. Guard reached 65.9 in a preliminary comparison.
+30 labelled series, 51.2 → 58.0 verified. Guard reached 65.9 in a preliminary comparison. Lovro’s thresholds score 90.7 (27/30) under leave-one-out, against 30/30 in sample.
 
-Material constraints recovered three cases without losses. Guard gained one net hit over that rule but regressed on ice. Lovro reports 30/30 after tuning on the same labels, so the true test score remains open.
+Material constraints recovered three cases without losses. Guard gained one net hit over that rule but regressed on ice. On identical inputs, leave-one-out flips only the three instrument cases whose criterion has one or two dev examples (017, 045, 055); no sample or beam call flips. Guard’s nine errors, rebuilt uniquely from the review case IDs, are correct in both of Lovro’s variants. The apoferritin step exclusion and the ice dose limit were set on dev and are not covered, so 90.7 is an upper estimate. Not independently reviewed.
 
 Last review [10](../../archive/swarm/karla-reports/reviews/10.md) · local gain. Credit applies only to the replayed comparison.
 
@@ -17,6 +17,7 @@ Last review [10](../../archive/swarm/karla-reports/reviews/10.md) · local gain.
 - [archive/swarm/karla-reports/reviews/10.md](../../archive/swarm/karla-reports/reviews/10.md)
 - [tasks/1.10-lovro/research/experiments/1.10-r2.md](../../tasks/1.10-lovro/research/experiments/1.10-r2.md)
 - [tasks/1.10-lovro/research/experiments/1.10-r3.md](../../tasks/1.10-lovro/research/experiments/1.10-r3.md)
+- [tasks/1.10-lovro/solutions/lovro/compare_rules.py](../../tasks/1.10-lovro/solutions/lovro/compare_rules.py)
 
 ## Independent checks
 

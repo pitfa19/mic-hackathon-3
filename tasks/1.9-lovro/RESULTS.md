@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-82.7 → 84.8 combined on 64 locally simulated cases. All 92 organizer cases remain unscored.
+82.7 → 84.8 combined on 64 locally simulated cases. All 92 organizer cases remain unscored. On the held-out synthetic set s1 (160 cases) Lovro’s combined fitter scores 94.2 against 92.8 for the bias-corrected reference.
 
-Quadratic peak refinement raised diffraction from 81.7 to 85.9 with optics fixed at 83.6. One noise-free gold pattern explains most of the gain. Three of six geometry averages worsened. Lovro reports stronger optics on separate synthetic panels.
+Quadratic peak refinement raised diffraction from 81.7 to 85.9 with optics fixed at 83.6. One noise-free gold pattern explains most of the gain. Three of six geometry averages worsened. Lovro reports stronger optics on separate synthetic panels. By dose on s1 the combination gains +1.7 at 50, 0.0 at 200, −0.6 at 1000 e/px and +4.4 noise-free, only through fewer failures. Lovro’s fitter alone scores 92.0, below the corrected reference, so its lead on s0 was partly tuned. The +1.1 nm bias correction carries most of the gain (+4.1).
 
 No independent review in this snapshot.
 
@@ -16,6 +16,7 @@ No independent review in this snapshot.
 - [tasks/1.9-lovro/baseline/scripts/c3_local.py](../../tasks/1.9-lovro/baseline/scripts/c3_local.py)
 - [tasks/1.9-lovro/research/experiments/1.9.md](../../tasks/1.9-lovro/research/experiments/1.9.md)
 - [tasks/1.9-lovro/research/methods/1.9.md](../../tasks/1.9-lovro/research/methods/1.9.md)
+- [tasks/1.9-lovro/solutions/lovro/compare_fitters.py](../../tasks/1.9-lovro/solutions/lovro/compare_fitters.py)
 
 ## Research history
 

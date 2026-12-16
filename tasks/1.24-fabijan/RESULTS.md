@@ -2,16 +2,24 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Forward links 0.0981 → 0.0546 nA vs phase. Raw wins in reverse. Identity unresolved.
+First field, 82 links. Repeat disagreement was 0.04977 nA for assignment and 0.05463 nA for the new tracker. Identity remains unconfirmed.
 
-On 82 forward links local tracking cut disagreement by 44.3% against phase alignment. Raw already reached 0.0582 nA. On 68 matched reverse links raw beat local, 0.025870 vs 0.055214 nA. Comparing only the accepted subset changes the question. Version 5 has a plan but no final report in this export.
+The new tracker retained 22 of 41 voltage settings per site. It accepted all 16 simulated replacements as continuations. Assignment lost its advantage over raw readings when +1.8 and +1.9 V were omitted together. The return pass favored the new tracker, but the uncertainty interval included no difference.
 
 Last review [29](../../archive/swarm/karla-reports/reviews/29.md) · blocked or inconclusive.
 
 ## Sources for this handover
 
-[Baseline](../../tasks/1.24-fabijan/baseline) · [Data](../../tasks/1.24-fabijan/data) · [Research](../../tasks/1.24-fabijan/research) · [data-access-b notes](../../shared/data-access-b/BASELINE.md)
+[Baseline](../../tasks/1.24-fabijan/baseline) · [Solutions](../../tasks/1.24-fabijan/solutions) · [Data](../../tasks/1.24-fabijan/data) · [Research](../../tasks/1.24-fabijan/research) · [data-access-b notes](../../shared/data-access-b/BASELINE.md)
 
+- [tasks/1.24-fabijan/solutions/field_tracking/README.md](../../tasks/1.24-fabijan/solutions/field_tracking/README.md)
+- [tasks/1.24-fabijan/solutions/field_tracking/evidence/scores.csv](../../tasks/1.24-fabijan/solutions/field_tracking/evidence/scores.csv)
+- [tasks/1.24-fabijan/solutions/field_tracking/evidence/return_scores.csv](../../tasks/1.24-fabijan/solutions/field_tracking/evidence/return_scores.csv)
+- [tasks/1.24-fabijan/solutions/field_tracking/evidence/iv.csv](../../tasks/1.24-fabijan/solutions/field_tracking/evidence/iv.csv)
+- [tasks/1.24-fabijan/solutions/field_tracking/evidence/ranges.csv](../../tasks/1.24-fabijan/solutions/field_tracking/evidence/ranges.csv)
+- [tasks/1.24-fabijan/solutions/field_tracking/evidence/substitute.json](../../tasks/1.24-fabijan/solutions/field_tracking/evidence/substitute.json)
+- [tasks/1.24-fabijan/solutions/field_tracking/evidence/maps-small.png](../../tasks/1.24-fabijan/solutions/field_tracking/evidence/maps-small.png)
+- [tasks/1.24-fabijan/solutions/field_tracking/evidence/iv-small.png](../../tasks/1.24-fabijan/solutions/field_tracking/evidence/iv-small.png)
 - [shared/data-access-b/BASELINE.md](../../shared/data-access-b/BASELINE.md)
 - [tasks/1.24-fabijan/baseline/scripts/track24.py](../../tasks/1.24-fabijan/baseline/scripts/track24.py)
 - [archive/swarm/karla-reports/reviews/29.md](../../archive/swarm/karla-reports/reviews/29.md)

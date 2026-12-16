@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-At 25% sampling F1 fell from 0.415 to 0.407. At 10% it rose from 0.127 to 0.206.
+At 25% sampling, direct detection scored 0.8710 F1 versus 0.8719 for mask-aware reconstruction. No clear accuracy or speed gain.
 
-The primary 25% test added 163 hits and 913 false positives. At 10% the gain repeated on extra cases. A later filter raised 25% F1 from 0.421 to 0.427 against unweighted detection but increased mean location error and removed 40 true hits.
+Direct detection used measured values and their locations without filling gaps. Across 20 frames with three masks each, it produced 114 fewer false alarms but missed 103 more defects. Median time was 16.50 vs 15.79 ms on an RTX A6000. The paired 95% interval for the F1 difference was −0.0040 to +0.0019. This was a follow-up on previously scored frames with one training seed.
 
 Last review [13](../../archive/swarm/karla-reports/reviews/13.md) · negative.
 
@@ -12,6 +12,18 @@ Last review [13](../../archive/swarm/karla-reports/reviews/13.md) · negative.
 
 [Baseline](../../tasks/1.25-fabijan/baseline) · [Solutions](../../tasks/1.25-fabijan/solutions) · [Data](../../tasks/1.25-fabijan/data) · [Research](../../tasks/1.25-fabijan/research) · [recon-a notes](../../shared/recon-a/BASELINE.md)
 
+- [tasks/1.25-fabijan/solutions/direct/README.md](../../tasks/1.25-fabijan/solutions/direct/README.md)
+- [tasks/1.25-fabijan/solutions/direct/comparison.ipynb](../../tasks/1.25-fabijan/solutions/direct/comparison.ipynb)
+- [tasks/1.25-fabijan/solutions/direct/protocol.md](../../tasks/1.25-fabijan/solutions/direct/protocol.md)
+- [tasks/1.25-fabijan/solutions/direct/summary.json](../../tasks/1.25-fabijan/solutions/direct/summary.json)
+- [tasks/1.25-fabijan/solutions/direct/paired.json](../../tasks/1.25-fabijan/solutions/direct/paired.json)
+- [tasks/1.25-fabijan/solutions/direct/frames.csv](../../tasks/1.25-fabijan/solutions/direct/frames.csv)
+- [tasks/1.25-fabijan/solutions/direct/diagnostics.json](../../tasks/1.25-fabijan/solutions/direct/diagnostics.json)
+- [tasks/1.25-fabijan/solutions/masked/README.md](../../tasks/1.25-fabijan/solutions/masked/README.md)
+- [tasks/1.25-fabijan/solutions/masked/comparison.ipynb](../../tasks/1.25-fabijan/solutions/masked/comparison.ipynb)
+- [tasks/1.25-fabijan/solutions/masked/evidence/summary.json](../../tasks/1.25-fabijan/solutions/masked/evidence/summary.json)
+- [tasks/1.25-fabijan/solutions/masked/evidence/paired.json](../../tasks/1.25-fabijan/solutions/masked/evidence/paired.json)
+- [tasks/1.25-fabijan/solutions/masked/evidence/coverage.json](../../tasks/1.25-fabijan/solutions/masked/evidence/coverage.json)
 - [shared/recon-a/BASELINE.md](../../shared/recon-a/BASELINE.md)
 - [tasks/1.25-fabijan/baseline/scripts/defect125.py](../../tasks/1.25-fabijan/baseline/scripts/defect125.py)
 - [archive/swarm/karla-reports/reviews/13.md](../../archive/swarm/karla-reports/reviews/13.md)

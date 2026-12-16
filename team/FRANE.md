@@ -2,7 +2,7 @@
 
 [Team](../TEAM.md) · [All tasks](../README.md)
 
-## Paused tasks by priority
+## Tasks by priority
 
 | Task | Owner | State | Evidence history | Priority / effort | Next decision |
 |---|---|---|---|---|---|

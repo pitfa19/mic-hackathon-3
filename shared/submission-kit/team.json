@@ -1,0 +1,10 @@
+{
+  "team": "TODO team name",
+  "site": "Graz (FELMI-ZFE)",
+  "student_team": true,
+  "members": [
+    {"name": "Fabijan Pitlović", "email": "TODO", "affiliation": "TODO", "role": "TODO", "site": "Graz"},
+    {"name": "Frane TODO", "email": "TODO", "affiliation": "TODO", "role": "TODO", "site": "Graz"},
+    {"name": "Lovro TODO", "email": "TODO", "affiliation": "TODO", "role": "TODO", "site": "Graz"}
+  ]
+}

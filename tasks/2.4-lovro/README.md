@@ -10,7 +10,7 @@ Infer hidden lens and deflector parameters from simulated detector observations 
 
 **Local evidence** · Retained four-shot ridge 0.40957 → 0.43117, winning on nine of ten public columns.
 
-Coverage fell from 176 to 172 of 180 parameters. Clipped ridge reached 0.433528 with 173 covered on reused columns, an exploratory result. With full ridge point estimates fixed, even ideal interval widths cannot reach 0.537. Better estimates matter more than adjusting widths.
+Coverage fell from 176 to 172 of 180 parameters. Clipped ridge reached 0.433528 with 173 covered on reused columns, an exploratory result. With full ridge point estimates fixed, even ideal interval widths cannot reach 0.537. Better estimates matter more than adjusting widths. The saved lens-only fit scores 0.172 on seed 211, below nominal, because its image analysis agrees with the model on only 5 of 17 settings.
 
 Last review [35](../../archive/swarm/karla-reports/reviews/35.md) · negative. Earlier gain [06](../../archive/swarm/karla-reports/reviews/06.md) still stands. Credit applies only to the replayed comparison.
 
@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Locate the largest normalized errors by parameter family across columns.
+1. Rebuild the four-shot ridge, which is not saved, then locate the largest normalized errors by parameter family across columns.
 2. Compare alternative estimators using the same four observations and report interval coverage separately.
 3. Omit one column at a time and check that gains survive without losing the least identifiable parameters.
 

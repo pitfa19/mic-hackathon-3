@@ -8,9 +8,9 @@ Align the simulated microscope using only observations within each acquisition b
 
 [Baseline](../../tasks/3.8-lovro/baseline) · [Solutions](../../tasks/3.8-lovro/solutions) · [Results](../../tasks/3.8-lovro/results) · [Research](../../tasks/3.8-lovro/research) · [Lovro](../../tasks/3.8-lovro/solutions/lovro) · [temview notes](../../shared/temview/BASELINE.md)
 
-**Local evidence** · Verified on ten practice seeds, TEM 93.6 → 98.1 and combined 46.8 → 49.0. Corrector stayed at zero.
+**Local evidence** · Official evaluate.py, final solution: leaderboard 99.95 on 110 seeds never used for tuning (TEM 99.9 on 300–339, corrector 100 on 400–449), 100.0 on dev 1–10. Earlier independent replay: TEM 93.6 → 98.1, corrector zero.
 
-Repeating the focus adjustment improved every practice seed at eight extra calls per seed. The stopping rule saved 15 calls overall but fell to 48.8 combined. The zero corrector score accounts for almost all remaining error.
+The corrector is solved by a differential Ronchigram measurement: every one of 60 unseen corrector seeds scores 100, worst phase error 0.96 × π/4 at 30 mrad. TEM focus and stigmation score 99.9 after refining the specimen offset to −1.4 nm. All 170 evaluated episodes succeeded with no budget or time-limit overruns, using 15 of 60 TEM and about 40 of 150 corrector acquisitions. Developer result on the organizer evaluator, not yet independently replayed.
 
 Last review [10](../../archive/swarm/karla-reports/reviews/10.md) · local gain. Credit applies only to the replayed comparison.
 
@@ -24,15 +24,15 @@ The local TEM-view kit and simulator revision 54f8bba supplied practice seeds 1 
 
 ## Reproduction
 
-Review 10 lists matched optical errors, calls and timings. The baseline uses the kit’s challenge 02 evaluator. Its first connection modifies the local simulator checkout. Full policy replay needs an isolated copy and authorization.
+From TEM-view-hackathon-2026/challenges/02-auto-alignment run python evaluate.py with solutions/final/submission.py and --seeds 1-10, then 300-339 and 400-449. Compare with the saved results_*.json.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.8 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 
-1. Keep the repeated focus adjustment as the reference at a fixed call budget.
-2. Test whether allowed probe images distinguish competing aberrations before tuning a controller.
-3. Compare both components separately on fresh authorized practice seeds with acquisition and time costs.
+1. Replay solutions/final/submission.py independently on fresh seeds before treating 99.95 as verified.
+2. Check the corrector margin, worst case 0.96 × π/4, on seeds beyond 449.
+3. Freeze the final submission and record acquisition and time costs per task.
 
 ## Delivery requirements
 
