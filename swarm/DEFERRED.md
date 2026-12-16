@@ -1,12 +1,12 @@
 # Frane’s handoff · Graz MIC · 16 December 2026
 
-**16 tasks remain outside the 46-task focus.** The lists below cover 13 deferred tasks, Frane’s 1.11 and two safety holds. For 3.2 and 3.3, the same authorized simulator access could unlock both. For 1.21, check the exact steel dataset split first.
+**15 tasks remain outside the 47-task focus.** The lists below cover 12 deferred tasks, Frane’s 1.11 and two safety holds. For 3.2 and 3.3, the same authorized simulator access could unlock both. For 1.21, check the exact steel dataset split first.
 
 Check [claims](CLAIMS.md), [Frane’s latest notes](NOTES.md) and the [research board](karla-reports/README.md) before starting. Frane welcomes independent comparisons on 3.12, 3.13 and 3.19. Preserve separate results. Keep private datasets, access links and credentials out of Git.
 
 ## Five tasks reopened for input checks
 
-These are in the 46. [Access checks](ACCESS.md) are leads. The board records actual admissions and reviews. Earlier blocked verdicts stand until the inputs and results pass review.
+These are in the 47. [Access checks](ACCESS.md) are leads. The board records actual admissions and reviews. Earlier blocked verdicts stand until the inputs and results pass review.
 
 | Task | Next check |
 |---|---|
@@ -15,6 +15,19 @@ These are in the 46. [Access checks](ACCESS.md) are leads. The board records act
 | [1.22](../_brief/problems.md#L368) Correlative microscopy | Verify the 21 measured exports and independent landmarks. Metadata alone gave conflicting alignment. |
 | [2.9](../_brief/problems.md#L555) Laser heating | Frane has the starter and a draft. Freeze the independent approach before comparing results. Match exposure details and reference frames. |
 | [1.1](../_brief/problems.md#L4) Diffraction indexing | Verify permitted access to the 664 original TIFFs and the reference indexing. |
+
+## Approved volume recovery
+
+The 500 GB cap includes retained files, caches, extraction and working space. The board may lag while the coordinator applies the scope change. Authorization alone does not mean data arrived.
+
+| Task | Next check |
+|---|---|
+| [1.6](../_brief/problems.md#L98) Multiscale tomograms | Start with one high and medium pair. Verify the [scoring slices](karla-reports/experiments/1.6.md) before extending across high volumes. |
+| [1.7](karla-reports/recovery/1.7-2.md) X-ray and electron microscopy | Keep the planar baseline. Check the original 3D volumes and independent landmarks. |
+| 1.5 Light maps | Revalidate the partial file before resuming. Keep the recovered temporal benchmark and check spatial and temporal leakage. |
+| 2.5 TEM simulation | Public metadata still marked the additional frames unpublished on 16 December. Keep the existing benchmark until access changes. |
+
+The scorer at revision `07daee43` takes 11, 10 and 11 slices after transforming the lower-resolution volume. For 1.6 and 1.7, keep the full scored region and its interpolation inputs out of fitting or use independent volumes.
 
 ## Simulator access · 3
 
@@ -50,12 +63,6 @@ Use permitted offline records only. Installing a reader cannot recreate the meas
 | [3.16](../_brief/problems.md#L836) Real tip position | Optical references paired with measurements, contact and travel records. |
 | [3.17](../_brief/problems.md#L850) 3D navigation | Sensor point clouds aligned to instrument coordinates and archived operator validation. |
 
-## Download cost · 1
-
-| Task | Why it stopped | First check |
-|---|---|---|
-| [1.6](../_brief/problems.md#L98) Multiscale tomograms | Approximately 219 GB of remaining archives before extraction. | Check whether a permitted matched subset can reproduce the [slice scoring rule](karla-reports/experiments/1.6.md) before downloading. |
-
 ## Already assigned or held · 3
 
 | Task | Status |
@@ -63,5 +70,3 @@ Use permitted offline records only. Installing a reader cannot recreate the meas
 | [1.11](../_brief/problems.md#L186) Basement membrane segmentation | Already Frane’s. Continue the existing work on the `frane` branch. |
 | 1.26 | Safety hold. Do not start or reassign. |
 | 2.11 | Safety hold. Do not start or reassign. |
-
-**Still in the 46** · 1.7 continues with [verified 2D data](karla-reports/recovery/1.7-2.md) only. 1.5 uses recovered temporal data and 2.5 keeps its existing benchmark. Only the extra bulk downloads are deferred for these three.
