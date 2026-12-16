@@ -15,10 +15,10 @@
 <text x="8" y="29" class="small">Owner</text><text x="110" y="29" class="small">Assigned tasks</text>
 <g class="row"><text x="8" y="60" class="strong">Team</text>
 <rect x="110.00" y="47" width="4.12" height="16" rx="0.98" fill="#16af79"/>
-<text x="440" y="60" text-anchor="middle" class="strong">1</text>
-<rect x="114.90" y="47" width="4.12" height="16" rx="0.98" fill="#3286f6"/>
+<rect x="114.90" y="47" width="4.12" height="16" rx="0.98" fill="#16af79"/>
+<text x="440" y="60" text-anchor="middle" class="strong">2</text>
 <rect x="119.80" y="47" width="4.12" height="16" rx="0.98" fill="#3286f6"/>
-<text x="521" y="60" text-anchor="middle" class="strong">2</text>
+<text x="521" y="60" text-anchor="middle" class="strong">1</text>
 <rect x="124.70" y="47" width="4.12" height="16" rx="0.98" fill="#9167df"/>
 <rect x="129.60" y="47" width="4.12" height="16" rx="0.98" fill="#9167df"/>
 <rect x="134.50" y="47" width="4.12" height="16" rx="0.98" fill="#9167df"/>
@@ -82,10 +82,10 @@
 </g>
 <g class="row"><text x="8" y="101" class="strong">Fabijan</text>
 <rect x="110.00" y="88" width="12.35" height="16" rx="2.94" fill="#16af79"/>
-<text x="440" y="101" text-anchor="middle" class="">1</text>
-<rect x="124.70" y="88" width="12.35" height="16" rx="2.94" fill="#3286f6"/>
+<rect x="124.70" y="88" width="12.35" height="16" rx="2.94" fill="#16af79"/>
+<text x="440" y="101" text-anchor="middle" class="">2</text>
 <rect x="139.40" y="88" width="12.35" height="16" rx="2.94" fill="#3286f6"/>
-<text x="521" y="101" text-anchor="middle" class="">2</text>
+<text x="521" y="101" text-anchor="middle" class="">1</text>
 <rect x="154.10" y="88" width="12.35" height="16" rx="2.94" fill="#9167df"/>
 <rect x="168.80" y="88" width="12.35" height="16" rx="2.94" fill="#9167df"/>
 <rect x="183.50" y="88" width="12.35" height="16" rx="2.94" fill="#9167df"/>

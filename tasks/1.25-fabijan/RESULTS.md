@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-At 25% sampling, adding the sampling mask improved F1 from 0.8450 to 0.8719. Both networks reconstructed missing pixels.
+At 25% sampling, direct detection scored 0.8710 F1 versus 0.8719 for mask-aware reconstruction. No clear accuracy or speed gain.
 
-On 20 held-out frames with three masks each, the mask-aware model found 304 more targets and made 152 fewer false detections. Mean localization error improved from 0.497 to 0.488 px. The earlier negative test used a different panel. Acquisition independence is unknown.
+Direct detection used measured values and their locations without filling gaps. Across 20 frames with three masks each, it produced 114 fewer false alarms but missed 103 more defects. Median time was 16.50 vs 15.79 ms on an RTX A6000. The paired 95% interval for the F1 difference was −0.0040 to +0.0019. This was a follow-up on previously scored frames with one training seed.
 
 Last review [13](../../archive/swarm/karla-reports/reviews/13.md) · negative.
 
@@ -12,6 +12,13 @@ Last review [13](../../archive/swarm/karla-reports/reviews/13.md) · negative.
 
 [Baseline](../../tasks/1.25-fabijan/baseline) · [Solutions](../../tasks/1.25-fabijan/solutions) · [Data](../../tasks/1.25-fabijan/data) · [Research](../../tasks/1.25-fabijan/research) · [recon-a notes](../../shared/recon-a/BASELINE.md)
 
+- [tasks/1.25-fabijan/solutions/direct/README.md](../../tasks/1.25-fabijan/solutions/direct/README.md)
+- [tasks/1.25-fabijan/solutions/direct/comparison.ipynb](../../tasks/1.25-fabijan/solutions/direct/comparison.ipynb)
+- [tasks/1.25-fabijan/solutions/direct/protocol.md](../../tasks/1.25-fabijan/solutions/direct/protocol.md)
+- [tasks/1.25-fabijan/solutions/direct/summary.json](../../tasks/1.25-fabijan/solutions/direct/summary.json)
+- [tasks/1.25-fabijan/solutions/direct/paired.json](../../tasks/1.25-fabijan/solutions/direct/paired.json)
+- [tasks/1.25-fabijan/solutions/direct/frames.csv](../../tasks/1.25-fabijan/solutions/direct/frames.csv)
+- [tasks/1.25-fabijan/solutions/direct/diagnostics.json](../../tasks/1.25-fabijan/solutions/direct/diagnostics.json)
 - [tasks/1.25-fabijan/solutions/masked/README.md](../../tasks/1.25-fabijan/solutions/masked/README.md)
 - [tasks/1.25-fabijan/solutions/masked/comparison.ipynb](../../tasks/1.25-fabijan/solutions/masked/comparison.ipynb)
 - [tasks/1.25-fabijan/solutions/masked/evidence/summary.json](../../tasks/1.25-fabijan/solutions/masked/evidence/summary.json)

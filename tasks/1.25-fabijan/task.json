@@ -7,15 +7,22 @@
   "evidence": "negative",
   "goal": "Find defects directly from sampled pixels and compare with reconstructing the image first.",
   "scoring": "Match detections within four pixels. Compare precision, recall, F1, localization error and runtime on identical sampling masks, grouping related images.",
-  "best": "At 25% sampling, adding the sampling mask improved F1 from 0.8450 to 0.8719. Both networks reconstructed missing pixels.",
-  "findings": "On 20 held-out frames with three masks each, the mask-aware model found 304 more targets and made 152 fewer false detections. Mean localization error improved from 0.497 to 0.488 px. The earlier negative test used a different panel. Acquisition independence is unknown.",
+  "best": "At 25% sampling, direct detection scored 0.8710 F1 versus 0.8719 for mask-aware reconstruction. No clear accuracy or speed gain.",
+  "findings": "Direct detection used measured values and their locations without filling gaps. Across 20 frames with three masks each, it produced 114 fewer false alarms but missed 103 more defects. Median time was 16.50 vs 15.79 ms on an RTX A6000. The paired 95% interval for the F1 difference was −0.0040 to +0.0019. This was a follow-up on previously scored frames with one training seed.",
   "data": "107 WSe₂ images and bounding-box labels. Train on frames 1–63, validate on 69–82 and evaluate on 88–107. Gaps separate the groups. No specimen IDs were available.",
-  "reproduce": "Follow solutions/masked/README.md for the two reconstruction controls. The coordinate replay checked all 540 cases including the classical baseline.",
+  "reproduce": "Open solutions/direct/comparison.ipynb to recompute scores from frame counts and inspect failure cases. The README documents the frozen checkpoints and coordinate replay. All 720 cases were checked independently.",
   "next": [
-    "Compare a direct detector using only measured intensities and the binary mask with the strongest reconstruction control on identical masks."
+    "Repeat on unseen acquisition sequences with multiple training seeds and a predefined tolerance for accuracy loss."
   ],
-  "submission": "Provide a notebook with sampling masks, direct and reconstruction results, timing, localization and failure examples.",
+  "submission": "The notebook compares direct detection, two reconstruction networks and a classical control at 10%, 25% and 50% sampling. Local comparison complete. No official evaluation or submission.",
   "sources": [
+    "tasks/1.25-fabijan/solutions/direct/README.md",
+    "tasks/1.25-fabijan/solutions/direct/comparison.ipynb",
+    "tasks/1.25-fabijan/solutions/direct/protocol.md",
+    "tasks/1.25-fabijan/solutions/direct/summary.json",
+    "tasks/1.25-fabijan/solutions/direct/paired.json",
+    "tasks/1.25-fabijan/solutions/direct/frames.csv",
+    "tasks/1.25-fabijan/solutions/direct/diagnostics.json",
     "tasks/1.25-fabijan/solutions/masked/README.md",
     "tasks/1.25-fabijan/solutions/masked/comparison.ipynb",
     "tasks/1.25-fabijan/solutions/masked/evidence/summary.json",
@@ -27,5 +34,5 @@
     "tasks/1.25-fabijan/research/experiments/1.25-r2.md",
     "tasks/1.25-fabijan/research/experiments/1.25-r3.md"
   ],
-  "progress": "working"
+  "progress": "done"
 }
