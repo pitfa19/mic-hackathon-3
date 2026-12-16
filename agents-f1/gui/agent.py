@@ -24,7 +24,7 @@ class Detector:
     def __init__(self):
         import onnxruntime as ort
         self.meta = json.loads((MODEL / "meta.json").read_text()); self.names = self.meta["names"]
-        self.s = ort.InferenceSession(str(MODEL / "gui.onnx"), providers=["CPUExecutionProvider"]); self.inp = self.s.get_inputs()[0]
+        o = ort.SessionOptions(); o.intra_op_num_threads = int(os.environ.get("GUI312_THREADS", 4)); self.s = ort.InferenceSession(str(MODEL / "gui.onnx"), o, providers=["CPUExecutionProvider"]); self.inp = self.s.get_inputs()[0]
 
     def __call__(self, im, screen=None, conf=CONF):
         h, w = im.shape[:2]; H, W = self.inp.shape[2:]; x = np.full((H, W, 3), 114, np.uint8); x[:h, :w] = im
@@ -100,6 +100,15 @@ class UI:
 
     def click(self, d, wait=0.35): self.s.click(*mid(d["box"])); self.s.wait(wait)
 
+    def top(self):
+        """Rows of desktop above the window (0 when it is maximised): the first sharp change of colour going down, the same in most of five columns."""
+        ys = []
+        for x in (500, 650, 800, 950, 1100):
+            c = self.im[:400, x - 2:x + 3].astype(float).mean(1)
+            if np.abs(c[0] - [44, 62, 80]).max() > 14: ys.append(0); continue
+            j = np.flatnonzero(np.abs(np.diff(c, axis=0)).max(1) > 25); ys.append(int(j[0]) + 1 if len(j) else 0)
+        return int(np.median(ys))
+
     def ready(self):
         """Nothing in front (image viewer, open menu) and the window maximised: then menus, panels and bars are all on the screen."""
         self.look(); t = [d for d in self.d if d["cls"] == "type:title_bar" and d["box"][2] - d["box"][0] > 600]
@@ -108,6 +117,10 @@ class UI:
             b = t[0]["box"]
             if b[0] > 3 or b[1] > 3 or b[2] < 1597 or self.im[min(int(b[3]) + 300, 990), 1598].tolist() == [44, 62, 80]:
                 self.s.double_click(min(max(b[0], 0) + 90, 1500), (b[1] + b[3]) / 2); self.look(.8); log("maximised")
+        for k in range(3):                                     # title bar missed (window partly off the screen): its top edge is where the desktop ends
+            y = self.top()
+            if y < 3: break
+            self.s.double_click((800, 600, 1000)[k], y + 14); self.look(.8); log("maximised by its edge at", y)
         return self
 
     def menu(self, top, item):

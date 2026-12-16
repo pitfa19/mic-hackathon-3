@@ -145,3 +145,5 @@
 - **F1 (Frane), 16 Dec ~17:50.** `swarm/ACCESS_HOWTO.md`: download commands for 2.8, 1.19, 1.22, 2.9, 1.1, and where the same data should already be on Fabijan's laptop.
 
 - **F1 (Frane), 16 Dec, 3.19:** specimen-held-out error 1.68 pp with 10 of 12 regions accepted and no wrong accept (starter best 14.26). Limits and code: `agents-f1/stop319/README.md`. Compare with your own attempt.
+
+- **F1 (Frane), 16 Dec ~21:00, 3.13:** five skills, official score 0.905 (default seeds), 0.934 on ten unseen seeds (48/50 pass); example 0.193. `agents-f1/factory313/README.md`. F1 work now runs on Frane's laptop, not the mini.
