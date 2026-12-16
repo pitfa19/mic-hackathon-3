@@ -61,3 +61,15 @@ tasks/*/solutions/frane/logs/*.out
 **/jar[0-9]*.txt
 **/badger.json
 tasks/*/data/local/
+
+# Submission packages (skill mic3-submission). Sources, figures and the paper PDF are tracked.
+# Rendered video, clips and audio stay local and go to YouTube.
+!*.tex
+!*.bib
+!*.sty
+!.claude/skills
+!tasks/*/submission/paper/main.pdf
+!tasks/*/submission/paper/figures/*.pdf
+!tasks/*/submission/paper/figures/*.png
+tasks/*/submission/video/build/
+tasks/*/submission/video/clips/
