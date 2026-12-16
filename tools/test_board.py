@@ -4,6 +4,7 @@ import copy
 from pathlib import Path
 import re
 import unittest
+from xml.etree import ElementTree
 
 import board
 
@@ -67,6 +68,40 @@ class HandoverTests(unittest.TestCase):
             self.assertIsNone(self.tasks[t]["owner"])
             self.assertEqual(len(self.tasks[t]["next"]), 1)
 
+    def test_dashboard_accounts_for_all_assignments(self):
+        rows = board.progress_rows(self.tasks, self.refs)
+        svg = ElementTree.fromstring(self.pages["team/progress.svg"])
+        self.assertIn("](team/progress.svg)", self.pages["README.md"])
+        self.assertEqual(sum(rows["Team"].values()), 60)
+        self.assertEqual(rows["Team"], sum((rows[p] for p in board.TEAM[:3]), Counter()))
+        groups = svg.findall("{*}g")
+        self.assertEqual(len(groups), 4)
+        for (person, counts), group in zip(rows.items(), groups):
+            self.assertEqual(group.find("{*}text").text, person)
+            colors = Counter(bar.get("fill") for bar in group.findall("{*}rect"))
+            self.assertEqual(colors, Counter({board.COLORS[k]: n for k, n in counts.items()}))
+
+    def test_progress_transitions_and_reset(self):
+        tasks = copy.deepcopy(self.tasks)
+        row = tasks["1.2"]
+        row.pop("progress", None)
+        before = board.progress_rows(tasks, self.refs)
+        for value, label in (("working", "In progress"), ("done", "Done")):
+            board.set_progress(row, value)
+            rows = board.progress_rows(tasks, self.refs)
+            for name in ("Team", row["owner"]):
+                self.assertEqual(rows[name], before[name] + Counter({label: 1}) - Counter(Reviewed=1))
+            self.assertIn(f"**{label}**", "\n".join(board.dashboard(tasks, rows)))
+            self.assertIn(f" | {label} | ", board.table([row])[-1])
+        board.set_progress(row, "reset")
+        self.assertEqual(board.progress_rows(tasks, self.refs), before)
+        self.assertEqual(row["evidence"], self.tasks["1.2"]["evidence"])
+        for t in board.HOLD | board.DEFER | board.PARKED:
+            with self.assertRaises(ValueError):
+                board.set_progress(tasks[t], "working")
+        with self.assertRaises(ValueError):
+            board.set_progress(row, "unknown")
+
     def test_past_gains_survive_negative_followups(self):
         previous = {t for t, r in self.refs.items() if any(v == "+" for _, v in r["review"])}
         latest = {t for t, r in self.refs.items() if r["review"] and r["review"][-1][1] == "+"}
@@ -100,7 +135,9 @@ class HandoverTests(unittest.TestCase):
     def test_archive_coverage_and_no_new_external_destinations(self):
         self.assertEqual(set(board.INDEX["families"]), {p.parent.name for p in board.ROOT.glob("shared/*/BASELINE.md")})
         self.assertEqual(len(board.INDEX["reviews"]), 38)
-        for page in self.pages.values():
+        for path, page in self.pages.items():
+            if path == "team/progress.svg":
+                page = page.replace('xmlns="http://www.w3.org/2000/svg"', "", 1)
             for url in re.findall(r"https?://[^\s)]+", page):
                 self.assertTrue(url.startswith(board.GH + "/"), url)
             self.assertNotRegex(page, r"(?i)(?:/Users/|/home/|BEGIN [A-Z ]*PRIVATE KEY|github_pat_|ghp_)")

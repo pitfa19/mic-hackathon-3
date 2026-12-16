@@ -12,6 +12,9 @@ GH = "https://github.com/pitfa19/mic-hackathon-3"
 ARCH = "archive/swarm/karla-reports"
 TRACKS = ("Data analysis & reconstruction", "Physics discovery", "Active experiment")
 TEAM = ("Fabijan", "Frane", "Lovro", "Unassigned")
+PROGRESS = {"done": "Done", "working": "In progress"}
+COLORS = {"Done": "#16af79", "In progress": "#3286f6", "Reviewed": "#9167df",
+          "Open": "#91a4ba", "Waiting": "#e9a23b"}
 HOLD = {"1.26", "2.11"}
 PARKED = {"3.2", "3.3"}
 DEFER = set("1.12 1.16 1.18 1.21 3.1 3.4 3.14 3.15 3.16 3.17".split())
@@ -61,6 +64,19 @@ def activity(t):
     return "Reserved" if t == "1.11" else "Paused"
 
 
+def state(x):
+    return PROGRESS.get(x.get("progress"), activity(x["id"]))
+
+
+def set_progress(x, value):
+    if value == "reset":
+        x.pop("progress", None)
+        return
+    require(value in PROGRESS, "Choose working, done or reset")
+    require(activity(x["id"]) in ("Paused", "Reserved"), f"{x['id']} is {activity(x['id'])}")
+    x["progress"] = value
+
+
 def number(t):
     return tuple(map(int, t.split(".")))
 
@@ -89,7 +105,10 @@ def records():
     tasks = {}
     for i, (start, t) in enumerate(headings):
         x = json.loads((ROOT / "tasks" / FOLDERS[t] / "task.json").read_text())
-        require(set(x) == FIELDS and x["id"] == t, f"{t} schema")
+        require(set(x) - {"progress"} == FIELDS and x["id"] == t, f"{t} schema")
+        if "progress" in x:
+            require(x["progress"] in PROGRESS, f"{t} invalid progress")
+            set_progress(x, x["progress"])
         require(x["priority"] in ("P0", "P1", "P2") and x["evidence"] in STATUS, f"{t} status")
         require(x["effort"] in ("low", "medium", "high", "unknown"), f"{t} effort")
         require(FOLDERS[t] == folder_name(t, x["owner"]), f"{t} folder mismatch, run python3 tools/owners.py")
@@ -227,7 +246,7 @@ def task_page(x, ref):
     owner = x["owner"] or "Unassigned"
     out = [f"# {t} · {x['title']}", "",
            f"[All tasks](../../README.md) · [Organizer brief]({x['brief']}) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)", "",
-           f"**{activity(t)}** · [{owner}](../../team/{owner.upper()}.md) · {x['priority']} · {x['effort']} effort · {STATUS[x['evidence']]}", "",
+           f"**{state(x)}** · [{owner}](../../team/{owner.upper()}.md) · {x['priority']} · {x['effort']} effort · {STATUS[x['evidence']]}", "",
            x["goal"], "", *([code_links(t, ref), ""] if t not in HOLD else []), f"**Local evidence** · {x['best']}", "", x["findings"], "", review_summary(ref), "",
            "## Scoring", "", x["scoring"], "", "## Data and access", "", x["data"], "",
            "## Reproduction", "", x["reproduce"], ""]
@@ -242,14 +261,14 @@ def task_page(x, ref):
 
 def table(rows, prefix="", planning=False):
     if not rows:
-        return ["No paused tasks on this list."]
+        return ["No tasks in this group."]
     out = ["| Task | Owner | State | Evidence history | Priority / effort | " +
            ("Next decision" if planning else "Best local evidence or blocker") + " |",
            "|---|---|---|---|---|---|"]
     for x in rows:
         t = x["id"]
         text = x["next"][0] if planning else x["best"]
-        out.append(f"| [{t} {x['title']}]({prefix}tasks/{FOLDERS[t]}/) | {x['owner'] or 'Unassigned'} | {activity(t)} | "
+        out.append(f"| [{t} {x['title']}]({prefix}tasks/{FOLDERS[t]}/) | {x['owner'] or 'Unassigned'} | {state(x)} | "
                    f"[{STATUS[x['evidence']]}]({prefix}tasks/{FOLDERS[t]}/RESULTS.md) | {x['priority']} · {x['effort']} | {text} |")
     return out
 
@@ -261,14 +280,76 @@ def people(tasks):
         yield person, group
 
 
-def board(tasks, refs):
+def progress_rows(tasks, refs):
+    rows = {name: Counter() for name in TEAM[:3]}
+    for t, x in tasks.items():
+        if not x["owner"]:
+            continue
+        if "progress" in x:
+            label = state(x)
+        elif activity(t) != "Paused" or x["evidence"] in ("held", "blocked"):
+            label = "Waiting"
+        elif any(v in ("+", "-") for _, v in refs[t]["review"]):
+            label = "Reviewed"
+        else:
+            label = "Open"
+        rows[x["owner"]][label] += 1
+    return {"Team": sum(rows.values(), Counter()), **rows}
+
+
+def progress_svg(rows):
+    svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="816" height="202" viewBox="0 0 816 202" role="img">',
+           '<title>Team progress by owner</title>',
+           '<style>text{font:15px system-ui,sans-serif;fill:#283444;font-variant-numeric:tabular-nums}'
+           '.strong{font-weight:700}.small{font-size:13px;fill:#59677a}.bg{fill:#fff}'
+           '@media(prefers-color-scheme:dark){text{fill:#e6edf3}.small{fill:#b0bdcd}.bg{fill:#0d1117}}</style>',
+           '<rect class="bg" width="816" height="202" rx="8"/>']
+    for i, (label, color) in enumerate(COLORS.items()):
+        x = 440 + 81*i
+        svg += [f'<rect x="{x-13}" y="7" width="26" height="4" rx="2" fill="{color}"/>',
+                f'<text x="{x}" y="29" text-anchor="middle" class="small">{label}</text>']
+    svg.append('<text x="8" y="29" class="small">Owner</text><text x="110" y="29" class="small">Assigned tasks</text>')
+    for i, (owner, counts) in enumerate(rows.items()):
+        y = 55 + i*41
+        svg.append(f'<g class="row"><text x="8" y="{y+5}" class="strong">{owner}</text>')
+        n = sum(counts.values())
+        step = 294 / max(n, 1)
+        k = 0
+        for j, (label, color) in enumerate(COLORS.items()):
+            for _ in range(counts[label]):
+                svg.append(f'<rect x="{110+k*step:.2f}" y="{y-8}" width="{step*.84:.2f}" height="16" rx="{min(step*.2, 3):.2f}" fill="{color}"/>')
+                k += 1
+            svg.append(f'<text x="{440+j*81}" y="{y+5}" text-anchor="middle" class="{"strong" if i == 0 else ""}">{counts[label]}</text>')
+        svg.append('</g>')
+    return "\n".join(svg + ['</svg>', ''])
+
+
+def dashboard(tasks, rows):
+    alt = ". ".join(name + " " + ", ".join(f"{counts[k]} {k.lower()}" for k in COLORS)
+                    for name, counts in rows.items())
+    out = [f"![{alt}](team/progress.svg)", ""]
+    for label in ("In progress", "Done"):
+        groups = []
+        for owner, group in people(tasks):
+            links = [f"[{x['id']}](tasks/{FOLDERS[x['id']]}/)" for x in group if state(x) == label]
+            if links:
+                groups.append(owner + " " + ", ".join(links))
+        if groups:
+            out += [f"**{label}** · " + " · ".join(groups), ""]
+    out += [f"**{sum(rows['Team'].values())} assigned** · {len(HOLD)} on [safety hold](team/UNASSIGNED.md) · "
+            "[Update progress](TEAM.md#update-progress)", "",
+            "Each segment is one task. Owners mark work in progress or done. Reviewed means an independent local check reached a result. "
+            "Waiting includes blockers, deferrals and reservations.", ""]
+    return out
+
+
+def board(tasks, refs, rows):
     gains = sum(any(v == "+" for _, v in r["review"]) for r in refs.values())
     latest = sum(bool(r["review"]) and r["review"][-1][1] == "+" for r in refs.values())
     compared = sum(any(v != "?" for _, v in r["review"]) for r in refs.values())
-    paused = sum(activity(t) == "Paused" for t in tasks)
     out = ["# Graz MIC Hackathon 3", "",
            "[Team split](TEAM.md) · [Fabijan](team/FABIJAN.md) · [Frane](team/FRANE.md) · [Lovro](team/LOVRO.md) · [Source guide](SOURCES.md) · [Original brief](shared/brief/problems.md)", "",
-           f"**{len(tasks)} tasks** · {paused} paused · {len(tasks)-paused} deferred, reserved or held · snapshot of 16 December 2026", "",
+           *dashboard(tasks, rows),
            "The automated run and report sync are paused. Old “Work” and “In progress” labels describe the last export. "
            "The 1.7 data download was the sole exception at pause. Its completion is unconfirmed.", "",
            "## Workspace", "",
@@ -302,12 +383,12 @@ def team_pages(tasks):
     out = ["# Team split", "", "[All tasks](README.md) · [Code and archives](SOURCES.md)", "",
            "The initial split assigned 20 tasks per person. The two safety holds stay unassigned. "
            "Ownership covers planning and handoff, with the run still paused. Frane retains his reservation on 1.11.", "",
-           "| Worklist | Total | Paused | Paused without a recorded blocker | P0 | Deferred, reserved or held | Paused effort (low / medium / high / unknown) |",
+           "| Worklist | Total | In scope | In scope without a recorded blocker | P0 | Deferred, reserved or held | Effort in scope (low / medium / high / unknown) |",
            "|---|---:|---:|---:|---:|---:|---|"]
     pages = {}
     for person, group in people(tasks):
-        paused = [x for x in group if activity(x["id"]) == "Paused"]
-        other = [x for x in group if activity(x["id"]) != "Paused"]
+        paused = [x for x in group if state(x) in ("Paused", "In progress", "Done")]
+        other = [x for x in group if state(x) not in ("Paused", "In progress", "Done")]
         counts = Counter(x["effort"] for x in paused)
         effort = " / ".join(str(counts[k]) for k in ("low", "medium", "high", "unknown"))
         path = f"team/{person.upper()}.md"
@@ -315,7 +396,7 @@ def team_pages(tasks):
         top = sum(x["priority"] == "P0" for x in paused)
         out.append(f"| [{person}]({path}) | {len(group)} | {len(paused)} | {clear} | {top} | {len(other)} | {effort} |")
         pages[path] = [f"# {person} · {len(group)} {'task' if len(group) == 1 else 'tasks'}", "", "[Team](../TEAM.md) · [All tasks](../README.md)", "",
-                       "## Paused tasks by priority", ""] + table(paused, "../", True)
+                       "## Tasks by priority", ""] + table(paused, "../", True)
         if other:
             pages[path] += ["", "## Reserved, deferred or held", ""] + table(other, "../", True)
     pages["TEAM.md"] = out + ["", "## How the initial split works", "",
@@ -327,6 +408,16 @@ def team_pages(tasks):
         "", "For [3.13](tasks/3.13/), Frane leads the comparison and both contributors’ solutions are retained. "
         "Deferred tasks stay with their listed owner for tracking. Slack access for 3.2 and 3.3 stays parked. "
         "[1.26](tasks/1.26/) and [2.11](tasks/2.11/) remain on safety hold.", "",
+        "## Update progress", "",
+        "Run one command from the repo root with your task ID. These examples show the three options for 1.20.", "",
+        "```sh", "python3 tools/board.py --set 1.20 working", "python3 tools/board.py --set 1.20 done",
+        "python3 tools/board.py --set 1.20 reset", "```", "",
+        "Use **working** when you start and **done** when your work is complete and the handoff is current. "
+        "Use **reset** to clear your mark. Without a mark, blocked, deferred, parked and reserved tasks show as waiting. "
+        "An independent positive or negative result counts as reviewed. Remaining tasks are open. "
+        "The two safety holds stay outside the bars.", "",
+        "Commit the task record and regenerated files together, including `team/progress.svg`. "
+        "The shared dashboard reflects changes merged into main. Status edits never start jobs, change evidence or submit results.", "",
         "## Editing and checks", "",
         "Edit `tasks/<id>-<owner>/task.json` in your branch. Set `owner` to `Fabijan`, `Frane` or `Lovro`. Leave both safety holds at `null`. After changing an owner run `python3 tools/owners.py` in a clean checkout with only that record edited. It uses Git to rename the folder and updates links. Stage the remaining edits with the rename. "
         "Update the result, comparison conditions, next steps and tracked sources together. Use a single stop reason or three prioritized actions.", "",
@@ -391,11 +482,13 @@ def sources(tasks, refs):
         "An index entry verifies that a source is present. It does not certify its contents, reproduce a score, grant access or establish current machine state."]
 
 
-def build():
-    tasks = records()
+def build(tasks=None):
+    if tasks is None:
+        tasks = records()
     refs = inventory(tasks)
     pages = team_pages(tasks)
-    pages["README.md"] = board(tasks, refs)
+    rows = progress_rows(tasks, refs)
+    pages["README.md"] = board(tasks, refs, rows)
     pages["tasks/README.md"] = ["# Task directory", "", "[Board](../README.md) · [Team](../TEAM.md)", ""] + table(tasks.values(), "../")
     pages["shared/README.md"] = ["# Shared materials", "", "[Source guide](../SOURCES.md) · [Organizer briefs](brief/problems.md) · [Comparable challenges](competition-analogues/mapping_combined.md)", "",
         "These folders contain family baselines, original setup notes and helpers used across tasks. Find each implementation in [tasks](../tasks/).", ""] + [
@@ -411,7 +504,9 @@ def build():
     # Stable task IDs in editorial links always resolve to the current owner.
     def resolve_ids(content):
         return re.sub(r"(?<=tasks/)([123]\.\d+)(?=/)", lambda m: FOLDERS[m[1]], content)
-    return {path: resolve_ids("\n".join(content + ["", AUTO, ""])) for path, content in pages.items()}
+    rendered = {path: resolve_ids("\n".join(content + ["", AUTO, ""])) for path, content in pages.items()}
+    rendered["team/progress.svg"] = progress_svg(rows)
+    return rendered
 
 
 def validate(pages):
@@ -433,10 +528,24 @@ def validate(pages):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Check all pages without writing")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="Check all pages without writing")
+    mode.add_argument("--set", nargs=2, metavar=("ID", "STATUS"), help="Mark a task working, done or reset")
     args = parser.parse_args()
-    pages = build()
+    tasks = records()
+    if args.set:
+        task, value = args.set
+        if task not in tasks:
+            parser.error(f"Unknown task {task}")
+        try:
+            set_progress(tasks[task], value)
+        except ValueError as exc:
+            parser.error(str(exc))
+    pages = build(tasks)
     validate(pages)
+    if args.set:
+        record = {k: v for k, v in tasks[task].items() if k != "brief"}
+        pages[f"tasks/{FOLDERS[task]}/task.json"] = json.dumps(record, indent=2, ensure_ascii=False) + "\n"
     changed = []
     for path, content in pages.items():
         p = ROOT / path

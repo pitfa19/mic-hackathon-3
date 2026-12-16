@@ -2,7 +2,11 @@
 
 [Team split](TEAM.md) · [Fabijan](team/FABIJAN.md) · [Frane](team/FRANE.md) · [Lovro](team/LOVRO.md) · [Source guide](SOURCES.md) · [Original brief](shared/brief/problems.md)
 
-**62 tasks** · 47 paused · 15 deferred, reserved or held · snapshot of 16 December 2026
+![Team 0 done, 0 in progress, 30 reviewed, 9 open, 21 waiting. Fabijan 0 done, 0 in progress, 9 reviewed, 4 open, 7 waiting. Frane 0 done, 0 in progress, 10 reviewed, 3 open, 7 waiting. Lovro 0 done, 0 in progress, 11 reviewed, 2 open, 7 waiting](team/progress.svg)
+
+**60 assigned** · 2 on [safety hold](team/UNASSIGNED.md) · [Update progress](TEAM.md#update-progress)
+
+Each segment is one task. Owners mark work in progress or done. Reviewed means an independent local check reached a result. Waiting includes blockers, deferrals and reservations.
 
 The automated run and report sync are paused. Old “Work” and “In progress” labels describe the last export. The 1.7 data download was the sole exception at pause. Its completion is unconfirmed.
 

@@ -45,6 +45,7 @@ cache/
 .cargo/
 !.keep
 !.gitattributes
+!team/progress.svg
 
 # Preserve the previous Frane workspace exclusions at each destination.
 tasks/*/solutions/frane/**/work/

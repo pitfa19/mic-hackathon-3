@@ -4,7 +4,7 @@
 
 The initial split assigned 20 tasks per person. The two safety holds stay unassigned. Ownership covers planning and handoff, with the run still paused. Frane retains his reservation on 1.11.
 
-| Worklist | Total | Paused | Paused without a recorded blocker | P0 | Deferred, reserved or held | Paused effort (low / medium / high / unknown) |
+| Worklist | Total | In scope | In scope without a recorded blocker | P0 | Deferred, reserved or held | Effort in scope (low / medium / high / unknown) |
 |---|---:|---:|---:|---:|---:|---|
 | [Fabijan](team/FABIJAN.md) | 20 | 16 | 13 | 5 | 4 | 0 / 7 / 8 / 1 |
 | [Frane](team/FRANE.md) | 20 | 16 | 13 | 5 | 4 | 0 / 9 / 7 / 0 |
@@ -20,6 +20,20 @@ The initial split gave each person 13 paused tasks without a recorded blocker. C
 - **Lovro** · Simulator policies, TEM physics and geometry. Start with [3.24](tasks/3.24-lovro/), [3.21](tasks/3.21-lovro/) and [3.8](tasks/3.8-lovro/).
 
 For [3.13](tasks/3.13-frane/), Frane leads the comparison and both contributors’ solutions are retained. Deferred tasks stay with their listed owner for tracking. Slack access for 3.2 and 3.3 stays parked. [1.26](tasks/1.26-held/) and [2.11](tasks/2.11-held/) remain on safety hold.
+
+## Update progress
+
+Run one command from the repo root with your task ID. These examples show the three options for 1.20.
+
+```sh
+python3 tools/board.py --set 1.20 working
+python3 tools/board.py --set 1.20 done
+python3 tools/board.py --set 1.20 reset
+```
+
+Use **working** when you start and **done** when your work is complete and the handoff is current. Use **reset** to clear your mark. Without a mark, blocked, deferred, parked and reserved tasks show as waiting. An independent positive or negative result counts as reviewed. Remaining tasks are open. The two safety holds stay outside the bars.
+
+Commit the task record and regenerated files together, including `team/progress.svg`. The shared dashboard reflects changes merged into main. Status edits never start jobs, change evidence or submit results.
 
 ## Editing and checks
 
