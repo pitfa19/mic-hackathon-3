@@ -113,14 +113,12 @@ class UI:
         """Nothing in front (image viewer, open menu) and the window maximised: then menus, panels and bars are all on the screen."""
         self.look(); t = [d for d in self.d if d["cls"] == "type:title_bar" and d["box"][2] - d["box"][0] > 600]
         if not t: self.s.key("Escape"); self.look(.4); t = [d for d in self.d if d["cls"] == "type:title_bar" and d["box"][2] - d["box"][0] > 600]
-        if t:
-            b = t[0]["box"]
-            if b[0] > 3 or b[1] > 3 or b[2] < 1597 or self.im[min(int(b[3]) + 300, 990), 1598].tolist() == [44, 62, 80]:
-                self.s.double_click(min(max(b[0], 0) + 90, 1500), (b[1] + b[3]) / 2); self.look(.8); log("maximised")
-        for k in range(3):                                     # title bar missed (window partly off the screen): its top edge is where the desktop ends
+        for k in range(4):                                     # decided by the desktop strip above the window, never by the title bar's box: a needless double-click would shrink a maximised window
             y = self.top()
             if y < 3: break
-            self.s.double_click((800, 600, 1000)[k], y + 14); self.look(.8); log("maximised by its edge at", y)
+            b = t[0]["box"] if t and k == 0 and abs(t[0]["box"][1] - y) < 12 else None
+            self.s.double_click(*((min(max(b[0], 0) + 90, 1500), (b[1] + b[3]) / 2) if b else ((800, 600, 1000)[k % 3], y + 14))); self.look(.8); log("maximised from", y)
+        else: log("window not maximised")
         return self
 
     def menu(self, top, item):
@@ -147,6 +145,9 @@ class UI:
             if all(r): return r
             miss = next(n for n, q in zip(names, r) if not q); k = miss.split(":", 1)[1]; g = GROUP[self.kind].get(k)
             log("need", miss, "-> panel", g, "try", t)
+            if os.environ.get("GUI312_SHOTS"):                 # debugging only: what the screen looked like
+                from PIL import Image
+                self.shot = getattr(self, "shot", 0) + 1; Image.fromarray(self.im).save("%s/%d_%02d_%s_%d.jpg" % (os.environ["GUI312_SHOTS"], int(time.time()), self.shot, k.replace(":", "-"), t), quality=75)
             if t == 0 or t == 2:
                 self.menu("Window", "menu:closeAll")
                 if g: self.menu("View", "menu:open:" + g)
@@ -346,7 +347,7 @@ def _focus_nm(u): return number(u.read("focus", r"\d"), {"nm": 1, "µ": 1e3, "u"
 
 def _tem_focus_to(u, target, tol=60):
     """Defocus read-out to a target (nm): coarse then fine steps, the step learned from the read-out."""
-    step = {}; mode = None
+    step = {}; mode = None; miss = 0
     for _ in range(40):
         cur = _focus_nm(u)
         if cur is None: return False
@@ -357,8 +358,11 @@ def _tem_focus_to(u, target, tol=60):
             break
         if m != mode:
             b, = u.need("act:" + m)
-            if b: u.click(b, .3); u.look()
-            mode = m
+            if b: u.click(b, .3); u.look(); mode = m
+            else:
+                miss += 1; u.ready()
+                if miss > 2: return False
+                continue
         n = int(np.clip(round(abs(e) / step[m]), 1, 25)) if m in step else 1; b, = u.need("act:fUp" if e > 0 else "act:fDn")
         if not b: return False
         for _ in range(n): u.click(b, .12)
