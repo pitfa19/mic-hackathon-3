@@ -1,12 +1,20 @@
 # Frane’s handoff · Graz MIC · 16 December 2026
 
-**18 candidates for independent work, one existing Frane assignment and two safety holds.** These 21 sit outside Fabijan’s 41-task automated focus. This is the owner’s decision. Karla may still be closing reviews or transfers from the earlier queue.
+**16 tasks remain outside the 46-task focus.** The lists below cover 13 deferred tasks, Frane’s 1.11 and two safety holds. For 3.2 and 3.3, the same authorized simulator access could unlock both. For 1.21, check the exact steel dataset split first.
 
-**Start with 3.2 and 3.3 if you have simulator access.** One practice setup covers both. Without access, start with **1.21** if you have the prepared steel dataset or **2.9** if you have the organizer starter. For **1.6**, check the small subset and scorer before committing to a large download.
+Check [claims](CLAIMS.md), [Frane’s latest notes](NOTES.md) and the [research board](karla-reports/README.md) before starting. Frane welcomes independent comparisons on 3.12, 3.13 and 3.19. Preserve separate results. Keep private datasets, access links and credentials out of Git.
 
-Check [claims](CLAIMS.md) and the [research board](karla-reports/README.md) first. Record the task ID and branch in the claims file when you pick something up. Keep private datasets, access links, keys and credentials out of Git. A link on a task number opens the original brief.
+## Five tasks reopened for input checks
 
-**Already on Frane’s branch** · [Frane’s notes](NOTES.md) also claim 3.12, 3.13 and 3.19. These three stay in the 41 for tracking. Check existing work before any further runs. Previous Karla results and the 3.19 archive can support review.
+These are in the 46. [Access checks](ACCESS.md) are leads. The board records actual admissions and reviews. Earlier blocked verdicts stand until the inputs and results pass review.
+
+| Task | Next check |
+|---|---|
+| [2.8](../_brief/problems.md#L547) Crystal structure from STEM | Isolate answers from researchers and tuning. Verify disjoint development inputs and a permitted scorer. |
+| [1.19](../_brief/problems.md#L309) TileBac | Verify the annotated 640p subset. Leave untrusted weights unopened and skip the full catalog. |
+| [1.22](../_brief/problems.md#L368) Correlative microscopy | Verify the 21 measured exports and independent landmarks. Metadata alone gave conflicting alignment. |
+| [2.9](../_brief/problems.md#L555) Laser heating | Frane has the starter and a draft. Freeze the independent approach before comparing results. Match exposure details and reference frames. |
+| [1.1](../_brief/problems.md#L4) Diffraction indexing | Verify permitted access to the 664 original TIFFs and the reference indexing. |
 
 ## Simulator access · 3
 
@@ -16,24 +24,19 @@ Check [claims](CLAIMS.md) and the [research board](karla-reports/README.md) firs
 | [3.3](../_brief/problems.md#L638) SEM metrology | The 16 measurement prompts need the same simulator. | Confirm practice measurements are available with the same access. [Agent notes](dossiers/3.3.md) |
 | [3.1](../_brief/problems.md#L595) AFM imaging | The hosted imaging simulator requires a login. | Check for authorized simulator access or an offline release. |
 
-## Missing original data · 6
+## Missing original data · 3
 
 | Task | Why it stopped | What would unlock it |
 |---|---|---|
 | [1.21](../_brief/problems.md#L353) Steel segmentation | The public archive differs from the prepared dataset. | The original 170 cropped pairs and the exact 143 training, 20 validation and 7 test assignments. |
-| [2.9](../_brief/problems.md#L555) Laser heating | [Two movies](karla-reports/experiments/2.9.md) lack the starter package and exposure details. | Permitted starter files with exposure metadata, pulse schedule, reference data and frame mapping. |
-| [1.1](../_brief/problems.md#L4) Diffraction indexing | The original OneDrive TIFFs are restricted. [Prior attempt](karla-reports/experiments/1.1.md) | An authorized copy of the AspirinData frames and reference indexing. |
 | [1.12](../_brief/problems.md#L205) AFM image quality | The bundled force example cannot answer the image-quality question. | Silicon images with acquisition metadata and independent quality references. |
 | [1.16](../_brief/problems.md#L262) SPARE | The organizer repository returned 404. | A working authorized release with SEM image stacks, frame counts and evaluation rules. |
-| [1.22](../_brief/problems.md#L368) Correlative microscopy | [21 measured exports are missing](karla-reports/experiments/1.22.md). The metadata alone gave conflicting alignment. | Matching measured exports and independent reference landmarks. |
 
-## Missing evaluation evidence or trusted software · 4
+## Missing evaluation evidence · 2
 
 | Task | Why it stopped | What would unlock it |
 |---|---|---|
 | [1.18](../_brief/problems.md#L293) Atomic uncertainty | [Available files](karla-reports/experiments/1.18.md) mix validation and hidden evaluation content. | A permitted numeric export of the nine validation groups alone. |
-| [1.19](../_brief/problems.md#L309) TileBac | [Model weights and runtime](karla-reports/experiments/1.19.md) lack a verified safe loading path. | A trusted, independently checked model release and isolated dependency checks. Leave untrusted weights unopened. |
-| [2.8](../_brief/problems.md#L547) Crystal structure from STEM | [Test rows include answers](karla-reports/experiments/2.8.md). | Label-free inputs, confirmation of no overlap with training and a permitted scoring tool. |
 | [3.14](../_brief/problems.md#L810) Novelty or artifact | [Repeatable output](karla-reports/experiments/3.14.md) cannot establish physical accuracy. | Independent labels, a held-out test set and a scoring rule. |
 
 ## Missing instrument records · 4
@@ -61,4 +64,4 @@ Use permitted offline records only. Installing a reader cannot recreate the meas
 | 1.26 | Safety hold. Do not start or reassign. |
 | 2.11 | Safety hold. Do not start or reassign. |
 
-**Still in the 41** · 1.7 continues with [verified 2D data](karla-reports/recovery/1.7-2.md) only. 1.5 uses recovered temporal data and 2.5 keeps its existing benchmark. Only the extra bulk downloads are deferred for these three.
+**Still in the 46** · 1.7 continues with [verified 2D data](karla-reports/recovery/1.7-2.md) only. 1.5 uses recovered temporal data and 2.5 keeps its existing benchmark. Only the extra bulk downloads are deferred for these three.
