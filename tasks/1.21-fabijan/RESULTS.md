@@ -1,0 +1,25 @@
+# 1.21 · Evidence and code
+
+[Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
+
+Proxy split, Otsu test overlap 0.700. Small U-Net validation overlap 0.812 at epoch 10.
+
+The measurements cover different splits. Training stopped at epoch 11 with no U-Net test score. The four development strategies have no matched comparison.
+
+No independent review in this snapshot.
+
+## Sources for this handover
+
+[Baseline](../../tasks/1.21-fabijan/baseline) · [llm-ml notes](../../shared/llm-ml/BASELINE.md)
+
+- [shared/llm-ml/BASELINE.md](../../shared/llm-ml/BASELINE.md)
+- [tasks/1.21-fabijan/baseline/t121_b0.py](../../tasks/1.21-fabijan/baseline/t121_b0.py)
+- [tasks/1.21-fabijan/baseline/t121/1.21_README.md](../../tasks/1.21-fabijan/baseline/t121/1.21_README.md)
+- [tasks/1.21-fabijan/baseline/t121/zip_listing.json](../../tasks/1.21-fabijan/baseline/t121/zip_listing.json)
+- [archive/swarm/DEFERRED.md](../../archive/swarm/DEFERRED.md)
+
+## Candidate methods, including untested ideas
+
+[m-S6-05 · 45](../../archive/swarm/methods.jsonl#L45) · [m-S2-09 · 82](../../archive/swarm/methods.jsonl#L82) · [m-S2-19 · 92](../../archive/swarm/methods.jsonl#L92) · [m-S2-20 · 93](../../archive/swarm/methods.jsonl#L93) · [m-S2-21 · 94](../../archive/swarm/methods.jsonl#L94) · [m-P9L-21 · 127](../../archive/swarm/methods.jsonl#L127) · [m-P9L-22 · 128](../../archive/swarm/methods.jsonl#L128) · [m-P9L-29 · 135](../../archive/swarm/methods.jsonl#L135) · [m-P9L-30 · 136](../../archive/swarm/methods.jsonl#L136) · [m-P9L-31 · 137](../../archive/swarm/methods.jsonl#L137)
+
+<!-- Built by tools/board.py. Edit task.json and regenerate. -->

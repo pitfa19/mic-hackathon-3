@@ -1,0 +1,26 @@
+{
+  "id": "2.7",
+  "title": "Simulate AFM scanning",
+  "owner": "Frane",
+  "priority": "P1",
+  "effort": "medium",
+  "evidence": "negative",
+  "goal": "Build a Python model showing how probe shape, feedback and scan settings change an AFM height image.",
+  "scoring": "No official scalar. The local comparison requires both low height error and limited peak force overshoot on matched synthetic scans.",
+  "best": "0/30 paired simulations passed both criteria. Correcting force worsened height error on 29 pairs.",
+  "findings": "The correction lowered mean peak excess from 0.933 to 0.911 nN but raised mean height error from 0.034 to 0.059 nm. Each of ten seeds contributes three related observations.",
+  "data": "The contact-mode simulator generates synthetic height and stiffness arrays locally. Its feedback gains and material response lack independent physical calibration.",
+  "reproduce": "From physics-b run python3 src/t27_afm_twin.py for nominal, blunt, fast and high-force examples. The later paired test uses a different reference, detailed in the second experiment.",
+  "next": [
+    "Use identical synthetic surfaces and disturbances for each controller.",
+    "Sweep one feedback parameter at a time and plot height error against peak force by speed.",
+    "Check whether a gain survives omitting each seed and preserves both criteria."
+  ],
+  "submission": "Package the Python API and scan comparisons with units, model assumptions and a clear separation between simulation and physical validation.",
+  "sources": [
+    "shared/physics-b/BASELINE.md",
+    "tasks/2.7-frane/baseline/src/t27_afm_twin.py",
+    "archive/swarm/karla-reports/reviews/22.md",
+    "tasks/2.7-frane/research/experiments/2.7-r2.md"
+  ]
+}

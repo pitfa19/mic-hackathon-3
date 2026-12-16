@@ -1,0 +1,41 @@
+# 3.2 · Find defects in a simulated SEM
+
+[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L618-L636) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+
+**Slack parked** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Blocked
+
+Use a single agent to find or measure nine kinds of defects from an unknown starting position.
+
+[Baseline](../../tasks/3.2-lovro/baseline) · [Research](../../tasks/3.2-lovro/research) · [sem-agents notes](../../shared/sem-agents/BASELINE.md)
+
+**Local evidence** · No practice or scored result. Simulator access is pending.
+
+The public client only communicates with the hosted simulator. The recorded access check returned HTTP 401. A standalone demonstration cannot establish task performance.
+
+No independent review in this snapshot.
+
+## Scoring
+
+The starter allows 150 actions and 600 simulated seconds per task. Accuracy, time, dose and contact alarms affect the score. One scored answer per operator per task.
+
+## Data and access
+
+Deferred. The starter covers four specimens. Authorized operator access is missing and the Slack handoff is parked.
+
+## Reproduction
+
+The baseline and dossier list the nine practice tasks. The repository has no offline equivalent for reproducing a practice episode.
+
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.2 /absolute/new/folder`. External inputs are separate.
+
+## Next decision
+
+1. Keep parked until Fabijan resumes the Slack handoff and practice access is confirmed.
+
+## Delivery requirements
+
+One agent must handle all nine requests. No scoring attempt is approved.
+
+[Open result history](RESULTS.md) · [Edit task record](task.json)
+
+<!-- Built by tools/board.py. Edit task.json and regenerate. -->

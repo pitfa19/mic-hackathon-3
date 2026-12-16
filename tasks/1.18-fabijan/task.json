@@ -1,0 +1,24 @@
+{
+  "id": "1.18",
+  "title": "Check atomic measurements after denoising",
+  "owner": "Fabijan",
+  "priority": "P2",
+  "effort": "medium",
+  "evidence": "blocked",
+  "goal": "Flag enhanced images where atom detection or position measurements become unreliable.",
+  "scoring": "Use one fixed finder, match columns one-to-one within two pixels and report missing and extra columns, position error and error at retained coverage. Keep scene variants grouped.",
+  "best": "Historical experimental F1 fell from 0.9436 to 0.9274 after smoothing across ten images.",
+  "findings": "Smoothing improved matched position error from 0.4103 to 0.2609 pixels but doubled misses from 25 to 51. The synthetic test improved from 0.8429 to 0.9692 F1. The experimental reversal makes transfer the main issue.",
+  "data": "Deferred. Historical laptop results exist, but the available release combines validation and hidden evaluation content. The nine-group validation export is unavailable.",
+  "reproduce": "The baseline table separates synthetic and experimental results. Review 05 documents the missing inputs. No isolated validation replay is available.",
+  "next": [
+    "Keep deferred until a permitted numeric export isolates the nine validation groups from hidden evaluation data."
+  ],
+  "submission": "The notebook still needs grouped validation, failure overlays, coverage curves and a separate authorized transfer check.",
+  "sources": [
+    "shared/dl4em/BASELINE.md",
+    "tasks/1.18-fabijan/research/experiments/1.18.md",
+    "archive/swarm/karla-reports/reviews/05.md",
+    "archive/swarm/DEFERRED.md"
+  ]
+}

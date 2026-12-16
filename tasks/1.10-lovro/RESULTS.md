@@ -1,0 +1,43 @@
+# 1.10 · Evidence and code
+
+[Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
+
+30 labelled series, 51.2 → 58.0 verified. Guard reached 65.9 in a preliminary comparison.
+
+Material constraints recovered three cases without losses. Guard gained one net hit over that rule but regressed on ice. Lovro reports 30/30 after tuning on the same labels, so the true test score remains open.
+
+Last review [10](../../archive/swarm/karla-reports/reviews/10.md) · local gain. Credit applies only to the replayed comparison.
+
+## Sources for this handover
+
+[Baseline](../../tasks/1.10-lovro/baseline) · [Solutions](../../tasks/1.10-lovro/solutions) · [Results](../../tasks/1.10-lovro/results) · [Research](../../tasks/1.10-lovro/research) · [Lovro](../../tasks/1.10-lovro/solutions/lovro) · [temview notes](../../shared/temview/BASELINE.md)
+
+- [shared/temview/BASELINE.md](../../shared/temview/BASELINE.md)
+- [tasks/1.10-lovro/baseline/scripts/c5_probe.py](../../tasks/1.10-lovro/baseline/scripts/c5_probe.py)
+- [archive/swarm/karla-reports/reviews/10.md](../../archive/swarm/karla-reports/reviews/10.md)
+- [tasks/1.10-lovro/research/experiments/1.10-r2.md](../../tasks/1.10-lovro/research/experiments/1.10-r2.md)
+- [tasks/1.10-lovro/research/experiments/1.10-r3.md](../../tasks/1.10-lovro/research/experiments/1.10-r3.md)
+
+## Independent checks
+
+| Wave | Local outcome | Supporting records |
+|---|---|---|
+| 10 | [Local gain](../../archive/swarm/karla-reports/reviews/10.md) | [Lessons](../../archive/swarm/karla-reports/lessons/10.md) · [Transfers](../../archive/swarm/karla-reports/transfers/10.md) · [Skills](../../archive/swarm/karla-reports/skills/10.md) |
+
+## Research history
+
+A plan records intent. Only a report can support a result. Recovery notes and mini runs are listed separately.
+
+| Version | Report | Supporting records |
+|---|---|---|
+| 3 | [Experiment](../../tasks/1.10-lovro/research/experiments/1.10-r3.md) | [Ideas](../../tasks/1.10-lovro/research/ideas/1.10-r3.md) · [Methods](../../tasks/1.10-lovro/research/methods/1.10-r3.md) · [Papers](../../tasks/1.10-lovro/research/papers/1.10-r3.md) · [Plans](../../tasks/1.10-lovro/research/plans/1.10-r3.md) |
+| 2 | [Experiment](../../tasks/1.10-lovro/research/experiments/1.10-r2.md) | [Ideas](../../tasks/1.10-lovro/research/ideas/1.10-r2.md) · [Methods](../../tasks/1.10-lovro/research/methods/1.10-r2.md) · [Papers](../../tasks/1.10-lovro/research/papers/1.10-r2.md) · [Plans](../../tasks/1.10-lovro/research/plans/1.10-r2.md) |
+| 1 | [Experiment](../../tasks/1.10-lovro/research/experiments/1.10.md) | [Ideas](../../tasks/1.10-lovro/research/ideas/1.10.md) · [Methods](../../tasks/1.10-lovro/research/methods/1.10.md) · [Papers](../../tasks/1.10-lovro/research/papers/1.10.md) · [Plans](../../tasks/1.10-lovro/research/plans/1.10.md) |
+
+[Recovery · 1.10-2.md](../../tasks/1.10-lovro/research/recovery/1.10-2.md)
+
+## Candidate methods, including untested ideas
+
+[m-S6-04 · 44](../../archive/swarm/methods.jsonl#L44) · [m-S6-13 · 53](../../archive/swarm/methods.jsonl#L53)
+
+<!-- Built by tools/board.py. Edit task.json and regenerate. -->

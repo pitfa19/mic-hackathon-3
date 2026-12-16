@@ -1,0 +1,27 @@
+{
+  "id": "3.20",
+  "title": "Reliable holographic phase measurements",
+  "owner": "Fabijan",
+  "priority": "P2",
+  "effort": "high",
+  "evidence": "negative",
+  "goal": "Estimate phase and gradients from electron holograms and decide when additional observations help.",
+  "scoring": "Compare phase and gradient errors, interval coverage and width, false accepts and accepted fraction at matched resolution. Charge both object and reference frames.",
+  "best": "Gradient policy accepted 0/6 synthetic scenes. Vacuum error rose from 0.00930 to 0.02293 rad.",
+  "findings": "Gradient disagreement picked the same two weak fringes as the simpler rule. Rejecting everything gives no usable measurements. The separate vacuum diagnostic favored the zero predictor over spatial prediction.",
+  "data": "The holography starter generates repeat acquisitions for six scenes per split. Public experimental pairs are single observations. The starter needs a separate local checkout.",
+  "reproduce": "Compare the saved validation rows in review 24 with the dl4em baseline. Inspect the counting and linear vacuum rows separately in the third experiment. The upstream demo package is absent from main.",
+  "next": [
+    "Measure whether disagreement predicts error after matching fringe quality.",
+    "Compare a fixed frame budget against adaptive allocation at nonzero coverage.",
+    "Test sensitivity to reference drift separately from object noise."
+  ],
+  "submission": "Provide a notebook, confidence overlays and replay traces. Keep synthetic truth separate from experimental diagnostics.",
+  "sources": [
+    "shared/dl4em/BASELINE.md",
+    "tasks/3.20-fabijan/solutions/p7/holo_p7.py",
+    "archive/swarm/karla-reports/reviews/24.md",
+    "tasks/3.20-fabijan/research/experiments/3.20-r2.md",
+    "tasks/3.20-fabijan/research/experiments/3.20-r3.md"
+  ]
+}

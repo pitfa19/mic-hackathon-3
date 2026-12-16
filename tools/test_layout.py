@@ -24,16 +24,16 @@ class LayoutTests(unittest.TestCase):
             path = prepare.source(board.ROOT, prepare.relative(new))
             self.assertEqual(path, board.ROOT / new)
             if new.startswith("tasks/"):
-                self.assertIn(new.split("/")[1], self.tasks)
+                self.assertIn(new.split("/")[1], board.FOLDERS.values())
         self.assertEqual(len(names), 2496)
 
     def test_contributions(self):
         for folder in board.INDEX["lovro_dirs"]:
             task = folder.removeprefix("t")
-            self.assertTrue((board.ROOT / "tasks" / task / "solutions/lovro").is_dir())
+            self.assertTrue((board.ROOT / "tasks" / board.FOLDERS[task] / "solutions/lovro").is_dir())
         for task in board.INDEX["frane_dirs"].values():
-            self.assertTrue((board.ROOT / "tasks" / task / "solutions/frane").is_dir())
-        self.assertIn("tasks/1.11/solutions/frane/HANDOFF.md", self.paths.values())
+            self.assertTrue((board.ROOT / "tasks" / board.FOLDERS[task] / "solutions/frane").is_dir())
+        self.assertIn("tasks/1.11-frane/solutions/frane/HANDOFF.md", self.paths.values())
 
     def test_compatibility_coverage(self):
         for t in self.tasks:
@@ -43,7 +43,7 @@ class LayoutTests(unittest.TestCase):
                 continue
             files = prepare.selection(board.ROOT, t)
             for old, new in self.paths.items():
-                if new.startswith(f"tasks/{t}/") and not old.startswith("swarm/"):
+                if new.startswith(f"tasks/{board.FOLDERS[t]}/") and not old.startswith("swarm/"):
                     self.assertEqual(files.get(Path(old)), board.ROOT / new, old)
             for path in files.values():
                 self.assertFalse(path.is_relative_to(board.ROOT / "archive"))

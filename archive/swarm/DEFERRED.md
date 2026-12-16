@@ -24,8 +24,8 @@ The 500 GB cap includes retained files, caches, extraction and working space. Th
 
 | Task | Next check |
 |---|---|
-| [1.6](../../shared/brief/problems.md#L98) Multiscale tomograms | Start with one high and medium pair. Verify the [scoring slices](../../tasks/1.6/research/experiments/1.6.md) before extending across high volumes. |
-| [1.7](../../tasks/1.7/research/recovery/1.7-2.md) X-ray and electron microscopy | Keep the planar baseline. Check the original 3D volumes and independent landmarks. |
+| [1.6](../../shared/brief/problems.md#L98) Multiscale tomograms | Start with one high and medium pair. Verify the [scoring slices](../../tasks/1.6-fabijan/research/experiments/1.6.md) before extending across high volumes. |
+| [1.7](../../tasks/1.7-fabijan/research/recovery/1.7-2.md) X-ray and electron microscopy | Keep the planar baseline. Check the original 3D volumes and independent landmarks. |
 | 1.5 Light maps | Revalidate the partial file before resuming. Keep the recovered temporal benchmark and check spatial and temporal leakage. |
 | 2.5 TEM simulation | Public metadata still marked the additional frames unpublished on 16 December. Keep the existing benchmark until access changes. |
 
@@ -35,8 +35,8 @@ The scorer at revision `07daee43` takes 11, 10 and 11 slices after transforming 
 
 | Task | Why it stopped | First check |
 |---|---|---|
-| [3.2](../../shared/brief/problems.md#L618) SEM defect hunt | The public starter lacks access to the practice simulator. | With an authorized invitation, check that a practice episode opens. [Agent notes](../../tasks/3.2/research/dossier.md) |
-| [3.3](../../shared/brief/problems.md#L638) SEM metrology | The 16 measurement prompts need the same simulator. | Confirm practice measurements are available with the same access. [Agent notes](../../tasks/3.3/research/dossier.md) |
+| [3.2](../../shared/brief/problems.md#L618) SEM defect hunt | The public starter lacks access to the practice simulator. | With an authorized invitation, check that a practice episode opens. [Agent notes](../../tasks/3.2-lovro/research/dossier.md) |
+| [3.3](../../shared/brief/problems.md#L638) SEM metrology | The 16 measurement prompts need the same simulator. | Confirm practice measurements are available with the same access. [Agent notes](../../tasks/3.3-lovro/research/dossier.md) |
 | [3.1](../../shared/brief/problems.md#L595) AFM imaging | The hosted imaging simulator requires a login. | Check for authorized simulator access or an offline release. |
 
 ## Missing original data · 3
@@ -51,8 +51,8 @@ The scorer at revision `07daee43` takes 11, 10 and 11 slices after transforming 
 
 | Task | Why it stopped | What would unlock it |
 |---|---|---|
-| [1.18](../../shared/brief/problems.md#L293) Atomic uncertainty | [Available files](../../tasks/1.18/research/experiments/1.18.md) mix validation and hidden evaluation content. | A permitted numeric export of the nine validation groups alone. |
-| [3.14](../../shared/brief/problems.md#L810) Novelty or artifact | [Repeatable output](../../tasks/3.14/research/experiments/3.14.md) cannot establish physical accuracy. | Independent labels, a held-out test set and a scoring rule. |
+| [1.18](../../shared/brief/problems.md#L293) Atomic uncertainty | [Available files](../../tasks/1.18-fabijan/research/experiments/1.18.md) mix validation and hidden evaluation content. | A permitted numeric export of the nine validation groups alone. |
+| [3.14](../../shared/brief/problems.md#L810) Novelty or artifact | [Repeatable output](../../tasks/3.14-lovro/research/experiments/3.14.md) cannot establish physical accuracy. | Independent labels, a held-out test set and a scoring rule. |
 
 ## Missing instrument records · 4
 

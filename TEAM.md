@@ -15,15 +15,15 @@ The initial split assigned 20 tasks per person. The two safety holds stay unassi
 
 The initial split gave each person 13 paused tasks without a recorded blocker. Check access, availability and evaluation limits before starting any experiment.
 
-- **Fabijan** · Reconstruction, registration and image analysis. Start with [1.20](tasks/1.20/), [1.8](tasks/1.8/) and [1.2](tasks/1.2/).
-- **Frane** · Existing factory, GUI, stopping policy and heat work, plus force curves. Start with [3.13](tasks/3.13/), [3.19](tasks/3.19/) and [1.14](tasks/1.14/).
-- **Lovro** · Simulator policies, TEM physics and geometry. Start with [3.24](tasks/3.24/), [3.21](tasks/3.21/) and [3.8](tasks/3.8/).
+- **Fabijan** · Reconstruction, registration and image analysis. Start with [1.20](tasks/1.20-fabijan/), [1.8](tasks/1.8-fabijan/) and [1.2](tasks/1.2-fabijan/).
+- **Frane** · Existing factory, GUI, stopping policy and heat work, plus force curves. Start with [3.13](tasks/3.13-frane/), [3.19](tasks/3.19-frane/) and [1.14](tasks/1.14-frane/).
+- **Lovro** · Simulator policies, TEM physics and geometry. Start with [3.24](tasks/3.24-lovro/), [3.21](tasks/3.21-lovro/) and [3.8](tasks/3.8-lovro/).
 
-For [3.13](tasks/3.13/), Frane leads the comparison and both contributors’ solutions are retained. Deferred tasks stay with their listed owner for tracking. Slack access for 3.2 and 3.3 stays parked. [1.26](tasks/1.26/) and [2.11](tasks/2.11/) remain on safety hold.
+For [3.13](tasks/3.13-frane/), Frane leads the comparison and both contributors’ solutions are retained. Deferred tasks stay with their listed owner for tracking. Slack access for 3.2 and 3.3 stays parked. [1.26](tasks/1.26-held/) and [2.11](tasks/2.11-held/) remain on safety hold.
 
 ## Editing and checks
 
-Edit `tasks/<id>/task.json` in your branch. Set `owner` to `Fabijan`, `Frane` or `Lovro`. Leave both safety holds at `null`. Update the result, comparison conditions, next steps and tracked sources together. Use a single stop reason or three prioritized actions.
+Edit `tasks/<id>-<owner>/task.json` in your branch. Set `owner` to `Fabijan`, `Frane` or `Lovro`. Leave both safety holds at `null`. After changing an owner run `python3 tools/owners.py` in a clean checkout with only that record edited. It uses Git to rename the folder and updates links. Stage the remaining edits with the rename. Update the result, comparison conditions, next steps and tracked sources together. Use a single stop reason or three prioritized actions.
 
 ```sh
 python3 tools/board.py

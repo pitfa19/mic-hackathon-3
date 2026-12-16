@@ -1,0 +1,45 @@
+# 1.13 · Evidence and code
+
+[Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
+
+Four clusters, silhouette 0.577 and direction ARI 0.397. Rank scaling reduced both to 0.214 and 0.164.
+
+One-sided clipping also lost on both criteria. A separate two-cluster smoothing experiment reached ARI 0.540 but sacrificed separation. Different cluster counts prevent a direct comparison.
+
+Last review [04](../../archive/swarm/karla-reports/reviews/04.md) · negative.
+
+## Sources for this handover
+
+[Baseline](../../tasks/1.13-frane/baseline) · [Solutions](../../tasks/1.13-frane/solutions) · [Research](../../tasks/1.13-frane/research) · [nanosurf notes](../../shared/nanosurf/BASELINE.md)
+
+- [shared/nanosurf/BASELINE.md](../../shared/nanosurf/BASELINE.md)
+- [tasks/1.13-frane/baseline/t113_segment.py](../../tasks/1.13-frane/baseline/t113_segment.py)
+- [tasks/1.13-frane/solutions/p13_t113_stability.py](../../tasks/1.13-frane/solutions/p13_t113_stability.py)
+- [archive/swarm/results.jsonl](../../archive/swarm/results.jsonl)
+- [archive/swarm/karla-reports/reviews/04.md](../../archive/swarm/karla-reports/reviews/04.md)
+- [tasks/1.13-frane/research/experiments/1.13-r3.md](../../tasks/1.13-frane/research/experiments/1.13-r3.md)
+
+## Independent checks
+
+| Wave | Local outcome | Supporting records |
+|---|---|---|
+| 03 | [Blocked or inconclusive](../../archive/swarm/karla-reports/reviews/03.md) | [Lessons](../../archive/swarm/karla-reports/lessons/03.md) · [Transfers](../../archive/swarm/karla-reports/transfers/03.md) · [Skills](../../archive/swarm/karla-reports/skills/03.md) |
+| 04 | [Negative](../../archive/swarm/karla-reports/reviews/04.md) | [Lessons](../../archive/swarm/karla-reports/lessons/04.md) · [Transfers](../../archive/swarm/karla-reports/transfers/04.md) · [Skills](../../archive/swarm/karla-reports/skills/04.md) |
+
+## Research history
+
+A plan records intent. Only a report can support a result. Recovery notes and mini runs are listed separately.
+
+| Version | Report | Supporting records |
+|---|---|---|
+| 3 | [Experiment](../../tasks/1.13-frane/research/experiments/1.13-r3.md) | [Ideas](../../tasks/1.13-frane/research/ideas/1.13-r3.md) · [Methods](../../tasks/1.13-frane/research/methods/1.13-r3.md) · [Papers](../../tasks/1.13-frane/research/papers/1.13-r3.md) · [Plans](../../tasks/1.13-frane/research/plans/1.13-r3.md) |
+| 2 | [Experiment](../../tasks/1.13-frane/research/experiments/1.13-r2.md) | [Ideas](../../tasks/1.13-frane/research/ideas/1.13-r2.md) · [Methods](../../tasks/1.13-frane/research/methods/1.13-r2.md) · [Papers](../../tasks/1.13-frane/research/papers/1.13-r2.md) · [Plans](../../tasks/1.13-frane/research/plans/1.13-r2.md) |
+| 1 | [Experiment](../../tasks/1.13-frane/research/experiments/1.13.md) | [Ideas](../../tasks/1.13-frane/research/ideas/1.13.md) · [Methods](../../tasks/1.13-frane/research/methods/1.13.md) · [Papers](../../tasks/1.13-frane/research/papers/1.13.md) · [Plans](../../tasks/1.13-frane/research/plans/1.13.md) |
+
+[Recovery · 1.13-3.md](../../tasks/1.13-frane/research/recovery/1.13-3.md)
+
+## Original result rows
+
+[baseline-repro · 77](../../archive/swarm/results.jsonl#L77) · [m-P13L-08 · 78](../../archive/swarm/results.jsonl#L78) · [m-P13L-08 · 79](../../archive/swarm/results.jsonl#L79) · [m-P13L-08 · 80](../../archive/swarm/results.jsonl#L80) · [m-P13L-08 · 81](../../archive/swarm/results.jsonl#L81) · [m-P13L-09 · 82](../../archive/swarm/results.jsonl#L82) · [m-P13L-09 · 83](../../archive/swarm/results.jsonl#L83) · [m-P13L-09 · 84](../../archive/swarm/results.jsonl#L84) · [m-P13L-10 · 85](../../archive/swarm/results.jsonl#L85)
+
+<!-- Built by tools/board.py. Edit task.json and regenerate. -->

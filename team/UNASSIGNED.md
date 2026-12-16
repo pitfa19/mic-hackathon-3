@@ -10,7 +10,7 @@ No paused tasks on this list.
 
 | Task | Owner | State | Evidence history | Priority / effort | Next decision |
 |---|---|---|---|---|---|
-| [1.26 Viral attachment](../tasks/1.26/) | Unassigned | Safety hold | [Held](../tasks/1.26/RESULTS.md) | P2 · unknown | Safety hold. Keep this task inactive. |
-| [2.11 Single-bond kinetics](../tasks/2.11/) | Unassigned | Safety hold | [Held](../tasks/2.11/RESULTS.md) | P2 · unknown | Keep the safety hold in place. Do not start or reassign this task. |
+| [1.26 Viral attachment](../tasks/1.26-held/) | Unassigned | Safety hold | [Held](../tasks/1.26-held/RESULTS.md) | P2 · unknown | Safety hold. Keep this task inactive. |
+| [2.11 Single-bond kinetics](../tasks/2.11-held/) | Unassigned | Safety hold | [Held](../tasks/2.11-held/RESULTS.md) | P2 · unknown | Keep the safety hold in place. Do not start or reassign this task. |
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

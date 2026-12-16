@@ -1,0 +1,43 @@
+# 1.6 · Align multiscale tomograms
+
+[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L98-L116) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Blocked
+
+Locate each high-magnification tomogram inside a shared medium-resolution volume and measure alignment quality.
+
+[Solutions](../../tasks/1.6-fabijan/solutions) · [Data](../../tasks/1.6-fabijan/data) · [Research](../../tasks/1.6-fabijan/research) · [registration notes](../../shared/registration/BASELINE.md) · [Shared registration](../../shared/registration/scripts/rfi_match.py)
+
+**Local evidence** · Only 33/150 medium planes in the historical projection test. No verified 3D result.
+
+The best image correlation and structural similarity came from different depths in a truncated volume. None of the 14 high volumes provides independent evidence about a second medium specimen.
+
+Last review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or inconclusive.
+
+## Scoring
+
+The RFI notebook transforms the lower-resolution volume before projecting three central bands. Revision 07daee43 uses 11, 10 and 11 planes despite the brief specifying three groups of ten.
+
+## Data and access
+
+Wave 98 stopped at 191,701,292 bytes of the 23.23 GB medium archive. The 41.10 GB high archive was never requested in that attempt. Neither archive passed full verification.
+
+## Reproduction
+
+The historical projection test uses python3 scripts/rfi_match.py 1.6 from registration with local MRC files. It cannot reproduce the full 3D scorer. Complete paired volumes are missing.
+
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.6 /absolute/new/folder`. External inputs are separate.
+
+## Next tests after restart
+
+1. Require verified archives and complete headers for medium ts_014 and high ts_007 before fitting.
+2. Confirm the scorer’s exact bands and exclude their full resampling footprint from fitting.
+3. Compare a physical-scale transform with a displaced control and report each high volume separately.
+
+## Delivery requirements
+
+Supply transforms, aligned images or volumes, per-pair quality and reliability estimates. Disclose dependence on the common medium.
+
+[Open result history](RESULTS.md) · [Edit task record](task.json)
+
+<!-- Built by tools/board.py. Edit task.json and regenerate. -->

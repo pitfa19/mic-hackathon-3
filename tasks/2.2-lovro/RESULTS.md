@@ -1,0 +1,45 @@
+# 2.2 · Evidence and code
+
+[Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
+
+Species-aware prediction lost to no motion, 3.015 vs 2.853 pixels median frame error.
+
+Only 49/178 silicon sites survived matching. The four-pixel matching radius favors small displacements. A later triangle model also lost and a displaced control’s lead reversed on single-frame omissions.
+
+Last review [17](../../archive/swarm/karla-reports/reviews/17.md) · negative.
+
+## Sources for this handover
+
+[Baseline](../../tasks/2.2-lovro/baseline) · [Research](../../tasks/2.2-lovro/research) · [physics-a notes](../../shared/physics-a/BASELINE.md)
+
+- [shared/physics-a/BASELINE.md](../../shared/physics-a/BASELINE.md)
+- [tasks/2.2-lovro/baseline/scripts/task22_graphene_ff.py](../../tasks/2.2-lovro/baseline/scripts/task22_graphene_ff.py)
+- [archive/swarm/karla-reports/reviews/17.md](../../archive/swarm/karla-reports/reviews/17.md)
+- [tasks/2.2-lovro/research/experiments/2.2-r2.md](../../tasks/2.2-lovro/research/experiments/2.2-r2.md)
+
+## Independent checks
+
+| Wave | Local outcome | Supporting records |
+|---|---|---|
+| 17 | [Negative](../../archive/swarm/karla-reports/reviews/17.md) | [Lessons](../../archive/swarm/karla-reports/lessons/17.md) · [Transfers](../../archive/swarm/karla-reports/transfers/17.md) · [Skills](../../archive/swarm/karla-reports/skills/17.md) |
+
+## Research history
+
+A plan records intent. Only a report can support a result. Recovery notes and mini runs are listed separately.
+
+| Version | Report | Supporting records |
+|---|---|---|
+| 2 | [Experiment](../../tasks/2.2-lovro/research/experiments/2.2-r2.md) | [Ideas](../../tasks/2.2-lovro/research/ideas/2.2-r2.md) · [Methods](../../tasks/2.2-lovro/research/methods/2.2-r2.md) · [Papers](../../tasks/2.2-lovro/research/papers/2.2-r2.md) · [Plans](../../tasks/2.2-lovro/research/plans/2.2-r2.md) |
+| 1 | [Experiment](../../tasks/2.2-lovro/research/experiments/2.2.md) | [Ideas](../../tasks/2.2-lovro/research/ideas/2.2.md) · [Methods](../../tasks/2.2-lovro/research/methods/2.2.md) · [Papers](../../tasks/2.2-lovro/research/papers/2.2.md) · [Plans](../../tasks/2.2-lovro/research/plans/2.2.md) |
+
+[Recovery · 2.2-2.md](../../tasks/2.2-lovro/research/recovery/2.2-2.md)
+
+## Original result rows
+
+[baseline-LSQ-Morse · 92](../../archive/swarm/results.jsonl#L92) · [baseline-LSQ-Morse · 93](../../archive/swarm/results.jsonl#L93) · [own-P12-poisson-morse · 94](../../archive/swarm/results.jsonl#L94) · [own-P12-poisson-morse · 95](../../archive/swarm/results.jsonl#L95) · [own-P12-poisson-harmonic · 96](../../archive/swarm/results.jsonl#L96) · [own-P12-recency-window · 97](../../archive/swarm/results.jsonl#L97) · [own-P12-recency-window · 98](../../archive/swarm/results.jsonl#L98) · [own-P12-scaled-CC-shape · 99](../../archive/swarm/results.jsonl#L99) · [oracle-noise-ceiling · 100](../../archive/swarm/results.jsonl#L100)
+
+## Candidate methods, including untested ideas
+
+[m-S5-06 · 102](../../archive/swarm/methods.jsonl#L102) · [m-S5-08 · 104](../../archive/swarm/methods.jsonl#L104) · [m-S5-09 · 105](../../archive/swarm/methods.jsonl#L105) · [m-S5-10 · 106](../../archive/swarm/methods.jsonl#L106) · [m-S5-11 · 107](../../archive/swarm/methods.jsonl#L107)
+
+<!-- Built by tools/board.py. Edit task.json and regenerate. -->

@@ -21,7 +21,7 @@ class HandoverTests(unittest.TestCase):
             self.assertEqual((board.ROOT / path).read_text(), content, path)
 
     def test_one_row_per_task_and_one_worklist(self):
-        pattern = r"(?m)^\| \[(\d+\.\d+) [^\]]+\]\((?:\.\./)?tasks/\1/\) \| "
+        pattern = r"(?m)^\| \[(\d+\.\d+) [^\]]+\]\((?:\.\./)?tasks/\1-(?:fabijan|frane|lovro|held)/\) \| "
         expected = Counter(self.tasks.keys())
         self.assertEqual(len(expected), 62)
         self.assertEqual(Counter(re.findall(pattern, self.pages["README.md"])), expected)
@@ -32,12 +32,21 @@ class HandoverTests(unittest.TestCase):
         edited = copy.deepcopy(self.tasks)
         edited["1.2"]["owner"] = "Lovro"
         pages = board.team_pages(edited)
-        self.assertIn("(../tasks/1.2/)", "\n".join(pages["team/LOVRO.md"]))
-        self.assertNotIn("(../tasks/1.2/)", "\n".join(pages["team/UNASSIGNED.md"]))
+        self.assertIn(f"(../tasks/{board.FOLDERS['1.2']}/)", "\n".join(pages["team/LOVRO.md"]))
+        self.assertNotIn(f"(../tasks/{board.FOLDERS['1.2']}/)", "\n".join(pages["team/UNASSIGNED.md"]))
+
+    def test_owner_suffix(self):
+        for task, row in self.tasks.items():
+            expected = (row["owner"] or "held").lower()
+            self.assertEqual(board.FOLDERS[task], f"{task}-{expected}")
+        with self.assertRaises(ValueError):
+            board.folder_name("1.11", "Fabijan")
+        with self.assertRaises(ValueError):
+            board.folder_name("1.26", "Lovro")
 
     def test_complete_handover(self):
         for t, x in self.tasks.items():
-            page = self.pages[f"tasks/{t}/README.md"]
+            page = self.pages[f"tasks/{board.FOLDERS[t]}/README.md"]
             for key in ("brief", "goal", "best", "scoring", "findings", "data", "reproduce", "submission"):
                 self.assertIn(x[key], page)
             self.assertIn(x["next"][0], page)
@@ -68,7 +77,7 @@ class HandoverTests(unittest.TestCase):
 
     def test_original_rows_and_versions(self):
         for t, ref in self.refs.items():
-            page = self.pages[f"tasks/{t}/RESULTS.md"]
+            page = self.pages[f"tasks/{board.FOLDERS[t]}/RESULTS.md"]
             if t in board.HOLD:
                 self.assertNotIn(".jsonl#L", page)
                 continue
@@ -80,7 +89,7 @@ class HandoverTests(unittest.TestCase):
                 self.assertIn(f"/{path})", page)
                 if category != "mini":
                     self.assertEqual(re.match(r"\d+\.\d+", Path(path).name)[0], t)
-        self.assertNotIn("/experiments/1.10.md", self.pages["tasks/1.1/RESULTS.md"])
+        self.assertNotIn("/experiments/1.10.md", self.pages[f"tasks/{board.FOLDERS['1.1']}/RESULTS.md"])
 
     def test_invalid_source_and_broken_link_rejected(self):
         with self.assertRaises(ValueError):

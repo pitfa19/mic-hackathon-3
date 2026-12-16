@@ -32,12 +32,16 @@ def source(root, path):
 
 
 def selection(root, task):
-    if not re.fullmatch(r"[123]\.\d+", task) or task in HOLD or not (root / "tasks" / task / "task.json").is_file():
+    if not re.fullmatch(r"[123]\.\d+", task) or task in HOLD:
         raise ValueError("Unknown task or safety hold")
+    records = list(root.glob(f"tasks/{task}-*/task.json"))
+    if len(records) != 1:
+        raise ValueError("Missing or duplicate task directory")
+    folder = records[0].parent.name
     paths = json.loads(source(root, "tools/paths.json").read_text())
     index = json.loads(source(root, "tools/sources.json").read_text())
     families = {f for f, ids in index["families"].items() if task in ids.split()}
-    families.update(old.split("/")[0] for old, new in paths.items() if new.startswith(f"tasks/{task}/"))
+    families.update(old.split("/")[0] for old, new in paths.items() if new.startswith(f"tasks/{folder}/"))
     files = {}
     for old, new in paths.items():
         dest, src = relative(old), relative(new)
@@ -46,7 +50,7 @@ def selection(root, task):
         if any(s.lower() in BLOCKED or PRIVATE.search(s) for s in (*dest.parts, *src.parts)):
             continue
         if src.parts[0] == "tasks":
-            if src.parts[1] != task and old != EXTRA.get(task):
+            if src.parts[1] != folder and old != EXTRA.get(task):
                 continue
         elif src.parts[0] != "shared" or dest.parts[0] not in families:
             continue

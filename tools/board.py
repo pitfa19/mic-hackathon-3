@@ -28,6 +28,29 @@ def require(ok, message):
         raise ValueError(message)
 
 
+def folder_name(task, owner):
+    require(re.fullmatch(r"[123]\.\d+", task), f"Invalid ID {task}")
+    if task in HOLD:
+        require(owner is None, f"{task} must remain held")
+        return task + "-held"
+    require(owner in TEAM[:3], f"{task} requires one named owner")
+    require(task != "1.11" or owner == "Frane", "Preserve Frane's reservation")
+    return f"{task}-{owner.lower()}"
+
+
+def folders():
+    result = {}
+    for p in ROOT.glob("tasks/*/task.json"):
+        name = p.parent.name
+        task = name.split("-")[0]
+        require(task not in result, f"Duplicate task {task}")
+        result[task] = name
+    return result
+
+
+FOLDERS = folders()
+
+
 def activity(t):
     if t in HOLD:
         return "Safety hold"
@@ -62,14 +85,14 @@ def records():
                         (ARCH + "/Selection.md", r"^\| (\d+\.\d+) ")]:
         found = [m[1] for l in lines(path) if (m := re.match(regex, l))]
         require(sorted(found, key=number) == ids, f"Check IDs in {path}")
-    require({p.parent.name for p in ROOT.glob("tasks/*/task.json")} == set(ids), "Missing or unexpected task ID")
+    require(set(FOLDERS) == set(ids), "Missing or unexpected task ID")
     tasks = {}
     for i, (start, t) in enumerate(headings):
-        x = json.loads((ROOT / "tasks" / t / "task.json").read_text())
+        x = json.loads((ROOT / "tasks" / FOLDERS[t] / "task.json").read_text())
         require(set(x) == FIELDS and x["id"] == t, f"{t} schema")
         require(x["priority"] in ("P0", "P1", "P2") and x["evidence"] in STATUS, f"{t} status")
         require(x["effort"] in ("low", "medium", "high", "unknown"), f"{t} effort")
-        require(x["owner"] in (*TEAM[:3], None), f"{t} unknown owner")
+        require(FOLDERS[t] == folder_name(t, x["owner"]), f"{t} folder mismatch, run python3 tools/owners.py")
         require(t != "1.11" or x["owner"] == "Frane", "Preserve Frane's reservation")
         require(t not in HOLD or (x["owner"] is None and x["evidence"] == "held"), f"{t} safety hold")
         require(isinstance(x["next"], list) and len(x["next"]) in (1, 3), f"{t} next actions")
@@ -95,7 +118,7 @@ def inventory(tasks):
         for t in ids.split():
             refs[t]["family"].append(path)
     for t in INDEX["frane_dirs"].values():
-        refs[t]["frane"].append(f"tasks/{t}/solutions/frane")
+        refs[t]["frane"].append(f"tasks/{FOLDERS[t]}/solutions/frane")
     for folder in INDEX["lovro_dirs"]:
         refs[folder.removeprefix("t")]["lovro"].append(folder)
     for wave, values in sorted(INDEX["reviews"].items()):
@@ -114,7 +137,8 @@ def inventory(tasks):
         path = str(p.relative_to(ROOT))
         rel = p.relative_to(ROOT)
         if rel.parts[0] == "tasks":
-            _, task, _, category, *parts = rel.parts
+            _, directory, _, category, *parts = rel.parts
+            task = directory.split("-")[0]
         else:
             task = None
             category, *parts = p.relative_to(ROOT / ARCH).parts
@@ -150,12 +174,12 @@ def review_summary(ref):
 def code_links(t, ref):
     links = []
     for key in ("baseline", "solutions", "results", "data", "research"):
-        path = f"tasks/{t}/{key}"
+        path = f"tasks/{FOLDERS[t]}/{key}"
         if (ROOT / path).is_dir() and any((ROOT / path).rglob("*.*")):
             links.append(local(path, key.title()))
     for person in ("frane", "lovro"):
         if ref[person] or (person == "frane" and t == "1.11"):
-            links.append(local(f"tasks/{t}/solutions/{person}", person.title()))
+            links.append(local(f"tasks/{FOLDERS[t]}/solutions/{person}", person.title()))
     for family in ref["family"]:
         links.append(local(f"shared/{family}/BASELINE.md", f"{family} notes"))
     if t in ("3.15", "3.16", "3.17"):
@@ -172,7 +196,7 @@ def history(x, ref):
            *([code_links(t, ref), ""] if t not in HOLD else [])]
     out += ["- " + local(p) for p in x["sources"]]
     if t in PARKED:
-        out.append("- " + local(f"tasks/{t}/research/dossier.md", "Historical access notes"))
+        out.append("- " + local(f"tasks/{FOLDERS[t]}/research/dossier.md", "Historical access notes"))
     if ref["review"]:
         out += ["", "## Independent checks", "", "| Wave | Local outcome | Supporting records |", "|---|---|---|"]
         for wave, verdict in ref["review"]:
@@ -225,8 +249,8 @@ def table(rows, prefix="", planning=False):
     for x in rows:
         t = x["id"]
         text = x["next"][0] if planning else x["best"]
-        out.append(f"| [{t} {x['title']}]({prefix}tasks/{t}/) | {x['owner'] or 'Unassigned'} | {activity(t)} | "
-                   f"[{STATUS[x['evidence']]}]({prefix}tasks/{t}/RESULTS.md) | {x['priority']} · {x['effort']} | {text} |")
+        out.append(f"| [{t} {x['title']}]({prefix}tasks/{FOLDERS[t]}/) | {x['owner'] or 'Unassigned'} | {activity(t)} | "
+                   f"[{STATUS[x['evidence']]}]({prefix}tasks/{FOLDERS[t]}/RESULTS.md) | {x['priority']} · {x['effort']} | {text} |")
     return out
 
 
@@ -248,7 +272,7 @@ def board(tasks, refs):
            "The automated run and report sync are paused. Old “Work” and “In progress” labels describe the last export. "
            "The 1.7 data download was the sole exception at pause. Its completion is unconfirmed.", "",
            "## Workspace", "",
-           "Open [tasks](tasks/) for code, results and research by ID. [Shared](shared/) contains cross-task dependencies, "
+           "Open [tasks](tasks/) for code, results and research. Folders show the task ID and owner. The suffix `-held` marks the two safety holds. [Shared](shared/) contains cross-task dependencies, "
            "briefs and family baselines. [Archive](archive/) preserves previous coordination records and independent reviews.", "",
            "Open a **task** for its goal, scoring rule, inputs, reproduction steps and next decision. "
            "Open **evidence** for the underlying code, comparisons and independent checks.", "",
@@ -304,7 +328,7 @@ def team_pages(tasks):
         "Deferred tasks stay with their listed owner for tracking. Slack access for 3.2 and 3.3 stays parked. "
         "[1.26](tasks/1.26/) and [2.11](tasks/2.11/) remain on safety hold.", "",
         "## Editing and checks", "",
-        "Edit `tasks/<id>/task.json` in your branch. Set `owner` to `Fabijan`, `Frane` or `Lovro`. Leave both safety holds at `null`. "
+        "Edit `tasks/<id>-<owner>/task.json` in your branch. Set `owner` to `Fabijan`, `Frane` or `Lovro`. Leave both safety holds at `null`. After changing an owner run `python3 tools/owners.py` in a clean checkout with only that record edited. It uses Git to rename the folder and updates links. Stage the remaining edits with the rename. "
         "Update the result, comparison conditions, next steps and tracked sources together. Use a single stop reason or three prioritized actions.", "",
         "```sh", "python3 tools/board.py", "python3 tools/board.py --check", "python3 -m unittest discover -s tools", "```", "",
         "Use Python 3.10 or later from the repository root. Commit the edited records with the regenerated pages. "
@@ -348,16 +372,16 @@ def sources(tasks, refs):
            "The earlier 1.20 pilot reports a different metric.", "",
            "## Code families", "", "| Original baseline | Task pages |", "|---|---|"]
     for folder, ids in INDEX["families"].items():
-        links = " · ".join(f"[{t}](tasks/{t}/)" for t in ids.split())
+        links = " · ".join(f"[{t}](tasks/{FOLDERS[t]}/)" for t in ids.split())
         out.append(f"| [{folder}](shared/{folder}/BASELINE.md) | {links} |")
     out += ["", "## Parallel implementations", "", "| Task | Location |", "|---|---|",
             "| [1.5](tasks/1.5/) | [Reconstruction comparison](tasks/1.5/solutions/scripts/pl15.py) |",
             "| [1.11](tasks/1.11/) | [Frane’s handoff](tasks/1.11/solutions/frane/HANDOFF.md) |"]
     for t, ref in refs.items():
         for path in ref["frane"]:
-            out.append(f"| [{t}](tasks/{t}/) | [Frane · {path}]({path}/) |")
+            out.append(f"| [{t}](tasks/{FOLDERS[t]}/) | [Frane · {path}]({path}/) |")
         for path in ref["lovro"]:
-            out.append(f"| [{t}](tasks/{t}/) | [Lovro branch · {path}](tasks/{t}/solutions/lovro/) |")
+            out.append(f"| [{t}](tasks/{FOLDERS[t]}/) | [Lovro branch · {path}](tasks/{FOLDERS[t]}/solutions/lovro/) |")
     return out + ["", "## Coverage", "",
         f"Indexed {len(tasks)} task IDs across all {len(INDEX['families'])} baseline families, "
         f"{len(lines('archive/swarm/results.jsonl'))} result rows, {len(lines('archive/swarm/methods.jsonl'))} method records and "
@@ -382,9 +406,12 @@ def build():
         "Historical claims and status labels are superseded by the [team split](../TEAM.md)."]
     pages["SOURCES.md"] = sources(tasks, refs)
     for t, x in tasks.items():
-        pages[f"tasks/{t}/README.md"] = task_page(x, refs[t])
-        pages[f"tasks/{t}/RESULTS.md"] = history(x, refs[t])
-    return {path: "\n".join(content + ["", AUTO, ""]) for path, content in pages.items()}
+        pages[f"tasks/{FOLDERS[t]}/README.md"] = task_page(x, refs[t])
+        pages[f"tasks/{FOLDERS[t]}/RESULTS.md"] = history(x, refs[t])
+    # Stable task IDs in editorial links always resolve to the current owner.
+    def resolve_ids(content):
+        return re.sub(r"(?<=tasks/)([123]\.\d+)(?=/)", lambda m: FOLDERS[m[1]], content)
+    return {path: resolve_ids("\n".join(content + ["", AUTO, ""])) for path, content in pages.items()}
 
 
 def validate(pages):
