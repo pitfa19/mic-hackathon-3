@@ -61,7 +61,7 @@ Scores use task-specific metrics. A review covers its entire wave. Work in progr
 | 3.4 RAINBOT Colour | Access Check | Karla | — | Pending |
 | 3.5 Chemical Mapping | Ready | Karla | — | Pending |
 | 3.6 Nanotube Sizing | Work | Karla | — | [Ideas](ideas/3.6.md) · [Papers](papers/3.6.md) · [Plan](plans/3.6.md) |
-| 3.7 Calibration | Work | Karla | — | [Ideas](ideas/3.7.md) · [Plan](plans/3.7.md) |
+| 3.7 Calibration | Work | Karla | — | [Ideas](ideas/3.7.md) · [Papers](papers/3.7.md) · [Plan](plans/3.7.md) |
 | 3.8 Autonomous Alignment | Review | Karla | 93.6 → 98.1 TEM | [Report](experiments/3.8.md) · [Method](methods/3.8.md) · [Ideas](ideas/3.8.md) · [Papers](papers/3.8.md) · [Plan](plans/3.8.md) |
 | 3.9 Physics Audit | Ready | Karla | — | Pending |
 | 3.10 Tip Wear Detection | Blocked | Karla | — | [Report](experiments/3.10.md) · [Method](methods/3.10.md) · [Ideas](ideas/3.10.md) · [Papers](papers/3.10.md) · [Plan](plans/3.10.md) · [Review](reviews/08.md) |
