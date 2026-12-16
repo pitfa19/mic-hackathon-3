@@ -600,3 +600,11 @@ Frane holds 3.12, 3.13 and 3.19 on frane within the 41. Keep the 21 deferrals se
 ## FOCUS46 • 16 Dec • correction 8cee923
 
 The scope and checkpoint supersede earlier FOCUS41 and 78229af overlap instructions. Keep 62 tracked, 46 in scope, 16 deferred. Independent comparison is permitted for 3.12, 3.13 and 3.19 only under the current authority. Retain Frane's 1.11, mini 1.20 and 3.22, and both safety holds. Waves 66–71 have settled into the existing review queue. Never redispatch them. One 1.19 request was held on redirect, zero newly verified bytes. Keep all original verdicts and 25 qualifying outcomes. Eight follow-ups require independent review, no new starts. Continue oldest first on actual T3 events via the paired role. The earlier roster helper is historical. Use current gate status and refill_event.py.
+
+## 16 December • three independent reviews closed at 18:44 CET
+
+[36](reviews/36.md) rejected inverse radial weighting. Keep the earlier [03](reviews/03.md) nominal printing result. [39](reviews/39.md) rejected smoothing on reserved TIFF warp error. Strain accuracy remains unresolved. [33](reviews/33.md) confirmed additional misses and delay under the zero-alarm tip rule. The gate now counts 27 distinct outcomes including the 1.23 proxy negative. No additional wins or measured transfers. Settlement evidence.
+
+## DISCOVERY-1734 • 16 December 18:53 CET • coordinator evidence
+
+Method and storage checkpoint • Trial and cost records • Checksums. Seven of twelve fresh assignments recorded discovery and score sensitivity, five preparation assignments lacked these markers. Three earlier reviews closed. Zero new primary winners or independent confirmations. No new scores or credit. The ten-minute post-change interval lacked ordinary admissions.
