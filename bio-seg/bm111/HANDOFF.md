@@ -1,3 +1,7 @@
+# UPDATE 2026-12-16: what is running now
+`bm111-main` is done and scored (via `bm111-fixed`; ensemble 0.6782). The current run is **`frane1004/bm111-final`**. From `bio-seg/`: `sh bm111/kaggle/check.sh bm111-final`.
+When COMPLETE: the score of `k_effb4_cl` goes to `swarm/results.jsonl`; `out_bm111-final/final/final_measurements.json` holds thickness and gaps per image and `sbf_external_test`. Look at `final/overlay/*.jpg` before reporting. Do not restart it without asking Frane. The text below describes the older run.
+
 # Handoff: task 1.11, Kaggle run (written 2026-12-15, for Grok or any other agent)
 
 Frane's laptop is off. The Kaggle run does not need it. Work on branch `frane`.

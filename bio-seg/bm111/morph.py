@@ -1,5 +1,5 @@
 """Morphometry of a basement-membrane mask: thickness from the grey-value profile, gaps, irregularity. All in nm.
-1. Skeleton -> branches (skan), spurs < 250 nm dropped, centre line smoothed (Gaussian, 40 nm).
+1. Skeleton -> branches (skan), dead-end twigs < 250 nm cut, centre line smoothed (Gaussian, 40 nm).
 2. The image is straightened along each centre line (+-250 nm normals). On each side the edge is the path of strongest outward
    change towards dark (lamina -> plasma membrane), found by dynamic programming (smooth offset, weak prior at the mask edge).
    thickness = left + right offset. A point is 'measured' if its edge contrast exceeds the noise on both sides, else NaN.
@@ -14,14 +14,26 @@ from skimage.morphology import skeletonize
 from skan import Skeleton
 STEP = 4.0  # nm along the normal and along the path
 def branches(mask, px, spur=250.):
-    sk = skeletonize(mask)
+    """Smooth the mask (20 nm), skeletonise, then repeatedly cut dead-end twigs < spur. Short pieces BETWEEN junctions are kept:
+    dropping them used to lose most of the length on ragged predicted masks."""
+    m = ndi.gaussian_filter(mask.astype(np.float32), 20 / px) > 0.5; lab, n = ndi.label(~m); holes = np.bincount(lab.ravel()) < (150 / px) ** 2; holes[0] = False
+    sk = skeletonize(m | holes[lab])
+    for _ in range(6):
+        if sk.sum() < 5: return []
+        S = Skeleton(sk); deg, PL = S.degrees, S.path_lengths(); cut = False; new = sk.copy()
+        for k in range(S.n_paths):
+            ix = S.path(k); e = (deg[ix[0]], deg[ix[-1]])
+            if 1 not in e or PL[k] * px >= spur: continue
+            c = S.path_coordinates(k).astype(int); keep = [c[j] for j, d in ((0, e[0]), (-1, e[1])) if d > 2]; new[tuple(c.T)] = False; cut = True
+            for q in keep: new[tuple(q)] = True
+        if not cut: break
+        sk = skeletonize(new)
     if sk.sum() < 5: return []
     S = Skeleton(sk); deg = S.degrees; out = []
     for k in range(S.n_paths):
-        c = S.path_coordinates(k).astype(float); ix = S.path(k); L = np.hypot(*np.diff(c, axis=0).T).sum() * px
-        if L < spur: continue
-        s = np.r_[0, np.cumsum(np.hypot(*np.diff(c, axis=0).T))] * px; u = np.arange(0, s[-1], STEP)
-        c = np.stack([np.interp(u, s, c[:, j]) for j in (0, 1)], 1); c = ndi.gaussian_filter1d(c, 40 / STEP, axis=0, mode="nearest")
+        c = S.path_coordinates(k).astype(float); ix = S.path(k); s = np.r_[0, np.cumsum(np.hypot(*np.diff(c, axis=0).T))] * px
+        if s[-1] < (spur if 1 in (deg[ix[0]], deg[ix[-1]]) else 100.): continue
+        u = np.arange(0, s[-1], STEP); c = np.stack([np.interp(u, s, c[:, j]) for j in (0, 1)], 1); c = ndi.gaussian_filter1d(c, 40 / STEP, axis=0, mode="nearest")
         out.append(dict(c=c, free=(deg[ix[0]] == 1, deg[ix[-1]] == 1)))
     return out
 def dp(score, smooth):
