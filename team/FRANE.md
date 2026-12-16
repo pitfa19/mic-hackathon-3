@@ -6,7 +6,7 @@
 
 | Task | Owner | State | Evidence history | Priority / effort | Next decision |
 |---|---|---|---|---|---|
-| [1.14 Reconstruct sparse force curves](../tasks/1.14-frane/) | Frane | Paused | [Replayed gain](../tasks/1.14-frane/RESULTS.md) | P0 · medium | Compare the learned basis and interpolation at identical sample positions. |
+| [1.14 Reconstruct sparse force curves](../tasks/1.14-frane/) | Frane | In progress | [Replayed gain](../tasks/1.14-frane/RESULTS.md) | P0 · medium | Frane writes the paper text, description and narration listed in submission/OWNER_TODO.md. |
 | [2.10 Simulate thermal drift in AFM](../tasks/2.10-frane/) | Frane | Paused | [Replayed gain](../tasks/2.10-frane/RESULTS.md) | P0 · medium | Plot sensor lag and vertical displacement throughout both true temperature holds. |
 | [3.6 Estimate nanotube diameter distributions](../tasks/3.6-frane/) | Frane | Paused | [Replayed gain](../tasks/3.6-frane/RESULTS.md) | P0 · medium | Compare a specimen-specific image method against the same shared image at matched time. |
 | [3.13 Reusable microscopy skills](../tasks/3.13-frane/) | Frane | Paused | [Replayed gain](../tasks/3.13-frane/RESULTS.md) | P0 · medium | Separate missed particle detections from counting errors. |

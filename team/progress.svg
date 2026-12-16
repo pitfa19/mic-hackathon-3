@@ -18,8 +18,8 @@
 <rect x="114.90" y="47" width="4.12" height="16" rx="0.98" fill="#16af79"/>
 <rect x="119.80" y="47" width="4.12" height="16" rx="0.98" fill="#16af79"/>
 <text x="440" y="60" text-anchor="middle" class="strong">3</text>
-<text x="521" y="60" text-anchor="middle" class="strong">0</text>
-<rect x="124.70" y="47" width="4.12" height="16" rx="0.98" fill="#9167df"/>
+<rect x="124.70" y="47" width="4.12" height="16" rx="0.98" fill="#3286f6"/>
+<text x="521" y="60" text-anchor="middle" class="strong">1</text>
 <rect x="129.60" y="47" width="4.12" height="16" rx="0.98" fill="#9167df"/>
 <rect x="134.50" y="47" width="4.12" height="16" rx="0.98" fill="#9167df"/>
 <rect x="139.40" y="47" width="4.12" height="16" rx="0.98" fill="#9167df"/>
@@ -48,7 +48,7 @@
 <rect x="252.10" y="47" width="4.12" height="16" rx="0.98" fill="#9167df"/>
 <rect x="257.00" y="47" width="4.12" height="16" rx="0.98" fill="#9167df"/>
 <rect x="261.90" y="47" width="4.12" height="16" rx="0.98" fill="#9167df"/>
-<text x="602" y="60" text-anchor="middle" class="strong">29</text>
+<text x="602" y="60" text-anchor="middle" class="strong">28</text>
 <rect x="266.80" y="47" width="4.12" height="16" rx="0.98" fill="#91a4ba"/>
 <rect x="271.70" y="47" width="4.12" height="16" rx="0.98" fill="#91a4ba"/>
 <rect x="276.60" y="47" width="4.12" height="16" rx="0.98" fill="#91a4ba"/>
@@ -109,8 +109,8 @@
 </g>
 <g class="row"><text x="8" y="142" class="strong">Frane</text>
 <text x="440" y="142" text-anchor="middle" class="">0</text>
-<text x="521" y="142" text-anchor="middle" class="">0</text>
-<rect x="110.00" y="129" width="12.35" height="16" rx="2.94" fill="#9167df"/>
+<rect x="110.00" y="129" width="12.35" height="16" rx="2.94" fill="#3286f6"/>
+<text x="521" y="142" text-anchor="middle" class="">1</text>
 <rect x="124.70" y="129" width="12.35" height="16" rx="2.94" fill="#9167df"/>
 <rect x="139.40" y="129" width="12.35" height="16" rx="2.94" fill="#9167df"/>
 <rect x="154.10" y="129" width="12.35" height="16" rx="2.94" fill="#9167df"/>
@@ -120,7 +120,7 @@
 <rect x="212.90" y="129" width="12.35" height="16" rx="2.94" fill="#9167df"/>
 <rect x="227.60" y="129" width="12.35" height="16" rx="2.94" fill="#9167df"/>
 <rect x="242.30" y="129" width="12.35" height="16" rx="2.94" fill="#9167df"/>
-<text x="602" y="142" text-anchor="middle" class="">10</text>
+<text x="602" y="142" text-anchor="middle" class="">9</text>
 <rect x="257.00" y="129" width="12.35" height="16" rx="2.94" fill="#91a4ba"/>
 <rect x="271.70" y="129" width="12.35" height="16" rx="2.94" fill="#91a4ba"/>
 <rect x="286.40" y="129" width="12.35" height="16" rx="2.94" fill="#91a4ba"/>
