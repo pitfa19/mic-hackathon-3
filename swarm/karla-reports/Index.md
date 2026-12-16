@@ -572,3 +572,15 @@ The public data handoff records 243/328 scans for 1.24 and eight CDXML files for
 Eight prior negatives and their new comparisons are paired to their original reports. They include one changed objective for 3.20. No independent review credit is implied. Review 29 found no tracking truth. [1.24](recovery/1.24-2.md) uses the reverse sweep on verified data, with a second field held back. [1.4](recovery/1.4-2.md) must first establish explicit structure assignments. No accuracy credit follows from matching filenames.
 
 The 3.25 archive passed digest verification at 2,688,527,958 bytes after two network checkpoints. Its offline validation uses the unchanged gate. Disk accounting timeouts can defer admission. The live gate remains authoritative for eligibility.
+
+### Personal Hillclimb evidence · 16 December
+
+Coverage and individual receipts · Machine-readable roster · Requirements for every subsequent assignment
+
+The five continuing assignments each received one non-interrupting steering message. Two others completed during intake. Three subsequent reviewers received the same requirements at assignment. Retain the completed command records, failures and pressure yields. Never count the coordinator’s replay for another role. Verify missing evidence at the next safe handoff under the same budget.
+
+[32](reviews/32.md) independently confirmed the local simulation negative. [35](reviews/35.md) and [38](reviews/38.md) rejected two follow-ups without new task credit. [1.4-r2](experiments/1.4-r2.md) falsified one-to-one pairing and [1.24-r2](experiments/1.24-r2.md) retained the second field for review. The 3.25 archive is digest-verified. The storage gate refused the member check on disk accounting timeout. No benchmark admission.
+
+## Mini review planning 05 · 3.22 and 1.20
+
+Paired review plan · 3.22 · 1.20. Both remain preliminary and mini-owned. No further launches or raw transfers. The mini reports 9/10 automated, including 9/9 revised starts in one scenario. All 12 attempts used. The existing 1.20 summary has the same manifest. No new credit. The prior 3.22 blocker stands.
