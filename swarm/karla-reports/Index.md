@@ -584,3 +584,15 @@ The five continuing assignments each received one non-interrupting steering mess
 ## Mini review planning 05 · 3.22 and 1.20
 
 Paired review plan · 3.22 · 1.20. Both remain preliminary and mini-owned. No further launches or raw transfers. The mini reports 9/10 automated, including 9/9 revised starts in one scenario. All 12 attempts used. The existing 1.20 summary has the same manifest. No new credit. The prior 3.22 blocker stands.
+
+## Refill 60–65 · 16 December
+
+Six T3 dispatches in admissions 60–65. Five returned to WAIT. The 3.25 archive passed all 1,376 member checks. 3.5 stopped at schema validation. No new credit. Dispatch IDs, evidence and next decisions.
+
+## FOCUS41 · transfer checkpoint and scope reconciliation
+
+Retained all 25 qualifying results and the exact 41/21 split. The cutoff audit identifies earlier transfer activity. No deferred research starts. Verified receipts · Scoped manifest
+
+## Frane claims · 78229af handoff
+
+Frane holds 3.12, 3.13 and 3.19 on frane within the 41. Keep the 21 deferrals separate, including reserved 1.11. No research, optimization, retry or new transfer on the claimed tasks. Only already authorized distinct non-overlapping verification or reviews may proceed. Preserve the 3.19 archive and dormant recovery. The explicit handoff is authoritative here. The reported commit is absent locally. Ledger receipt · Conflict tests.
