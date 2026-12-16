@@ -1,0 +1,41 @@
+# 2.5 · Fast TEM image simulation
+
+[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L508-L520) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+
+**Paused** · Unassigned · P0 · high effort · Replayed gain
+
+Generate a seamless atomic-resolution TEM image from a specimen description while reducing simulation cost.
+
+**Local evidence** · Full-frame control 0.33875 vs frozen taper 0.33862 and coarse 0 on 17 local specimens. Film only.
+
+No object-resolution improvement appeared. Reducing tile mismatch 283-fold changed no seam penalty. The whole-frame method took 32.10 ms vs 167.72 ms for the later tiled method in the same tracing setup.
+
+Last review [38](../../swarm/karla-reports/reviews/38.md) · negative. Earlier gain [06](../../swarm/karla-reports/reviews/06.md) still stands. Credit applies only to the replayed comparison.
+
+## Scoring
+
+The 17-specimen score combines particle and crystal resolution, film spectrum and a seam penalty. Report time and peak memory per 1024 × 1024 image.
+
+## Data and access
+
+The MLM3 description benchmark is available separately. Four calibration patches contained only film. The last access check found the additional NOMAD raw directory unpublished.
+
+## Reproduction
+
+Compare aggregate scores in review 06 and timings in review 38. The 17 individual scores are missing from review 06. The tracked example covers one specimen. Full replay needs the matching kit and frozen full-frame implementation.
+
+[mlm3-physics code](../../mlm3-physics) · [Baseline](../../mlm3-physics/BASELINE.md)
+
+## Next tests after restart
+
+1. Confirm that an exposed input has eligible particle or crystal windows before fitting.
+2. Compare a distinct object-sensitive signal against the whole-frame filter at equal inputs.
+3. Report signed per-specimen gains, seams, wall time and memory together.
+
+## Delivery requirements
+
+Provide generate(description), seam checks and resource comparisons for all 17 specimens. Identify the absence of object-resolution gains.
+
+[Open result history](RESULTS.md) · [Edit task record](task.json)
+
+<!-- Built by tools/board.py. Edit task.json and regenerate. -->

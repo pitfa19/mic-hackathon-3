@@ -1,0 +1,41 @@
+# 1.2 · Fill missing scan lines
+
+[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L16-L34) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+
+**Paused** · Unassigned · P0 · medium effort · Replayed gain
+
+Reconstruct skipped microscope lines, estimate uncertainty and predict where the next frame needs measurements.
+
+**Local evidence** · 25% missing rows, 41.31 → 41.71 dB on 24 SICM frames. Texture fidelity fell.
+
+Horizontal smoothing improved PSNR on all 24 frames but worsened spectrum error on every frame at both dropout rates. Eighteen frames share one series. The separate 39.70 dB baseline used another draw.
+
+Last review [01](../../swarm/karla-reports/reviews/01.md) · local gain. Credit applies only to the replayed comparison.
+
+## Scoring
+
+Measure error, peak signal-to-noise ratio (PSNR), structural similarity and correlation on missing pixels. Preserve measured pixels and check calibration, texture and scan cost.
+
+## Data and access
+
+Zenodo 24306933 contains 590 SICM images in a 44.4 MB archive. Use the tracked split for the 24 aliases. No STEM data in this record.
+
+## Reproduction
+
+Restore the split12.json aliases in recon-a/run12/clean. Use the starter kit seed 0 masks at 25% and 50%, then run python3 scripts/inpaint12.py run12/scar25 run12/recon25 from recon-a in a fresh copy. This reproduces the baseline only. Review 01 records the smoothing comparison.
+
+[recon-a code](../../recon-a) · [Baseline](../../recon-a/BASELINE.md)
+
+## Next tests after restart
+
+1. Compare directional interpolation with and without spectral correction at the same measured pixels.
+2. Report paired PSNR and spectrum error at both rates with one series removed at a time.
+3. Check uncertainty coverage and next-frame skip decisions by sequence at equal line counts.
+
+## Delivery requirements
+
+Package the reconstruction, uncertainty maps, a next-frame policy and comparisons across masks and sampling rates. Separate SICM results from any STEM claim.
+
+[Open result history](RESULTS.md) · [Edit task record](task.json)
+
+<!-- Built by tools/board.py. Edit task.json and regenerate. -->

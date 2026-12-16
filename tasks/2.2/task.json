@@ -1,0 +1,26 @@
+{
+  "id": "2.2",
+  "title": "Graphene interaction model",
+  "owner": null,
+  "priority": "P2",
+  "effort": "high",
+  "evidence": "negative",
+  "goal": "Test whether local atomic environments explain motion in silicon-doped graphene.",
+  "scoring": "Compare median per-frame displacement error and pooled silicon error on frames 40–49. These local tracking tests cannot validate physical forces without independent evidence.",
+  "best": "Species-aware prediction lost to no motion, 3.015 vs 2.853 pixels median frame error.",
+  "findings": "Only 49/178 silicon sites survived matching. The four-pixel matching radius favors small displacements. A later triangle model also lost and a displaced control’s lead reversed on single-frame omissions.",
+  "data": "One 50-frame STEM movie has coordinates and carbon or silicon labels. Physical pixel calibration and independent trajectories remain uncertain.",
+  "reproduce": "From physics-a run python3 scripts/task22_graphene_ff.py data22/3DStack13-1-coord.npy with the supplied coordinate array. This reproduces the pair-density fit. Review 17 covers the separate motion test.",
+  "next": [
+    "Reconcile the nominal pixel scale with observed carbon pair distances.",
+    "Report lost and unmatched silicon sites across plausible matching radii.",
+    "Compare motion predictions to persistence on identical links and require independent validation before claiming a force law."
+  ],
+  "submission": "Provide a physical model, calibration assumptions and an independent validation of its predictions. Keep tracking diagnostics separate.",
+  "sources": [
+    "physics-a/BASELINE.md",
+    "physics-a/scripts/task22_graphene_ff.py",
+    "swarm/karla-reports/reviews/17.md",
+    "swarm/karla-reports/experiments/2.2-r2.md"
+  ]
+}

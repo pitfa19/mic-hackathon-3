@@ -1,3 +1,5 @@
+> **Historical snapshot.** Use the [task board](../README.md) for status and the [team split](../TEAM.md) for ownership. Automation is paused.
+
 # Coordinator brief (methods swarm)
 
 You coordinate the swarm on the Mac mini. Repo: `/Users/pitfa19/Documents/mic-hackathon-3`. Read `swarm/README.md` first: its rules bind every agent.

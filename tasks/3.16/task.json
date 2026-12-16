@@ -1,0 +1,22 @@
+{
+  "id": "3.16",
+  "title": "Locate the AFM tip",
+  "owner": null,
+  "priority": "P2",
+  "effort": "high",
+  "evidence": "blocked",
+  "goal": "Relocate an optically identified feature with minimal tip travel and sample contact.",
+  "scoring": "Report localization error against distance traveled and contact count. Nanometer precision is a target requiring physical validation.",
+  "best": "Synthetic grid search averaged 0.409 model units over 100 trials with 36 contacts each.",
+  "findings": "The shrinking grid finds an isolated simulated bump. Repeated contacts count toward cost and the synthetic coordinates have no demonstrated physical calibration.",
+  "data": "Real optical references paired with AFM measurements, contact logs and travel records are missing.",
+  "reproduce": "Check the simulated bump and contact accounting in t315_317_smoke.py against the 100-trial summary in nanosurf/BASELINE.md.",
+  "next": [
+    "Keep deferred until permitted paired optical and AFM records include reference locations, contacts and travel."
+  ],
+  "submission": "Document tip estimates and the physical accuracy versus contact and travel trade-off.",
+  "sources": [
+    "nanosurf/BASELINE.md",
+    "nanosurf/t315_317_smoke.py"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "1.26",
+  "title": "Viral attachment",
+  "owner": null,
+  "priority": "P2",
+  "effort": "unknown",
+  "evidence": "held",
+  "goal": "This task is under a safety hold.",
+  "scoring": "No evaluation permitted.",
+  "best": "Safety hold. No score.",
+  "findings": "Excluded from all work.",
+  "data": "No data access permitted.",
+  "reproduce": "No reproduction permitted.",
+  "next": [
+    "Safety hold. Keep this task inactive."
+  ],
+  "submission": "No submission permitted.",
+  "sources": [
+    "swarm/DEFERRED.md",
+    "swarm/karla-reports/Selection.md"
+  ]
+}

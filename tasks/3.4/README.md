@@ -1,0 +1,39 @@
+# 3.4 · RAINBOT color calibration
+
+[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L659-L671) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+
+**Deferred** · Unassigned · P2 · medium effort · Blocked
+
+Correct lighting drift so plate readings match the supplied reference color.
+
+**Local evidence** · Synthetic color error fell from 5.362 to 0.645. No qualification result.
+
+Reference correction worked on simulated channel gains. The simulated recipe search reached 4.687 in 24 trials. Neither result establishes performance on real plates.
+
+No independent review in this snapshot.
+
+## Scoring
+
+Minimize mean CIEDE2000 color difference over 23 non-reference wells per plate. Qualification uses withheld recordings.
+
+## Data and access
+
+Deferred. Missing timestamped recordings for three plates, reference wells and colors, sample filter and held-out evaluation rules.
+
+## Reproduction
+
+The synthetic example is `python3 rainbot_smoke.py` from active-a. It lacks organizer calibration data.
+
+[active-a code](../../active-a) · [Baseline](../../active-a/BASELINE.md)
+
+## Next decision
+
+1. Keep deferred until the offline qualification package and protocol are available. Physical operation is excluded.
+
+## Delivery requirements
+
+Supply the Python filter and calibration report. Live qualification and physical trials are outside scope.
+
+[Open result history](RESULTS.md) · [Edit task record](task.json)
+
+<!-- Built by tools/board.py. Edit task.json and regenerate. -->

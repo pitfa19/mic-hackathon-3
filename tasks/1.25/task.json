@@ -1,0 +1,27 @@
+{
+  "id": "1.25",
+  "title": "Locate defects from sparse STEM samples",
+  "owner": null,
+  "priority": "P1",
+  "effort": "high",
+  "evidence": "negative",
+  "goal": "Find defects directly from sampled pixels and compare with reconstructing the image first.",
+  "scoring": "Match detections within four pixels. Compare precision, recall, F1, localization error and runtime on identical sampling masks, grouping related images.",
+  "best": "At 25% sampling F1 fell from 0.415 to 0.407. At 10% it rose from 0.127 to 0.206.",
+  "findings": "The primary 25% test added 163 hits and 913 false positives. At 10% the gain repeated on extra cases. A later filter raised 25% F1 from 0.421 to 0.427 against unweighted detection but increased mean location error and removed 40 true hits.",
+  "data": "The EMSeek WSe₂ subset has 107 images and labels, about 93 MB. The reviewed panel used 40 images plus ten extra. Sequence identities are unavailable.",
+  "reproduce": "With a complete local subset, the historical recon-a baseline is `python3 scripts/defect125.py data125/atomic_defects/WSe2`. It uses eight processes. Review 13 gives the matched panel and counts for the later comparison.",
+  "next": [
+    "Recover candidate sites missed by both methods at fixed sampling cost.",
+    "Compare with interpolation and unweighted detection on the same masks without increasing location error.",
+    "Check the low-sampling gain on separate sequences and include reconstruction time."
+  ],
+  "submission": "Provide a notebook with sampling masks, direct and reconstruction results, timing, localization and failure examples.",
+  "sources": [
+    "recon-a/BASELINE.md",
+    "recon-a/scripts/defect125.py",
+    "swarm/karla-reports/reviews/13.md",
+    "swarm/karla-reports/experiments/1.25-r2.md",
+    "swarm/karla-reports/experiments/1.25-r3.md"
+  ]
+}

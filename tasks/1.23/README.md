@@ -1,0 +1,41 @@
+# 1.23 · Estimate displacement and strain faster
+
+[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L384-L399) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+
+**Paused** · Unassigned · P1 · high effort · Negative
+
+Estimate displacement and strain from loaded specimens before the next image arrives.
+
+**Local evidence** · TIFF, optical flow took 2.32 s vs 16.47 s for correlation, with higher image error of 19.17 vs 15.00.
+
+Smoothing improved the BMP alignment error by 0.0034 gray levels but worsened TIFF by 0.0248 and ran slower than the original flow. A reversible warp can still imply incorrect strain. Absolute displacement and strain remain unvalidated.
+
+Last review [39](../../swarm/karla-reports/reviews/39.md) · negative.
+
+## Scoring
+
+Compare time per pair and physical error with digital image correlation. Current tests use image alignment error and return distance as proxies.
+
+## Data and access
+
+Two reference and loaded pairs, BMP and TIFF, are documented under data-access-b/dl_dic/unz/AI_DIC. Independent displacement fields and acquisition intervals are missing.
+
+## Reproduction
+
+From data-access-b use `python3 scripts/strain23.py` with the extracted pairs for the original round-trip test. Review 39 supplies the separate timings including decoding and saving.
+
+[data-access-b code](../../data-access-b) · [Baseline](../../data-access-b/BASELINE.md)
+
+## Next tests after restart
+
+1. Check subpixel shifts and strain gradients against known synthetic deformations.
+2. Compare both methods at the same grid locations and report rejected tracks.
+3. Validate against independent displacement references and the actual acquisition interval.
+
+## Delivery requirements
+
+Package displacement and strain maps plus an accuracy and latency comparison with conventional correlation.
+
+[Open result history](RESULTS.md) · [Edit task record](task.json)
+
+<!-- Built by tools/board.py. Edit task.json and regenerate. -->

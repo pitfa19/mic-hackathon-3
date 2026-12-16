@@ -1,0 +1,27 @@
+{
+  "id": "3.21",
+  "title": "TwinLitho dose optimization",
+  "owner": null,
+  "priority": "P0",
+  "effort": "medium",
+  "evidence": "verified",
+  "goal": "Optimize a virtual exposure map so that the developed pattern matches a target shape.",
+  "scoring": "Measure intersection over union, contour error, missing contours, dose and runtime on nominal layouts, bowties and process shifts. Predict from nominal conditions for the shifted benchmark.",
+  "best": "Nominal overlap 0.3198 to 0.9922 on 12 layouts in replay. Lovro reports 0.993 on his branch.",
+  "findings": "Targeting the development threshold improved all 12 nominal layouts. Mean dose rose 65.9% and planning took 6.67× as long, excluding training. Review 36 rejected the follow-up. Lovro’s Ours-L scored 1.000 on bowties and 0.220 under shift. His 0.959 shifted score uses an extra calibration exposure and belongs in a separate comparison.",
+  "data": "TwinLitho supplies synthetic 80 × 80 masks at 0.5 nm per pixel. The original notebook defines the splits and score.",
+  "reproduce": "Check Physics 35 and hinge rows in review 03 against active-a/BASELINE.md. Compare Lovro’s t3.21 results/summary.json by split and calibration cost. The full replay arrays are outside main.",
+  "next": [
+    "Check that each layout family has measurable remaining error before tuning.",
+    "Compare robustness to drift and gain with exposure fixed at nominal conditions.",
+    "Audit contour losses and runtime at equal dose, preserving every perfect case."
+  ],
+  "submission": "Package the notebook or script, three split tables, target and error maps, virtual delivery comparison and a failure case.",
+  "sources": [
+    "active-a/BASELINE.md",
+    "active-a/p12_twinlitho.py",
+    "swarm/karla-reports/reviews/03.md",
+    "swarm/karla-reports/reviews/36.md",
+    "swarm/karla-reports/experiments/3.21-r3.md"
+  ]
+}

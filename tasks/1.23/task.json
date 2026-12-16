@@ -1,0 +1,26 @@
+{
+  "id": "1.23",
+  "title": "Estimate displacement and strain faster",
+  "owner": null,
+  "priority": "P1",
+  "effort": "high",
+  "evidence": "negative",
+  "goal": "Estimate displacement and strain from loaded specimens before the next image arrives.",
+  "scoring": "Compare time per pair and physical error with digital image correlation. Current tests use image alignment error and return distance as proxies.",
+  "best": "TIFF, optical flow took 2.32 s vs 16.47 s for correlation, with higher image error of 19.17 vs 15.00.",
+  "findings": "Smoothing improved the BMP alignment error by 0.0034 gray levels but worsened TIFF by 0.0248 and ran slower than the original flow. A reversible warp can still imply incorrect strain. Absolute displacement and strain remain unvalidated.",
+  "data": "Two reference and loaded pairs, BMP and TIFF, are documented under data-access-b/dl_dic/unz/AI_DIC. Independent displacement fields and acquisition intervals are missing.",
+  "reproduce": "From data-access-b use `python3 scripts/strain23.py` with the extracted pairs for the original round-trip test. Review 39 supplies the separate timings including decoding and saving.",
+  "next": [
+    "Check subpixel shifts and strain gradients against known synthetic deformations.",
+    "Compare both methods at the same grid locations and report rejected tracks.",
+    "Validate against independent displacement references and the actual acquisition interval."
+  ],
+  "submission": "Package displacement and strain maps plus an accuracy and latency comparison with conventional correlation.",
+  "sources": [
+    "data-access-b/BASELINE.md",
+    "data-access-b/scripts/strain23.py",
+    "swarm/karla-reports/reviews/39.md",
+    "swarm/karla-reports/experiments/1.23-r4.md"
+  ]
+}

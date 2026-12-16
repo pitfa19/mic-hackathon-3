@@ -1,0 +1,26 @@
+{
+  "id": "1.9",
+  "title": "TEM focus and diffraction",
+  "owner": null,
+  "priority": "P1",
+  "effort": "medium",
+  "evidence": "preliminary",
+  "goal": "Estimate defocus and astigmatism from TEM images and identify specimens and lattice parameters from diffraction.",
+  "scoring": "The scorer combines optics and diffraction. Optics tolerances are 5 nm defocus, 3 nm astigmatism and 10° axis. Diffraction rewards specimen identity and lattice accuracy at 0.02 Å scale.",
+  "best": "82.7 → 84.8 combined on 64 locally simulated cases. All 92 organizer cases remain unscored.",
+  "findings": "Quadratic peak refinement raised diffraction from 81.7 to 85.9 with optics fixed at 83.6. One noise-free gold pattern explains most of the gain. Three of six geometry averages worsened. Lovro reports stronger optics on separate synthetic panels.",
+  "data": "The 8.6 MB release has 60 optics images and 32 diffraction cases. Organizers retain TRUTH.csv. The local comparison uses 40 optics cases and 24 diffraction patterns with assumed lattice values.",
+  "reproduce": "Given saved local outputs, use python3 repo/challenges/03-analysis-ground-truth/score_analysis.py c3_local/predictions.csv c3_local/truth.csv --by-dose c3_local/cases.csv from temview. The external kit and local truth are required.",
+  "next": [
+    "Compare optics fitters on identical saved synthetic cases by dose.",
+    "Remove each diffraction geometry in turn and check whether the gain depends on gold.",
+    "Validate all 92 prediction rows and units offline, keeping the organizer score unknown."
+  ],
+  "submission": "Prepare the prediction CSV for both parts and a dose breakdown. Keep synthetic scores separate from the organizer test.",
+  "sources": [
+    "temview/BASELINE.md",
+    "temview/scripts/c3_local.py",
+    "swarm/karla-reports/experiments/1.9.md",
+    "swarm/karla-reports/methods/1.9.md"
+  ]
+}

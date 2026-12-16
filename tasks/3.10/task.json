@@ -1,0 +1,27 @@
+{
+  "id": "3.10",
+  "title": "Detect probe wear during scanning",
+  "owner": null,
+  "priority": "P1",
+  "effort": "high",
+  "evidence": "negative",
+  "goal": "Detect tip degradation from incoming scan lines while limiting false alarms.",
+  "scoring": "Minimize mean and median lines after onset. Early or missed alarms pay the remaining lines. Clean-scan false alarms must stay at or below 5%.",
+  "best": "On 14 events, zero clean alarms cost six more misses. Mean delay rose from 309 to 408 lines.",
+  "findings": "The original detector triggered on one of six clean scans. The best zero-alarm variants detected just one event. Thirty clean calibration scans cannot establish a 5% risk bound at 95% confidence.",
+  "data": "The Auburn development archive supplied public trace and retrace scans. No untouched validation scans remain. Grading images stay excluded.",
+  "reproduce": "Compare the counts in review 33 with the penalty definition in wear.py. The original run used the first 20 validation entries in manifest order. Reusing these entries would only reproduce the development result.",
+  "next": [
+    "Separate missed events by wear type and onset visibility using the saved counts.",
+    "Compare a causal detector against the original radius rule on permitted training data only.",
+    "Report early calls, misses, clean alarms and both delay statistics together."
+  ],
+  "submission": "Supply an online detector, delay and false-alarm results, plus secondary geometry and degradation-type outputs.",
+  "sources": [
+    "active-b/BASELINE.md",
+    "active-b/scripts/wear.py",
+    "swarm/karla-reports/recovery/3.10-2.md",
+    "swarm/karla-reports/reviews/33.md",
+    "swarm/karla-reports/experiments/3.10-r3.md"
+  ]
+}

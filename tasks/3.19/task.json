@@ -1,0 +1,29 @@
+{
+  "id": "3.19",
+  "title": "When to stop SEM imaging",
+  "owner": null,
+  "priority": "P0",
+  "effort": "medium",
+  "evidence": "preliminary",
+  "goal": "Estimate carbide area fraction and decide whether to accept, request a second view or abstain.",
+  "scoring": "Measure absolute error on accepted regions within each specimen and average equally over specimens. Track coverage, wrong accepts above five percentage points and mean dwell cost over all regions. Compare with fixed acquisitions, random upgrades and the training mean.",
+  "best": "Frane’s rule accepted 10/12. Error 1.68 percentage points, zero wrong accepts, 3.91M cost per region.",
+  "findings": "Always low scored 2.40 points with one wrong accept. Always high scored 1.62 at 10.91M cost and full coverage. Models excluded the test specimen, but the decision rule was chosen after seeing errors. One region drives much of the benefit.",
+  "data": "The compact set has 48 views of 12 regions across three specimens, about 290 MiB. Frane’s stored predictions support a local policy replay. Karla’s staging check alone provides no score.",
+  "reproduce": "In a scratch copy of agents-f1/stop319, python3 policy.py reads selection.csv and out/res_gpu*.json. Compare the resulting policy.json and roi_results.csv with the tracked copies.",
+  "next": [
+    "Freeze the rule before any new specimen comparison.",
+    "Compare equal-cost choices per specimen against all random upgrade combinations.",
+    "Inspect confident errors shared by all four models and report both wrong-stop rates."
+  ],
+  "submission": "Add an executable notebook and per-region decision traces. Disclose rule selection, approximate masks and the limits of three specimens.",
+  "sources": [
+    "dl4em/BASELINE.md",
+    "agents-f1/stop319/README.md",
+    "agents-f1/stop319/policy.py",
+    "agents-f1/stop319/policy.json",
+    "agents-f1/stop319/roi_results.csv",
+    "swarm/results.jsonl",
+    "swarm/karla-reports/experiments/3.19-r2.md"
+  ]
+}

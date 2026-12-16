@@ -1,0 +1,41 @@
+# 2.10 · Simulate thermal drift in AFM
+
+[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L566-L579) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+
+**Paused** · Unassigned · P0 · medium effort · Replayed gain
+
+Show how temperature changes cause three-axis drift and distort a timed AFM scan.
+
+**Local evidence** · Two-lag estimator cut synthetic rescan error from 1.399 to 0.287 nm on power programme B.
+
+The stage warmed another 8.71 K during the power hold. With temperature fixed, the same method worsened error from 2.419 to 3.664 nm on C1 and 2.703 to 4.270 nm on C2. Shared bias removal also failed.
+
+Last review [37](../../swarm/karla-reports/reviews/37.md) · negative. Earlier gain [15](../../swarm/karla-reports/reviews/15.md) still stands. Credit applies only to the replayed comparison.
+
+## Scoring
+
+No official scalar. Compare residual height error in a simulated rescan under a separate temperature programme. Keep constant heater power distinct from a true temperature plateau.
+
+## Data and access
+
+The simulator generates a reference surface, timed raster and four sensor traces. Programme A fits the estimator. B changes heater power. C1 and C2 exercise actual temperature plateaus.
+
+## Reproduction
+
+From physics-b run python3 src/t210_thermal_drift.py for the original A/B comparison. Review 15 gives the two-lag fit and the separate constant-temperature comparison.
+
+[physics-b code](../../physics-b) · [Baseline](../../physics-b/BASELINE.md)
+
+## Next tests after restart
+
+1. Plot sensor lag and vertical displacement throughout both true temperature holds.
+2. Compare a state estimator against instantaneous and two-lag controls without refitting on the test programme.
+3. Report axis errors, scan distortion and sensitivity to shared sensor bias by programme.
+
+## Delivery requirements
+
+Provide a reproducible notebook or script, virtual sensor and displacement plots, paired height maps and a second independent heating programme. Document the plateau failures.
+
+[Open result history](RESULTS.md) · [Edit task record](task.json)
+
+<!-- Built by tools/board.py. Edit task.json and regenerate. -->

@@ -1,0 +1,27 @@
+{
+  "id": "1.17",
+  "title": "Segment grains in oxide films",
+  "owner": null,
+  "priority": "P2",
+  "effort": "high",
+  "evidence": "negative",
+  "goal": "Identify individual grains and compare size distributions across three oxide compositions.",
+  "scoring": "No official numeric score or reference outlines are available. The local test measures boundary stability under scale changes.",
+  "best": "No stability wins across nine fields. Grain accuracy remains unknown.",
+  "findings": "Height-only segmentation counted about 205 to 223 grains per field. Similar counts on randomized images undermine that interpretation. Independent replay reproduced the masks but found no reliable benefit from adding dielectric contrast.",
+  "data": "The release lists 36 Park TIFFs across HZO, HfO₂ and ZrO₂. It supplies surface potential in place of deflection and lacks processing labels and independent outlines.",
+  "reproduce": "Use park.py to read calibrated values from tag 50434. The seg117.py loader contains a machine-specific import path that needs local resolution. Review 28 records the matched masks and scale tests.",
+  "next": [
+    "Obtain independent outlines and confirm the available channel labels.",
+    "Compare height alone with aligned dielectric amplitude and phase against those outlines.",
+    "Check grain-size distributions against randomized controls by film and position."
+  ],
+  "submission": "Provide masks, channel comparisons and size distributions with uncertainty. Processing effects need metadata.",
+  "sources": [
+    "data-access-a/BASELINE.md",
+    "data-access-a/park.py",
+    "data-access-a/seg117.py",
+    "data-access-a/sweep117.py",
+    "swarm/karla-reports/reviews/28.md"
+  ]
+}

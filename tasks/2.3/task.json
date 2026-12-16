@@ -1,0 +1,27 @@
+{
+  "id": "2.3",
+  "title": "Match graphene cascades",
+  "owner": null,
+  "priority": "P0",
+  "effort": "medium",
+  "evidence": "verified",
+  "goal": "Match tunnelling spectra to simulated graphene cascades and identify where the theory fails.",
+  "scoring": "Weight easy, medium and hard near hits by 1, 2 and 3. The pinned scorer accepts angle error up to 0.021°, screening error up to 1.0001 and coupling-ratio error below 0.000001.",
+  "best": "Weighted near hits rose from 110/120 to 114/120 on 60 public cases. Hard exact hits fell 15 → 13.",
+  "findings": "Profiled correlation gained two medium hits. Hard near hits stayed at 18/20. Only four near-hit decisions changed and the paired test gave p = 0.625. The result is sensitive to the development sample.",
+  "data": "The original Cascade Hunters release has 86 templates, 60 public cases and 240 organizer-scored cases. Keep replacement IDs and real experiments separate from this replay.",
+  "reproduce": "With the original kit and a saved development CSV, run python3 -m cascade_hunters.score t23_my_dev.csv from llm-ml. Confirm the original IDs against review 25 before comparing results.",
+  "next": [
+    "Audit all four changed near-hit decisions and the two lost hard exact hits.",
+    "Compare normalized profiles and intensity matching with the same template bank and costs.",
+    "Map real spectra to the closest templates and flag residuals outside simulated variation."
+  ],
+  "submission": "Prepare parameter predictions for the requested roster and real-sample comparisons with failure examples. Development results are not an organizer evaluation.",
+  "sources": [
+    "llm-ml/BASELINE.md",
+    "llm-ml/t23_run_baseline.py",
+    "swarm/karla-reports/recovery/2.3-2.md",
+    "swarm/karla-reports/reviews/25.md",
+    "swarm/karla-reports/experiments/2.3-r4.md"
+  ]
+}

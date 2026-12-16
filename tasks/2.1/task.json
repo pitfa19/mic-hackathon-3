@@ -1,0 +1,26 @@
+{
+  "id": "2.1",
+  "title": "Ferroelectric domain motion",
+  "owner": null,
+  "priority": "P1",
+  "effort": "medium",
+  "evidence": "negative",
+  "goal": "Explain when domain walls move or stop in time-resolved piezoresponse microscopy movies.",
+  "scoring": "No official scalar score. Compare next-frame switched-pixel disagreement averaged equally across movies. Check boundary error separately from the whole image.",
+  "best": "Copying the previous frame led at 5.334% error vs 5.503% for warping across three movies.",
+  "findings": "Persistence won on each movie. Series DD accounts for the largest error at 11.10%. A global area change can conceal simultaneous motion in opposite directions. The 191 forecasting windows overlap.",
+  "data": "Three rendered PZT series, CC, DD and HH, and timing metadata were recovered. Raw phase measurements and independent specimens remain outside the comparison.",
+  "reproduce": "From physics-a with data21 and the matching metadata restored, run python3 scripts/task21_pfm.py data21 repo21/pfm_series_metadata.csv. Review 23 documents the separate forecasting test.",
+  "next": [
+    "Measure local signed wall displacement against the area-change estimate.",
+    "Separate apparently pinned boundaries from moving ones and compare with time-shuffled histories.",
+    "Check each movie against persistence for both boundary and whole-image errors."
+  ],
+  "submission": "Supply wall trajectories, quantified physical relationships, diagnostic overlays and the limits of inference from rendered frames.",
+  "sources": [
+    "physics-a/BASELINE.md",
+    "physics-a/scripts/task21_pfm.py",
+    "swarm/karla-reports/reviews/23.md",
+    "swarm/karla-reports/experiments/2.1-r3.md"
+  ]
+}

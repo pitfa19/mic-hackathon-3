@@ -1,0 +1,97 @@
+"""Offline regression checks for the handovers. Never import experiment code."""
+from collections import Counter
+import copy
+from pathlib import Path
+import re
+import unittest
+
+import board
+
+
+class HandoverTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tasks = board.records()
+        cls.refs = board.inventory(cls.tasks)
+        cls.pages = board.build()
+
+    def test_published_pages_match(self):
+        board.validate(self.pages)
+        for path, content in self.pages.items():
+            self.assertEqual((board.ROOT / path).read_text(), content, path)
+
+    def test_one_row_per_task_and_one_worklist(self):
+        pattern = r"(?m)^\| \[(\d+\.\d+) [^\]]+\]\((?:\.\./)?tasks/\1/\) \| "
+        expected = Counter(self.tasks.keys())
+        self.assertEqual(len(expected), 62)
+        self.assertEqual(Counter(re.findall(pattern, self.pages["README.md"])), expected)
+        lists = "\n".join(s for p, s in self.pages.items() if p.startswith("team/"))
+        self.assertEqual(Counter(re.findall(pattern, lists)), expected)
+
+    def test_reassignment_moves_worklist_once(self):
+        edited = copy.deepcopy(self.tasks)
+        edited["1.2"]["owner"] = "Lovro"
+        pages = board.team_pages(edited)
+        self.assertIn("(../tasks/1.2/)", "\n".join(pages["team/LOVRO.md"]))
+        self.assertNotIn("(../tasks/1.2/)", "\n".join(pages["team/UNASSIGNED.md"]))
+
+    def test_complete_handover(self):
+        for t, x in self.tasks.items():
+            page = self.pages[f"tasks/{t}/README.md"]
+            for key in ("brief", "goal", "best", "scoring", "findings", "data", "reproduce", "submission"):
+                self.assertIn(x[key], page)
+            self.assertIn(x["next"][0], page)
+            self.assertIn("](RESULTS.md)", page)
+            self.assertLess(len(page.split()), 650)
+            begin, end = map(int, re.search(r"#L(\d+)-L(\d+)", x["brief"]).groups())
+            fragment = board.lines("_brief/problems.md")[begin-1:end]
+            self.assertRegex(fragment[0], rf"^## {re.escape(t)}(?:\.|\s)")
+            self.assertFalse(any(s.startswith("## ") for s in fragment[1:]))
+
+    def test_preserve_pause_and_reservations(self):
+        self.assertEqual(Counter(map(board.activity, self.tasks)),
+                         {"Paused": 47, "Reserved": 1, "Deferred": 10, "Safety hold": 2, "Slack parked": 2})
+        self.assertEqual(self.tasks["1.11"]["owner"], "Frane")
+        for t in ("1.26", "2.11"):
+            self.assertEqual(board.activity(t), "Safety hold")
+            self.assertEqual(self.tasks[t]["evidence"], "held")
+            self.assertIsNone(self.tasks[t]["owner"])
+            self.assertEqual(len(self.tasks[t]["next"]), 1)
+
+    def test_past_gains_survive_negative_followups(self):
+        previous = {t for t, r in self.refs.items() if any(v == "+" for _, v in r["review"])}
+        latest = {t for t, r in self.refs.items() if r["review"] and r["review"][-1][1] == "+"}
+        self.assertEqual((len(previous), len(latest)), (17, 13))
+        self.assertEqual(previous - latest, {"2.4", "2.5", "2.10", "3.21"})
+        self.assertEqual(previous, {t for t, x in self.tasks.items() if x["evidence"] == "verified"})
+        self.assertEqual(sum(any(v != "?" for _, v in r["review"]) for r in self.refs.values()), 30)
+
+    def test_original_rows_and_versions(self):
+        for t, ref in self.refs.items():
+            page = self.pages[f"tasks/{t}/RESULTS.md"]
+            for kind in ("methods", "results"):
+                for i, label in ref[kind]:
+                    self.assertIn(f"[{label} · {i}]", page)
+                    self.assertIn(f"/{kind}.jsonl#L{i})", page)
+            for _, category, path in ref["archive"]:
+                self.assertIn(f"/{path})", page)
+                if category != "mini":
+                    self.assertEqual(re.match(r"\d+\.\d+", Path(path).name)[0], t)
+        self.assertNotIn("/experiments/1.10.md", self.pages["tasks/1.1/RESULTS.md"])
+
+    def test_invalid_source_and_broken_link_rejected(self):
+        with self.assertRaises(ValueError):
+            board.local("../")
+        with self.assertRaisesRegex(ValueError, "missing"):
+            board.validate({"README.md": "[bad](tasks/999/missing)"})
+
+    def test_archive_coverage_and_no_new_external_destinations(self):
+        self.assertEqual(set(board.INDEX["families"]), {p.parent.name for p in board.ROOT.glob("*/BASELINE.md")})
+        self.assertEqual(len(board.INDEX["reviews"]), 38)
+        for page in self.pages.values():
+            for url in re.findall(r"https?://[^\s)]+", page):
+                self.assertTrue(url.startswith(board.GH + "/"), url)
+            self.assertNotRegex(page, r"(?i)(?:/Users/|/home/|BEGIN [A-Z ]*PRIVATE KEY|github_pat_|ghp_)")
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,28 @@
+{
+  "id": "1.13",
+  "title": "Segment force spectroscopy maps",
+  "owner": null,
+  "priority": "P1",
+  "effort": "medium",
+  "evidence": "negative",
+  "goal": "Divide a spatial grid of force curves into regions and estimate how many materials are present.",
+  "scoring": "Compare cluster separation by silhouette and agreement between scan directions by adjusted Rand index (ARI). Neither metric establishes material identity.",
+  "best": "Four clusters, silhouette 0.577 and direction ARI 0.397. Rank scaling reduced both to 0.214 and 0.164.",
+  "findings": "One-sided clipping also lost on both criteria. A separate two-cluster smoothing experiment reached ARI 0.540 but sacrificed separation. Different cluster counts prevent a direct comparison.",
+  "data": "The Nanosurf package example contains one 100 × 100 SBS-PS raster with 150 samples per curve in both directions. The original polymer folder and material labels are unavailable.",
+  "reproduce": "From nanosurf with the package example installed, run python3 t113_segment.py. For the reviewed comparison keep four clusters, seed 0, ten starts and the same 4,000 forward sites.",
+  "next": [
+    "Compare direction agreement at fixed cluster counts before selecting the count.",
+    "Test spatial smoothing against a shuffled-map control without changing the feature scale.",
+    "Check region boundaries against independent material references if a second specimen becomes available."
+  ],
+  "submission": "Provide a segmentation script, region map and a defensible estimate of material count with uncertainty.",
+  "sources": [
+    "nanosurf/BASELINE.md",
+    "nanosurf/t113_segment.py",
+    "nanosurf/p13_t113_stability.py",
+    "swarm/results.jsonl",
+    "swarm/karla-reports/reviews/04.md",
+    "swarm/karla-reports/experiments/1.13-r3.md"
+  ]
+}

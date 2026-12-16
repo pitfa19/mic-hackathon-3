@@ -1,3 +1,5 @@
+> **Historical snapshot.** Use the [task board](../README.md) for status and the [team split](../TEAM.md) for ownership. Automation is paused.
+
 # Who runs what (two machines, synced through GitHub)
 
 The laptop has all data and per-task venvs. The mini has code, small files and re-downloads its own data.

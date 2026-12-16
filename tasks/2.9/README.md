@@ -1,0 +1,41 @@
+# 2.9 · Laser pulse heating in TEM
+
+[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L555-L564) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+
+**Paused** · Unassigned · P1 · medium effort · Preliminary
+
+Estimate how much shortening a laser pulse changes heating of tungsten selenide on two substrates.
+
+**Local evidence** · Frane’s model predicts MoSe₂ medians of 605 K at 10 ms and 536 K at 300 µs, both at 9.2 mW.
+
+The fitted model predicts a paired median reduction of 62 K. Temperature ranges overlap and the continuous-wave reference was used for fitting. The initial steady-state estimates alone cannot distinguish pulse widths.
+
+Last review [30](../../swarm/karla-reports/reviews/30.md) · blocked or inconclusive.
+
+## Scoring
+
+At 9.2 mW compare 10 ms pulses on both substrates and 300 µs on MoSe₂. Report temperature ranges, zero-power and continuous-wave checks. No independent transient temperature measurement exists.
+
+## Data and access
+
+Frane’s curves and annotations are tracked. The separate recovery verified two published movie references but lacked a verified starter archive and authoritative frame-to-power mapping.
+
+## Reproduction
+
+Read agents-f1/heat29/results.json and regions.json first. With the verified starter unpacked as starter in a fresh copy of heat29, run python3 heat.py --starter starter --out out --power 9.2 --widths 10 0.3.
+
+[physics-b code](../../physics-b) · [Baseline](../../physics-b/BASELINE.md) · [Frane’s heat29](../../agents-f1/heat29)
+
+## Next tests after restart
+
+1. Verify the exposure table and power assigned to frame 78 in both movies.
+2. Check zero power and compare the uncalibrated model with the fitted continuous-wave reference.
+3. Compare paired pulse durations under the same uncertain inputs and quantify sensitivity to beam dimensions.
+
+## Delivery requirements
+
+Package the adjustable model, cooling curves, uncertainty ranges and two annotated regions. State the recommendation and the measurement that could overturn it.
+
+[Open result history](RESULTS.md) · [Edit task record](task.json)
+
+<!-- Built by tools/board.py. Edit task.json and regenerate. -->

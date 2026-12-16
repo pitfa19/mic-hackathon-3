@@ -1,0 +1,41 @@
+# 3.6 · Estimate nanotube diameter distributions
+
+[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L688-L703) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+
+**Paused** · Unassigned · P0 · medium effort · Replayed gain
+
+Estimate the distribution of nanotube diameters with as little imaging time as possible.
+
+**Local evidence** · Verified public diameter error 1.141 → 0.867 nm using zero images. Improved 21 of 25 cases.
+
+A lognormal distribution centered on the catalyst diameter reduced mean error 24%. Image-based methods did poorly on specificity checks. One shared training image matched 24 of 25 outcomes of a stronger image control, so the apparent gain may be unrelated to the specimen.
+
+Last review [11](../../swarm/karla-reports/reviews/11.md) · local gain. Credit applies only to the replayed comparison.
+
+## Scoring
+
+The scorer averages Wasserstein distance, the mean gap between matched diameter quantiles, in nanometers. Lower is better. Report time and length separately as requested in the brief.
+
+## Data and access
+
+The local TEM kit lists 33 training and 25 public evaluation recipes, plus 28 sealed tests. The estimator may use only the first reactor-log line and permitted observations.
+
+## Reproduction
+
+Review 11 gives the matched scorer settings. The earlier tem36_example.py documents the catalyst baseline. For the zero-image comparison use the reported log spread of 0.22 and 0.4 nm floor. The full replay archive is separate.
+
+[sem-agents code](../../sem-agents) · [Baseline](../../sem-agents/BASELINE.md)
+
+## Next tests after restart
+
+1. Compare a specimen-specific image method against the same shared image at matched time.
+2. Inspect the four losses by tube type and diameter before choosing a new estimator.
+3. Predefine a time budget and check integrated distance and length errors on separate permitted cases.
+
+## Delivery requirements
+
+Provide an acquisition policy, diameter and length estimates, and time-dependent errors. The reviewed gain covers diameter priors only.
+
+[Open result history](RESULTS.md) · [Edit task record](task.json)
+
+<!-- Built by tools/board.py. Edit task.json and regenerate. -->

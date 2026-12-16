@@ -1,0 +1,25 @@
+{
+  "id": "3.11",
+  "title": "Find nanoparticles and align a zone axis",
+  "owner": null,
+  "priority": "P2",
+  "effort": "high",
+  "evidence": "negative",
+  "goal": "Find a particle in the TEM simulator and save centered, focused images at the correct crystal orientation.",
+  "scoring": "Average eight specimen scores. Detection, saved images, tilt, focus and camera exposure multiply together with a time penalty. Tilt errors of 10 mrad or focus errors of 100 nm already give zero.",
+  "best": "All 32 reviewed practice cases scored zero. Three tracking methods located two of eight particles each.",
+  "findings": "Even the smallest measured tilt error was 25.69 mrad and the smallest absolute focus error was 276.5 nm. Improving centering alone cannot earn points. Only simulation is in scope.",
+  "data": "The MLM3 simulator lists eight specimens and requires about 16 GB for high-resolution frames. The original example took 525 seconds per evaluation.",
+  "reproduce": "Review 07 gives the specimen order, seeds and four measured arms. Recompute the zero scores from the tilt and focus thresholds. A fresh simulator run requires separate approval.",
+  "next": [
+    "Check which score factors are zero on each saved specimen.",
+    "Assess whether the available images can distinguish focus and orientation errors separately.",
+    "Require a joint pass on centering, focus, angle and camera constraints before evaluating speed."
+  ],
+  "submission": "Supply a vendor-API simulation entry point, saved images and per-specimen exposure and alignment evidence.",
+  "sources": [
+    "mlm3-agents/BASELINE.md",
+    "swarm/karla-reports/reviews/07.md",
+    "swarm/karla-reports/experiments/3.11.md"
+  ]
+}

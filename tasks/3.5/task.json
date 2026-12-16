@@ -1,0 +1,25 @@
+{
+  "id": "3.5",
+  "title": "Map tip and surface interaction energy",
+  "owner": null,
+  "priority": "P2",
+  "effort": "high",
+  "evidence": "blocked",
+  "goal": "Separate tip-apex and bulk contributions to a potential energy map from limited simulated measurements.",
+  "scoring": "Compare energy accuracy, uncertainty and acquisition time. Historical interpolation checks frequency error at omitted points and relative error of derived contrast.",
+  "best": "Historical crop, 0.172 Hz frequency error but 0.922 relative potential contrast error.",
+  "findings": "Interpolation used 13,671 of 102,541 points. The large energy contrast error limits interpretation. A later metadata audit identified a bundled decoder but stopped before any numerical replay.",
+  "data": "The 286 MB CoPc HDF5 file passed integrity checks. Its compression filter 32000 fell outside the approved reader policy. Runtime validation and permission to read a crop are missing.",
+  "reproduce": "Review 27 describes the historical crop. The later schema and decoder reports explain the stop. No approved numeric replay is available.",
+  "next": [
+    "Keep numerical work blocked pending a validated reader, complete schema checks and explicit crop permission."
+  ],
+  "submission": "An energy reconstruction with separated contributions, confidence estimates and acquisition costs is outstanding.",
+  "sources": [
+    "active-b/BASELINE.md",
+    "active-b/scripts/mapping.py",
+    "swarm/karla-reports/reviews/27.md",
+    "swarm/karla-reports/experiments/3.5-r2.md",
+    "swarm/karla-reports/experiments/3.5-r3.md"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "1.5",
+  "title": "Predict nanoscale light emission",
+  "owner": null,
+  "priority": "P2",
+  "effort": "high",
+  "evidence": "negative",
+  "goal": "Align optical and atomic force measurements to predict a fine-scale photoluminescence map.",
+  "scoring": "Use root mean squared error on measured optical pixels after spatial separation. Register on training regions only. There is no independent nanoscale truth or official scalar score.",
+  "best": "Static curvature led at 108.19 RMSE vs 116.89 with early timing features on 420 optical pixels.",
+  "findings": "Adding timing features hurt overall despite 216 individual wins. The final spatial block drove the largest loss. The historical positive fit used a shift chosen across the whole field and interpolated targets.",
+  "data": "UW record 24968106 totals 15.28 GB. The timing array was recovered. The optional wrinkle705_00.h5 stopped at an unverified 1,051,256,056 bytes after a manifest error.",
+  "reproduce": "Use the four fixed regions in the second experiment, with 70, 140, 140 and 70 test centers and a 25-column buffer. The tracked uw_baseline.py reproduces the older interpolated comparison only.",
+  "next": [
+    "Validate the manifest parser on unnamed legacy entries, duplicate targets and changed checksums before any authorized continuation.",
+    "Compare timing features against curvature with shifts fitted separately inside each training fold.",
+    "Test the worst block against a timing-shuffled control and report interval coverage after optical blurring."
+  ],
+  "submission": "Provide registered measurements, predicted maps and uncertainty. Report optical-scale validation separately from any claim about nanoscale detail.",
+  "sources": [
+    "registration/BASELINE.md",
+    "registration/scripts/uw_baseline.py",
+    "swarm/karla-reports/reviews/26.md",
+    "swarm/karla-reports/experiments/1.5-r2.md",
+    "swarm/karla-reports/experiments/1.5-r3.md",
+    "recon-a/scripts/pl15.py"
+  ]
+}

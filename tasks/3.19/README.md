@@ -1,0 +1,41 @@
+# 3.19 · When to stop SEM imaging
+
+[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L881-L895) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+
+**Paused** · Unassigned · P0 · medium effort · Preliminary
+
+Estimate carbide area fraction and decide whether to accept, request a second view or abstain.
+
+**Local evidence** · Frane’s rule accepted 10/12. Error 1.68 percentage points, zero wrong accepts, 3.91M cost per region.
+
+Always low scored 2.40 points with one wrong accept. Always high scored 1.62 at 10.91M cost and full coverage. Models excluded the test specimen, but the decision rule was chosen after seeing errors. One region drives much of the benefit.
+
+Last review [02](../../swarm/karla-reports/reviews/02.md) · blocked or inconclusive.
+
+## Scoring
+
+Measure absolute error on accepted regions within each specimen and average equally over specimens. Track coverage, wrong accepts above five percentage points and mean dwell cost over all regions. Compare with fixed acquisitions, random upgrades and the training mean.
+
+## Data and access
+
+The compact set has 48 views of 12 regions across three specimens, about 290 MiB. Frane’s stored predictions support a local policy replay. Karla’s staging check alone provides no score.
+
+## Reproduction
+
+In a scratch copy of agents-f1/stop319, python3 policy.py reads selection.csv and out/res_gpu*.json. Compare the resulting policy.json and roi_results.csv with the tracked copies.
+
+[dl4em code](../../dl4em) · [Baseline](../../dl4em/BASELINE.md) · [Frane’s stop319](../../agents-f1/stop319)
+
+## Next tests after restart
+
+1. Freeze the rule before any new specimen comparison.
+2. Compare equal-cost choices per specimen against all random upgrade combinations.
+3. Inspect confident errors shared by all four models and report both wrong-stop rates.
+
+## Delivery requirements
+
+Add an executable notebook and per-region decision traces. Disclose rule selection, approximate masks and the limits of three specimens.
+
+[Open result history](RESULTS.md) · [Edit task record](task.json)
+
+<!-- Built by tools/board.py. Edit task.json and regenerate. -->

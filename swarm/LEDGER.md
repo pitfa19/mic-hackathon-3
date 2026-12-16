@@ -1,3 +1,5 @@
+> **Historical snapshot.** Use the [task board](../README.md) for status and the [team split](../TEAM.md) for ownership. Automation is paused.
+
 # Swarm ledger
 
 One row per task. Owners edit only their own rows. `status`: todo, running, beat, no-gain, ceiling, walled.

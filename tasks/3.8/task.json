@@ -1,0 +1,27 @@
+{
+  "id": "3.8",
+  "title": "Automate TEM focus and probe correction",
+  "owner": null,
+  "priority": "P0",
+  "effort": "high",
+  "evidence": "verified",
+  "goal": "Align the simulated microscope using only observations within each acquisition budget.",
+  "scoring": "Average TEM and corrector scores on hidden seeds. TEM uses optical phase error with 60 calls. The corrector uses worst phase error within 30 mrad with 150 calls.",
+  "best": "Verified on ten practice seeds, TEM 93.6 → 98.1 and combined 46.8 → 49.0. Corrector stayed at zero.",
+  "findings": "Repeating the focus adjustment improved every practice seed at eight extra calls per seed. The stopping rule saved 15 calls overall but fell to 48.8 combined. The zero corrector score accounts for almost all remaining error.",
+  "data": "The local TEM-view kit and simulator revision 54f8bba supplied practice seeds 1 to 10. Secret evaluation seeds remain unavailable.",
+  "reproduce": "Review 10 lists matched optical errors, calls and timings. The baseline uses the kit’s challenge 02 evaluator. Its first connection modifies the local simulator checkout. Full policy replay needs an isolated copy and authorization.",
+  "next": [
+    "Keep the repeated focus adjustment as the reference at a fixed call budget.",
+    "Test whether allowed probe images distinguish competing aberrations before tuning a controller.",
+    "Compare both components separately on fresh authorized practice seeds with acquisition and time costs."
+  ],
+  "submission": "Package an autonomous policy for both simulated tasks, including call counts and optical errors. Practice scores carry no official credit.",
+  "sources": [
+    "temview/BASELINE.md",
+    "temview/scripts/c2_coord_search.py",
+    "swarm/karla-reports/reviews/10.md",
+    "swarm/karla-reports/experiments/3.8-r2.md",
+    "swarm/karla-reports/experiments/3.8-r3.md"
+  ]
+}

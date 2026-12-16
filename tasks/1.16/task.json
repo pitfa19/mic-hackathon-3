@@ -1,0 +1,24 @@
+{
+  "id": "1.16",
+  "title": "SPARE low-exposure SEM recovery",
+  "owner": null,
+  "priority": "P2",
+  "effort": "unknown",
+  "evidence": "blocked",
+  "goal": "Reconstruct a patterned film from fewer microscope frames and outline its defects.",
+  "scoring": "The hidden evaluation requires minimum similarity, then rewards reconstruction quality, low beam current and fewer frames. Defect shapes are checked separately.",
+  "best": "Four synthetic frames reached 28.20 dB and 0.9095 Dice overlap. No experimental score.",
+  "findings": "The synthetic example uses a known stripe period. Single-frame quality was 13.21 dB. The result gives no evidence of performance against the 64-frame experimental baseline.",
+  "data": "Deferred. The organizer repository returned HTTP 404. Raw film stacks, beam currents, frame counts and development rules are missing.",
+  "reproduce": "The recorded synthetic example is `python3 spare16.py` from data-access-a. Experimental replay requires the missing release.",
+  "next": [
+    "Keep deferred until the organizer releases authorized stacks, current and frame metadata, and evaluation rules."
+  ],
+  "submission": "A real reconstruction, defect outlines, current and frame count are still missing.",
+  "sources": [
+    "data-access-a/BASELINE.md",
+    "data-access-a/spare16.py",
+    "swarm/DEFERRED.md",
+    "swarm/karla-reports/Selection.md"
+  ]
+}

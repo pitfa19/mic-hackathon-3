@@ -1,0 +1,24 @@
+{
+  "id": "3.7",
+  "title": "Calibrate a simulated TEM instrument",
+  "owner": null,
+  "priority": "P2",
+  "effort": "high",
+  "evidence": "blocked",
+  "goal": "Infer eleven instrument parameters from a focus series, diffraction and scanning transmission images.",
+  "scoring": "Each parameter earns 100 times the exponential of negative absolute error divided by tolerance. Average all eleven scores.",
+  "best": "Synthetic instruments only, starter 8.76 → 23.98 out of 100 on five cases.",
+  "findings": "A block-based fit beat the starter on synthetic data. A later midpoint refinement scored 28.60 against 28.61 on fresh synthetic cases. The mystery instrument has no accessible reference score.",
+  "data": "The TEM-view kit includes a 0.5 MB mystery dataset. The organizer holds the answer key. No independent experimental series is available for the real-data track.",
+  "reproduce": "Review 21 lists synthetic cases and paired scores. The c1_local.py example documents the five self-generated instruments. A local score for the mystery instrument is unavailable.",
+  "next": [
+    "Keep official evaluation blocked pending an organizer-provided scoring route. No external attempts are authorized."
+  ],
+  "submission": "The estimated eleven-parameter profile needs organizer evaluation. The optional discrepancy track needs experimental evidence.",
+  "sources": [
+    "temview/BASELINE.md",
+    "temview/scripts/c1_local.py",
+    "swarm/karla-reports/reviews/21.md",
+    "swarm/karla-reports/experiments/3.7.md"
+  ]
+}

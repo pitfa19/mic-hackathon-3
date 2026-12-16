@@ -1,3 +1,5 @@
+> **Historical snapshot.** Use the [task board](../README.md) for status and the [team split](../TEAM.md) for ownership. Automation is paused.
+
 # Frane’s handoff · Graz MIC · 16 December 2026
 
 **15 tasks remain outside the 47-task focus.** The lists below cover 12 deferred tasks, Frane’s 1.11 and two safety holds. For 3.2 and 3.3, the same authorized simulator access could unlock both. For 1.21, check the exact steel dataset split first.

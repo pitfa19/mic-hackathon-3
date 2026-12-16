@@ -1,0 +1,41 @@
+# 2.7 · Simulate AFM scanning
+
+[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L537-L545) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+
+**Paused** · Unassigned · P1 · medium effort · Negative
+
+Build a Python model showing how probe shape, feedback and scan settings change an AFM height image.
+
+**Local evidence** · 0/30 paired simulations passed both criteria. Correcting force worsened height error on 29 pairs.
+
+The correction lowered mean peak excess from 0.933 to 0.911 nN but raised mean height error from 0.034 to 0.059 nm. Each of ten seeds contributes three related observations.
+
+Last review [22](../../swarm/karla-reports/reviews/22.md) · negative.
+
+## Scoring
+
+No official scalar. The local comparison requires both low height error and limited peak force overshoot on matched synthetic scans.
+
+## Data and access
+
+The contact-mode simulator generates synthetic height and stiffness arrays locally. Its feedback gains and material response lack independent physical calibration.
+
+## Reproduction
+
+From physics-b run python3 src/t27_afm_twin.py for nominal, blunt, fast and high-force examples. The later paired test uses a different reference, detailed in the second experiment.
+
+[physics-b code](../../physics-b) · [Baseline](../../physics-b/BASELINE.md)
+
+## Next tests after restart
+
+1. Use identical synthetic surfaces and disturbances for each controller.
+2. Sweep one feedback parameter at a time and plot height error against peak force by speed.
+3. Check whether a gain survives omitting each seed and preserves both criteria.
+
+## Delivery requirements
+
+Package the Python API and scan comparisons with units, model assumptions and a clear separation between simulation and physical validation.
+
+[Open result history](RESULTS.md) · [Edit task record](task.json)
+
+<!-- Built by tools/board.py. Edit task.json and regenerate. -->

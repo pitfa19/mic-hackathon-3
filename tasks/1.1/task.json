@@ -1,0 +1,28 @@
+{
+  "id": "1.1",
+  "title": "Aspirin diffraction indexing",
+  "owner": null,
+  "priority": "P2",
+  "effort": "high",
+  "evidence": "blocked",
+  "goal": "Assign reflection indices consistently when two crystal axes differ by only 0.3%.",
+  "scoring": "Use only the unit-cell dimensions and angles. The organizers try to solve the aspirin structure from the indexed reflections and intensities. No local reference score exists.",
+  "best": "663/664 frames had at least 20 candidate spots on the laptop. Indexing remains untested.",
+  "findings": "The detector found 127,788 spots. That says little about whether each frame has the correct axis assignment. The detector also checks saturation at 255 on 32-bit images.",
+  "data": "The earlier laptop run read 664 TIFFs. The repository has calibration metadata only. The later recovery found zero original frames and no independent indexing reference.",
+  "reproduce": "With verified originals under data-access-a/d11/data/AspirinData/raw, run python3 peaks11.py from data-access-a and compare the frame count and median of 158 spots. This checks detection only.",
+  "next": [
+    "Verify source permission, file identities and detector calibration for all 664 frames.",
+    "Compare both axis assignments on identical spots using metric residuals without structural information.",
+    "Check consistency across frames and export the usable reflections with rejection reasons."
+  ],
+  "submission": "Supply runnable software, instructions and a reflection table containing h, k, l and intensity. Structure recovery remains unchecked.",
+  "sources": [
+    "data-access-a/BASELINE.md",
+    "data-access-a/peaks11.py",
+    "data-access-a/d11/data/AspirinData/datainfo.txt",
+    "swarm/ACCESS.md",
+    "swarm/karla-reports/experiments/1.1-r2.md",
+    "swarm/karla-reports/reviews/34.md"
+  ]
+}

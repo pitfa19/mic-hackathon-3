@@ -1,0 +1,24 @@
+{
+  "id": "1.12",
+  "title": "Grade silicon AFM scans",
+  "owner": null,
+  "priority": "P2",
+  "effort": "high",
+  "evidence": "blocked",
+  "goal": "Score silicon image quality so that real surface detail can be distinguished from noise and tip wear.",
+  "scoring": "The brief asks for a quality score with examples. The offline proxy measures agreement of horizontal and vertical gradients between forward and reverse scans. No silicon reference score exists.",
+  "best": "Polymer proxy only. Gradient agreement fell from 0.809 to 0.757 with added noise and row offsets.",
+  "findings": "The test shows sensitivity to injected degradation in one polymer scan. The original noise level is unknown and no silicon or tip-wear examples were evaluated.",
+  "data": "The original silicon image stack requires authorized access. The Nanosurf 2.0.7 package includes an SBS-PS polymer example for an offline demonstration only.",
+  "reproduce": "Inspect the recorded t112_quality.py output in nanosurf/BASELINE.md. The listed python3 t112_quality.py command from nanosurf uses only the package example and cannot reproduce the silicon task.",
+  "next": [
+    "Deferred until an authorized silicon stack, acquisition metadata and independent quality references are available. No instrument work."
+  ],
+  "submission": "A silicon quality score and examples distinguishing signal, artifacts and tip degradation are still missing.",
+  "sources": [
+    "nanosurf/BASELINE.md",
+    "nanosurf/t112_quality.py",
+    "swarm/DEFERRED.md",
+    "swarm/karla-reports/Selection.md"
+  ]
+}

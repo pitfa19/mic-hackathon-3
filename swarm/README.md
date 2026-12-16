@@ -1,3 +1,5 @@
+> **Historical snapshot.** Use the [task board](../README.md) for status and the [team split](../TEAM.md) for ownership. Automation is paused.
+
 # Methods swarm (Graz MIC Hackathon 3)
 
 **16 December** · [Frane’s handoff and deferred tasks by blocker](DEFERRED.md) · [Karla research board](karla-reports/README.md)

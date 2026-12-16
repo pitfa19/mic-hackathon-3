@@ -1,0 +1,27 @@
+{
+  "id": "2.6",
+  "title": "Learn symmetry-aware image features",
+  "owner": null,
+  "priority": "P1",
+  "effort": "medium",
+  "evidence": "negative",
+  "goal": "Learn compact features that distinguish Ising simulation regimes while remaining stable under rotation and translation.",
+  "scoring": "Check classification errors, prediction changes under symmetries and runtime. Compare ordinary cross-validation with transfer to a changed next-neighbor interaction.",
+  "best": "Hybrid missed 1/2,400 in ordinary folds but 409/1,800 under shift. Radial missed 170 under shift.",
+  "findings": "Ranking features lost five ordinary hits against raw features. The later correction reduced shifted errors to 311 but still trailed the radial control. Hand-built symmetry does not establish that the model learned it.",
+  "data": "The local generator creates 32 × 32 spin images. Seeds 101–110 were exposed during development. The organizer notebook provides examples without an official score or test roster.",
+  "reproduce": "From physics-a run python3 scripts/task26_descriptors.py. Compare the 240-image control with review 18, then read the separate interaction-shift counts in the second experiment.",
+  "next": [
+    "Separate errors in the middle temperature class from other mistakes.",
+    "Compare a learned representation against radial features with identical training folds and interaction shift.",
+    "Check every rotated and translated view for prediction changes and report extraction cost."
+  ],
+  "submission": "Provide the feature extractor, symmetry checks, runtime and comparisons to textbook descriptors under both familiar and changed interactions.",
+  "sources": [
+    "physics-a/BASELINE.md",
+    "physics-a/scripts/task26_descriptors.py",
+    "swarm/karla-reports/reviews/18.md",
+    "swarm/karla-reports/experiments/2.6.md",
+    "swarm/karla-reports/experiments/2.6-r2.md"
+  ]
+}

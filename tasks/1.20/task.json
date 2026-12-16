@@ -1,0 +1,28 @@
+{
+  "id": "1.20",
+  "title": "Measure interatomic distances in STEM",
+  "owner": null,
+  "priority": "P0",
+  "effort": "medium",
+  "evidence": "preliminary",
+  "goal": "Locate atomic columns with subpixel precision and measure distances within and between layers.",
+  "scoring": "Match columns within 0.5 Å. Compare mean and standard deviation of errors in picometers against Atomap under identical scoring, including missed and extra columns.",
+  "best": "Mini simulation, mean absolute pair error 6.702 → 0.567 pm over 100,365 shared pairs.",
+  "findings": "Image-fitted symmetry reached 0.699 pm across all 122,455 pairs with no missing or extra columns. It recovered 3.049 pm of a 5 pm injected change. A fixed template scored 0.093 pm yet recovered effectively none. The earlier 3.798 pm pilot measured column position, a different endpoint.",
+  "data": "The mini retains original files and the model. The 237 MB simulated In₂Se₃ archive has 1,000 frames from one crystal. Frames 200 to 999 supplied the local comparison.",
+  "reproduce": "From recon-a, `python3 scripts/peaks120.py data120/x/datasets_In2Se3/N1000_clean10_low0_high90` checks the classical column baseline. Selection records the later distance result. Its complete scorer and raw pair tables are absent here.",
+  "next": [
+    "Run Atomap and the candidate through one frozen distance evaluator on matched pairs.",
+    "Check sensitivity to known spacing changes on independent simulated crystals.",
+    "Break down mean error and spread by in-plane, out-of-plane and van der Waals gaps."
+  ],
+  "submission": "Provide coordinates, distance tables, matching code and a reproducible Atomap comparison. Independent confirmation is pending.",
+  "sources": [
+    "recon-a/BASELINE.md",
+    "recon-a/RESULTS.md",
+    "recon-a/scripts/peaks120.py",
+    "recon-a/atoms120/unet120.py",
+    "swarm/karla-reports/mini/1.20/20261216-1427/summary.md",
+    "swarm/karla-reports/Selection.md"
+  ]
+}
