@@ -33,16 +33,16 @@ Scores use task-specific metrics. A review covers its entire wave. Work in progr
 | 1.11 Lung Basement Membranes | Reserved | Frane | — | Pending |
 | 1.12 AFM Image Quality | Deferred | Karla | No original score | Pending |
 | 1.13 Force-Curve Seg | Negative | Karla | 0.577 → 0.214 | [Report 2](experiments/1.13-r2.md) · [Report](experiments/1.13.md) · [Method 2](methods/1.13-r2.md) · [Method](methods/1.13.md) · [Ideas 2](ideas/1.13-r2.md) · [Ideas](ideas/1.13.md) · [Papers 2](papers/1.13-r2.md) · [Papers](papers/1.13.md) · [Plan 2](plans/1.13-r2.md) · [Plan](plans/1.13.md) · [Review](reviews/04.md) |
-| 1.14 Force-Curve Recon | Verified | Karla | 5.809 → 5.696% error | [Report 2](experiments/1.14-r2.md) · [Report](experiments/1.14.md) · [Method 2](methods/1.14-r2.md) · [Method](methods/1.14.md) · [Ideas 2](ideas/1.14-r2.md) · [Ideas](ideas/1.14.md) · [Papers 2](papers/1.14-r2.md) · [Papers](papers/1.14.md) · [Plan 2](plans/1.14-r2.md) · [Plan](plans/1.14.md) · [Recovery](recovery/1.14-3.md) · [Review](reviews/04.md) |
-| 1.15 Contact Point | Verified | Karla | 55.50 → 59.82% | [Report](experiments/1.15.md) · [Method](methods/1.15.md) · [Ideas](ideas/1.15.md) · [Papers](papers/1.15.md) · [Plan](plans/1.15.md) · [Recovery](recovery/1.15-2.md) · [Review](reviews/08.md) |
+| 1.14 Force-Curve Recon | Ready | Karla | 5.809 → 5.696% error | [Report 2](experiments/1.14-r2.md) · [Report](experiments/1.14.md) · [Method 2](methods/1.14-r2.md) · [Method](methods/1.14.md) · [Ideas 2](ideas/1.14-r2.md) · [Ideas](ideas/1.14.md) · [Papers 2](papers/1.14-r2.md) · [Papers](papers/1.14.md) · [Plan 2](plans/1.14-r2.md) · [Plan](plans/1.14.md) · [Recovery](recovery/1.14-3.md) |
+| 1.15 Contact Point | Ready | Karla | 55.50 → 59.82% | [Report](experiments/1.15.md) · [Method](methods/1.15.md) · [Ideas](ideas/1.15.md) · [Papers](papers/1.15.md) · [Plan](plans/1.15.md) · [Recovery](recovery/1.15-2.md) |
 | 1.16 SPARE | Deferred | Karla | No original score | Pending |
-| 1.17 HfO2 Grain Seg | Review | Karla | 0/9 stability wins | [Report](experiments/1.17.md) · [Method](methods/1.17.md) · [Ideas](ideas/1.17.md) · [Papers](papers/1.17.md) · [Plan](plans/1.17.md) |
+| 1.17 HfO2 Grain Seg | Inconclusive | Karla | 0/9 stability wins | [Report](experiments/1.17.md) · [Method](methods/1.17.md) · [Ideas](ideas/1.17.md) · [Papers](papers/1.17.md) · [Plan](plans/1.17.md) · [Review](reviews/28.md) |
 | 1.18 Trust the Atoms? | Deferred | Karla | No benchmark | [Report](experiments/1.18.md) · [Method](methods/1.18.md) · [Ideas](ideas/1.18.md) · [Papers](papers/1.18.md) · [Plan](plans/1.18.md) · [Review](reviews/05.md) |
 | 1.19 TileBac | Deferred | Karla | — | [Report](experiments/1.19.md) · [Method](methods/1.19.md) · [Ideas](ideas/1.19.md) · [Papers](papers/1.19.md) · [Plan](plans/1.19.md) · [Review](reviews/09.md) |
 | 1.20 Atom Distances | Reserved | mini | Detection 0.8732 → 1.0000 · radial 7.76 → 3.797789 pm | [Mini pilot](mini/1.20/20261216-1427/summary.md) |
 | 1.21 Agent Steel Seg | Deferred | Karla | — | Pending |
 | 1.22 Find It, Measure It | Deferred | Karla | No benchmark score | [Report](experiments/1.22.md) · [Method](methods/1.22.md) · [Ideas](ideas/1.22.md) · [Papers](papers/1.22.md) · [Plan](plans/1.22.md) · [Review](reviews/16.md) |
-| 1.23 Fast Strain Maps | Work | Karla | — | [Report](experiments/1.23.md) · [Method](methods/1.23.md) · [Ideas 2](ideas/1.23-r2.md) · [Ideas](ideas/1.23.md) · [Papers](papers/1.23.md) · [Plan 2](plans/1.23-r2.md) · [Plan](plans/1.23.md) · [Recovery](recovery/1.23-2.md) |
+| 1.23 Fast Strain Maps | Work | Karla | — | [Report](experiments/1.23.md) · [Method](methods/1.23.md) · [Ideas 2](ideas/1.23-r2.md) · [Ideas](ideas/1.23.md) · [Papers 2](papers/1.23-r2.md) · [Papers](papers/1.23.md) · [Plan 2](plans/1.23-r2.md) · [Plan](plans/1.23.md) · [Recovery](recovery/1.23-2.md) |
 | 1.24 Defects in MoS2 | Wait | Karla | 44.3% lower disagreement | [Report](experiments/1.24.md) · [Method](methods/1.24.md) · [Ideas](ideas/1.24.md) · [Papers](papers/1.24.md) · [Plan](plans/1.24.md) |
 | 1.25 Sparse STEM Defects | Review | Karla | 0.4153 → 0.4068 F1 | [Report](experiments/1.25.md) · [Method](methods/1.25.md) · [Ideas](ideas/1.25.md) · [Papers](papers/1.25.md) · [Plan](plans/1.25.md) |
 | 1.26 Viral Attachment | Reserved | safety | — | Pending |
@@ -61,7 +61,7 @@ Scores use task-specific metrics. A review covers its entire wave. Work in progr
 | 3.2 SEM Defect Hunt | Deferred | Karla | No original score | Pending |
 | 3.3 SEM Metrology | Deferred | Karla | No original score | Pending |
 | 3.4 RAINBOT Colour | Deferred | Karla | No original score | Pending |
-| 3.5 Chemical Mapping | Wait | Karla | No benchmark | [Report](experiments/3.5.md) · [Method](methods/3.5.md) · [Ideas](ideas/3.5.md) · [Papers](papers/3.5.md) · [Plan](plans/3.5.md) |
+| 3.5 Chemical Mapping | Review | Karla | No benchmark | [Report](experiments/3.5.md) · [Method](methods/3.5.md) · [Ideas](ideas/3.5.md) · [Papers](papers/3.5.md) · [Plan](plans/3.5.md) |
 | 3.6 Nanotube Sizing | Wait | Karla | 1.141 → 0.867 nm W1 | [Report](experiments/3.6.md) · [Method](methods/3.6.md) · [Ideas](ideas/3.6.md) · [Papers](papers/3.6.md) · [Plan](plans/3.6.md) |
 | 3.7 Calibration | Review | Karla | 8.76 → 23.98/100 | [Report](experiments/3.7.md) · [Method](methods/3.7.md) · [Ideas](ideas/3.7.md) · [Papers](papers/3.7.md) · [Plan](plans/3.7.md) |
 | 3.8 Autonomous Alignment | Verified | Karla | 93.6 → 98.1 TEM | [Report](experiments/3.8.md) · [Method](methods/3.8.md) · [Ideas](ideas/3.8.md) · [Papers](papers/3.8.md) · [Plan](plans/3.8.md) · [Review](reviews/10.md) |
