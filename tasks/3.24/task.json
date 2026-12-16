@@ -1,7 +1,7 @@
 {
   "id": "3.24",
   "title": "SEM resolution, sampling and dose",
-  "owner": null,
+  "owner": "Lovro",
   "priority": "P0",
   "effort": "low",
   "evidence": "verified",
@@ -18,9 +18,9 @@
   ],
   "submission": "Package the image-only tool with permitted probe-current readback and condition-level timing evidence. Document failures and keep secret seeds untouched.",
   "sources": [
-    "mlm3-physics/BASELINE.md",
-    "mlm3-physics/baselines/sem_s1_example.py",
-    "swarm/karla-reports/reviews/07.md",
-    "swarm/karla-reports/experiments/3.24.md"
+    "shared/mlm3-physics/BASELINE.md",
+    "tasks/3.24/baseline/baselines/sem_s1_example.py",
+    "archive/swarm/karla-reports/reviews/07.md",
+    "tasks/3.24/research/experiments/3.24.md"
   ]
 }

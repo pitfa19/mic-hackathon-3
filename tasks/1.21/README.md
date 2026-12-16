@@ -2,9 +2,11 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L353-L366) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Deferred** · Unassigned · P2 · high effort · Blocked
+**Deferred** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Blocked
 
 Compare researcher-led and agent-led development of steel phase segmentation models.
+
+[Baseline](../../tasks/1.21/baseline) · [llm-ml notes](../../shared/llm-ml/BASELINE.md)
 
 **Local evidence** · Proxy split, Otsu test overlap 0.700. Small U-Net validation overlap 0.812 at epoch 10.
 
@@ -24,7 +26,7 @@ Deferred. The public proxy has 144 training, 20 validation and seven test pairs.
 
 The t121_b0.py baseline and archive listing document the proxy. The original comparison cannot be reconstructed without the official split and ignore labels.
 
-[llm-ml code](../../llm-ml) · [Baseline](../../llm-ml/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.21 /absolute/new/folder`. External inputs are separate.
 
 ## Next decision
 

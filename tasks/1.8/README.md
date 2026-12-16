@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L139-L158) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P0 · medium effort · Replayed gain
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P0 · medium effort · Replayed gain
 
 Rank competing segmentation masks without labels at prediction time and flag suspicious regions for inspection.
+
+[Baseline](../../tasks/1.8/baseline) · [Solutions](../../tasks/1.8/solutions) · [Data](../../tasks/1.8/data) · [Research](../../tasks/1.8/research) · [bio-seg notes](../../shared/bio-seg/BASELINE.md)
 
 **Local evidence** · 73/169 → 83/169 correct on public lamella images. Unseen set unscored.
 
 Ranking by clusters of differing pixels gained 49 hits and lost 39 against variance. The paired test gave p = 0.337. The selected pair excluded the answer 65 times and ranking missed another 21.
 
-Last review [01](../../swarm/karla-reports/reviews/01.md) · local gain. Credit applies only to the replayed comparison.
+Last review [01](../../archive/swarm/karla-reports/reviews/01.md) · local gain. Credit applies only to the replayed comparison.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ The 1.07 GB lamella archive contains 169 labelled development cases. Organizers 
 
 From bio-seg with local data, run python3 -I scripts/lamella_baseline.py dl_lamella for the 73-hit control. Review 01 documents the 83-hit rule and 4,056 candidate permutations.
 
-[bio-seg code](../../bio-seg) · [Baseline](../../bio-seg/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.8 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

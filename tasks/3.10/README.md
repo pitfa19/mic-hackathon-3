@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L743-L761) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P1 · high effort · Negative
+**Paused** · [Frane](../../team/FRANE.md) · P1 · high effort · Negative
 
 Detect tip degradation from incoming scan lines while limiting false alarms.
+
+[Baseline](../../tasks/3.10/baseline) · [Solutions](../../tasks/3.10/solutions) · [Research](../../tasks/3.10/research) · [active-b notes](../../shared/active-b/BASELINE.md)
 
 **Local evidence** · On 14 events, zero clean alarms cost six more misses. Mean delay rose from 309 to 408 lines.
 
 The original detector triggered on one of six clean scans. The best zero-alarm variants detected just one event. Thirty clean calibration scans cannot establish a 5% risk bound at 95% confidence.
 
-Last review [33](../../swarm/karla-reports/reviews/33.md) · negative.
+Last review [33](../../archive/swarm/karla-reports/reviews/33.md) · negative.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ The Auburn development archive supplied public trace and retrace scans. No untou
 
 Compare the counts in review 33 with the penalty definition in wear.py. The original run used the first 20 validation entries in manifest order. Reusing these entries would only reproduce the development result.
 
-[active-b code](../../active-b) · [Baseline](../../active-b/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.10 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

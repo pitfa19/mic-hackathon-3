@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L555-L564) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P1 · medium effort · Preliminary
+**Paused** · [Frane](../../team/FRANE.md) · P1 · medium effort · Preliminary
 
 Estimate how much shortening a laser pulse changes heating of tungsten selenide on two substrates.
+
+[Baseline](../../tasks/2.9/baseline) · [Solutions](../../tasks/2.9/solutions) · [Research](../../tasks/2.9/research) · [Frane](../../tasks/2.9/solutions/frane) · [physics-b notes](../../shared/physics-b/BASELINE.md)
 
 **Local evidence** · Frane’s model predicts MoSe₂ medians of 605 K at 10 ms and 536 K at 300 µs, both at 9.2 mW.
 
 The fitted model predicts a paired median reduction of 62 K. Temperature ranges overlap and the continuous-wave reference was used for fitting. The initial steady-state estimates alone cannot distinguish pulse widths.
 
-Last review [30](../../swarm/karla-reports/reviews/30.md) · blocked or inconclusive.
+Last review [30](../../archive/swarm/karla-reports/reviews/30.md) · blocked or inconclusive.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ Frane’s curves and annotations are tracked. The separate recovery verified two
 
 Read agents-f1/heat29/results.json and regions.json first. With the verified starter unpacked as starter in a fresh copy of heat29, run python3 heat.py --starter starter --out out --power 9.2 --widths 10 0.3.
 
-[physics-b code](../../physics-b) · [Baseline](../../physics-b/BASELINE.md) · [Frane’s heat29](../../agents-f1/heat29)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 2.9 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

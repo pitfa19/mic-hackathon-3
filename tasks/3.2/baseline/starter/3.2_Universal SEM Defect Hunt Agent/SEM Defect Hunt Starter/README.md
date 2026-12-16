@@ -45,4 +45,4 @@ For positions, send the stage coordinates that centre the defect. Keep it sharp,
 
 </details>
 
-[Virtual SEM](https://github.com/daguiam/virtual-instruments-SEM) by Diogo Aguiam and Joana Santos · [License](client/LICENSE) · [Notice](client/NOTICE)
+[Virtual SEM](https://github.com/daguiam/virtual-instruments-SEM) by Diogo Aguiam and Joana Santos · License `client/LICENSE` (not in this checkout) · Notice `client/NOTICE` (not in this checkout)

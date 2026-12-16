@@ -1,7 +1,7 @@
 {
   "id": "1.23",
   "title": "Estimate displacement and strain faster",
-  "owner": null,
+  "owner": "Frane",
   "priority": "P1",
   "effort": "high",
   "evidence": "negative",
@@ -18,9 +18,9 @@
   ],
   "submission": "Package displacement and strain maps plus an accuracy and latency comparison with conventional correlation.",
   "sources": [
-    "data-access-b/BASELINE.md",
-    "data-access-b/scripts/strain23.py",
-    "swarm/karla-reports/reviews/39.md",
-    "swarm/karla-reports/experiments/1.23-r4.md"
+    "shared/data-access-b/BASELINE.md",
+    "tasks/1.23/baseline/scripts/strain23.py",
+    "archive/swarm/karla-reports/reviews/39.md",
+    "tasks/1.23/research/experiments/1.23-r4.md"
   ]
 }

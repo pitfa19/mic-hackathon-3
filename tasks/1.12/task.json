@@ -1,7 +1,7 @@
 {
   "id": "1.12",
   "title": "Grade silicon AFM scans",
-  "owner": null,
+  "owner": "Fabijan",
   "priority": "P2",
   "effort": "high",
   "evidence": "blocked",
@@ -16,9 +16,9 @@
   ],
   "submission": "A silicon quality score and examples distinguishing signal, artifacts and tip degradation are still missing.",
   "sources": [
-    "nanosurf/BASELINE.md",
-    "nanosurf/t112_quality.py",
-    "swarm/DEFERRED.md",
-    "swarm/karla-reports/Selection.md"
+    "shared/nanosurf/BASELINE.md",
+    "tasks/1.12/baseline/t112_quality.py",
+    "archive/swarm/DEFERRED.md",
+    "archive/swarm/karla-reports/Selection.md"
   ]
 }

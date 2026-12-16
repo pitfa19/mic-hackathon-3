@@ -2,9 +2,11 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L836-L848) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Deferred** · Unassigned · P2 · high effort · Blocked
+**Deferred** · [Frane](../../team/FRANE.md) · P2 · high effort · Blocked
 
 Relocate an optically identified feature with minimal tip travel and sample contact.
+
+[nanosurf notes](../../shared/nanosurf/BASELINE.md) · [Shared baseline](../../shared/nanosurf/t315_317_smoke.py)
 
 **Local evidence** · Synthetic grid search averaged 0.409 model units over 100 trials with 36 contacts each.
 
@@ -24,7 +26,7 @@ Real optical references paired with AFM measurements, contact logs and travel re
 
 Check the simulated bump and contact accounting in t315_317_smoke.py against the 100-trial summary in nanosurf/BASELINE.md.
 
-[nanosurf code](../../nanosurf) · [Baseline](../../nanosurf/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.16 /absolute/new/folder`. External inputs are separate.
 
 ## Next decision
 

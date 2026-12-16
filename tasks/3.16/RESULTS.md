@@ -10,9 +10,9 @@ No independent review in this snapshot.
 
 ## Sources for this handover
 
-[nanosurf code](../../nanosurf) · [Baseline](../../nanosurf/BASELINE.md)
+[nanosurf notes](../../shared/nanosurf/BASELINE.md) · [Shared baseline](../../shared/nanosurf/t315_317_smoke.py)
 
-- [nanosurf/BASELINE.md](../../nanosurf/BASELINE.md)
-- [nanosurf/t315_317_smoke.py](../../nanosurf/t315_317_smoke.py)
+- [shared/nanosurf/BASELINE.md](../../shared/nanosurf/BASELINE.md)
+- [shared/nanosurf/t315_317_smoke.py](../../shared/nanosurf/t315_317_smoke.py)
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

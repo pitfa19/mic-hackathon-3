@@ -6,23 +6,23 @@ Only 33/150 medium planes in the historical projection test. No verified 3D resu
 
 The best image correlation and structural similarity came from different depths in a truncated volume. None of the 14 high volumes provides independent evidence about a second medium specimen.
 
-Last review [05](../../swarm/karla-reports/reviews/05.md) · blocked or inconclusive.
+Last review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or inconclusive.
 
 ## Sources for this handover
 
-[registration code](../../registration) · [Baseline](../../registration/BASELINE.md)
+[Solutions](../../tasks/1.6/solutions) · [Data](../../tasks/1.6/data) · [Research](../../tasks/1.6/research) · [registration notes](../../shared/registration/BASELINE.md) · [Shared registration](../../shared/registration/scripts/rfi_match.py)
 
-- [registration/BASELINE.md](../../registration/BASELINE.md)
-- [registration/scripts/rfi_match.py](../../registration/scripts/rfi_match.py)
-- [swarm/karla-reports/reviews/05.md](../../swarm/karla-reports/reviews/05.md)
-- [swarm/karla-reports/experiments/1.6-r2.md](../../swarm/karla-reports/experiments/1.6-r2.md)
-- [swarm/karla-reports/methods/1.6-r2.md](../../swarm/karla-reports/methods/1.6-r2.md)
+- [shared/registration/BASELINE.md](../../shared/registration/BASELINE.md)
+- [shared/registration/scripts/rfi_match.py](../../shared/registration/scripts/rfi_match.py)
+- [archive/swarm/karla-reports/reviews/05.md](../../archive/swarm/karla-reports/reviews/05.md)
+- [tasks/1.6/research/experiments/1.6-r2.md](../../tasks/1.6/research/experiments/1.6-r2.md)
+- [tasks/1.6/research/methods/1.6-r2.md](../../tasks/1.6/research/methods/1.6-r2.md)
 
 ## Independent checks
 
 | Wave | Local outcome | Supporting records |
 |---|---|---|
-| 05 | [Blocked or inconclusive](../../swarm/karla-reports/reviews/05.md) | [Lessons](../../swarm/karla-reports/lessons/05.md) · [Transfers](../../swarm/karla-reports/transfers/05.md) · [Skills](../../swarm/karla-reports/skills/05.md) |
+| 05 | [Blocked or inconclusive](../../archive/swarm/karla-reports/reviews/05.md) | [Lessons](../../archive/swarm/karla-reports/lessons/05.md) · [Transfers](../../archive/swarm/karla-reports/transfers/05.md) · [Skills](../../archive/swarm/karla-reports/skills/05.md) |
 
 ## Research history
 
@@ -30,11 +30,11 @@ A plan records intent. Only a report can support a result. Recovery notes and mi
 
 | Version | Report | Supporting records |
 |---|---|---|
-| 2 | [Experiment](../../swarm/karla-reports/experiments/1.6-r2.md) | [Ideas](../../swarm/karla-reports/ideas/1.6-r2.md) · [Methods](../../swarm/karla-reports/methods/1.6-r2.md) · [Papers](../../swarm/karla-reports/papers/1.6-r2.md) · [Plans](../../swarm/karla-reports/plans/1.6-r2.md) |
-| 1 | [Experiment](../../swarm/karla-reports/experiments/1.6.md) | [Ideas](../../swarm/karla-reports/ideas/1.6.md) · [Methods](../../swarm/karla-reports/methods/1.6.md) · [Papers](../../swarm/karla-reports/papers/1.6.md) · [Plans](../../swarm/karla-reports/plans/1.6.md) |
+| 2 | [Experiment](../../tasks/1.6/research/experiments/1.6-r2.md) | [Ideas](../../tasks/1.6/research/ideas/1.6-r2.md) · [Methods](../../tasks/1.6/research/methods/1.6-r2.md) · [Papers](../../tasks/1.6/research/papers/1.6-r2.md) · [Plans](../../tasks/1.6/research/plans/1.6-r2.md) |
+| 1 | [Experiment](../../tasks/1.6/research/experiments/1.6.md) | [Ideas](../../tasks/1.6/research/ideas/1.6.md) · [Methods](../../tasks/1.6/research/methods/1.6.md) · [Papers](../../tasks/1.6/research/papers/1.6.md) · [Plans](../../tasks/1.6/research/plans/1.6.md) |
 
 ## Candidate methods, including untested ideas
 
-[m-S2-13 · 86](../../swarm/methods.jsonl#L86) · [m-S2-14 · 87](../../swarm/methods.jsonl#L87) · [m-S2-16 · 89](../../swarm/methods.jsonl#L89) · [m-S2-17 · 90](../../swarm/methods.jsonl#L90) · [m-S2-18 · 91](../../swarm/methods.jsonl#L91)
+[m-S2-13 · 86](../../archive/swarm/methods.jsonl#L86) · [m-S2-14 · 87](../../archive/swarm/methods.jsonl#L87) · [m-S2-16 · 89](../../archive/swarm/methods.jsonl#L89) · [m-S2-17 · 90](../../archive/swarm/methods.jsonl#L90) · [m-S2-18 · 91](../../archive/swarm/methods.jsonl#L91)
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

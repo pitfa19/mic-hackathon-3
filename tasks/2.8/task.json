@@ -1,7 +1,7 @@
 {
   "id": "2.8",
   "title": "Recover crystals from STEM",
-  "owner": null,
+  "owner": "Lovro",
   "priority": "P2",
   "effort": "high",
   "evidence": "blocked",
@@ -16,9 +16,9 @@
   ],
   "submission": "The brief requires predicted structures for every test image in csv.zip format, a reproducible environment and a run script. No submission is authorized.",
   "sources": [
-    "gyms-data/BASELINE.md",
-    "gyms-data/RESULTS.md",
-    "swarm/karla-reports/experiments/2.8-r2.md",
-    "swarm/DEFERRED.md"
+    "shared/gyms-data/BASELINE.md",
+    "shared/gyms-data/RESULTS.md",
+    "tasks/2.8/research/experiments/2.8-r2.md",
+    "archive/swarm/DEFERRED.md"
   ]
 }

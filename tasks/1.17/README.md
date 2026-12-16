@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L278-L291) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P2 · high effort · Negative
+**Paused** · [Frane](../../team/FRANE.md) · P2 · high effort · Negative
 
 Identify individual grains and compare size distributions across three oxide compositions.
+
+[Baseline](../../tasks/1.17/baseline) · [Data](../../tasks/1.17/data) · [Research](../../tasks/1.17/research) · [data-access-a notes](../../shared/data-access-a/BASELINE.md)
 
 **Local evidence** · No stability wins across nine fields. Grain accuracy remains unknown.
 
 Height-only segmentation counted about 205 to 223 grains per field. Similar counts on randomized images undermine that interpretation. Independent replay reproduced the masks but found no reliable benefit from adding dielectric contrast.
 
-Last review [28](../../swarm/karla-reports/reviews/28.md) · blocked or inconclusive.
+Last review [28](../../archive/swarm/karla-reports/reviews/28.md) · blocked or inconclusive.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ The release lists 36 Park TIFFs across HZO, HfO₂ and ZrO₂. It supplies surfa
 
 Use park.py to read calibrated values from tag 50434. The seg117.py loader contains a machine-specific import path that needs local resolution. Review 28 records the matched masks and scale tests.
 
-[data-access-a code](../../data-access-a) · [Baseline](../../data-access-a/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.17 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

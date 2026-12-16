@@ -1,7 +1,7 @@
 {
   "id": "2.4",
   "title": "Recover microscope column geometry",
-  "owner": null,
+  "owner": "Lovro",
   "priority": "P1",
   "effort": "high",
   "evidence": "verified",
@@ -18,10 +18,10 @@
   ],
   "submission": "Report the recovered configuration for each attempted level, uncertainty intervals, identifiability and the number of observations used.",
   "sources": [
-    "mlm3-physics/BASELINE.md",
-    "mlm3-physics/baselines/titan_l1_submission.json",
-    "swarm/karla-reports/reviews/06.md",
-    "swarm/karla-reports/reviews/35.md",
-    "swarm/karla-reports/experiments/2.4-r4.md"
+    "shared/mlm3-physics/BASELINE.md",
+    "tasks/2.4/results/baselines/titan_l1_submission.json",
+    "archive/swarm/karla-reports/reviews/06.md",
+    "archive/swarm/karla-reports/reviews/35.md",
+    "tasks/2.4/research/experiments/2.4-r4.md"
   ]
 }

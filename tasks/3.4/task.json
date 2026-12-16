@@ -1,7 +1,7 @@
 {
   "id": "3.4",
   "title": "RAINBOT color calibration",
-  "owner": null,
+  "owner": "Lovro",
   "priority": "P2",
   "effort": "medium",
   "evidence": "blocked",
@@ -16,9 +16,9 @@
   ],
   "submission": "Supply the Python filter and calibration report. Live qualification and physical trials are outside scope.",
   "sources": [
-    "active-a/BASELINE.md",
-    "active-a/rainbot_smoke.py",
-    "swarm/DEFERRED.md",
-    "swarm/karla-reports/Selection.md"
+    "shared/active-a/BASELINE.md",
+    "tasks/3.4/baseline/rainbot_smoke.py",
+    "archive/swarm/DEFERRED.md",
+    "archive/swarm/karla-reports/Selection.md"
   ]
 }

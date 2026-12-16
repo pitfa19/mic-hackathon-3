@@ -1,7 +1,7 @@
 {
   "id": "1.17",
   "title": "Segment grains in oxide films",
-  "owner": null,
+  "owner": "Frane",
   "priority": "P2",
   "effort": "high",
   "evidence": "negative",
@@ -18,10 +18,10 @@
   ],
   "submission": "Provide masks, channel comparisons and size distributions with uncertainty. Processing effects need metadata.",
   "sources": [
-    "data-access-a/BASELINE.md",
-    "data-access-a/park.py",
-    "data-access-a/seg117.py",
-    "data-access-a/sweep117.py",
-    "swarm/karla-reports/reviews/28.md"
+    "shared/data-access-a/BASELINE.md",
+    "tasks/1.17/baseline/park.py",
+    "tasks/1.17/baseline/seg117.py",
+    "tasks/1.17/baseline/sweep117.py",
+    "archive/swarm/karla-reports/reviews/28.md"
   ]
 }

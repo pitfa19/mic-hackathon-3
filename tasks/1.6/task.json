@@ -1,7 +1,7 @@
 {
   "id": "1.6",
   "title": "Align multiscale tomograms",
-  "owner": null,
+  "owner": "Fabijan",
   "priority": "P2",
   "effort": "high",
   "evidence": "blocked",
@@ -18,10 +18,10 @@
   ],
   "submission": "Supply transforms, aligned images or volumes, per-pair quality and reliability estimates. Disclose dependence on the common medium.",
   "sources": [
-    "registration/BASELINE.md",
-    "registration/scripts/rfi_match.py",
-    "swarm/karla-reports/reviews/05.md",
-    "swarm/karla-reports/experiments/1.6-r2.md",
-    "swarm/karla-reports/methods/1.6-r2.md"
+    "shared/registration/BASELINE.md",
+    "shared/registration/scripts/rfi_match.py",
+    "archive/swarm/karla-reports/reviews/05.md",
+    "tasks/1.6/research/experiments/1.6-r2.md",
+    "tasks/1.6/research/methods/1.6-r2.md"
   ]
 }

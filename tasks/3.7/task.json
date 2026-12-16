@@ -1,7 +1,7 @@
 {
   "id": "3.7",
   "title": "Calibrate a simulated TEM instrument",
-  "owner": null,
+  "owner": "Lovro",
   "priority": "P2",
   "effort": "high",
   "evidence": "blocked",
@@ -16,9 +16,9 @@
   ],
   "submission": "The estimated eleven-parameter profile needs organizer evaluation. The optional discrepancy track needs experimental evidence.",
   "sources": [
-    "temview/BASELINE.md",
-    "temview/scripts/c1_local.py",
-    "swarm/karla-reports/reviews/21.md",
-    "swarm/karla-reports/experiments/3.7.md"
+    "shared/temview/BASELINE.md",
+    "tasks/3.7/baseline/scripts/c1_local.py",
+    "archive/swarm/karla-reports/reviews/21.md",
+    "tasks/3.7/research/experiments/3.7.md"
   ]
 }

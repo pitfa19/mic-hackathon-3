@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L945-L963) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P1 · high effort · Replayed gain
+**Paused** · [Lovro](../../team/LOVRO.md) · P1 · high effort · Replayed gain
 
 Recover an all-in-focus image and surface heights, then reconstruct visible geometry from tilt series.
+
+[Baseline](../../tasks/3.23/baseline) · [Solutions](../../tasks/3.23/solutions) · [Research](../../tasks/3.23/research) · [Lovro](../../tasks/3.23/solutions/lovro) · [mlm3-physics notes](../../shared/mlm3-physics/BASELINE.md)
 
 **Local evidence** · S2 seed 3 replay 0.00691 to 0.01322. Lovro reports 0.435 and 0.518 on tin over five seeds.
 
 The median filter gained on the local S2 panel but lost three extra paper cases. Lovro’s sphere fit is strong on tin and his paper variant trails the example. His four-task 0.24 combines the tin method with example paper results. S3 has reference results only.
 
-Last review [07](../../swarm/karla-reports/reviews/07.md) · local gain. Credit applies only to the replayed comparison.
+Last review [07](../../archive/swarm/karla-reports/reviews/07.md) · local gain. Credit applies only to the replayed comparison.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ The GeminiSEM simulator generates seeded tin, paper and tilted specimens. Lovro�
 
 Compare the five seed-3 S2 rows and separate S3 reference rows in review 07. Check Lovro’s t3.23 README against eval_s2.py. Full matched per-run logs are missing from main.
 
-[mlm3-physics code](../../mlm3-physics) · [Baseline](../../mlm3-physics/BASELINE.md) · [Lovro’s t3.23](https://github.com/pitfa19/mic-hackathon-3/tree/20fdfedc2ab9b35381ecaaf42e23f7ac8dd02f92/lovro-overnight/t3.23)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.23 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

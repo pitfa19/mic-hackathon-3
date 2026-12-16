@@ -6,24 +6,24 @@
 
 The original missed all three and the orientation method chose slab 11 every time. A displaced control can retrieve the correct identity with the wrong location, so the apparent gain is inconclusive.
 
-Last review [06](../../swarm/karla-reports/reviews/06.md) · blocked or inconclusive.
+Last review [06](../../archive/swarm/karla-reports/reviews/06.md) · blocked or inconclusive.
 
 ## Sources for this handover
 
-[registration code](../../registration) · [Baseline](../../registration/BASELINE.md)
+[Baseline](../../tasks/1.7/baseline) · [Solutions](../../tasks/1.7/solutions) · [Data](../../tasks/1.7/data) · [Research](../../tasks/1.7/research) · [registration notes](../../shared/registration/BASELINE.md) · [Shared registration](../../shared/registration/scripts/rfi_match.py)
 
-- [registration/BASELINE.md](../../registration/BASELINE.md)
-- [registration/scripts/rfi_match.py](../../registration/scripts/rfi_match.py)
-- [swarm/karla-reports/recovery/1.7-2.md](../../swarm/karla-reports/recovery/1.7-2.md)
-- [swarm/karla-reports/experiments/1.7-r2.md](../../swarm/karla-reports/experiments/1.7-r2.md)
-- [swarm/karla-reports/methods/1.7-r3.md](../../swarm/karla-reports/methods/1.7-r3.md)
-- [swarm/karla-reports/Selection.md](../../swarm/karla-reports/Selection.md)
+- [shared/registration/BASELINE.md](../../shared/registration/BASELINE.md)
+- [shared/registration/scripts/rfi_match.py](../../shared/registration/scripts/rfi_match.py)
+- [tasks/1.7/research/recovery/1.7-2.md](../../tasks/1.7/research/recovery/1.7-2.md)
+- [tasks/1.7/research/experiments/1.7-r2.md](../../tasks/1.7/research/experiments/1.7-r2.md)
+- [tasks/1.7/research/methods/1.7-r3.md](../../tasks/1.7/research/methods/1.7-r3.md)
+- [archive/swarm/karla-reports/Selection.md](../../archive/swarm/karla-reports/Selection.md)
 
 ## Independent checks
 
 | Wave | Local outcome | Supporting records |
 |---|---|---|
-| 06 | [Blocked or inconclusive](../../swarm/karla-reports/reviews/06.md) | [Lessons](../../swarm/karla-reports/lessons/06.md) · [Transfers](../../swarm/karla-reports/transfers/06.md) · [Skills](../../swarm/karla-reports/skills/06.md) |
+| 06 | [Blocked or inconclusive](../../archive/swarm/karla-reports/reviews/06.md) | [Lessons](../../archive/swarm/karla-reports/lessons/06.md) · [Transfers](../../archive/swarm/karla-reports/transfers/06.md) · [Skills](../../archive/swarm/karla-reports/skills/06.md) |
 
 ## Research history
 
@@ -31,14 +31,14 @@ A plan records intent. Only a report can support a result. Recovery notes and mi
 
 | Version | Report | Supporting records |
 |---|---|---|
-| 3 | No report | [Ideas](../../swarm/karla-reports/ideas/1.7-r3.md) · [Methods](../../swarm/karla-reports/methods/1.7-r3.md) · [Papers](../../swarm/karla-reports/papers/1.7-r3.md) · [Plans](../../swarm/karla-reports/plans/1.7-r3.md) |
-| 2 | [Experiment](../../swarm/karla-reports/experiments/1.7-r2.md) | [Ideas](../../swarm/karla-reports/ideas/1.7-r2.md) · [Methods](../../swarm/karla-reports/methods/1.7-r2.md) · [Papers](../../swarm/karla-reports/papers/1.7-r2.md) · [Plans](../../swarm/karla-reports/plans/1.7-r2.md) |
-| 1 | [Experiment](../../swarm/karla-reports/experiments/1.7.md) | [Ideas](../../swarm/karla-reports/ideas/1.7.md) · [Methods](../../swarm/karla-reports/methods/1.7.md) · [Papers](../../swarm/karla-reports/papers/1.7.md) · [Plans](../../swarm/karla-reports/plans/1.7.md) |
+| 3 | No report | [Ideas](../../tasks/1.7/research/ideas/1.7-r3.md) · [Methods](../../tasks/1.7/research/methods/1.7-r3.md) · [Papers](../../tasks/1.7/research/papers/1.7-r3.md) · [Plans](../../tasks/1.7/research/plans/1.7-r3.md) |
+| 2 | [Experiment](../../tasks/1.7/research/experiments/1.7-r2.md) | [Ideas](../../tasks/1.7/research/ideas/1.7-r2.md) · [Methods](../../tasks/1.7/research/methods/1.7-r2.md) · [Papers](../../tasks/1.7/research/papers/1.7-r2.md) · [Plans](../../tasks/1.7/research/plans/1.7-r2.md) |
+| 1 | [Experiment](../../tasks/1.7/research/experiments/1.7.md) | [Ideas](../../tasks/1.7/research/ideas/1.7.md) · [Methods](../../tasks/1.7/research/methods/1.7.md) · [Papers](../../tasks/1.7/research/papers/1.7.md) · [Plans](../../tasks/1.7/research/plans/1.7.md) |
 
-[Recovery · 1.7-2.md](../../swarm/karla-reports/recovery/1.7-2.md)
+[Recovery · 1.7-2.md](../../tasks/1.7/research/recovery/1.7-2.md)
 
 ## Candidate methods, including untested ideas
 
-[m-S2-14 · 87](../../swarm/methods.jsonl#L87) · [m-S2-15 · 88](../../swarm/methods.jsonl#L88) · [m-S2-16 · 89](../../swarm/methods.jsonl#L89) · [m-S2-17 · 90](../../swarm/methods.jsonl#L90) · [m-S2-18 · 91](../../swarm/methods.jsonl#L91)
+[m-S2-14 · 87](../../archive/swarm/methods.jsonl#L87) · [m-S2-15 · 88](../../archive/swarm/methods.jsonl#L88) · [m-S2-16 · 89](../../archive/swarm/methods.jsonl#L89) · [m-S2-17 · 90](../../archive/swarm/methods.jsonl#L90) · [m-S2-18 · 91](../../archive/swarm/methods.jsonl#L91)
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

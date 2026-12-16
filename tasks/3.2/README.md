@@ -2,9 +2,11 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L618-L636) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Slack parked** · Unassigned · P2 · high effort · Blocked
+**Slack parked** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Blocked
 
 Use a single agent to find or measure nine kinds of defects from an unknown starting position.
+
+[Baseline](../../tasks/3.2/baseline) · [Research](../../tasks/3.2/research) · [sem-agents notes](../../shared/sem-agents/BASELINE.md)
 
 **Local evidence** · No practice or scored result. Simulator access is pending.
 
@@ -24,7 +26,7 @@ Deferred. The starter covers four specimens. Authorized operator access is missi
 
 The baseline and dossier list the nine practice tasks. The repository has no offline equivalent for reproducing a practice episode.
 
-[sem-agents code](../../sem-agents) · [Baseline](../../sem-agents/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.2 /absolute/new/folder`. External inputs are separate.
 
 ## Next decision
 

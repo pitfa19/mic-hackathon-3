@@ -2,9 +2,11 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L638-L657) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Slack parked** · Unassigned · P2 · high effort · Blocked
+**Slack parked** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Blocked
 
 Return accurate dimensions for 16 requests across four virtual specimens.
+
+[Baseline](../../tasks/3.3/baseline) · [Research](../../tasks/3.3/research) · [sem-agents notes](../../shared/sem-agents/BASELINE.md)
 
 **Local evidence** · 16 measurement prompts documented. No simulator result.
 
@@ -24,7 +26,7 @@ Deferred. The measurement list is local. The simulator requires the same invitat
 
 The baseline documents request types and tolerances. No local practice episode is available for reproducing a measurement.
 
-[sem-agents code](../../sem-agents) · [Baseline](../../sem-agents/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.3 /absolute/new/folder`. External inputs are separate.
 
 ## Next decision
 

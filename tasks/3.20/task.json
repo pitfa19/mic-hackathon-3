@@ -1,7 +1,7 @@
 {
   "id": "3.20",
   "title": "Reliable holographic phase measurements",
-  "owner": null,
+  "owner": "Fabijan",
   "priority": "P2",
   "effort": "high",
   "evidence": "negative",
@@ -18,10 +18,10 @@
   ],
   "submission": "Provide a notebook, confidence overlays and replay traces. Keep synthetic truth separate from experimental diagnostics.",
   "sources": [
-    "dl4em/BASELINE.md",
-    "dl4em/p7/holo_p7.py",
-    "swarm/karla-reports/reviews/24.md",
-    "swarm/karla-reports/experiments/3.20-r2.md",
-    "swarm/karla-reports/experiments/3.20-r3.md"
+    "shared/dl4em/BASELINE.md",
+    "tasks/3.20/solutions/p7/holo_p7.py",
+    "archive/swarm/karla-reports/reviews/24.md",
+    "tasks/3.20/research/experiments/3.20-r2.md",
+    "tasks/3.20/research/experiments/3.20-r3.md"
   ]
 }

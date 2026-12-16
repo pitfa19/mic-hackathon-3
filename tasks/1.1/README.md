@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L4-L14) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P2 · high effort · Blocked
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Blocked
 
 Assign reflection indices consistently when two crystal axes differ by only 0.3%.
+
+[Baseline](../../tasks/1.1/baseline) · [Data](../../tasks/1.1/data) · [Research](../../tasks/1.1/research) · [data-access-a notes](../../shared/data-access-a/BASELINE.md)
 
 **Local evidence** · 663/664 frames had at least 20 candidate spots on the laptop. Indexing remains untested.
 
 The detector found 127,788 spots. That says little about whether each frame has the correct axis assignment. The detector also checks saturation at 255 on 32-bit images.
 
-Last review [34](../../swarm/karla-reports/reviews/34.md) · blocked or inconclusive.
+Last review [34](../../archive/swarm/karla-reports/reviews/34.md) · blocked or inconclusive.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ The earlier laptop run read 664 TIFFs. The repository has calibration metadata o
 
 With verified originals under data-access-a/d11/data/AspirinData/raw, run python3 peaks11.py from data-access-a and compare the frame count and median of 158 spots. This checks detection only.
 
-[data-access-a code](../../data-access-a) · [Baseline](../../data-access-a/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.1 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

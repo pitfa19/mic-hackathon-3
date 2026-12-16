@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L478-L492) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P0 · medium effort · Replayed gain
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P0 · medium effort · Replayed gain
 
 Match tunnelling spectra to simulated graphene cascades and identify where the theory fails.
+
+[Baseline](../../tasks/2.3/baseline) · [Solutions](../../tasks/2.3/solutions) · [Data](../../tasks/2.3/data) · [Research](../../tasks/2.3/research) · [llm-ml notes](../../shared/llm-ml/BASELINE.md)
 
 **Local evidence** · Weighted near hits rose from 110/120 to 114/120 on 60 public cases. Hard exact hits fell 15 → 13.
 
 Profiled correlation gained two medium hits. Hard near hits stayed at 18/20. Only four near-hit decisions changed and the paired test gave p = 0.625. The result is sensitive to the development sample.
 
-Last review [25](../../swarm/karla-reports/reviews/25.md) · local gain. Credit applies only to the replayed comparison.
+Last review [25](../../archive/swarm/karla-reports/reviews/25.md) · local gain. Credit applies only to the replayed comparison.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ The original Cascade Hunters release has 86 templates, 60 public cases and 240 o
 
 With the original kit and a saved development CSV, run python3 -m cascade_hunters.score t23_my_dev.csv from llm-ml. Confirm the original IDs against review 25 before comparing results.
 
-[llm-ml code](../../llm-ml) · [Baseline](../../llm-ml/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 2.3 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

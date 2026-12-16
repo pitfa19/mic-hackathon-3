@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L248-L260) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P1 · medium effort · Replayed gain
+**Paused** · [Frane](../../team/FRANE.md) · P1 · medium effort · Replayed gain
 
 Estimate where the probe first touches the sample and flag ambiguous curves.
+
+[Baseline](../../tasks/1.15/baseline) · [Solutions](../../tasks/1.15/solutions) · [Research](../../tasks/1.15/research) · [nanosurf notes](../../shared/nanosurf/BASELINE.md)
 
 **Local evidence** · Verified timing agreement within two samples rose from 55.50% to 59.82% on one scan.
 
 The linear change-point fit reduced the mean gap from 3.25 to 2.74 samples. With the same shuffle seed its advantage above chance grew only 0.14 percentage points. A constant detector could agree perfectly. A later fit dropped to 55.51%.
 
-Last review [08](../../swarm/karla-reports/reviews/08.md) · local gain. Credit applies only to the replayed comparison.
+Last review [08](../../archive/swarm/karla-reports/reviews/08.md) · local gain. Credit applies only to the replayed comparison.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ One 14.8 MB SBS-PS example in nanosurf 2.0.7 has 10,000 paired positions. No ind
 
 From nanosurf run `python3 t115_contact.py` for the threshold and `python3 p13_t115_changepoint.py` for the earlier fit. Use review 08 for the corrected shuffle comparison with seed 42 reset per method.
 
-[nanosurf code](../../nanosurf) · [Baseline](../../nanosurf/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.15 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

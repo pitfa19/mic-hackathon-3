@@ -6,24 +6,24 @@ Gradient policy accepted 0/6 synthetic scenes. Vacuum error rose from 0.00930 to
 
 Gradient disagreement picked the same two weak fringes as the simpler rule. Rejecting everything gives no usable measurements. The separate vacuum diagnostic favored the zero predictor over spatial prediction.
 
-Last review [24](../../swarm/karla-reports/reviews/24.md) · negative.
+Last review [24](../../archive/swarm/karla-reports/reviews/24.md) · negative.
 
 ## Sources for this handover
 
-[dl4em code](../../dl4em) · [Baseline](../../dl4em/BASELINE.md)
+[Solutions](../../tasks/3.20/solutions) · [Research](../../tasks/3.20/research) · [dl4em notes](../../shared/dl4em/BASELINE.md)
 
-- [dl4em/BASELINE.md](../../dl4em/BASELINE.md)
-- [dl4em/p7/holo_p7.py](../../dl4em/p7/holo_p7.py)
-- [swarm/karla-reports/reviews/24.md](../../swarm/karla-reports/reviews/24.md)
-- [swarm/karla-reports/experiments/3.20-r2.md](../../swarm/karla-reports/experiments/3.20-r2.md)
-- [swarm/karla-reports/experiments/3.20-r3.md](../../swarm/karla-reports/experiments/3.20-r3.md)
+- [shared/dl4em/BASELINE.md](../../shared/dl4em/BASELINE.md)
+- [tasks/3.20/solutions/p7/holo_p7.py](../../tasks/3.20/solutions/p7/holo_p7.py)
+- [archive/swarm/karla-reports/reviews/24.md](../../archive/swarm/karla-reports/reviews/24.md)
+- [tasks/3.20/research/experiments/3.20-r2.md](../../tasks/3.20/research/experiments/3.20-r2.md)
+- [tasks/3.20/research/experiments/3.20-r3.md](../../tasks/3.20/research/experiments/3.20-r3.md)
 
 ## Independent checks
 
 | Wave | Local outcome | Supporting records |
 |---|---|---|
-| 05 | [Blocked or inconclusive](../../swarm/karla-reports/reviews/05.md) | [Lessons](../../swarm/karla-reports/lessons/05.md) · [Transfers](../../swarm/karla-reports/transfers/05.md) · [Skills](../../swarm/karla-reports/skills/05.md) |
-| 24 | [Negative](../../swarm/karla-reports/reviews/24.md) | [Lessons](../../swarm/karla-reports/lessons/24.md) · [Transfers](../../swarm/karla-reports/transfers/24.md) · [Skills](../../swarm/karla-reports/skills/24.md) |
+| 05 | [Blocked or inconclusive](../../archive/swarm/karla-reports/reviews/05.md) | [Lessons](../../archive/swarm/karla-reports/lessons/05.md) · [Transfers](../../archive/swarm/karla-reports/transfers/05.md) · [Skills](../../archive/swarm/karla-reports/skills/05.md) |
+| 24 | [Negative](../../archive/swarm/karla-reports/reviews/24.md) | [Lessons](../../archive/swarm/karla-reports/lessons/24.md) · [Transfers](../../archive/swarm/karla-reports/transfers/24.md) · [Skills](../../archive/swarm/karla-reports/skills/24.md) |
 
 ## Research history
 
@@ -31,16 +31,16 @@ A plan records intent. Only a report can support a result. Recovery notes and mi
 
 | Version | Report | Supporting records |
 |---|---|---|
-| 3 | [Experiment](../../swarm/karla-reports/experiments/3.20-r3.md) | [Ideas](../../swarm/karla-reports/ideas/3.20-r3.md) · [Methods](../../swarm/karla-reports/methods/3.20-r3.md) · [Papers](../../swarm/karla-reports/papers/3.20-r3.md) · [Plans](../../swarm/karla-reports/plans/3.20-r3.md) |
-| 2 | [Experiment](../../swarm/karla-reports/experiments/3.20-r2.md) | [Ideas](../../swarm/karla-reports/ideas/3.20-r2.md) · [Methods](../../swarm/karla-reports/methods/3.20-r2.md) · [Papers](../../swarm/karla-reports/papers/3.20-r2.md) · [Plans](../../swarm/karla-reports/plans/3.20-r2.md) |
-| 1 | [Experiment](../../swarm/karla-reports/experiments/3.20.md) | [Ideas](../../swarm/karla-reports/ideas/3.20.md) · [Methods](../../swarm/karla-reports/methods/3.20.md) · [Papers](../../swarm/karla-reports/papers/3.20.md) · [Plans](../../swarm/karla-reports/plans/3.20.md) |
+| 3 | [Experiment](../../tasks/3.20/research/experiments/3.20-r3.md) | [Ideas](../../tasks/3.20/research/ideas/3.20-r3.md) · [Methods](../../tasks/3.20/research/methods/3.20-r3.md) · [Papers](../../tasks/3.20/research/papers/3.20-r3.md) · [Plans](../../tasks/3.20/research/plans/3.20-r3.md) |
+| 2 | [Experiment](../../tasks/3.20/research/experiments/3.20-r2.md) | [Ideas](../../tasks/3.20/research/ideas/3.20-r2.md) · [Methods](../../tasks/3.20/research/methods/3.20-r2.md) · [Papers](../../tasks/3.20/research/papers/3.20-r2.md) · [Plans](../../tasks/3.20/research/plans/3.20-r2.md) |
+| 1 | [Experiment](../../tasks/3.20/research/experiments/3.20.md) | [Ideas](../../tasks/3.20/research/ideas/3.20.md) · [Methods](../../tasks/3.20/research/methods/3.20.md) · [Papers](../../tasks/3.20/research/papers/3.20.md) · [Plans](../../tasks/3.20/research/plans/3.20.md) |
 
-[Recovery · 3.20-2.md](../../swarm/karla-reports/recovery/3.20-2.md)
+[Recovery · 3.20-2.md](../../tasks/3.20/research/recovery/3.20-2.md)
 
-[Recovery · 3.20-3.md](../../swarm/karla-reports/recovery/3.20-3.md)
+[Recovery · 3.20-3.md](../../tasks/3.20/research/recovery/3.20-3.md)
 
 ## Candidate methods, including untested ideas
 
-[m-S6-01 · 41](../../swarm/methods.jsonl#L41) · [m-S6-02 · 42](../../swarm/methods.jsonl#L42) · [m-S6-03 · 43](../../swarm/methods.jsonl#L43) · [m-S6-07 · 47](../../swarm/methods.jsonl#L47) · [m-S6-20 · 60](../../swarm/methods.jsonl#L60) · [m-P7L-03 · 112](../../swarm/methods.jsonl#L112) · [m-P7L-04 · 113](../../swarm/methods.jsonl#L113) · [m-P7L-05 · 114](../../swarm/methods.jsonl#L114) · [m-P7L-10 · 119](../../swarm/methods.jsonl#L119)
+[m-S6-01 · 41](../../archive/swarm/methods.jsonl#L41) · [m-S6-02 · 42](../../archive/swarm/methods.jsonl#L42) · [m-S6-03 · 43](../../archive/swarm/methods.jsonl#L43) · [m-S6-07 · 47](../../archive/swarm/methods.jsonl#L47) · [m-S6-20 · 60](../../archive/swarm/methods.jsonl#L60) · [m-P7L-03 · 112](../../archive/swarm/methods.jsonl#L112) · [m-P7L-04 · 113](../../archive/swarm/methods.jsonl#L113) · [m-P7L-05 · 114](../../archive/swarm/methods.jsonl#L114) · [m-P7L-10 · 119](../../archive/swarm/methods.jsonl#L119)
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

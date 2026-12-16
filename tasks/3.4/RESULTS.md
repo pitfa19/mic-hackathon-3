@@ -10,11 +10,11 @@ No independent review in this snapshot.
 
 ## Sources for this handover
 
-[active-a code](../../active-a) · [Baseline](../../active-a/BASELINE.md)
+[Baseline](../../tasks/3.4/baseline) · [active-a notes](../../shared/active-a/BASELINE.md)
 
-- [active-a/BASELINE.md](../../active-a/BASELINE.md)
-- [active-a/rainbot_smoke.py](../../active-a/rainbot_smoke.py)
-- [swarm/DEFERRED.md](../../swarm/DEFERRED.md)
-- [swarm/karla-reports/Selection.md](../../swarm/karla-reports/Selection.md)
+- [shared/active-a/BASELINE.md](../../shared/active-a/BASELINE.md)
+- [tasks/3.4/baseline/rainbot_smoke.py](../../tasks/3.4/baseline/rainbot_smoke.py)
+- [archive/swarm/DEFERRED.md](../../archive/swarm/DEFERRED.md)
+- [archive/swarm/karla-reports/Selection.md](../../archive/swarm/karla-reports/Selection.md)
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

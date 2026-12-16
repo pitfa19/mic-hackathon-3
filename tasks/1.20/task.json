@@ -1,7 +1,7 @@
 {
   "id": "1.20",
   "title": "Measure interatomic distances in STEM",
-  "owner": null,
+  "owner": "Fabijan",
   "priority": "P0",
   "effort": "medium",
   "evidence": "preliminary",
@@ -18,11 +18,11 @@
   ],
   "submission": "Provide coordinates, distance tables, matching code and a reproducible Atomap comparison. Independent confirmation is pending.",
   "sources": [
-    "recon-a/BASELINE.md",
-    "recon-a/RESULTS.md",
-    "recon-a/scripts/peaks120.py",
-    "recon-a/atoms120/unet120.py",
-    "swarm/karla-reports/mini/1.20/20261216-1427/summary.md",
-    "swarm/karla-reports/Selection.md"
+    "shared/recon-a/BASELINE.md",
+    "shared/recon-a/RESULTS.md",
+    "tasks/1.20/baseline/scripts/peaks120.py",
+    "tasks/1.20/solutions/atoms120/unet120.py",
+    "tasks/1.20/research/mini/1.20/20261216-1427/summary.md",
+    "archive/swarm/karla-reports/Selection.md"
   ]
 }

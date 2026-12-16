@@ -1,7 +1,7 @@
 {
   "id": "3.8",
   "title": "Automate TEM focus and probe correction",
-  "owner": null,
+  "owner": "Lovro",
   "priority": "P0",
   "effort": "high",
   "evidence": "verified",
@@ -18,10 +18,10 @@
   ],
   "submission": "Package an autonomous policy for both simulated tasks, including call counts and optical errors. Practice scores carry no official credit.",
   "sources": [
-    "temview/BASELINE.md",
-    "temview/scripts/c2_coord_search.py",
-    "swarm/karla-reports/reviews/10.md",
-    "swarm/karla-reports/experiments/3.8-r2.md",
-    "swarm/karla-reports/experiments/3.8-r3.md"
+    "shared/temview/BASELINE.md",
+    "tasks/3.8/baseline/scripts/c2_coord_search.py",
+    "archive/swarm/karla-reports/reviews/10.md",
+    "tasks/3.8/research/experiments/3.8-r2.md",
+    "tasks/3.8/research/experiments/3.8-r3.md"
   ]
 }

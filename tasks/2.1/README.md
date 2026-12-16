@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L447-L460) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P1 · medium effort · Negative
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P1 · medium effort · Negative
 
 Explain when domain walls move or stop in time-resolved piezoresponse microscopy movies.
+
+[Baseline](../../tasks/2.1/baseline) · [Results](../../tasks/2.1/results) · [Research](../../tasks/2.1/research) · [physics-a notes](../../shared/physics-a/BASELINE.md)
 
 **Local evidence** · Copying the previous frame led at 5.334% error vs 5.503% for warping across three movies.
 
 Persistence won on each movie. Series DD accounts for the largest error at 11.10%. A global area change can conceal simultaneous motion in opposite directions. The 191 forecasting windows overlap.
 
-Last review [23](../../swarm/karla-reports/reviews/23.md) · negative.
+Last review [23](../../archive/swarm/karla-reports/reviews/23.md) · negative.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ Three rendered PZT series, CC, DD and HH, and timing metadata were recovered. Ra
 
 From physics-a with data21 and the matching metadata restored, run python3 scripts/task21_pfm.py data21 repo21/pfm_series_metadata.csv. Review 23 documents the separate forecasting test.
 
-[physics-a code](../../physics-a) · [Baseline](../../physics-a/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 2.1 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

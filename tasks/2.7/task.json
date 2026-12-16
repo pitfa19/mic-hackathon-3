@@ -1,7 +1,7 @@
 {
   "id": "2.7",
   "title": "Simulate AFM scanning",
-  "owner": null,
+  "owner": "Frane",
   "priority": "P1",
   "effort": "medium",
   "evidence": "negative",
@@ -18,9 +18,9 @@
   ],
   "submission": "Package the Python API and scan comparisons with units, model assumptions and a clear separation between simulation and physical validation.",
   "sources": [
-    "physics-b/BASELINE.md",
-    "physics-b/src/t27_afm_twin.py",
-    "swarm/karla-reports/reviews/22.md",
-    "swarm/karla-reports/experiments/2.7-r2.md"
+    "shared/physics-b/BASELINE.md",
+    "tasks/2.7/baseline/src/t27_afm_twin.py",
+    "archive/swarm/karla-reports/reviews/22.md",
+    "tasks/2.7/research/experiments/2.7-r2.md"
   ]
 }

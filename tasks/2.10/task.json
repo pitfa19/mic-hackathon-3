@@ -1,7 +1,7 @@
 {
   "id": "2.10",
   "title": "Simulate thermal drift in AFM",
-  "owner": null,
+  "owner": "Frane",
   "priority": "P0",
   "effort": "medium",
   "evidence": "verified",
@@ -18,10 +18,10 @@
   ],
   "submission": "Provide a reproducible notebook or script, virtual sensor and displacement plots, paired height maps and a second independent heating programme. Document the plateau failures.",
   "sources": [
-    "physics-b/BASELINE.md",
-    "physics-b/src/t210_thermal_drift.py",
-    "swarm/karla-reports/reviews/15.md",
-    "swarm/karla-reports/reviews/37.md",
-    "swarm/karla-reports/experiments/2.10-r3.md"
+    "shared/physics-b/BASELINE.md",
+    "tasks/2.10/baseline/src/t210_thermal_drift.py",
+    "archive/swarm/karla-reports/reviews/15.md",
+    "archive/swarm/karla-reports/reviews/37.md",
+    "tasks/2.10/research/experiments/2.10-r3.md"
   ]
 }

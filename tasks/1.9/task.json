@@ -1,7 +1,7 @@
 {
   "id": "1.9",
   "title": "TEM focus and diffraction",
-  "owner": null,
+  "owner": "Lovro",
   "priority": "P1",
   "effort": "medium",
   "evidence": "preliminary",
@@ -18,9 +18,9 @@
   ],
   "submission": "Prepare the prediction CSV for both parts and a dose breakdown. Keep synthetic scores separate from the organizer test.",
   "sources": [
-    "temview/BASELINE.md",
-    "temview/scripts/c3_local.py",
-    "swarm/karla-reports/experiments/1.9.md",
-    "swarm/karla-reports/methods/1.9.md"
+    "shared/temview/BASELINE.md",
+    "tasks/1.9/baseline/scripts/c3_local.py",
+    "tasks/1.9/research/experiments/1.9.md",
+    "tasks/1.9/research/methods/1.9.md"
   ]
 }

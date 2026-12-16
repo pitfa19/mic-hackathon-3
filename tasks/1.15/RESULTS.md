@@ -6,23 +6,23 @@ Verified timing agreement within two samples rose from 55.50% to 59.82% on one s
 
 The linear change-point fit reduced the mean gap from 3.25 to 2.74 samples. With the same shuffle seed its advantage above chance grew only 0.14 percentage points. A constant detector could agree perfectly. A later fit dropped to 55.51%.
 
-Last review [08](../../swarm/karla-reports/reviews/08.md) · local gain. Credit applies only to the replayed comparison.
+Last review [08](../../archive/swarm/karla-reports/reviews/08.md) · local gain. Credit applies only to the replayed comparison.
 
 ## Sources for this handover
 
-[nanosurf code](../../nanosurf) · [Baseline](../../nanosurf/BASELINE.md)
+[Baseline](../../tasks/1.15/baseline) · [Solutions](../../tasks/1.15/solutions) · [Research](../../tasks/1.15/research) · [nanosurf notes](../../shared/nanosurf/BASELINE.md)
 
-- [nanosurf/BASELINE.md](../../nanosurf/BASELINE.md)
-- [nanosurf/t115_contact.py](../../nanosurf/t115_contact.py)
-- [nanosurf/p13_t115_changepoint.py](../../nanosurf/p13_t115_changepoint.py)
-- [swarm/karla-reports/reviews/08.md](../../swarm/karla-reports/reviews/08.md)
-- [swarm/karla-reports/experiments/1.15-r2.md](../../swarm/karla-reports/experiments/1.15-r2.md)
+- [shared/nanosurf/BASELINE.md](../../shared/nanosurf/BASELINE.md)
+- [tasks/1.15/baseline/t115_contact.py](../../tasks/1.15/baseline/t115_contact.py)
+- [tasks/1.15/solutions/p13_t115_changepoint.py](../../tasks/1.15/solutions/p13_t115_changepoint.py)
+- [archive/swarm/karla-reports/reviews/08.md](../../archive/swarm/karla-reports/reviews/08.md)
+- [tasks/1.15/research/experiments/1.15-r2.md](../../tasks/1.15/research/experiments/1.15-r2.md)
 
 ## Independent checks
 
 | Wave | Local outcome | Supporting records |
 |---|---|---|
-| 08 | [Local gain](../../swarm/karla-reports/reviews/08.md) | [Lessons](../../swarm/karla-reports/lessons/08.md) · [Transfers](../../swarm/karla-reports/transfers/08.md) · [Skills](../../swarm/karla-reports/skills/08.md) |
+| 08 | [Local gain](../../archive/swarm/karla-reports/reviews/08.md) | [Lessons](../../archive/swarm/karla-reports/lessons/08.md) · [Transfers](../../archive/swarm/karla-reports/transfers/08.md) · [Skills](../../archive/swarm/karla-reports/skills/08.md) |
 
 ## Research history
 
@@ -30,14 +30,14 @@ A plan records intent. Only a report can support a result. Recovery notes and mi
 
 | Version | Report | Supporting records |
 |---|---|---|
-| 3 | [Experiment](../../swarm/karla-reports/experiments/1.15-r3.md) | [Ideas](../../swarm/karla-reports/ideas/1.15-r3.md) · [Methods](../../swarm/karla-reports/methods/1.15-r3.md) · [Papers](../../swarm/karla-reports/papers/1.15-r3.md) · [Plans](../../swarm/karla-reports/plans/1.15-r3.md) |
-| 2 | [Experiment](../../swarm/karla-reports/experiments/1.15-r2.md) | [Ideas](../../swarm/karla-reports/ideas/1.15-r2.md) · [Methods](../../swarm/karla-reports/methods/1.15-r2.md) · [Papers](../../swarm/karla-reports/papers/1.15-r2.md) · [Plans](../../swarm/karla-reports/plans/1.15-r2.md) |
-| 1 | [Experiment](../../swarm/karla-reports/experiments/1.15.md) | [Ideas](../../swarm/karla-reports/ideas/1.15.md) · [Methods](../../swarm/karla-reports/methods/1.15.md) · [Papers](../../swarm/karla-reports/papers/1.15.md) · [Plans](../../swarm/karla-reports/plans/1.15.md) |
+| 3 | [Experiment](../../tasks/1.15/research/experiments/1.15-r3.md) | [Ideas](../../tasks/1.15/research/ideas/1.15-r3.md) · [Methods](../../tasks/1.15/research/methods/1.15-r3.md) · [Papers](../../tasks/1.15/research/papers/1.15-r3.md) · [Plans](../../tasks/1.15/research/plans/1.15-r3.md) |
+| 2 | [Experiment](../../tasks/1.15/research/experiments/1.15-r2.md) | [Ideas](../../tasks/1.15/research/ideas/1.15-r2.md) · [Methods](../../tasks/1.15/research/methods/1.15-r2.md) · [Papers](../../tasks/1.15/research/papers/1.15-r2.md) · [Plans](../../tasks/1.15/research/plans/1.15-r2.md) |
+| 1 | [Experiment](../../tasks/1.15/research/experiments/1.15.md) | [Ideas](../../tasks/1.15/research/ideas/1.15.md) · [Methods](../../tasks/1.15/research/methods/1.15.md) · [Papers](../../tasks/1.15/research/papers/1.15.md) · [Plans](../../tasks/1.15/research/plans/1.15.md) |
 
-[Recovery · 1.15-2.md](../../swarm/karla-reports/recovery/1.15-2.md)
+[Recovery · 1.15-2.md](../../tasks/1.15/research/recovery/1.15-2.md)
 
 ## Original result rows
 
-[m-P13L-04 · 27](../../swarm/results.jsonl#L27) · [m-P13L-04 · 28](../../swarm/results.jsonl#L28) · [m-P13L-04 · 29](../../swarm/results.jsonl#L29) · [m-P13L-04 · 30](../../swarm/results.jsonl#L30) · [m-P13L-05 · 31](../../swarm/results.jsonl#L31) · [m-P13L-05 · 32](../../swarm/results.jsonl#L32) · [m-P13L-05 · 33](../../swarm/results.jsonl#L33) · [m-P13L-06 · 34](../../swarm/results.jsonl#L34) · [m-P13L-06 · 35](../../swarm/results.jsonl#L35) · [m-P13L-06 · 36](../../swarm/results.jsonl#L36)
+[m-P13L-04 · 27](../../archive/swarm/results.jsonl#L27) · [m-P13L-04 · 28](../../archive/swarm/results.jsonl#L28) · [m-P13L-04 · 29](../../archive/swarm/results.jsonl#L29) · [m-P13L-04 · 30](../../archive/swarm/results.jsonl#L30) · [m-P13L-05 · 31](../../archive/swarm/results.jsonl#L31) · [m-P13L-05 · 32](../../archive/swarm/results.jsonl#L32) · [m-P13L-05 · 33](../../archive/swarm/results.jsonl#L33) · [m-P13L-06 · 34](../../archive/swarm/results.jsonl#L34) · [m-P13L-06 · 35](../../archive/swarm/results.jsonl#L35) · [m-P13L-06 · 36](../../archive/swarm/results.jsonl#L36)
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

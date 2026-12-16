@@ -1,7 +1,7 @@
 {
   "id": "1.2",
   "title": "Fill missing scan lines",
-  "owner": null,
+  "owner": "Fabijan",
   "priority": "P0",
   "effort": "medium",
   "evidence": "verified",
@@ -18,13 +18,13 @@
   ],
   "submission": "Package the reconstruction, uncertainty maps, a next-frame policy and comparisons across masks and sampling rates. Separate SICM results from any STEM claim.",
   "sources": [
-    "recon-a/BASELINE.md",
-    "recon-a/RESULTS.md",
-    "recon-a/run12/split12.json",
-    "recon-a/scripts/inpaint12.py",
-    "swarm/karla-reports/reviews/01.md",
-    "swarm/karla-reports/experiments/1.2-r3.md",
-    "recon-a/fill12/run12.py",
-    "recon-a/run12/m_linear25/run.json"
+    "shared/recon-a/BASELINE.md",
+    "shared/recon-a/RESULTS.md",
+    "tasks/1.2/results/run12/split12.json",
+    "tasks/1.2/baseline/scripts/inpaint12.py",
+    "archive/swarm/karla-reports/reviews/01.md",
+    "tasks/1.2/research/experiments/1.2-r3.md",
+    "tasks/1.2/solutions/fill12/run12.py",
+    "tasks/1.2/results/run12/m_linear25/run.json"
   ]
 }

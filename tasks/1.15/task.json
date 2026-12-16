@@ -1,7 +1,7 @@
 {
   "id": "1.15",
   "title": "Detect first contact on force curves",
-  "owner": null,
+  "owner": "Frane",
   "priority": "P1",
   "effort": "medium",
   "evidence": "verified",
@@ -18,10 +18,10 @@
   ],
   "submission": "Supply the detector, ambiguity flags and a cross-curve or cross-material comparison with label limitations.",
   "sources": [
-    "nanosurf/BASELINE.md",
-    "nanosurf/t115_contact.py",
-    "nanosurf/p13_t115_changepoint.py",
-    "swarm/karla-reports/reviews/08.md",
-    "swarm/karla-reports/experiments/1.15-r2.md"
+    "shared/nanosurf/BASELINE.md",
+    "tasks/1.15/baseline/t115_contact.py",
+    "tasks/1.15/solutions/p13_t115_changepoint.py",
+    "archive/swarm/karla-reports/reviews/08.md",
+    "tasks/1.15/research/experiments/1.15-r2.md"
   ]
 }

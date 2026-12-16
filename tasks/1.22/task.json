@@ -1,7 +1,7 @@
 {
   "id": "1.22",
   "title": "Rank features across microscopy channels",
-  "owner": null,
+  "owner": "Frane",
   "priority": "P2",
   "effort": "high",
   "evidence": "blocked",
@@ -16,10 +16,10 @@
   ],
   "submission": "Deliver ranked sites, channel evidence, surface comparisons, uncertainty and follow-up recommendations across all samples.",
   "sources": [
-    "data-access-b/BASELINE.md",
-    "data-access-b/scripts/rank22.py",
-    "data-access-b/scripts/rank22_p9.py",
-    "swarm/results.jsonl",
-    "swarm/karla-reports/experiments/1.22-r2.md"
+    "shared/data-access-b/BASELINE.md",
+    "tasks/1.22/baseline/scripts/rank22.py",
+    "tasks/1.22/solutions/scripts/rank22_p9.py",
+    "archive/swarm/results.jsonl",
+    "tasks/1.22/research/experiments/1.22-r2.md"
   ]
 }

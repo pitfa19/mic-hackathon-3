@@ -6,22 +6,22 @@ S2 seed 3 replay 0.00691 to 0.01322. Lovro reports 0.435 and 0.518 on tin over f
 
 The median filter gained on the local S2 panel but lost three extra paper cases. Lovro’s sphere fit is strong on tin and his paper variant trails the example. His four-task 0.24 combines the tin method with example paper results. S3 has reference results only.
 
-Last review [07](../../swarm/karla-reports/reviews/07.md) · local gain. Credit applies only to the replayed comparison.
+Last review [07](../../archive/swarm/karla-reports/reviews/07.md) · local gain. Credit applies only to the replayed comparison.
 
 ## Sources for this handover
 
-[mlm3-physics code](../../mlm3-physics) · [Baseline](../../mlm3-physics/BASELINE.md) · [Lovro’s t3.23](https://github.com/pitfa19/mic-hackathon-3/tree/20fdfedc2ab9b35381ecaaf42e23f7ac8dd02f92/lovro-overnight/t3.23)
+[Baseline](../../tasks/3.23/baseline) · [Solutions](../../tasks/3.23/solutions) · [Research](../../tasks/3.23/research) · [Lovro](../../tasks/3.23/solutions/lovro) · [mlm3-physics notes](../../shared/mlm3-physics/BASELINE.md)
 
-- [mlm3-physics/BASELINE.md](../../mlm3-physics/BASELINE.md)
-- [mlm3-physics/baselines/sem_s2_example.py](../../mlm3-physics/baselines/sem_s2_example.py)
-- [mlm3-physics/baselines/sem_s3_example.py](../../mlm3-physics/baselines/sem_s3_example.py)
-- [swarm/karla-reports/reviews/07.md](../../swarm/karla-reports/reviews/07.md)
+- [shared/mlm3-physics/BASELINE.md](../../shared/mlm3-physics/BASELINE.md)
+- [tasks/3.23/baseline/baselines/sem_s2_example.py](../../tasks/3.23/baseline/baselines/sem_s2_example.py)
+- [tasks/3.23/baseline/baselines/sem_s3_example.py](../../tasks/3.23/baseline/baselines/sem_s3_example.py)
+- [archive/swarm/karla-reports/reviews/07.md](../../archive/swarm/karla-reports/reviews/07.md)
 
 ## Independent checks
 
 | Wave | Local outcome | Supporting records |
 |---|---|---|
-| 07 | [Local gain](../../swarm/karla-reports/reviews/07.md) | [Lessons](../../swarm/karla-reports/lessons/07.md) · [Transfers](../../swarm/karla-reports/transfers/07.md) · [Skills](../../swarm/karla-reports/skills/07.md) |
+| 07 | [Local gain](../../archive/swarm/karla-reports/reviews/07.md) | [Lessons](../../archive/swarm/karla-reports/lessons/07.md) · [Transfers](../../archive/swarm/karla-reports/transfers/07.md) · [Skills](../../archive/swarm/karla-reports/skills/07.md) |
 
 ## Research history
 
@@ -29,6 +29,6 @@ A plan records intent. Only a report can support a result. Recovery notes and mi
 
 | Version | Report | Supporting records |
 |---|---|---|
-| 1 | [Experiment](../../swarm/karla-reports/experiments/3.23.md) | [Ideas](../../swarm/karla-reports/ideas/3.23.md) · [Methods](../../swarm/karla-reports/methods/3.23.md) · [Papers](../../swarm/karla-reports/papers/3.23.md) · [Plans](../../swarm/karla-reports/plans/3.23.md) |
+| 1 | [Experiment](../../tasks/3.23/research/experiments/3.23.md) | [Ideas](../../tasks/3.23/research/ideas/3.23.md) · [Methods](../../tasks/3.23/research/methods/3.23.md) · [Papers](../../tasks/3.23/research/papers/3.23.md) · [Plans](../../tasks/3.23/research/plans/3.23.md) |
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

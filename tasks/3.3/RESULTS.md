@@ -10,15 +10,15 @@ No independent review in this snapshot.
 
 ## Sources for this handover
 
-[sem-agents code](../../sem-agents) · [Baseline](../../sem-agents/BASELINE.md)
+[Baseline](../../tasks/3.3/baseline) · [Research](../../tasks/3.3/research) · [sem-agents notes](../../shared/sem-agents/BASELINE.md)
 
-- [sem-agents/BASELINE.md](../../sem-agents/BASELINE.md)
-- [swarm/dossiers/3.3.md](../../swarm/dossiers/3.3.md)
-- [swarm/DEFERRED.md](../../swarm/DEFERRED.md)
-- [Historical access notes](../../swarm/dossiers/3.3.md)
+- [shared/sem-agents/BASELINE.md](../../shared/sem-agents/BASELINE.md)
+- [tasks/3.3/research/dossier.md](../../tasks/3.3/research/dossier.md)
+- [archive/swarm/DEFERRED.md](../../archive/swarm/DEFERRED.md)
+- [Historical access notes](../../tasks/3.3/research/dossier.md)
 
 ## Candidate methods, including untested ideas
 
-[m-S3-15 · 36](../../swarm/methods.jsonl#L36) · [m-S3-18 · 39](../../swarm/methods.jsonl#L39)
+[m-S3-15 · 36](../../archive/swarm/methods.jsonl#L36) · [m-S3-18 · 39](../../archive/swarm/methods.jsonl#L39)
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

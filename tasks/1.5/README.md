@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L83-L96) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P2 · high effort · Negative
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Negative
 
 Align optical and atomic force measurements to predict a fine-scale photoluminescence map.
+
+[Baseline](../../tasks/1.5/baseline) · [Solutions](../../tasks/1.5/solutions) · [Data](../../tasks/1.5/data) · [Research](../../tasks/1.5/research) · [registration notes](../../shared/registration/BASELINE.md)
 
 **Local evidence** · Static curvature led at 108.19 RMSE vs 116.89 with early timing features on 420 optical pixels.
 
 Adding timing features hurt overall despite 216 individual wins. The final spatial block drove the largest loss. The historical positive fit used a shift chosen across the whole field and interpolated targets.
 
-Last review [26](../../swarm/karla-reports/reviews/26.md) · negative.
+Last review [26](../../archive/swarm/karla-reports/reviews/26.md) · negative.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ UW record 24968106 totals 15.28 GB. The timing array was recovered. The optional
 
 Use the four fixed regions in the second experiment, with 70, 140, 140 and 70 test centers and a 25-column buffer. The tracked uw_baseline.py reproduces the older interpolated comparison only.
 
-[registration code](../../registration) · [Baseline](../../registration/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.5 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

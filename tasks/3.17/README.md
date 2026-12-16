@@ -2,9 +2,11 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L850-L863) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Deferred** · Unassigned · P2 · high effort · Blocked
+**Deferred** · [Frane](../../team/FRANE.md) · P2 · high effort · Blocked
 
 Visualize irregular sensor points and nominate the next measurement region in instrument coordinates.
+
+[nanosurf notes](../../shared/nanosurf/BASELINE.md) · [Shared baseline](../../shared/nanosurf/t315_317_smoke.py)
 
 **Local evidence** · Synthetic wall with 300 points and 583 triangles yielded 0.00125 model-unit wall error.
 
@@ -24,7 +26,7 @@ Real irregular point clouds, the coordinate transform and archived operator chec
 
 Compare the wall coordinates and chosen triangle in t315_317_smoke.py with the synthetic table in nanosurf/BASELINE.md.
 
-[nanosurf code](../../nanosurf) · [Baseline](../../nanosurf/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.17 /absolute/new/folder`. External inputs are separate.
 
 ## Next decision
 

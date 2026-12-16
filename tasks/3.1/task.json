@@ -1,7 +1,7 @@
 {
   "id": "3.1",
   "title": "Tune AC-mode AFM imaging",
-  "owner": null,
+  "owner": "Lovro",
   "priority": "P2",
   "effort": "high",
   "evidence": "blocked",
@@ -16,8 +16,8 @@
   ],
   "submission": "A simulation controller and evidence for the five randomized challenges remain outstanding.",
   "sources": [
-    "active-b/BASELINE.md",
-    "active-b/scripts/afm_smoke.py",
-    "swarm/DEFERRED.md"
+    "shared/active-b/BASELINE.md",
+    "tasks/3.1/baseline/scripts/afm_smoke.py",
+    "archive/swarm/DEFERRED.md"
   ]
 }

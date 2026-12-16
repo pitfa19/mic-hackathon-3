@@ -6,22 +6,22 @@
 
 The correction lowered mean peak excess from 0.933 to 0.911 nN but raised mean height error from 0.034 to 0.059 nm. Each of ten seeds contributes three related observations.
 
-Last review [22](../../swarm/karla-reports/reviews/22.md) · negative.
+Last review [22](../../archive/swarm/karla-reports/reviews/22.md) · negative.
 
 ## Sources for this handover
 
-[physics-b code](../../physics-b) · [Baseline](../../physics-b/BASELINE.md)
+[Baseline](../../tasks/2.7/baseline) · [Research](../../tasks/2.7/research) · [physics-b notes](../../shared/physics-b/BASELINE.md)
 
-- [physics-b/BASELINE.md](../../physics-b/BASELINE.md)
-- [physics-b/src/t27_afm_twin.py](../../physics-b/src/t27_afm_twin.py)
-- [swarm/karla-reports/reviews/22.md](../../swarm/karla-reports/reviews/22.md)
-- [swarm/karla-reports/experiments/2.7-r2.md](../../swarm/karla-reports/experiments/2.7-r2.md)
+- [shared/physics-b/BASELINE.md](../../shared/physics-b/BASELINE.md)
+- [tasks/2.7/baseline/src/t27_afm_twin.py](../../tasks/2.7/baseline/src/t27_afm_twin.py)
+- [archive/swarm/karla-reports/reviews/22.md](../../archive/swarm/karla-reports/reviews/22.md)
+- [tasks/2.7/research/experiments/2.7-r2.md](../../tasks/2.7/research/experiments/2.7-r2.md)
 
 ## Independent checks
 
 | Wave | Local outcome | Supporting records |
 |---|---|---|
-| 22 | [Negative](../../swarm/karla-reports/reviews/22.md) | [Lessons](../../swarm/karla-reports/lessons/22.md) · [Transfers](../../swarm/karla-reports/transfers/22.md) · [Skills](../../swarm/karla-reports/skills/22.md) |
+| 22 | [Negative](../../archive/swarm/karla-reports/reviews/22.md) | [Lessons](../../archive/swarm/karla-reports/lessons/22.md) · [Transfers](../../archive/swarm/karla-reports/transfers/22.md) · [Skills](../../archive/swarm/karla-reports/skills/22.md) |
 
 ## Research history
 
@@ -29,9 +29,9 @@ A plan records intent. Only a report can support a result. Recovery notes and mi
 
 | Version | Report | Supporting records |
 |---|---|---|
-| 2 | [Experiment](../../swarm/karla-reports/experiments/2.7-r2.md) | [Ideas](../../swarm/karla-reports/ideas/2.7-r2.md) · [Methods](../../swarm/karla-reports/methods/2.7-r2.md) · [Papers](../../swarm/karla-reports/papers/2.7-r2.md) · [Plans](../../swarm/karla-reports/plans/2.7-r2.md) |
-| 1 | [Experiment](../../swarm/karla-reports/experiments/2.7.md) | [Ideas](../../swarm/karla-reports/ideas/2.7.md) · [Methods](../../swarm/karla-reports/methods/2.7.md) · [Papers](../../swarm/karla-reports/papers/2.7.md) · [Plans](../../swarm/karla-reports/plans/2.7.md) |
+| 2 | [Experiment](../../tasks/2.7/research/experiments/2.7-r2.md) | [Ideas](../../tasks/2.7/research/ideas/2.7-r2.md) · [Methods](../../tasks/2.7/research/methods/2.7-r2.md) · [Papers](../../tasks/2.7/research/papers/2.7-r2.md) · [Plans](../../tasks/2.7/research/plans/2.7-r2.md) |
+| 1 | [Experiment](../../tasks/2.7/research/experiments/2.7.md) | [Ideas](../../tasks/2.7/research/ideas/2.7.md) · [Methods](../../tasks/2.7/research/methods/2.7.md) · [Papers](../../tasks/2.7/research/papers/2.7.md) · [Plans](../../tasks/2.7/research/plans/2.7.md) |
 
-[Recovery · 2.7-2.md](../../swarm/karla-reports/recovery/2.7-2.md)
+[Recovery · 2.7-2.md](../../tasks/2.7/research/recovery/2.7-2.md)
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

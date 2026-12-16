@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L234-L246) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P0 · medium effort · Replayed gain
+**Paused** · [Frane](../../team/FRANE.md) · P0 · medium effort · Replayed gain
 
 Recover full force curves from fewer samples while preserving peak force and adhesion.
+
+[Baseline](../../tasks/1.14/baseline) · [Solutions](../../tasks/1.14/solutions) · [Research](../../tasks/1.14/research) · [nanosurf notes](../../shared/nanosurf/BASELINE.md)
 
 **Local evidence** · Verified at 38 points, median error 2.678% → 2.613%. With extra calibration, 0.64% preliminary.
 
 On 10,000 curves, averaging linear and shape-preserving cubic interpolation also cut 15-point median error from 5.809% to 5.696%, but the worst 5% got worse. The calibrated comparison used the full backward scan. Some learned variants also change sampling positions. Its 15-point peak error rose from 0.15% to 0.64%.
 
-Last review [04](../../swarm/karla-reports/reviews/04.md) · local gain. Credit applies only to the replayed comparison.
+Last review [04](../../archive/swarm/karla-reports/reviews/04.md) · local gain. Credit applies only to the replayed comparison.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ The nanosurf 2.0.7 package includes one 14.8 MB SBS-PS polymer map. The original
 
 From nanosurf with the package installed, run `python3 t114_reconstruct.py` for linear and cubic, then `python3 p13_t114_pod.py --xseg` for the calibrated comparison. Review 04 gives the fixed-grid blend and full table.
 
-[nanosurf code](../../nanosurf) · [Baseline](../../nanosurf/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.14 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

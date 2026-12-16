@@ -1,7 +1,7 @@
 {
   "id": "3.13",
   "title": "Reusable microscopy skills",
-  "owner": null,
+  "owner": "Frane",
   "priority": "P0",
   "effort": "medium",
   "evidence": "verified",
@@ -18,13 +18,13 @@
   ],
   "submission": "Bundle five runtime files, the generating loop, prompts, logs and manual label changes. Document contributions from P2 and Lovro.",
   "sources": [
-    "mlm3-agents/BASELINE.md",
-    "agents-f1/factory313/README.md",
-    "agents-f1/factory313/factory.py",
-    "agents-f1/factory313/logs/default_seeds.txt",
-    "agents-f1/factory313/logs/heldout_201_210.txt",
-    "swarm/results.jsonl",
-    "swarm/karla-reports/reviews/01.md",
-    "agents-f1/factory313/skills/result.json"
+    "shared/mlm3-agents/BASELINE.md",
+    "tasks/3.13/solutions/frane/README.md",
+    "tasks/3.13/solutions/frane/factory.py",
+    "tasks/3.13/solutions/frane/logs/default_seeds.txt",
+    "tasks/3.13/solutions/frane/logs/heldout_201_210.txt",
+    "archive/swarm/results.jsonl",
+    "archive/swarm/karla-reports/reviews/01.md",
+    "tasks/3.13/solutions/frane/skills/result.json"
   ]
 }

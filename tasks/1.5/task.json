@@ -1,7 +1,7 @@
 {
   "id": "1.5",
   "title": "Predict nanoscale light emission",
-  "owner": null,
+  "owner": "Fabijan",
   "priority": "P2",
   "effort": "high",
   "evidence": "negative",
@@ -18,11 +18,11 @@
   ],
   "submission": "Provide registered measurements, predicted maps and uncertainty. Report optical-scale validation separately from any claim about nanoscale detail.",
   "sources": [
-    "registration/BASELINE.md",
-    "registration/scripts/uw_baseline.py",
-    "swarm/karla-reports/reviews/26.md",
-    "swarm/karla-reports/experiments/1.5-r2.md",
-    "swarm/karla-reports/experiments/1.5-r3.md",
-    "recon-a/scripts/pl15.py"
+    "shared/registration/BASELINE.md",
+    "tasks/1.5/baseline/scripts/uw_baseline.py",
+    "archive/swarm/karla-reports/reviews/26.md",
+    "tasks/1.5/research/experiments/1.5-r2.md",
+    "tasks/1.5/research/experiments/1.5-r3.md",
+    "tasks/1.5/solutions/scripts/pl15.py"
   ]
 }

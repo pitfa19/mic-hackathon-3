@@ -3,7 +3,7 @@
 **TEM-view commit:** `54f8bba11a448ea0872020695580ede2923d27b8` (with the kit's patch applied)
 **Reproduce everything:** `python probe2.py`, `python f_dw.py`, `python fe_check.py`, `python figures.py` (each runs in under a minute; `env.py` points at the kit).
 
-![findings](findings.png)
+findings `findings.png` (not in this checkout)
 
 Five findings, ordered by physical significance. Each one has a few-line reproduction, the physics that says what
 should happen, how big the error is, and where in the code it lives.

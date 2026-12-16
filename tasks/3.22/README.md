@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L939-L943) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P1 · medium effort · Preliminary
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P1 · medium effort · Preliminary
 
 Complete a virtual TEM task through visible browser controls and verify progress after each action.
+
+[Baseline](../../tasks/3.22/baseline) · [Research](../../tasks/3.22/research) · [sem-agents notes](../../shared/sem-agents/BASELINE.md)
 
 **Local evidence** · Mini recorded 9/10 automated successes, including 9/9 revised starts in one UCF scenario
 
 All four deliberate wrong turns reportedly recovered. The fixed 1280 × 800 viewport, persistent indicators and unpinned simulator revision limit transfer. Two exploratory sessions consumed the remaining attempts.
 
-Last review [04](../../swarm/karla-reports/reviews/04.md) · blocked or inconclusive.
+Last review [04](../../archive/swarm/karla-reports/reviews/04.md) · blocked or inconclusive.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ The UCF virtual TEM scenario was available in the browser. The mini retains the 
 
 Read the 3.22 row of Selection.md. Main contains a browser probe, while the actual mini agent and pixel traces are unavailable here. All 12 attempts were used.
 
-[sem-agents code](../../sem-agents) · [Baseline](../../sem-agents/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.22 /absolute/new/folder`. External inputs are separate.
 
 ## Next decision
 

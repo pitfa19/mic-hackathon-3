@@ -1,7 +1,7 @@
 {
   "id": "3.3",
   "title": "Measure features in a simulated SEM",
-  "owner": null,
+  "owner": "Lovro",
   "priority": "P2",
   "effort": "high",
   "evidence": "blocked",
@@ -16,8 +16,8 @@
   ],
   "submission": "Provide an autonomous measurement agent and numerical outputs for all commands. No scored attempts are approved.",
   "sources": [
-    "sem-agents/BASELINE.md",
-    "swarm/dossiers/3.3.md",
-    "swarm/DEFERRED.md"
+    "shared/sem-agents/BASELINE.md",
+    "tasks/3.3/research/dossier.md",
+    "archive/swarm/DEFERRED.md"
   ]
 }

@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L118-L137) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P1 · high effort · Preliminary
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P1 · high effort · Preliminary
 
 Find corresponding regions in cryogenic X-ray and electron tomograms and align them in three dimensions.
+
+[Baseline](../../tasks/1.7/baseline) · [Solutions](../../tasks/1.7/solutions) · [Data](../../tasks/1.7/data) · [Research](../../tasks/1.7/research) · [registration notes](../../shared/registration/BASELINE.md) · [Shared registration](../../shared/registration/scripts/rfi_match.py)
 
 **Local evidence** · 2/3 planar slabs matched by both magnitude and displaced controls. No verified 3D registration.
 
 The original missed all three and the orientation method chose slab 11 every time. A displaced control can retrieve the correct identity with the wrong location, so the apparent gain is inconclusive.
 
-Last review [06](../../swarm/karla-reports/reviews/06.md) · blocked or inconclusive.
+Last review [06](../../archive/swarm/karla-reports/reviews/06.md) · blocked or inconclusive.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ Zenodo 25072419 supplied verified planar pairs for slabs 10, 11 and 15. Three X-
 
 With the six planar inputs restored, run python3 scripts/rfi_match.py 1.7 from registration. Inspect the three predicted slab IDs and compare against the displaced control in the second experiment.
 
-[registration code](../../registration) · [Baseline](../../registration/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.7 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

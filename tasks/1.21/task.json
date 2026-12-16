@@ -1,7 +1,7 @@
 {
   "id": "1.21",
   "title": "Compare agent designs for steel segmentation",
-  "owner": null,
+  "owner": "Fabijan",
   "priority": "P2",
   "effort": "high",
   "evidence": "blocked",
@@ -16,10 +16,10 @@
   ],
   "submission": "Deliver phase maps, area fractions and a common-budget comparison of baseline, human, single-model and model-selection runs.",
   "sources": [
-    "llm-ml/BASELINE.md",
-    "llm-ml/t121_b0.py",
-    "llm-ml/t121/1.21_README.md",
-    "llm-ml/t121/zip_listing.json",
-    "swarm/DEFERRED.md"
+    "shared/llm-ml/BASELINE.md",
+    "tasks/1.21/baseline/t121_b0.py",
+    "tasks/1.21/baseline/t121/1.21_README.md",
+    "tasks/1.21/baseline/t121/zip_listing.json",
+    "archive/swarm/DEFERRED.md"
   ]
 }

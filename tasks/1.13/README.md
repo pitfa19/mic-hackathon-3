@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L220-L232) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P1 · medium effort · Negative
+**Paused** · [Frane](../../team/FRANE.md) · P1 · medium effort · Negative
 
 Divide a spatial grid of force curves into regions and estimate how many materials are present.
+
+[Baseline](../../tasks/1.13/baseline) · [Solutions](../../tasks/1.13/solutions) · [Research](../../tasks/1.13/research) · [nanosurf notes](../../shared/nanosurf/BASELINE.md)
 
 **Local evidence** · Four clusters, silhouette 0.577 and direction ARI 0.397. Rank scaling reduced both to 0.214 and 0.164.
 
 One-sided clipping also lost on both criteria. A separate two-cluster smoothing experiment reached ARI 0.540 but sacrificed separation. Different cluster counts prevent a direct comparison.
 
-Last review [04](../../swarm/karla-reports/reviews/04.md) · negative.
+Last review [04](../../archive/swarm/karla-reports/reviews/04.md) · negative.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ The Nanosurf package example contains one 100 × 100 SBS-PS raster with 150 samp
 
 From nanosurf with the package example installed, run python3 t113_segment.py. For the reviewed comparison keep four clusters, seed 0, ten starts and the same 4,000 forward sites.
 
-[nanosurf code](../../nanosurf) · [Baseline](../../nanosurf/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.13 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

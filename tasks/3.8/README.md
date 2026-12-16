@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L718-L729) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P0 · high effort · Replayed gain
+**Paused** · [Lovro](../../team/LOVRO.md) · P0 · high effort · Replayed gain
 
 Align the simulated microscope using only observations within each acquisition budget.
+
+[Baseline](../../tasks/3.8/baseline) · [Solutions](../../tasks/3.8/solutions) · [Results](../../tasks/3.8/results) · [Research](../../tasks/3.8/research) · [Lovro](../../tasks/3.8/solutions/lovro) · [temview notes](../../shared/temview/BASELINE.md)
 
 **Local evidence** · Verified on ten practice seeds, TEM 93.6 → 98.1 and combined 46.8 → 49.0. Corrector stayed at zero.
 
 Repeating the focus adjustment improved every practice seed at eight extra calls per seed. The stopping rule saved 15 calls overall but fell to 48.8 combined. The zero corrector score accounts for almost all remaining error.
 
-Last review [10](../../swarm/karla-reports/reviews/10.md) · local gain. Credit applies only to the replayed comparison.
+Last review [10](../../archive/swarm/karla-reports/reviews/10.md) · local gain. Credit applies only to the replayed comparison.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ The local TEM-view kit and simulator revision 54f8bba supplied practice seeds 1 
 
 Review 10 lists matched optical errors, calls and timings. The baseline uses the kit’s challenge 02 evaluator. Its first connection modifies the local simulator checkout. Full policy replay needs an isolated copy and authorization.
 
-[temview code](../../temview) · [Baseline](../../temview/BASELINE.md) · [Lovro’s 3.8](https://github.com/pitfa19/mic-hackathon-3/tree/20fdfedc2ab9b35381ecaaf42e23f7ac8dd02f92/lovro-overnight/3.8)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.8 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

@@ -1,7 +1,7 @@
 {
   "id": "3.12",
   "title": "Screenshot-only microscope control",
-  "owner": null,
+  "owner": "Frane",
   "priority": "P1",
   "effort": "high",
   "evidence": "verified",
@@ -18,11 +18,11 @@
   ],
   "submission": "Package the screenshot parser, named callbacks and sequence runner. Document both levels and exclude development oracle access.",
   "sources": [
-    "mlm3-agents/BASELINE.md",
-    "agents-f1/README.md",
-    "agents-f1/gui/agent.py",
-    "swarm/karla-reports/reviews/02.md",
-    "swarm/karla-reports/experiments/3.12-r3.md",
-    "agents-f1/gui/model/val.json"
+    "shared/mlm3-agents/BASELINE.md",
+    "shared/agents-f1/README.md",
+    "tasks/3.12/solutions/frane/agent.py",
+    "archive/swarm/karla-reports/reviews/02.md",
+    "tasks/3.12/research/experiments/3.12-r3.md",
+    "tasks/3.12/solutions/frane/model/val.json"
   ]
 }

@@ -2,9 +2,11 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L160-L171) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P1 · medium effort · Preliminary
+**Paused** · [Lovro](../../team/LOVRO.md) · P1 · medium effort · Preliminary
 
 Estimate defocus and astigmatism from TEM images and identify specimens and lattice parameters from diffraction.
+
+[Baseline](../../tasks/1.9/baseline) · [Solutions](../../tasks/1.9/solutions) · [Results](../../tasks/1.9/results) · [Research](../../tasks/1.9/research) · [Lovro](../../tasks/1.9/solutions/lovro) · [temview notes](../../shared/temview/BASELINE.md)
 
 **Local evidence** · 82.7 → 84.8 combined on 64 locally simulated cases. All 92 organizer cases remain unscored.
 
@@ -24,7 +26,7 @@ The 8.6 MB release has 60 optics images and 32 diffraction cases. Organizers ret
 
 Given saved local outputs, use python3 repo/challenges/03-analysis-ground-truth/score_analysis.py c3_local/predictions.csv c3_local/truth.csv --by-dose c3_local/cases.csv from temview. The external kit and local truth are required.
 
-[temview code](../../temview) · [Baseline](../../temview/BASELINE.md) · [Lovro’s t1.9](https://github.com/pitfa19/mic-hackathon-3/tree/20fdfedc2ab9b35381ecaaf42e23f7ac8dd02f92/lovro-overnight/t1.9)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.9 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

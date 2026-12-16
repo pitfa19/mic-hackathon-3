@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L522-L535) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P1 · medium effort · Negative
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P1 · medium effort · Negative
 
 Learn compact features that distinguish Ising simulation regimes while remaining stable under rotation and translation.
+
+[Baseline](../../tasks/2.6/baseline) · [Research](../../tasks/2.6/research) · [physics-a notes](../../shared/physics-a/BASELINE.md)
 
 **Local evidence** · Hybrid missed 1/2,400 in ordinary folds but 409/1,800 under shift. Radial missed 170 under shift.
 
 Ranking features lost five ordinary hits against raw features. The later correction reduced shifted errors to 311 but still trailed the radial control. Hand-built symmetry does not establish that the model learned it.
 
-Last review [18](../../swarm/karla-reports/reviews/18.md) · negative.
+Last review [18](../../archive/swarm/karla-reports/reviews/18.md) · negative.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ The local generator creates 32 × 32 spin images. Seeds 101–110 were exposed d
 
 From physics-a run python3 scripts/task26_descriptors.py. Compare the 240-image control with review 18, then read the separate interaction-shift counts in the second experiment.
 
-[physics-a code](../../physics-a) · [Baseline](../../physics-a/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 2.6 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

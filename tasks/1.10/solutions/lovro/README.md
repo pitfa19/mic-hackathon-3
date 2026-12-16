@@ -16,7 +16,7 @@ classes are balanced (README), so the test should hold 20 of each. Our 18 instru
 at least two instrument cases are called "sample". The two likeliest are the graphene cases flagged "not sure"
 (019, 037, below). With those two wrong the test score would be **93.5**; with all four "not sure" cases wrong, 91.8.
 
-![examples](c5_examples.png)
+examples `c5_examples.png` (not in this checkout)
 
 ## Method: three questions a microscopist asks, in this order
 

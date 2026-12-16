@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L779-L793) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P1 · high effort · Replayed gain
+**Paused** · [Frane](../../team/FRANE.md) · P1 · high effort · Replayed gain
 
 Read unfamiliar control panels and complete tasks on three virtual microscope interfaces.
+
+[Baseline](../../tasks/3.12/baseline) · [Solutions](../../tasks/3.12/solutions) · [Results](../../tasks/3.12/results) · [Research](../../tasks/3.12/research) · [Frane](../../tasks/3.12/solutions/frane) · [mlm3-agents notes](../../shared/mlm3-agents/BASELINE.md)
 
 **Local evidence** · Level 1 replay 0.1735 single click vs 0.1367 fixed repeat
 
 Repeating a click undid successful valve actions. A single click matched the conditional policy on binary outcomes in eight clicks versus thirteen. Frane’s development oracle reads the page structure and cannot establish a screenshot score.
 
-Last review [02](../../swarm/karla-reports/reviews/02.md) · local gain. Credit applies only to the replayed comparison.
+Last review [02](../../archive/swarm/karla-reports/reviews/02.md) · local gain. Credit applies only to the replayed comparison.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ MLM3 GUI twins use randomized layouts. Review 02 covers seed 2026 and two placem
 
 Compare the seven Level 1 rows in review 02 on identical GUI placements. The harness uses python3 -m mlm3.gui_agent agent.py with an isolated virtual desktop. The archived replay agent is absent from main.
 
-[mlm3-agents code](../../mlm3-agents) · [Baseline](../../mlm3-agents/BASELINE.md) · [Frane’s gui](../../agents-f1/gui)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.12 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

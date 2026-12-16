@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L173-L184) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P0 · medium effort · Replayed gain
+**Paused** · [Lovro](../../team/LOVRO.md) · P0 · medium effort · Replayed gain
 
 Classify the cause of image changes in a TEM sequence using the frames and acquisition metadata.
+
+[Baseline](../../tasks/1.10/baseline) · [Solutions](../../tasks/1.10/solutions) · [Results](../../tasks/1.10/results) · [Research](../../tasks/1.10/research) · [Lovro](../../tasks/1.10/solutions/lovro) · [temview notes](../../shared/temview/BASELINE.md)
 
 **Local evidence** · 30 labelled series, 51.2 → 58.0 verified. Guard reached 65.9 in a preliminary comparison.
 
 Material constraints recovered three cases without losses. Guard gained one net hit over that rule but regressed on ice. Lovro reports 30/30 after tuning on the same labels, so the true test score remains open.
 
-Last review [10](../../swarm/karla-reports/reviews/10.md) · local gain. Credit applies only to the replayed comparison.
+Last review [10](../../archive/swarm/karla-reports/reviews/10.md) · local gain. Credit applies only to the replayed comparison.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ The TEM-view challenge 05 kit contains 90 simulated series, about 9 MB. Only 30 
 
 Use the external kit with temview/scripts/c5_probe.py on the labelled subset. Compare the two confusion matrices to review 10. The exact Guard implementation is absent from the tracked reports.
 
-[temview code](../../temview) · [Baseline](../../temview/BASELINE.md) · [Lovro’s t1.10](https://github.com/pitfa19/mic-hackathon-3/tree/20fdfedc2ab9b35381ecaaf42e23f7ac8dd02f92/lovro-overnight/t1.10)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.10 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

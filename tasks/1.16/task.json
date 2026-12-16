@@ -1,7 +1,7 @@
 {
   "id": "1.16",
   "title": "SPARE low-exposure SEM recovery",
-  "owner": null,
+  "owner": "Fabijan",
   "priority": "P2",
   "effort": "unknown",
   "evidence": "blocked",
@@ -16,9 +16,9 @@
   ],
   "submission": "A real reconstruction, defect outlines, current and frame count are still missing.",
   "sources": [
-    "data-access-a/BASELINE.md",
-    "data-access-a/spare16.py",
-    "swarm/DEFERRED.md",
-    "swarm/karla-reports/Selection.md"
+    "shared/data-access-a/BASELINE.md",
+    "tasks/1.16/baseline/spare16.py",
+    "archive/swarm/DEFERRED.md",
+    "archive/swarm/karla-reports/Selection.md"
   ]
 }

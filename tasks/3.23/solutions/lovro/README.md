@@ -18,7 +18,7 @@ stack, `baseline.py`; our `run_paper` did not beat it: S2-c 0.003, S2-d 0.001).
 The example notebook's focus stack (`baseline.py`) on seed 1 scores S2-a 0.110 (RMS 735 nm), S2-b 0.106 (710 nm),
 S2-c 0.004, S2-d 0.002.
 
-![heights](s2_heights.png)
+heights `s2_heights.png` (not in this checkout)
 
 ## Key observation: on tin balls, the height error is the score, and depth from focus cannot fix it
 

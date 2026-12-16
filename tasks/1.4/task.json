@@ -1,7 +1,7 @@
 {
   "id": "1.4",
   "title": "Molecular structure from AFM",
-  "owner": null,
+  "owner": "Frane",
   "priority": "P2",
   "effort": "high",
   "evidence": "blocked",
@@ -18,9 +18,9 @@
   ],
   "submission": "Provide the structure workflow, candidate atom and bond assignments, side groups and uncertainty. Retrieval alone cannot establish molecular identity.",
   "sources": [
-    "data-access-a/BASELINE.md",
-    "data-access-a/structure14.py",
-    "swarm/karla-reports/reviews/31.md",
-    "swarm/karla-reports/experiments/1.4-r3.md"
+    "shared/data-access-a/BASELINE.md",
+    "tasks/1.4/baseline/structure14.py",
+    "archive/swarm/karla-reports/reviews/31.md",
+    "tasks/1.4/research/experiments/1.4-r3.md"
   ]
 }

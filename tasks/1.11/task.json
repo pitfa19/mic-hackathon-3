@@ -16,10 +16,10 @@
   ],
   "submission": "Frane retains the masks and measurement handoff. Separate the TEM performance from the failed external check.",
   "sources": [
-    "bio-seg/bm111/HANDOFF.md",
-    "bio-seg/bm111/out/ens_all.json",
-    "bio-seg/bm111/out/k_effb4.json",
-    "bio-seg/bm111/out/final_measurements.json",
-    "swarm/results.jsonl"
+    "tasks/1.11/solutions/frane/HANDOFF.md",
+    "tasks/1.11/solutions/frane/out/ens_all.json",
+    "tasks/1.11/solutions/frane/out/k_effb4.json",
+    "tasks/1.11/solutions/frane/out/final_measurements.json",
+    "archive/swarm/results.jsonl"
   ]
 }

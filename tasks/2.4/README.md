@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L494-L506) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P1 · high effort · Replayed gain
+**Paused** · [Lovro](../../team/LOVRO.md) · P1 · high effort · Replayed gain
 
 Infer hidden lens and deflector parameters from simulated detector observations and estimate uncertainty.
+
+[Baseline](../../tasks/2.4/baseline) · [Solutions](../../tasks/2.4/solutions) · [Results](../../tasks/2.4/results) · [Research](../../tasks/2.4/research) · [mlm3-physics notes](../../shared/mlm3-physics/BASELINE.md)
 
 **Local evidence** · Retained four-shot ridge 0.40957 → 0.43117, winning on nine of ten public columns.
 
 Coverage fell from 176 to 172 of 180 parameters. Clipped ridge reached 0.433528 with 173 covered on reused columns, an exploratory result. With full ridge point estimates fixed, even ideal interval widths cannot reach 0.537. Better estimates matter more than adjusting widths.
 
-Last review [35](../../swarm/karla-reports/reviews/35.md) · negative. Earlier gain [06](../../swarm/karla-reports/reviews/06.md) still stands. Credit applies only to the replayed comparison.
+Last review [35](../../archive/swarm/karla-reports/reviews/35.md) · negative. Earlier gain [06](../../archive/swarm/karla-reports/reviews/06.md) still stands. Credit applies only to the replayed comparison.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ Ten exposed L1 columns cover 18 parameters each. The tracked seed-3 nominal and 
 
 With the matching MLM3 kit, run python3 -m mlm3.column_oracle.score ../baselines/titan_l1_submission.json from MLM3_Challenges to reproduce the nominal seed-3 score of 0.412. Review 06 covers the ten-column comparison.
 
-[mlm3-physics code](../../mlm3-physics) · [Baseline](../../mlm3-physics/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 2.4 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

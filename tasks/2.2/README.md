@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L462-L476) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P2 · high effort · Negative
+**Paused** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Negative
 
 Test whether local atomic environments explain motion in silicon-doped graphene.
+
+[Baseline](../../tasks/2.2/baseline) · [Research](../../tasks/2.2/research) · [physics-a notes](../../shared/physics-a/BASELINE.md)
 
 **Local evidence** · Species-aware prediction lost to no motion, 3.015 vs 2.853 pixels median frame error.
 
 Only 49/178 silicon sites survived matching. The four-pixel matching radius favors small displacements. A later triangle model also lost and a displaced control’s lead reversed on single-frame omissions.
 
-Last review [17](../../swarm/karla-reports/reviews/17.md) · negative.
+Last review [17](../../archive/swarm/karla-reports/reviews/17.md) · negative.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ One 50-frame STEM movie has coordinates and carbon or silicon labels. Physical p
 
 From physics-a run python3 scripts/task22_graphene_ff.py data22/3DStack13-1-coord.npy with the supplied coordinate array. This reproduces the pair-density fit. Review 17 covers the separate motion test.
 
-[physics-a code](../../physics-a) · [Baseline](../../physics-a/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 2.2 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

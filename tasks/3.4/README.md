@@ -2,9 +2,11 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L659-L671) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Deferred** · Unassigned · P2 · medium effort · Blocked
+**Deferred** · [Lovro](../../team/LOVRO.md) · P2 · medium effort · Blocked
 
 Correct lighting drift so plate readings match the supplied reference color.
+
+[Baseline](../../tasks/3.4/baseline) · [active-a notes](../../shared/active-a/BASELINE.md)
 
 **Local evidence** · Synthetic color error fell from 5.362 to 0.645. No qualification result.
 
@@ -24,7 +26,7 @@ Deferred. Missing timestamped recordings for three plates, reference wells and c
 
 The synthetic example is `python3 rainbot_smoke.py` from active-a. It lacks organizer calibration data.
 
-[active-a code](../../active-a) · [Baseline](../../active-a/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.4 /absolute/new/folder`. External inputs are separate.
 
 ## Next decision
 

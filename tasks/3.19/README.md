@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L881-L895) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P0 · medium effort · Preliminary
+**Paused** · [Frane](../../team/FRANE.md) · P0 · medium effort · Preliminary
 
 Estimate carbide area fraction and decide whether to accept, request a second view or abstain.
+
+[Solutions](../../tasks/3.19/solutions) · [Research](../../tasks/3.19/research) · [Frane](../../tasks/3.19/solutions/frane) · [dl4em notes](../../shared/dl4em/BASELINE.md)
 
 **Local evidence** · Frane’s rule accepted 10/12. Error 1.68 percentage points, zero wrong accepts, 3.91M cost per region.
 
 Always low scored 2.40 points with one wrong accept. Always high scored 1.62 at 10.91M cost and full coverage. Models excluded the test specimen, but the decision rule was chosen after seeing errors. One region drives much of the benefit.
 
-Last review [02](../../swarm/karla-reports/reviews/02.md) · blocked or inconclusive.
+Last review [02](../../archive/swarm/karla-reports/reviews/02.md) · blocked or inconclusive.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ The compact set has 48 views of 12 regions across three specimens, about 290 MiB
 
 In a scratch copy of agents-f1/stop319, python3 policy.py reads selection.csv and out/res_gpu*.json. Compare the resulting policy.json and roi_results.csv with the tracked copies.
 
-[dl4em code](../../dl4em) · [Baseline](../../dl4em/BASELINE.md) · [Frane’s stop319](../../agents-f1/stop319)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.19 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

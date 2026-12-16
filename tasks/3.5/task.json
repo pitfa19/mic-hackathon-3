@@ -1,7 +1,7 @@
 {
   "id": "3.5",
   "title": "Map tip and surface interaction energy",
-  "owner": null,
+  "owner": "Frane",
   "priority": "P2",
   "effort": "high",
   "evidence": "blocked",
@@ -16,10 +16,10 @@
   ],
   "submission": "An energy reconstruction with separated contributions, confidence estimates and acquisition costs is outstanding.",
   "sources": [
-    "active-b/BASELINE.md",
-    "active-b/scripts/mapping.py",
-    "swarm/karla-reports/reviews/27.md",
-    "swarm/karla-reports/experiments/3.5-r2.md",
-    "swarm/karla-reports/experiments/3.5-r3.md"
+    "shared/active-b/BASELINE.md",
+    "tasks/3.5/baseline/scripts/mapping.py",
+    "archive/swarm/karla-reports/reviews/27.md",
+    "tasks/3.5/research/experiments/3.5-r2.md",
+    "tasks/3.5/research/experiments/3.5-r3.md"
   ]
 }

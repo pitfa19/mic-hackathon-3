@@ -1,7 +1,7 @@
 {
   "id": "1.1",
   "title": "Aspirin diffraction indexing",
-  "owner": null,
+  "owner": "Fabijan",
   "priority": "P2",
   "effort": "high",
   "evidence": "blocked",
@@ -18,11 +18,11 @@
   ],
   "submission": "Supply runnable software, instructions and a reflection table containing h, k, l and intensity. Structure recovery remains unchecked.",
   "sources": [
-    "data-access-a/BASELINE.md",
-    "data-access-a/peaks11.py",
-    "data-access-a/d11/data/AspirinData/datainfo.txt",
-    "swarm/ACCESS.md",
-    "swarm/karla-reports/experiments/1.1-r2.md",
-    "swarm/karla-reports/reviews/34.md"
+    "shared/data-access-a/BASELINE.md",
+    "tasks/1.1/baseline/peaks11.py",
+    "tasks/1.1/data/d11/data/AspirinData/datainfo.txt",
+    "archive/swarm/ACCESS.md",
+    "tasks/1.1/research/experiments/1.1-r2.md",
+    "archive/swarm/karla-reports/reviews/34.md"
   ]
 }

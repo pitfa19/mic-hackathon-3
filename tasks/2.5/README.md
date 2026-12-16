@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L508-L520) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P0 · high effort · Replayed gain
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P0 · high effort · Replayed gain
 
 Generate a seamless atomic-resolution TEM image from a specimen description while reducing simulation cost.
+
+[Data](../../tasks/2.5/data) · [Research](../../tasks/2.5/research) · [mlm3-physics notes](../../shared/mlm3-physics/BASELINE.md)
 
 **Local evidence** · Full-frame control 0.33875 vs frozen taper 0.33862 and coarse 0 on 17 local specimens. Film only.
 
 No object-resolution improvement appeared. Reducing tile mismatch 283-fold changed no seam penalty. The whole-frame method took 32.10 ms vs 167.72 ms for the later tiled method in the same tracing setup.
 
-Last review [38](../../swarm/karla-reports/reviews/38.md) · negative. Earlier gain [06](../../swarm/karla-reports/reviews/06.md) still stands. Credit applies only to the replayed comparison.
+Last review [38](../../archive/swarm/karla-reports/reviews/38.md) · negative. Earlier gain [06](../../archive/swarm/karla-reports/reviews/06.md) still stands. Credit applies only to the replayed comparison.
 
 ## Scoring
 
@@ -22,9 +24,9 @@ The MLM3 description benchmark is available separately. Four calibration patches
 
 ## Reproduction
 
-Compare aggregate scores in review 06 and timings in review 38. The 17 individual scores are missing from review 06. The tracked example covers one specimen. Full replay needs the matching kit and frozen full-frame implementation.
+Compare aggregate scores in review 06 and timings in review 38. The 17 individual scores are missing from review 06. Only the sample data description is tracked here. Full replay needs the matching kit and frozen full-frame implementation.
 
-[mlm3-physics code](../../mlm3-physics) · [Baseline](../../mlm3-physics/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 2.5 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

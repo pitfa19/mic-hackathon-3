@@ -2,9 +2,11 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L338-L351) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P0 · medium effort · Preliminary
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P0 · medium effort · Preliminary
 
 Locate atomic columns with subpixel precision and measure distances within and between layers.
+
+[Baseline](../../tasks/1.20/baseline) · [Solutions](../../tasks/1.20/solutions) · [Data](../../tasks/1.20/data) · [Research](../../tasks/1.20/research) · [recon-a notes](../../shared/recon-a/BASELINE.md)
 
 **Local evidence** · Mini simulation, mean absolute pair error 6.702 → 0.567 pm over 100,365 shared pairs.
 
@@ -24,7 +26,7 @@ The mini retains original files and the model. The 237 MB simulated In₂Se₃ a
 
 From recon-a, `python3 scripts/peaks120.py data120/x/datasets_In2Se3/N1000_clean10_low0_high90` checks the classical column baseline. Selection records the later distance result. Its complete scorer and raw pair tables are absent here.
 
-[recon-a code](../../recon-a) · [Baseline](../../recon-a/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.20 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

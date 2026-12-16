@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L965-L977) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P0 · low effort · Replayed gain
+**Paused** · [Lovro](../../team/LOVRO.md) · P0 · low effort · Replayed gain
 
 Produce one correctly resolved and sampled gold-on-carbon image per virtual SEM condition as quickly as possible.
+
+[Baseline](../../tasks/3.24/baseline) · [Solutions](../../tasks/3.24/solutions) · [Research](../../tasks/3.24/research) · [Lovro](../../tasks/3.24/solutions/lovro) · [mlm3-physics notes](../../shared/mlm3-physics/BASELINE.md)
 
 **Local evidence** · Lovro reports 36/36 passes at 0.933. Independent replay of an earlier policy scored 0.777 on 30/30.
 
 The earlier single estimate beat the example on all ten additional seed groups. Repeating uncertain estimates added time. Lovro’s three-condition score uses different practice seeds. A matched comparison must charge both preliminary images and the final scan.
 
-Last review [07](../../swarm/karla-reports/reviews/07.md) · local gain. Credit applies only to the replayed comparison.
+Last review [07](../../archive/swarm/karla-reports/reviews/07.md) · local gain. Credit applies only to the replayed comparison.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ GeminiSEM S1 practice conditions cover 2, 4 and 10 nm targets. Review 07 covers 
 
 Use review 07 for the independent single-estimate comparison. In Lovro’s t3.24 branch compare the three task groups in eval_S1-a_S1-b_S1-c.json, retaining failures in the denominator.
 
-[mlm3-physics code](../../mlm3-physics) · [Baseline](../../mlm3-physics/BASELINE.md) · [Lovro’s t3.24](https://github.com/pitfa19/mic-hackathon-3/tree/20fdfedc2ab9b35381ecaaf42e23f7ac8dd02f92/lovro-overnight/t3.24)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.24 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

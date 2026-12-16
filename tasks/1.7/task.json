@@ -1,7 +1,7 @@
 {
   "id": "1.7",
   "title": "Align X-ray and electron volumes",
-  "owner": null,
+  "owner": "Fabijan",
   "priority": "P1",
   "effort": "high",
   "evidence": "preliminary",
@@ -18,11 +18,11 @@
   ],
   "submission": "Provide corresponding regions, 3D alignment transforms, quality and confidence. Include the planar failure case and original data attribution.",
   "sources": [
-    "registration/BASELINE.md",
-    "registration/scripts/rfi_match.py",
-    "swarm/karla-reports/recovery/1.7-2.md",
-    "swarm/karla-reports/experiments/1.7-r2.md",
-    "swarm/karla-reports/methods/1.7-r3.md",
-    "swarm/karla-reports/Selection.md"
+    "shared/registration/BASELINE.md",
+    "shared/registration/scripts/rfi_match.py",
+    "tasks/1.7/research/recovery/1.7-2.md",
+    "tasks/1.7/research/experiments/1.7-r2.md",
+    "tasks/1.7/research/methods/1.7-r3.md",
+    "archive/swarm/karla-reports/Selection.md"
   ]
 }

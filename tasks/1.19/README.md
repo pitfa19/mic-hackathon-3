@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L309-L336) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P2 · unknown effort · Blocked
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · unknown effort · Blocked
 
 Assess the reliability of membrane measurements in annotated microscopy images.
+
+[Baseline](../../tasks/1.19/baseline) · [Data](../../tasks/1.19/data) · [Research](../../tasks/1.19/research) · [bio-seg notes](../../shared/bio-seg/BASELINE.md)
 
 **Local evidence** · Historical inner-region overlap 0.866 on 52 tiles. No discontinuity score.
 
 The earlier model and annotations use different outer-region definitions. Training overlap is unknown. The later recovery check produced no new score.
 
-Last review [09](../../swarm/karla-reports/reviews/09.md) · blocked or inconclusive.
+Last review [09](../../archive/swarm/karla-reports/reviews/09.md) · blocked or inconclusive.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ Only the public annotated 640p subset was approved. The last recovery verified 5
 
 The recovery report lists verified coverage. The approved fetch ended without a complete set. No retry or model loading is authorized.
 
-[bio-seg code](../../bio-seg) · [Baseline](../../bio-seg/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.19 /absolute/new/folder`. External inputs are separate.
 
 ## Next decision
 

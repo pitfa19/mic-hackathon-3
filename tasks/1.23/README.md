@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L384-L399) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P1 · high effort · Negative
+**Paused** · [Frane](../../team/FRANE.md) · P1 · high effort · Negative
 
 Estimate displacement and strain from loaded specimens before the next image arrives.
+
+[Baseline](../../tasks/1.23/baseline) · [Data](../../tasks/1.23/data) · [Research](../../tasks/1.23/research) · [data-access-b notes](../../shared/data-access-b/BASELINE.md)
 
 **Local evidence** · TIFF, optical flow took 2.32 s vs 16.47 s for correlation, with higher image error of 19.17 vs 15.00.
 
 Smoothing improved the BMP alignment error by 0.0034 gray levels but worsened TIFF by 0.0248 and ran slower than the original flow. A reversible warp can still imply incorrect strain. Absolute displacement and strain remain unvalidated.
 
-Last review [39](../../swarm/karla-reports/reviews/39.md) · negative.
+Last review [39](../../archive/swarm/karla-reports/reviews/39.md) · negative.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ Two reference and loaded pairs, BMP and TIFF, are documented under data-access-b
 
 From data-access-b use `python3 scripts/strain23.py` with the extracted pairs for the original round-trip test. Review 39 supplies the separate timings including decoding and saving.
 
-[data-access-b code](../../data-access-b) · [Baseline](../../data-access-b/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.23 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

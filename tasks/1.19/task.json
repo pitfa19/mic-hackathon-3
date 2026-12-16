@@ -1,7 +1,7 @@
 {
   "id": "1.19",
   "title": "TileBac membrane image assessment",
-  "owner": null,
+  "owner": "Fabijan",
   "priority": "P2",
   "effort": "unknown",
   "evidence": "blocked",
@@ -16,8 +16,8 @@
   ],
   "submission": "Quantitative reliability and independently supported outputs are outstanding.",
   "sources": [
-    "bio-seg/BASELINE.md",
-    "swarm/karla-reports/experiments/1.19-r2.md",
-    "swarm/karla-reports/Selection.md"
+    "shared/bio-seg/BASELINE.md",
+    "tasks/1.19/research/experiments/1.19-r2.md",
+    "archive/swarm/karla-reports/Selection.md"
   ]
 }

@@ -97,7 +97,7 @@ air and blood. A basement membrane lies beneath the alveolar epithelial cells, a
 cells lining the adjacent capillaries. At the thinnest parts of the blood–air barrier these two basement membranes
 can merge into a single shared layer.
 
-![Figure 1](figure1_lung_basal_lamina.jpg)
+Figure 1 `figure1_lung_basal_lamina.jpg` (not in this checkout)
 
 **Figure 1. A representative electron micrograph from the challenge's image pool.** Left: overview of an alveolar
 septal region of a human lung (scale bar 1000 nm). The region outlined in red is shown enlarged on the right (scale

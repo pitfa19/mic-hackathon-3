@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L810-L820) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Deferred** · Unassigned · P2 · high effort · Blocked
+**Deferred** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Blocked
 
 Distinguish physically meaningful spectral anomalies from acquisition artifacts.
+
+[Baseline](../../tasks/3.14/baseline) · [Results](../../tasks/3.14/results) · [Research](../../tasks/3.14/research) · [active-a notes](../../shared/active-a/BASELINE.md)
 
 **Local evidence** · Synthetic novelty recall 1.000 at full strength, 0.003 at half strength. Physical labels missing.
 
 The detector loses weak patches before classification. On the real 1.7 µm scan, PCA and Isolation Forest agreed on only 68 of 200 flagged pixels. Repeated outputs establish consistency alone.
 
-Last review [14](../../swarm/karla-reports/reviews/14.md) · blocked or inconclusive.
+Last review [14](../../archive/swarm/karla-reports/reviews/14.md) · blocked or inconclusive.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ Four mexpsimu presets contain spectra without independent physical novelty label
 
 Compare the ten-seed strength sweep in active-a/BASELINE.md with baseline_314.py and the four-preset report. Physical accuracy cannot be reconstructed.
 
-[active-a code](../../active-a) · [Baseline](../../active-a/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.14 /absolute/new/folder`. External inputs are separate.
 
 ## Next decision
 

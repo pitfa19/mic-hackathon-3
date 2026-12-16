@@ -1,7 +1,7 @@
 {
   "id": "2.2",
   "title": "Graphene interaction model",
-  "owner": null,
+  "owner": "Lovro",
   "priority": "P2",
   "effort": "high",
   "evidence": "negative",
@@ -18,9 +18,9 @@
   ],
   "submission": "Provide a physical model, calibration assumptions and an independent validation of its predictions. Keep tracking diagnostics separate.",
   "sources": [
-    "physics-a/BASELINE.md",
-    "physics-a/scripts/task22_graphene_ff.py",
-    "swarm/karla-reports/reviews/17.md",
-    "swarm/karla-reports/experiments/2.2-r2.md"
+    "shared/physics-a/BASELINE.md",
+    "tasks/2.2/baseline/scripts/task22_graphene_ff.py",
+    "archive/swarm/karla-reports/reviews/17.md",
+    "tasks/2.2/research/experiments/2.2-r2.md"
   ]
 }

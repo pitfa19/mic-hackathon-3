@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L16-L34) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P0 · medium effort · Replayed gain
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P0 · medium effort · Replayed gain
 
 Reconstruct skipped microscope lines, estimate uncertainty and predict where the next frame needs measurements.
+
+[Baseline](../../tasks/1.2/baseline) · [Solutions](../../tasks/1.2/solutions) · [Results](../../tasks/1.2/results) · [Data](../../tasks/1.2/data) · [Research](../../tasks/1.2/research) · [recon-a notes](../../shared/recon-a/BASELINE.md)
 
 **Local evidence** · 25% missing rows, 41.31 → 41.71 dB on 24 SICM frames. Texture fidelity fell.
 
 Horizontal smoothing improved PSNR on all 24 frames but worsened spectrum error on every frame at both dropout rates. Eighteen frames share one series. The separate 39.70 dB baseline used another draw.
 
-Last review [01](../../swarm/karla-reports/reviews/01.md) · local gain. Credit applies only to the replayed comparison.
+Last review [01](../../archive/swarm/karla-reports/reviews/01.md) · local gain. Credit applies only to the replayed comparison.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ Zenodo 24306933 contains 590 SICM images in a 44.4 MB archive. Use the tracked s
 
 Restore the split12.json aliases in recon-a/run12/clean. Use the starter kit seed 0 masks at 25% and 50%, then run python3 scripts/inpaint12.py run12/scar25 run12/recon25 from recon-a in a fresh copy. This reproduces the baseline only. Review 01 records the smoothing comparison.
 
-[recon-a code](../../recon-a) · [Baseline](../../recon-a/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.2 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

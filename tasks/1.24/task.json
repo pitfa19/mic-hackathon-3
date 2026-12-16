@@ -1,7 +1,7 @@
 {
   "id": "1.24",
   "title": "Track MoS₂ defects across voltages",
-  "owner": null,
+  "owner": "Fabijan",
   "priority": "P1",
   "effort": "high",
   "evidence": "preliminary",
@@ -18,13 +18,13 @@
   ],
   "submission": "Supply aligned maps, per-defect and background curves, and bias ranges with unreliable tracking.",
   "sources": [
-    "data-access-b/BASELINE.md",
-    "data-access-b/scripts/track24.py",
-    "swarm/karla-reports/reviews/29.md",
-    "swarm/karla-reports/experiments/1.24-r4.md",
-    "swarm/karla-reports/plans/1.24-r5.md",
-    "swarm/karla-reports/Index.md",
-    "swarm/karla-reports/experiments/1.24-r2.md",
-    "swarm/karla-reports/experiments/1.24-r3.md"
+    "shared/data-access-b/BASELINE.md",
+    "tasks/1.24/baseline/scripts/track24.py",
+    "archive/swarm/karla-reports/reviews/29.md",
+    "tasks/1.24/research/experiments/1.24-r4.md",
+    "tasks/1.24/research/plans/1.24-r5.md",
+    "archive/swarm/karla-reports/Index.md",
+    "tasks/1.24/research/experiments/1.24-r2.md",
+    "tasks/1.24/research/experiments/1.24-r3.md"
   ]
 }

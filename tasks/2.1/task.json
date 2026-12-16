@@ -1,7 +1,7 @@
 {
   "id": "2.1",
   "title": "Ferroelectric domain motion",
-  "owner": null,
+  "owner": "Fabijan",
   "priority": "P1",
   "effort": "medium",
   "evidence": "negative",
@@ -18,9 +18,9 @@
   ],
   "submission": "Supply wall trajectories, quantified physical relationships, diagnostic overlays and the limits of inference from rendered frames.",
   "sources": [
-    "physics-a/BASELINE.md",
-    "physics-a/scripts/task21_pfm.py",
-    "swarm/karla-reports/reviews/23.md",
-    "swarm/karla-reports/experiments/2.1-r3.md"
+    "shared/physics-a/BASELINE.md",
+    "tasks/2.1/baseline/scripts/task21_pfm.py",
+    "archive/swarm/karla-reports/reviews/23.md",
+    "tasks/2.1/research/experiments/2.1-r3.md"
   ]
 }

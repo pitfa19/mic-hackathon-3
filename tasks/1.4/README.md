@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L60-L81) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P2 · high effort · Blocked
+**Paused** · [Frane](../../team/FRANE.md) · P2 · high effort · Blocked
 
 Infer atoms, bonds and out-of-plane side groups from probe images with confidence estimates.
+
+[Baseline](../../tasks/1.4/baseline) · [Results](../../tasks/1.4/results) · [Data](../../tasks/1.4/data) · [Research](../../tasks/1.4/research) · [data-access-a notes](../../shared/data-access-a/BASELINE.md)
 
 **Local evidence** · Nearest slice identified the right stack for 56/57 queries vs 50/57. Molecular accuracy unknown.
 
 The seven stacks share specimens between templates and queries. The raw-channel combination lost four hits against AFM alone. Captions and region polygons cannot uniquely assign a molecular graph to each region.
 
-Last review [31](../../swarm/karla-reports/reviews/31.md) · blocked or inconclusive.
+Last review [31](../../archive/swarm/karla-reports/reviews/31.md) · blocked or inconclusive.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ The experimental archive yielded 117 PNGs and eight CDXML files. Acquisition-to-
 
 With the experimental archive restored under data-access-a/d14/unz, run python3 structure14.py from data-access-a. Compare alternating-slice retrieval with the 50/57 reference in review 31.
 
-[data-access-a code](../../data-access-a) · [Baseline](../../data-access-a/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.4 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

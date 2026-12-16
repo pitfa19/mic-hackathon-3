@@ -1,7 +1,7 @@
 {
   "id": "1.10",
   "title": "Sample, instrument or beam?",
-  "owner": null,
+  "owner": "Lovro",
   "priority": "P0",
   "effort": "medium",
   "evidence": "verified",
@@ -18,10 +18,10 @@
   ],
   "submission": "Prepare one origin prediction per test series, explain the decision rules and flag uncertain cases without inferring test scores.",
   "sources": [
-    "temview/BASELINE.md",
-    "temview/scripts/c5_probe.py",
-    "swarm/karla-reports/reviews/10.md",
-    "swarm/karla-reports/experiments/1.10-r2.md",
-    "swarm/karla-reports/experiments/1.10-r3.md"
+    "shared/temview/BASELINE.md",
+    "tasks/1.10/baseline/scripts/c5_probe.py",
+    "archive/swarm/karla-reports/reviews/10.md",
+    "tasks/1.10/research/experiments/1.10-r2.md",
+    "tasks/1.10/research/experiments/1.10-r3.md"
   ]
 }

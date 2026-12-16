@@ -2,9 +2,11 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L262-L276) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Deferred** · Unassigned · P2 · unknown effort · Blocked
+**Deferred** · [Fabijan](../../team/FABIJAN.md) · P2 · unknown effort · Blocked
 
 Reconstruct a patterned film from fewer microscope frames and outline its defects.
+
+[Baseline](../../tasks/1.16/baseline) · [Data](../../tasks/1.16/data) · [data-access-a notes](../../shared/data-access-a/BASELINE.md)
 
 **Local evidence** · Four synthetic frames reached 28.20 dB and 0.9095 Dice overlap. No experimental score.
 
@@ -24,7 +26,7 @@ Deferred. The organizer repository returned HTTP 404. Raw film stacks, beam curr
 
 The recorded synthetic example is `python3 spare16.py` from data-access-a. Experimental replay requires the missing release.
 
-[data-access-a code](../../data-access-a) · [Baseline](../../data-access-a/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.16 /absolute/new/folder`. External inputs are separate.
 
 ## Next decision
 

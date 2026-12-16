@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L913-L937) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P0 · medium effort · Replayed gain
+**Paused** · [Lovro](../../team/LOVRO.md) · P0 · medium effort · Replayed gain
 
 Optimize a virtual exposure map so that the developed pattern matches a target shape.
+
+[Solutions](../../tasks/3.21/solutions) · [Results](../../tasks/3.21/results) · [Research](../../tasks/3.21/research) · [Lovro](../../tasks/3.21/solutions/lovro) · [active-a notes](../../shared/active-a/BASELINE.md)
 
 **Local evidence** · Nominal overlap 0.3198 to 0.9922 on 12 layouts in replay. Lovro reports 0.993 on his branch.
 
 Targeting the development threshold improved all 12 nominal layouts. Mean dose rose 65.9% and planning took 6.67× as long, excluding training. Review 36 rejected the follow-up. Lovro’s Ours-L scored 1.000 on bowties and 0.220 under shift. His 0.959 shifted score uses an extra calibration exposure and belongs in a separate comparison.
 
-Last review [36](../../swarm/karla-reports/reviews/36.md) · negative. Earlier gain [03](../../swarm/karla-reports/reviews/03.md) still stands. Credit applies only to the replayed comparison.
+Last review [36](../../archive/swarm/karla-reports/reviews/36.md) · negative. Earlier gain [03](../../archive/swarm/karla-reports/reviews/03.md) still stands. Credit applies only to the replayed comparison.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ TwinLitho supplies synthetic 80 × 80 masks at 0.5 nm per pixel. The original no
 
 Check Physics 35 and hinge rows in review 03 against active-a/BASELINE.md. Compare Lovro’s t3.21 results/summary.json by split and calibration cost. The full replay arrays are outside main.
 
-[active-a code](../../active-a) · [Baseline](../../active-a/BASELINE.md) · [Lovro’s t3.21](https://github.com/pitfa19/mic-hackathon-3/tree/20fdfedc2ab9b35381ecaaf42e23f7ac8dd02f92/lovro-overnight/t3.21)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.21 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

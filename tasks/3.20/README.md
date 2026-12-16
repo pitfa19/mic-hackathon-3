@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L897-L911) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P2 · high effort · Negative
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Negative
 
 Estimate phase and gradients from electron holograms and decide when additional observations help.
+
+[Solutions](../../tasks/3.20/solutions) · [Research](../../tasks/3.20/research) · [dl4em notes](../../shared/dl4em/BASELINE.md)
 
 **Local evidence** · Gradient policy accepted 0/6 synthetic scenes. Vacuum error rose from 0.00930 to 0.02293 rad.
 
 Gradient disagreement picked the same two weak fringes as the simpler rule. Rejecting everything gives no usable measurements. The separate vacuum diagnostic favored the zero predictor over spatial prediction.
 
-Last review [24](../../swarm/karla-reports/reviews/24.md) · negative.
+Last review [24](../../archive/swarm/karla-reports/reviews/24.md) · negative.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ The holography starter generates repeat acquisitions for six scenes per split. P
 
 Compare the saved validation rows in review 24 with the dl4em baseline. Inspect the counting and linear vacuum rows separately in the third experiment. The upstream demo package is absent from main.
 
-[dl4em code](../../dl4em) · [Baseline](../../dl4em/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.20 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

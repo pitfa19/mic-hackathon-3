@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L293-L307) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Deferred** · Unassigned · P2 · medium effort · Blocked
+**Deferred** · [Fabijan](../../team/FABIJAN.md) · P2 · medium effort · Blocked
 
 Flag enhanced images where atom detection or position measurements become unreliable.
+
+[Solutions](../../tasks/1.18/solutions) · [Research](../../tasks/1.18/research) · [dl4em notes](../../shared/dl4em/BASELINE.md)
 
 **Local evidence** · Historical experimental F1 fell from 0.9436 to 0.9274 after smoothing across ten images.
 
 Smoothing improved matched position error from 0.4103 to 0.2609 pixels but doubled misses from 25 to 51. The synthetic test improved from 0.8429 to 0.9692 F1. The experimental reversal makes transfer the main issue.
 
-Last review [05](../../swarm/karla-reports/reviews/05.md) · blocked or inconclusive.
+Last review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or inconclusive.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ Deferred. Historical laptop results exist, but the available release combines va
 
 The baseline table separates synthetic and experimental results. Review 05 documents the missing inputs. No isolated validation replay is available.
 
-[dl4em code](../../dl4em) · [Baseline](../../dl4em/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.18 /absolute/new/folder`. External inputs are separate.
 
 ## Next decision
 

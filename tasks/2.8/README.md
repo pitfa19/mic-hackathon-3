@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L547-L553) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P2 · high effort · Blocked
+**Paused** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Blocked
 
 Predict lattice dimensions, atom types and fractional coordinates from simulated STEM images.
+
+[Baseline](../../tasks/2.8/baseline) · [Solutions](../../tasks/2.8/solutions) · [Data](../../tasks/2.8/data) · [Research](../../tasks/2.8/research) · [gyms-data notes](../../shared/gyms-data/BASELINE.md)
 
 **Local evidence** · Historical lattice error 0.165 → 0.094 Å. Only 104/352 structures passed the 0.1 Å position check.
 
 Formula-constrained retrieval improved lattice length but averaged 0.487 Å position error on 345 comparable structures. A learned ranker gained one position pass. Earlier exposure prevents a fresh validation claim.
 
-Last review [09](../../swarm/karla-reports/reviews/09.md) · blocked or inconclusive.
+Last review [09](../../archive/swarm/karla-reports/reviews/09.md) · blocked or inconclusive.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ The 112.7 MB training file was verified against its cached digest. The release l
 
 Read the aggregate comparison in gyms-data/RESULTS.md and confirm comparable counts against all 352 rows. Do not rerun historical scripts that read test answers.
 
-[gyms-data code](../../gyms-data) · [Baseline](../../gyms-data/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 2.8 /absolute/new/folder`. External inputs are separate.
 
 ## Next decision
 

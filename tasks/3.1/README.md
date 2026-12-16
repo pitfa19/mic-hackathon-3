@@ -2,9 +2,11 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L595-L616) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Deferred** · Unassigned · P2 · high effort · Blocked
+**Deferred** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Blocked
 
 Automate image quality, force, speed, feedback and tip estimation on a simulated scanning probe.
+
+[Baseline](../../tasks/3.1/baseline) · [active-b notes](../../shared/active-b/BASELINE.md)
 
 **Local evidence** · Synthetic tracking error fell from 0.1545 to 0.0344 on 16 lines. No hosted result.
 
@@ -24,7 +26,7 @@ Deferred. The hosted AFM simulator requires authorized access. Only the local sy
 
 The recorded local check is `python3 scripts/afm_smoke.py` from active-b. It uses synthetic lines and cannot score the hosted tasks.
 
-[active-b code](../../active-b) · [Baseline](../../active-b/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.1 /absolute/new/folder`. External inputs are separate.
 
 ## Next decision
 

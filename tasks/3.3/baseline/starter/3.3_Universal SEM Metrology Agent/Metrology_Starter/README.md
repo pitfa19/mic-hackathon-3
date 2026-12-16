@@ -22,4 +22,4 @@ If setup fails, run this in a notebook cell and restart the kernel.
 
 [Gymnasium guide](https://virtual-sem-hackathon.bracara-photonics.com/guide#guide-6-gymnasium-environment) · [Server API](https://virtual-sem-hackathon.bracara-photonics.com/docs) · [Sandbox settings](randomizer.py)
 
-The included Python client is from [Virtual SEM by Diogo Aguiam and Joana Santos](https://github.com/daguiam/virtual-instruments-SEM/tree/accde4ab0e2d0e02c903f7c1c31a8b554a6ce59e/client). It comes without warranty. See the [license](client/LICENSE) and [notice](client/NOTICE).
+The included Python client is from [Virtual SEM by Diogo Aguiam and Joana Santos](https://github.com/daguiam/virtual-instruments-SEM/tree/accde4ab0e2d0e02c903f7c1c31a8b554a6ce59e/client). It comes without warranty. See the license `client/LICENSE` (not in this checkout) and notice `client/NOTICE` (not in this checkout).

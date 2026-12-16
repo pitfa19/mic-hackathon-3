@@ -1,7 +1,7 @@
 {
   "id": "2.9",
   "title": "Laser pulse heating in TEM",
-  "owner": null,
+  "owner": "Frane",
   "priority": "P1",
   "effort": "medium",
   "evidence": "preliminary",
@@ -18,11 +18,11 @@
   ],
   "submission": "Package the adjustable model, cooling curves, uncertainty ranges and two annotated regions. State the recommendation and the measurement that could overturn it.",
   "sources": [
-    "agents-f1/heat29/README.md",
-    "agents-f1/heat29/results.json",
-    "agents-f1/heat29/regions.json",
-    "agents-f1/heat29/heat.py",
-    "physics-b/BASELINE.md",
-    "swarm/karla-reports/experiments/2.9-r2.md"
+    "tasks/2.9/solutions/frane/README.md",
+    "tasks/2.9/solutions/frane/results.json",
+    "tasks/2.9/solutions/frane/regions.json",
+    "tasks/2.9/solutions/frane/heat.py",
+    "shared/physics-b/BASELINE.md",
+    "tasks/2.9/research/experiments/2.9-r2.md"
   ]
 }

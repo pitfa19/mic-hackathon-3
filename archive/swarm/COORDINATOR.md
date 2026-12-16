@@ -1,4 +1,4 @@
-> **Historical snapshot.** Use the [task board](../README.md) for status and the [team split](../TEAM.md) for ownership. Automation is paused.
+> **Historical snapshot.** Use the [task board](../../README.md) for status and the [team split](../../TEAM.md) for ownership. Automation is paused.
 
 # Coordinator brief (methods swarm)
 

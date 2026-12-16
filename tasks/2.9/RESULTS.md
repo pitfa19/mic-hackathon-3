@@ -6,24 +6,24 @@ Frane’s model predicts MoSe₂ medians of 605 K at 10 ms and 536 K at 300 µs,
 
 The fitted model predicts a paired median reduction of 62 K. Temperature ranges overlap and the continuous-wave reference was used for fitting. The initial steady-state estimates alone cannot distinguish pulse widths.
 
-Last review [30](../../swarm/karla-reports/reviews/30.md) · blocked or inconclusive.
+Last review [30](../../archive/swarm/karla-reports/reviews/30.md) · blocked or inconclusive.
 
 ## Sources for this handover
 
-[physics-b code](../../physics-b) · [Baseline](../../physics-b/BASELINE.md) · [Frane’s heat29](../../agents-f1/heat29)
+[Baseline](../../tasks/2.9/baseline) · [Solutions](../../tasks/2.9/solutions) · [Research](../../tasks/2.9/research) · [Frane](../../tasks/2.9/solutions/frane) · [physics-b notes](../../shared/physics-b/BASELINE.md)
 
-- [agents-f1/heat29/README.md](../../agents-f1/heat29/README.md)
-- [agents-f1/heat29/results.json](../../agents-f1/heat29/results.json)
-- [agents-f1/heat29/regions.json](../../agents-f1/heat29/regions.json)
-- [agents-f1/heat29/heat.py](../../agents-f1/heat29/heat.py)
-- [physics-b/BASELINE.md](../../physics-b/BASELINE.md)
-- [swarm/karla-reports/experiments/2.9-r2.md](../../swarm/karla-reports/experiments/2.9-r2.md)
+- [tasks/2.9/solutions/frane/README.md](../../tasks/2.9/solutions/frane/README.md)
+- [tasks/2.9/solutions/frane/results.json](../../tasks/2.9/solutions/frane/results.json)
+- [tasks/2.9/solutions/frane/regions.json](../../tasks/2.9/solutions/frane/regions.json)
+- [tasks/2.9/solutions/frane/heat.py](../../tasks/2.9/solutions/frane/heat.py)
+- [shared/physics-b/BASELINE.md](../../shared/physics-b/BASELINE.md)
+- [tasks/2.9/research/experiments/2.9-r2.md](../../tasks/2.9/research/experiments/2.9-r2.md)
 
 ## Independent checks
 
 | Wave | Local outcome | Supporting records |
 |---|---|---|
-| 30 | [Blocked or inconclusive](../../swarm/karla-reports/reviews/30.md) | [Lessons](../../swarm/karla-reports/lessons/30.md) · [Transfers](../../swarm/karla-reports/transfers/30.md) · [Skills](../../swarm/karla-reports/skills/30.md) |
+| 30 | [Blocked or inconclusive](../../archive/swarm/karla-reports/reviews/30.md) | [Lessons](../../archive/swarm/karla-reports/lessons/30.md) · [Transfers](../../archive/swarm/karla-reports/transfers/30.md) · [Skills](../../archive/swarm/karla-reports/skills/30.md) |
 
 ## Research history
 
@@ -31,17 +31,17 @@ A plan records intent. Only a report can support a result. Recovery notes and mi
 
 | Version | Report | Supporting records |
 |---|---|---|
-| 2 | [Experiment](../../swarm/karla-reports/experiments/2.9-r2.md) | [Plans](../../swarm/karla-reports/plans/2.9-r2.md) |
-| 1 | [Experiment](../../swarm/karla-reports/experiments/2.9.md) | [Ideas](../../swarm/karla-reports/ideas/2.9.md) · [Methods](../../swarm/karla-reports/methods/2.9.md) · [Papers](../../swarm/karla-reports/papers/2.9.md) · [Plans](../../swarm/karla-reports/plans/2.9.md) |
+| 2 | [Experiment](../../tasks/2.9/research/experiments/2.9-r2.md) | [Plans](../../tasks/2.9/research/plans/2.9-r2.md) |
+| 1 | [Experiment](../../tasks/2.9/research/experiments/2.9.md) | [Ideas](../../tasks/2.9/research/ideas/2.9.md) · [Methods](../../tasks/2.9/research/methods/2.9.md) · [Papers](../../tasks/2.9/research/papers/2.9.md) · [Plans](../../tasks/2.9/research/plans/2.9.md) |
 
-[Recovery · 2.9-2.md](../../swarm/karla-reports/recovery/2.9-2.md)
+[Recovery · 2.9-2.md](../../tasks/2.9/research/recovery/2.9-2.md)
 
 ## Original result rows
 
-[radial_two_scale · 120](../../swarm/results.jsonl#L120)
+[radial_two_scale · 120](../../archive/swarm/results.jsonl#L120)
 
 ## Candidate methods, including untested ideas
 
-[m-S5-06 · 102](../../swarm/methods.jsonl#L102)
+[m-S5-06 · 102](../../archive/swarm/methods.jsonl#L102)
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

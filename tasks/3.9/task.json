@@ -1,7 +1,7 @@
 {
   "id": "3.9",
   "title": "Audit TEM-view physics",
-  "owner": null,
+  "owner": "Lovro",
   "priority": "P1",
   "effort": "medium",
   "evidence": "negative",
@@ -18,10 +18,10 @@
   ],
   "submission": "Prepare a jury report crediting the prior result and documenting the reference, uncertainty, controls and reproducible discrepancy.",
   "sources": [
-    "temview/BASELINE.md",
-    "temview/scripts/c4_probe.py",
-    "swarm/karla-reports/reviews/32.md",
-    "swarm/karla-reports/experiments/3.9-r2.md",
-    "swarm/karla-reports/experiments/3.9-r3.md"
+    "shared/temview/BASELINE.md",
+    "tasks/3.9/baseline/scripts/c4_probe.py",
+    "archive/swarm/karla-reports/reviews/32.md",
+    "tasks/3.9/research/experiments/3.9-r2.md",
+    "tasks/3.9/research/experiments/3.9-r3.md"
   ]
 }

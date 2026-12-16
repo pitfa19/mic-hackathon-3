@@ -1,7 +1,7 @@
 {
   "id": "2.3",
   "title": "Match graphene cascades",
-  "owner": null,
+  "owner": "Fabijan",
   "priority": "P0",
   "effort": "medium",
   "evidence": "verified",
@@ -18,10 +18,10 @@
   ],
   "submission": "Prepare parameter predictions for the requested roster and real-sample comparisons with failure examples. Development results are not an organizer evaluation.",
   "sources": [
-    "llm-ml/BASELINE.md",
-    "llm-ml/t23_run_baseline.py",
-    "swarm/karla-reports/recovery/2.3-2.md",
-    "swarm/karla-reports/reviews/25.md",
-    "swarm/karla-reports/experiments/2.3-r4.md"
+    "shared/llm-ml/BASELINE.md",
+    "tasks/2.3/baseline/t23_run_baseline.py",
+    "tasks/2.3/research/recovery/2.3-2.md",
+    "archive/swarm/karla-reports/reviews/25.md",
+    "tasks/2.3/research/experiments/2.3-r4.md"
   ]
 }

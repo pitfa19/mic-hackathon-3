@@ -10,10 +10,10 @@ No independent review in this snapshot.
 
 ## Sources for this handover
 
-[active-b code](../../active-b) · [Baseline](../../active-b/BASELINE.md)
+[Baseline](../../tasks/3.1/baseline) · [active-b notes](../../shared/active-b/BASELINE.md)
 
-- [active-b/BASELINE.md](../../active-b/BASELINE.md)
-- [active-b/scripts/afm_smoke.py](../../active-b/scripts/afm_smoke.py)
-- [swarm/DEFERRED.md](../../swarm/DEFERRED.md)
+- [shared/active-b/BASELINE.md](../../shared/active-b/BASELINE.md)
+- [tasks/3.1/baseline/scripts/afm_smoke.py](../../tasks/3.1/baseline/scripts/afm_smoke.py)
+- [archive/swarm/DEFERRED.md](../../archive/swarm/DEFERRED.md)
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

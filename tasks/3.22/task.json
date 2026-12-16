@@ -1,7 +1,7 @@
 {
   "id": "3.22",
   "title": "Browser-based virtual TEM agent",
-  "owner": null,
+  "owner": "Fabijan",
   "priority": "P1",
   "effort": "medium",
   "evidence": "preliminary",
@@ -16,9 +16,9 @@
   ],
   "submission": "Prepare a runnable agent and a permitted short demonstration of goal checks and recovery. Remove any reliance on hidden page data.",
   "sources": [
-    "sem-agents/BASELINE.md",
-    "sem-agents/scripts/tem322_probe.py",
-    "swarm/karla-reports/Selection.md",
-    "swarm/karla-reports/reviews/04.md"
+    "shared/sem-agents/BASELINE.md",
+    "tasks/3.22/baseline/scripts/tem322_probe.py",
+    "archive/swarm/karla-reports/Selection.md",
+    "archive/swarm/karla-reports/reviews/04.md"
   ]
 }

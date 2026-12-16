@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L688-L703) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P0 · medium effort · Replayed gain
+**Paused** · [Frane](../../team/FRANE.md) · P0 · medium effort · Replayed gain
 
 Estimate the distribution of nanotube diameters with as little imaging time as possible.
+
+[Baseline](../../tasks/3.6/baseline) · [Research](../../tasks/3.6/research) · [sem-agents notes](../../shared/sem-agents/BASELINE.md)
 
 **Local evidence** · Verified public diameter error 1.141 → 0.867 nm using zero images. Improved 21 of 25 cases.
 
 A lognormal distribution centered on the catalyst diameter reduced mean error 24%. Image-based methods did poorly on specificity checks. One shared training image matched 24 of 25 outcomes of a stronger image control, so the apparent gain may be unrelated to the specimen.
 
-Last review [11](../../swarm/karla-reports/reviews/11.md) · local gain. Credit applies only to the replayed comparison.
+Last review [11](../../archive/swarm/karla-reports/reviews/11.md) · local gain. Credit applies only to the replayed comparison.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ The local TEM kit lists 33 training and 25 public evaluation recipes, plus 28 se
 
 Review 11 gives the matched scorer settings. The earlier tem36_example.py documents the catalyst baseline. For the zero-image comparison use the reported log spread of 0.22 and 0.4 nm floor. The full replay archive is separate.
 
-[sem-agents code](../../sem-agents) · [Baseline](../../sem-agents/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.6 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

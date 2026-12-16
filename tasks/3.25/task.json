@@ -1,7 +1,7 @@
 {
   "id": "3.25",
   "title": "SEM autofocus and astigmatism",
-  "owner": null,
+  "owner": "Lovro",
   "priority": "P1",
   "effort": "high",
   "evidence": "preliminary",
@@ -18,11 +18,11 @@
   ],
   "submission": "Provide a runnable offline controller, volume-level splits and error versus step counts. Disclose training overlap and limits on unseen-material claims.",
   "sources": [
-    "gyms-data/BASELINE.md",
-    "gyms-data/scripts_local/sem_bench.py",
-    "swarm/results.jsonl",
-    "swarm/karla-reports/experiments/3.25-r2.md",
-    "swarm/karla-reports/experiments/3.25-r3.md",
-    "swarm/karla-reports/Selection.md"
+    "shared/gyms-data/BASELINE.md",
+    "tasks/3.25/baseline/scripts_local/sem_bench.py",
+    "archive/swarm/results.jsonl",
+    "tasks/3.25/research/experiments/3.25-r2.md",
+    "tasks/3.25/research/experiments/3.25-r3.md",
+    "archive/swarm/karla-reports/Selection.md"
   ]
 }

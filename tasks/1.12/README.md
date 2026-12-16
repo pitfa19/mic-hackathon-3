@@ -2,9 +2,11 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L205-L218) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Deferred** · Unassigned · P2 · high effort · Blocked
+**Deferred** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Blocked
 
 Score silicon image quality so that real surface detail can be distinguished from noise and tip wear.
+
+[Baseline](../../tasks/1.12/baseline) · [nanosurf notes](../../shared/nanosurf/BASELINE.md)
 
 **Local evidence** · Polymer proxy only. Gradient agreement fell from 0.809 to 0.757 with added noise and row offsets.
 
@@ -24,7 +26,7 @@ The original silicon image stack requires authorized access. The Nanosurf 2.0.7 
 
 Inspect the recorded t112_quality.py output in nanosurf/BASELINE.md. The listed python3 t112_quality.py command from nanosurf uses only the package example and cannot reproduce the silicon task.
 
-[nanosurf code](../../nanosurf) · [Baseline](../../nanosurf/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.12 /absolute/new/folder`. External inputs are separate.
 
 ## Next decision
 

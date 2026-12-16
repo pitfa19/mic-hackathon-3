@@ -10,16 +10,16 @@ No independent review in this snapshot.
 
 ## Sources for this handover
 
-[llm-ml code](../../llm-ml) · [Baseline](../../llm-ml/BASELINE.md)
+[Baseline](../../tasks/1.21/baseline) · [llm-ml notes](../../shared/llm-ml/BASELINE.md)
 
-- [llm-ml/BASELINE.md](../../llm-ml/BASELINE.md)
-- [llm-ml/t121_b0.py](../../llm-ml/t121_b0.py)
-- [llm-ml/t121/1.21_README.md](../../llm-ml/t121/1.21_README.md)
-- [llm-ml/t121/zip_listing.json](../../llm-ml/t121/zip_listing.json)
-- [swarm/DEFERRED.md](../../swarm/DEFERRED.md)
+- [shared/llm-ml/BASELINE.md](../../shared/llm-ml/BASELINE.md)
+- [tasks/1.21/baseline/t121_b0.py](../../tasks/1.21/baseline/t121_b0.py)
+- [tasks/1.21/baseline/t121/1.21_README.md](../../tasks/1.21/baseline/t121/1.21_README.md)
+- [tasks/1.21/baseline/t121/zip_listing.json](../../tasks/1.21/baseline/t121/zip_listing.json)
+- [archive/swarm/DEFERRED.md](../../archive/swarm/DEFERRED.md)
 
 ## Candidate methods, including untested ideas
 
-[m-S6-05 · 45](../../swarm/methods.jsonl#L45) · [m-S2-09 · 82](../../swarm/methods.jsonl#L82) · [m-S2-19 · 92](../../swarm/methods.jsonl#L92) · [m-S2-20 · 93](../../swarm/methods.jsonl#L93) · [m-S2-21 · 94](../../swarm/methods.jsonl#L94) · [m-P9L-21 · 127](../../swarm/methods.jsonl#L127) · [m-P9L-22 · 128](../../swarm/methods.jsonl#L128) · [m-P9L-29 · 135](../../swarm/methods.jsonl#L135) · [m-P9L-30 · 136](../../swarm/methods.jsonl#L136) · [m-P9L-31 · 137](../../swarm/methods.jsonl#L137)
+[m-S6-05 · 45](../../archive/swarm/methods.jsonl#L45) · [m-S2-09 · 82](../../archive/swarm/methods.jsonl#L82) · [m-S2-19 · 92](../../archive/swarm/methods.jsonl#L92) · [m-S2-20 · 93](../../archive/swarm/methods.jsonl#L93) · [m-S2-21 · 94](../../archive/swarm/methods.jsonl#L94) · [m-P9L-21 · 127](../../archive/swarm/methods.jsonl#L127) · [m-P9L-22 · 128](../../archive/swarm/methods.jsonl#L128) · [m-P9L-29 · 135](../../archive/swarm/methods.jsonl#L135) · [m-P9L-30 · 136](../../archive/swarm/methods.jsonl#L136) · [m-P9L-31 · 137](../../archive/swarm/methods.jsonl#L137)
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

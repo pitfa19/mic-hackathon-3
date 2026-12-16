@@ -1,7 +1,7 @@
 {
   "id": "1.25",
   "title": "Locate defects from sparse STEM samples",
-  "owner": null,
+  "owner": "Fabijan",
   "priority": "P1",
   "effort": "high",
   "evidence": "negative",
@@ -18,10 +18,10 @@
   ],
   "submission": "Provide a notebook with sampling masks, direct and reconstruction results, timing, localization and failure examples.",
   "sources": [
-    "recon-a/BASELINE.md",
-    "recon-a/scripts/defect125.py",
-    "swarm/karla-reports/reviews/13.md",
-    "swarm/karla-reports/experiments/1.25-r2.md",
-    "swarm/karla-reports/experiments/1.25-r3.md"
+    "shared/recon-a/BASELINE.md",
+    "tasks/1.25/baseline/scripts/defect125.py",
+    "archive/swarm/karla-reports/reviews/13.md",
+    "tasks/1.25/research/experiments/1.25-r2.md",
+    "tasks/1.25/research/experiments/1.25-r3.md"
   ]
 }

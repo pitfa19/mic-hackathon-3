@@ -32,7 +32,7 @@ springs, but they have a similar qualitative shape — a minimum (the preferred/
 distance) with repulsion on one side and a weaker, longer-ranged attraction on the other,
 like the example below.
 
-<img src="assets/force_curve_illustration.png" alt="Illustrative generic potential well U(r) and its force curve F(r)" width="700"/>
+Illustrative generic potential well U(r) and its force curve F(r) (image unavailable in this checkout, `assets/force_curve_illustration.png`)
 
 *A generic, textbook-shaped interatomic potential and its derivative (the force curve) —
 **not derived from the dataset in this notebook in any way**, and the numbers on it are made

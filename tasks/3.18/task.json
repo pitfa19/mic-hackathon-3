@@ -1,7 +1,7 @@
 {
   "id": "3.18",
   "title": "AtomFab fabrication policy",
-  "owner": null,
+  "owner": "Lovro",
   "priority": "P0",
   "effort": "medium",
   "evidence": "preliminary",
@@ -18,9 +18,9 @@
   ],
   "submission": "Package a policy, executed notebook, target design and comparisons of rewards, reliability and cost. Clarify the role of learning.",
   "sources": [
-    "gyms-data/BASELINE.md",
-    "gyms-data/p8_atom.py",
-    "swarm/results.jsonl",
-    "swarm/karla-reports/experiments/3.18-r2.md"
+    "shared/gyms-data/BASELINE.md",
+    "tasks/3.18/solutions/p8_atom.py",
+    "archive/swarm/results.jsonl",
+    "tasks/3.18/research/experiments/3.18-r2.md"
   ]
 }

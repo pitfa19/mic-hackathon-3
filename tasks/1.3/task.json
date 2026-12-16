@@ -1,7 +1,7 @@
 {
   "id": "1.3",
   "title": "Predict microscopy patch choices",
-  "owner": null,
+  "owner": "Lovro",
   "priority": "P0",
   "effort": "medium",
   "evidence": "verified",
@@ -18,10 +18,10 @@
   ],
   "submission": "Provide an interpretable reward function, feature contributions, path visualizations and future-choice accuracy. Explain why several objectives could fit the same trace.",
   "sources": [
-    "llm-ml/BASELINE.md",
-    "llm-ml/t13/llm_decision_making.ipynb",
-    "llm-ml/t13_baseline.py",
-    "swarm/karla-reports/reviews/10.md",
-    "swarm/karla-reports/experiments/1.3-r3.md"
+    "shared/llm-ml/BASELINE.md",
+    "tasks/1.3/baseline/t13/llm_decision_making.ipynb",
+    "tasks/1.3/baseline/t13_baseline.py",
+    "archive/swarm/karla-reports/reviews/10.md",
+    "tasks/1.3/research/experiments/1.3-r3.md"
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "1.14",
   "title": "Reconstruct sparse force curves",
-  "owner": null,
+  "owner": "Frane",
   "priority": "P0",
   "effort": "medium",
   "evidence": "verified",
@@ -18,11 +18,11 @@
   ],
   "submission": "Package reconstructed curves, the sampling rule, total data cost and measurement errors on matched inputs.",
   "sources": [
-    "nanosurf/BASELINE.md",
-    "nanosurf/t114_reconstruct.py",
-    "nanosurf/p13_t114_pod.py",
-    "swarm/results.jsonl",
-    "swarm/karla-reports/reviews/04.md",
-    "swarm/karla-reports/experiments/1.14-r4.md"
+    "shared/nanosurf/BASELINE.md",
+    "tasks/1.14/baseline/t114_reconstruct.py",
+    "tasks/1.14/solutions/p13_t114_pod.py",
+    "archive/swarm/results.jsonl",
+    "archive/swarm/karla-reports/reviews/04.md",
+    "tasks/1.14/research/experiments/1.14-r4.md"
   ]
 }

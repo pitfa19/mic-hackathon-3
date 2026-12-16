@@ -1,7 +1,7 @@
 {
   "id": "3.6",
   "title": "Estimate nanotube diameter distributions",
-  "owner": null,
+  "owner": "Frane",
   "priority": "P0",
   "effort": "medium",
   "evidence": "verified",
@@ -18,10 +18,10 @@
   ],
   "submission": "Provide an acquisition policy, diameter and length estimates, and time-dependent errors. The reviewed gain covers diameter priors only.",
   "sources": [
-    "sem-agents/BASELINE.md",
-    "sem-agents/scripts/tem36_example.py",
-    "swarm/karla-reports/experiments/3.6.md",
-    "swarm/karla-reports/reviews/11.md",
-    "swarm/karla-reports/experiments/3.6-r3.md"
+    "shared/sem-agents/BASELINE.md",
+    "tasks/3.6/baseline/scripts/tem36_example.py",
+    "tasks/3.6/research/experiments/3.6.md",
+    "archive/swarm/karla-reports/reviews/11.md",
+    "tasks/3.6/research/experiments/3.6-r3.md"
   ]
 }

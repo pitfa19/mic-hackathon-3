@@ -1,7 +1,7 @@
 {
   "id": "3.10",
   "title": "Detect probe wear during scanning",
-  "owner": null,
+  "owner": "Frane",
   "priority": "P1",
   "effort": "high",
   "evidence": "negative",
@@ -18,10 +18,10 @@
   ],
   "submission": "Supply an online detector, delay and false-alarm results, plus secondary geometry and degradation-type outputs.",
   "sources": [
-    "active-b/BASELINE.md",
-    "active-b/scripts/wear.py",
-    "swarm/karla-reports/recovery/3.10-2.md",
-    "swarm/karla-reports/reviews/33.md",
-    "swarm/karla-reports/experiments/3.10-r3.md"
+    "shared/active-b/BASELINE.md",
+    "tasks/3.10/baseline/scripts/wear.py",
+    "tasks/3.10/research/recovery/3.10-2.md",
+    "archive/swarm/karla-reports/reviews/33.md",
+    "tasks/3.10/research/experiments/3.10-r3.md"
   ]
 }

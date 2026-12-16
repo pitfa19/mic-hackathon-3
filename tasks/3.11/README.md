@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L763-L777) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P2 · high effort · Negative
+**Paused** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Negative
 
 Find a particle in the TEM simulator and save centered, focused images at the correct crystal orientation.
+
+[Solutions](../../tasks/3.11/solutions) · [Results](../../tasks/3.11/results) · [Research](../../tasks/3.11/research) · [Lovro](../../tasks/3.11/solutions/lovro) · [mlm3-agents notes](../../shared/mlm3-agents/BASELINE.md)
 
 **Local evidence** · All 32 reviewed practice cases scored zero. Three tracking methods located two of eight particles each.
 
 Even the smallest measured tilt error was 25.69 mrad and the smallest absolute focus error was 276.5 nm. Improving centering alone cannot earn points. Only simulation is in scope.
 
-Last review [07](../../swarm/karla-reports/reviews/07.md) · negative.
+Last review [07](../../archive/swarm/karla-reports/reviews/07.md) · negative.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ The MLM3 simulator lists eight specimens and requires about 16 GB for high-resol
 
 Review 07 gives the specimen order, seeds and four measured arms. Recompute the zero scores from the tilt and focus thresholds. A fresh simulator run requires separate approval.
 
-[mlm3-agents code](../../mlm3-agents) · [Baseline](../../mlm3-agents/BASELINE.md) · [Lovro’s t3.11](https://github.com/pitfa19/mic-hackathon-3/tree/20fdfedc2ab9b35381ecaaf42e23f7ac8dd02f92/lovro-overnight/t3.11)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.11 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

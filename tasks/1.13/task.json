@@ -1,7 +1,7 @@
 {
   "id": "1.13",
   "title": "Segment force spectroscopy maps",
-  "owner": null,
+  "owner": "Frane",
   "priority": "P1",
   "effort": "medium",
   "evidence": "negative",
@@ -18,11 +18,11 @@
   ],
   "submission": "Provide a segmentation script, region map and a defensible estimate of material count with uncertainty.",
   "sources": [
-    "nanosurf/BASELINE.md",
-    "nanosurf/t113_segment.py",
-    "nanosurf/p13_t113_stability.py",
-    "swarm/results.jsonl",
-    "swarm/karla-reports/reviews/04.md",
-    "swarm/karla-reports/experiments/1.13-r3.md"
+    "shared/nanosurf/BASELINE.md",
+    "tasks/1.13/baseline/t113_segment.py",
+    "tasks/1.13/solutions/p13_t113_stability.py",
+    "archive/swarm/results.jsonl",
+    "archive/swarm/karla-reports/reviews/04.md",
+    "tasks/1.13/research/experiments/1.13-r3.md"
   ]
 }

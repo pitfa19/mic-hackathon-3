@@ -68,7 +68,7 @@ sh setup_env.sh python code/evaluation/score.py score \
   --tau 0.5000257179162494
 ```
 
-See [CHALLENGE.md](CHALLENGE.md), [workstreams/WP1_challenge_spec/SPEC_challenge_3_10.md](workstreams/WP1_challenge_spec/SPEC_challenge_3_10.md) for the full detector API and scoring formulas.
+See [CHALLENGE.md](CHALLENGE.md), `workstreams/WP1_challenge_spec/SPEC_challenge_3_10.md` (not in this checkout) for the full detector API and scoring formulas.
 
 ---
 

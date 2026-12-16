@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L537-L545) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P1 · medium effort · Negative
+**Paused** · [Frane](../../team/FRANE.md) · P1 · medium effort · Negative
 
 Build a Python model showing how probe shape, feedback and scan settings change an AFM height image.
+
+[Baseline](../../tasks/2.7/baseline) · [Research](../../tasks/2.7/research) · [physics-b notes](../../shared/physics-b/BASELINE.md)
 
 **Local evidence** · 0/30 paired simulations passed both criteria. Correcting force worsened height error on 29 pairs.
 
 The correction lowered mean peak excess from 0.933 to 0.911 nN but raised mean height error from 0.034 to 0.059 nm. Each of ten seeds contributes three related observations.
 
-Last review [22](../../swarm/karla-reports/reviews/22.md) · negative.
+Last review [22](../../archive/swarm/karla-reports/reviews/22.md) · negative.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ The contact-mode simulator generates synthetic height and stiffness arrays local
 
 From physics-b run python3 src/t27_afm_twin.py for nominal, blunt, fast and high-force examples. The later paired test uses a different reference, detailed in the second experiment.
 
-[physics-b code](../../physics-b) · [Baseline](../../physics-b/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 2.7 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

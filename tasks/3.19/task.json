@@ -1,7 +1,7 @@
 {
   "id": "3.19",
   "title": "When to stop SEM imaging",
-  "owner": null,
+  "owner": "Frane",
   "priority": "P0",
   "effort": "medium",
   "evidence": "preliminary",
@@ -18,12 +18,12 @@
   ],
   "submission": "Add an executable notebook and per-region decision traces. Disclose rule selection, approximate masks and the limits of three specimens.",
   "sources": [
-    "dl4em/BASELINE.md",
-    "agents-f1/stop319/README.md",
-    "agents-f1/stop319/policy.py",
-    "agents-f1/stop319/policy.json",
-    "agents-f1/stop319/roi_results.csv",
-    "swarm/results.jsonl",
-    "swarm/karla-reports/experiments/3.19-r2.md"
+    "shared/dl4em/BASELINE.md",
+    "tasks/3.19/solutions/frane/README.md",
+    "tasks/3.19/solutions/frane/policy.py",
+    "tasks/3.19/solutions/frane/policy.json",
+    "tasks/3.19/solutions/frane/roi_results.csv",
+    "archive/swarm/results.jsonl",
+    "tasks/3.19/research/experiments/3.19-r2.md"
   ]
 }

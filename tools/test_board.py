@@ -44,7 +44,7 @@ class HandoverTests(unittest.TestCase):
             self.assertIn("](RESULTS.md)", page)
             self.assertLess(len(page.split()), 650)
             begin, end = map(int, re.search(r"#L(\d+)-L(\d+)", x["brief"]).groups())
-            fragment = board.lines("_brief/problems.md")[begin-1:end]
+            fragment = board.lines("shared/brief/problems.md")[begin-1:end]
             self.assertRegex(fragment[0], rf"^## {re.escape(t)}(?:\.|\s)")
             self.assertFalse(any(s.startswith("## ") for s in fragment[1:]))
 
@@ -69,6 +69,9 @@ class HandoverTests(unittest.TestCase):
     def test_original_rows_and_versions(self):
         for t, ref in self.refs.items():
             page = self.pages[f"tasks/{t}/RESULTS.md"]
+            if t in board.HOLD:
+                self.assertNotIn(".jsonl#L", page)
+                continue
             for kind in ("methods", "results"):
                 for i, label in ref[kind]:
                     self.assertIn(f"[{label} · {i}]", page)
@@ -86,7 +89,7 @@ class HandoverTests(unittest.TestCase):
             board.validate({"README.md": "[bad](tasks/999/missing)"})
 
     def test_archive_coverage_and_no_new_external_destinations(self):
-        self.assertEqual(set(board.INDEX["families"]), {p.parent.name for p in board.ROOT.glob("*/BASELINE.md")})
+        self.assertEqual(set(board.INDEX["families"]), {p.parent.name for p in board.ROOT.glob("shared/*/BASELINE.md")})
         self.assertEqual(len(board.INDEX["reviews"]), 38)
         for page in self.pages.values():
             for url in re.findall(r"https?://[^\s)]+", page):

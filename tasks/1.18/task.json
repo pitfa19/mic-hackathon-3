@@ -1,7 +1,7 @@
 {
   "id": "1.18",
   "title": "Check atomic measurements after denoising",
-  "owner": null,
+  "owner": "Fabijan",
   "priority": "P2",
   "effort": "medium",
   "evidence": "blocked",
@@ -16,9 +16,9 @@
   ],
   "submission": "The notebook still needs grouped validation, failure overlays, coverage curves and a separate authorized transfer check.",
   "sources": [
-    "dl4em/BASELINE.md",
-    "swarm/karla-reports/experiments/1.18.md",
-    "swarm/karla-reports/reviews/05.md",
-    "swarm/DEFERRED.md"
+    "shared/dl4em/BASELINE.md",
+    "tasks/1.18/research/experiments/1.18.md",
+    "archive/swarm/karla-reports/reviews/05.md",
+    "archive/swarm/DEFERRED.md"
   ]
 }

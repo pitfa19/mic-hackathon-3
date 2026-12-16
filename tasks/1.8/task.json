@@ -1,7 +1,7 @@
 {
   "id": "1.8",
   "title": "Rank segmentation quality",
-  "owner": null,
+  "owner": "Fabijan",
   "priority": "P0",
   "effort": "medium",
   "evidence": "verified",
@@ -18,10 +18,10 @@
   ],
   "submission": "Provide full rankings, local error maps and a review priority rule. State exactly which 2D and 3D collections were evaluated.",
   "sources": [
-    "bio-seg/BASELINE.md",
-    "bio-seg/scripts/lamella_baseline.py",
-    "swarm/karla-reports/reviews/01.md",
-    "swarm/karla-reports/experiments/1.8-r2.md",
-    "swarm/karla-reports/experiments/1.8-r3.md"
+    "shared/bio-seg/BASELINE.md",
+    "tasks/1.8/baseline/scripts/lamella_baseline.py",
+    "archive/swarm/karla-reports/reviews/01.md",
+    "tasks/1.8/research/experiments/1.8-r2.md",
+    "tasks/1.8/research/experiments/1.8-r3.md"
   ]
 }

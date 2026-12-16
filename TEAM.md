@@ -2,30 +2,33 @@
 
 [All tasks](README.md) · [Code and archives](SOURCES.md)
 
-Fabijan, Frane and Lovro will choose the split together. A contribution is evidence of prior work. Only the owner field records responsibility. Frane retains 1.11.
+The initial split assigned 20 tasks per person. The two safety holds stay unassigned. Ownership covers planning and handoff, with the run still paused. Frane retains his reservation on 1.11.
 
-| Worklist | Total | Paused | Reserved, deferred or held | Effort on paused tasks (low / medium / high / unknown) |
-|---|---:|---:|---:|---|
-| [Fabijan](team/FABIJAN.md) | 0 | 0 | 0 | 0 / 0 / 0 / 0 |
-| [Frane](team/FRANE.md) | 1 | 0 | 1 | 0 / 0 / 0 / 0 |
-| [Lovro](team/LOVRO.md) | 0 | 0 | 0 | 0 / 0 / 0 / 0 |
-| [Unassigned](team/UNASSIGNED.md) | 61 | 47 | 14 | 1 / 22 / 23 / 1 |
+| Worklist | Total | Paused | Paused without a recorded blocker | P0 | Deferred, reserved or held | Paused effort (low / medium / high / unknown) |
+|---|---:|---:|---:|---:|---:|---|
+| [Fabijan](team/FABIJAN.md) | 20 | 16 | 13 | 5 | 4 | 0 / 7 / 8 / 1 |
+| [Frane](team/FRANE.md) | 20 | 16 | 13 | 5 | 4 | 0 / 9 / 7 / 0 |
+| [Lovro](team/LOVRO.md) | 20 | 15 | 13 | 6 | 5 | 1 / 6 / 8 / 0 |
+| [Unassigned](team/UNASSIGNED.md) | 2 | 0 | 0 | 0 | 2 | 0 / 0 / 0 / 0 |
 
-## Make the split
+## How the initial split works
 
-1. Start with the [open worklist](team/UNASSIGNED.md). Pick a few P0 tasks each by familiarity with the code and data.
-2. Balance the remaining tasks by effort and shared setup. Check access before counting blocked work toward a delivery target.
-3. Agree on one owner per ID. Leave holds and reservations in place. Changing the owner never reactivates compute or expands access.
-4. For each handoff, read the local result and its failure case together. Agree on the first test, metric and condition for stopping.
+The initial split gave each person 13 paused tasks without a recorded blocker. Check access, availability and evaluation limits before starting any experiment.
+
+- **Fabijan** · Reconstruction, registration and image analysis. Start with [1.20](tasks/1.20/), [1.8](tasks/1.8/) and [1.2](tasks/1.2/).
+- **Frane** · Existing factory, GUI, stopping policy and heat work, plus force curves. Start with [3.13](tasks/3.13/), [3.19](tasks/3.19/) and [1.14](tasks/1.14/).
+- **Lovro** · Simulator policies, TEM physics and geometry. Start with [3.24](tasks/3.24/), [3.21](tasks/3.21/) and [3.8](tasks/3.8/).
+
+For [3.13](tasks/3.13/), Frane leads the comparison and both contributors’ solutions are retained. Deferred tasks stay with their listed owner for tracking. Slack access for 3.2 and 3.3 stays parked. [1.26](tasks/1.26/) and [2.11](tasks/2.11/) remain on safety hold.
 
 ## Editing and checks
 
-Edit `tasks/<id>/task.json` in your branch. Set `owner` to `Fabijan`, `Frane`, `Lovro` or `null`. Update the result, comparison conditions, next steps and tracked sources together. Use a single stop reason or three prioritized actions.
+Edit `tasks/<id>/task.json` in your branch. Set `owner` to `Fabijan`, `Frane` or `Lovro`. Leave both safety holds at `null`. Update the result, comparison conditions, next steps and tracked sources together. Use a single stop reason or three prioritized actions.
 
 ```sh
 python3 tools/board.py
 python3 tools/board.py --check
-python3 -m unittest discover -s tools -p 'test_board.py'
+python3 -m unittest discover -s tools
 ```
 
 Use Python 3.10 or later from the repository root. Commit the edited records with the regenerated pages. When parallel edits overlap, merge the records first and regenerate the shared tables once. If the source snapshot changes, check the review map in `tools/sources.json` against the new reports first.

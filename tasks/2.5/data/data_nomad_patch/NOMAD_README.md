@@ -65,9 +65,9 @@ def generate(description: dict) -> np.ndarray:
   [nomad.physik.hu-berlin.de/projects/i_n2aBjSSZS7o2lFk0Q63A/files](https://nomad.physik.hu-berlin.de/projects/i_n2aBjSSZS7o2lFk0Q63A/files),
   one folder per specimen type (e.g. [FeOx_core_shell](https://nomad.physik.hu-berlin.de/projects/i_n2aBjSSZS7o2lFk0Q63A/files/FeOx_core_shell));
   `mlm3.hrtem_nxs.read_patch(path)` reads a file, and the notebook downloads one patch and takes it apart. The set
-  is generated beforehand on a cluster with [hpc/](hpc/); `hd.patch_input(..., atomic=True)` computes more locally
+  is generated beforehand on a cluster with `hpc/` (not in this checkout); `hd.patch_input(..., atomic=True)` computes more locally
   (about 1 s per patch, a few seconds for crystals).
-* **Files:** [baseline_desc_solution.py](baseline_desc_solution.py) returns the mesoscale image (score 0);
+* **Files:** `baseline_desc_solution.py` (not in this checkout) returns the mesoscale image (score 0);
   `mlm3/hrtem_desc.py` has `describe`, `patch_input`, `meso_image_from_wave`, `render_truth` (patch-wise
   multislice), `score_frame`, `test_set` and the test routine; `mlm3/hrtem_nxs.py` reads and writes the training
   files.
@@ -135,13 +135,13 @@ def enhance(image: np.ndarray, meta: dict) -> np.ndarray:
   multislice time.
 
 **Files:**
-* [example.ipynb](example.ipynb): an input/target pair, the FRC, the scoring, on option A (the TEM twin, default)
+* `example.ipynb` (not in this checkout): an input/target pair, the FRC, the scoring, on option A (the TEM twin, default)
   or option B (in-process) with the same calls.
-* [make_training_set.ipynb](make_training_set.ipynb) generates a training set of input/target pairs. It covers all
+* `make_training_set.ipynb` (not in this checkout) generates a training set of input/target pairs. It covers all
   17 examples, several specimen seeds and positions, defocus, tilt and dose, and writes them as NeXus NXem files with
   the sample type and imaging conditions in the metadata, ready for upload to NOMAD. The pre-computed set goes to
   the NOMAD upload above; `mlm3.hrtem_dataset.read_nxem(path)` reads one file.
-* [baseline_solution.py](baseline_solution.py): cubic upsampling, which scores 0.
+* `baseline_solution.py` (not in this checkout): cubic upsampling, which scores 0.
 * `mlm3/hrtem.py`: the data generator (`make_pair`, `image`, `test_set`) and the test routine (`evaluate`, `main`).
 
 ```sh

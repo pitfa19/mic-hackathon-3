@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L566-L579) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P0 · medium effort · Replayed gain
+**Paused** · [Frane](../../team/FRANE.md) · P0 · medium effort · Replayed gain
 
 Show how temperature changes cause three-axis drift and distort a timed AFM scan.
+
+[Baseline](../../tasks/2.10/baseline) · [Research](../../tasks/2.10/research) · [physics-b notes](../../shared/physics-b/BASELINE.md)
 
 **Local evidence** · Two-lag estimator cut synthetic rescan error from 1.399 to 0.287 nm on power programme B.
 
 The stage warmed another 8.71 K during the power hold. With temperature fixed, the same method worsened error from 2.419 to 3.664 nm on C1 and 2.703 to 4.270 nm on C2. Shared bias removal also failed.
 
-Last review [37](../../swarm/karla-reports/reviews/37.md) · negative. Earlier gain [15](../../swarm/karla-reports/reviews/15.md) still stands. Credit applies only to the replayed comparison.
+Last review [37](../../archive/swarm/karla-reports/reviews/37.md) · negative. Earlier gain [15](../../archive/swarm/karla-reports/reviews/15.md) still stands. Credit applies only to the replayed comparison.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ The simulator generates a reference surface, timed raster and four sensor traces
 
 From physics-b run python3 src/t210_thermal_drift.py for the original A/B comparison. Review 15 gives the two-lag fit and the separate constant-temperature comparison.
 
-[physics-b code](../../physics-b) · [Baseline](../../physics-b/BASELINE.md)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 2.10 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

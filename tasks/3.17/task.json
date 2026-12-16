@@ -1,7 +1,7 @@
 {
   "id": "3.17",
   "title": "Navigate vertical AFM surfaces",
-  "owner": null,
+  "owner": "Frane",
   "priority": "P2",
   "effort": "high",
   "evidence": "blocked",
@@ -16,7 +16,7 @@
   ],
   "submission": "Supply a 3D viewer, a proposed measurement region in instrument coordinates and evidence of operator validation.",
   "sources": [
-    "nanosurf/BASELINE.md",
-    "nanosurf/t315_317_smoke.py"
+    "shared/nanosurf/BASELINE.md",
+    "shared/nanosurf/t315_317_smoke.py"
   ]
 }

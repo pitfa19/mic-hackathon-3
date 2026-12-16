@@ -2,15 +2,17 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L865-L879) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · Unassigned · P0 · medium effort · Preliminary
+**Paused** · [Lovro](../../team/LOVRO.md) · P0 · medium effort · Preliminary
 
 Construct a chosen silicon pattern in simulated graphene reliably with low exposure and damage.
+
+[Solutions](../../tasks/3.18/solutions) · [Results](../../tasks/3.18/results) · [Research](../../tasks/3.18/research) · [Lovro](../../tasks/3.18/solutions/lovro) · [gyms-data notes](../../shared/gyms-data/BASELINE.md)
 
 **Local evidence** · Lovro’s fenced hexagon 176/200 vs graph planner 166/200 and greedy 136/200 on paired simulations
 
 Lovro reports 190/200 trimer and 189/200 hexagon completions. His planner learns a rejection rate and ignores the reward, so clarify how it satisfies the reinforcement learning requirement. A separate local exposure policy trailed the planner 41/48 to 43/48.
 
-Last review [20](../../swarm/karla-reports/reviews/20.md) · negative.
+Last review [20](../../archive/swarm/karla-reports/reviews/20.md) · negative.
 
 ## Scoring
 
@@ -24,7 +26,7 @@ AtomFab Gym and the starter notebook use simulated structures. Lovro’s branch 
 
 Check the target and seed in Lovro’s t3.18 README and executed notebooks. For the main branch compare p8_atom.py rows at seed 845319 in swarm/results.jsonl. Keep these 16 trials separate from Lovro’s 200.
 
-[gyms-data code](../../gyms-data) · [Baseline](../../gyms-data/BASELINE.md) · [Lovro’s t3.18](https://github.com/pitfa19/mic-hackathon-3/tree/20fdfedc2ab9b35381ecaaf42e23f7ac8dd02f92/lovro-overnight/t3.18)
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.18 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 

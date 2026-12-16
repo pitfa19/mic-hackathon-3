@@ -1,7 +1,7 @@
 {
   "id": "3.23",
   "title": "SEM all-in-focus surfaces and 3D models",
-  "owner": null,
+  "owner": "Lovro",
   "priority": "P1",
   "effort": "high",
   "evidence": "verified",
@@ -18,9 +18,9 @@
   ],
   "submission": "Supply the focused composite, working-distance map and height map for S2. Include a standard 3D mesh in micrometers for S3 and report each score separately.",
   "sources": [
-    "mlm3-physics/BASELINE.md",
-    "mlm3-physics/baselines/sem_s2_example.py",
-    "mlm3-physics/baselines/sem_s3_example.py",
-    "swarm/karla-reports/reviews/07.md"
+    "shared/mlm3-physics/BASELINE.md",
+    "tasks/3.23/baseline/baselines/sem_s2_example.py",
+    "tasks/3.23/baseline/baselines/sem_s3_example.py",
+    "archive/swarm/karla-reports/reviews/07.md"
   ]
 }

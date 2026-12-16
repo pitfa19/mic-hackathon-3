@@ -10,15 +10,15 @@ No independent review in this snapshot.
 
 ## Sources for this handover
 
-[nanosurf code](../../nanosurf) · [Baseline](../../nanosurf/BASELINE.md)
+[Baseline](../../tasks/1.12/baseline) · [nanosurf notes](../../shared/nanosurf/BASELINE.md)
 
-- [nanosurf/BASELINE.md](../../nanosurf/BASELINE.md)
-- [nanosurf/t112_quality.py](../../nanosurf/t112_quality.py)
-- [swarm/DEFERRED.md](../../swarm/DEFERRED.md)
-- [swarm/karla-reports/Selection.md](../../swarm/karla-reports/Selection.md)
+- [shared/nanosurf/BASELINE.md](../../shared/nanosurf/BASELINE.md)
+- [tasks/1.12/baseline/t112_quality.py](../../tasks/1.12/baseline/t112_quality.py)
+- [archive/swarm/DEFERRED.md](../../archive/swarm/DEFERRED.md)
+- [archive/swarm/karla-reports/Selection.md](../../archive/swarm/karla-reports/Selection.md)
 
 ## Candidate methods, including untested ideas
 
-[m-P1L-03 · 163](../../swarm/methods.jsonl#L163) · [m-P1L-05 · 165](../../swarm/methods.jsonl#L165)
+[m-P1L-03 · 163](../../archive/swarm/methods.jsonl#L163) · [m-P1L-05 · 165](../../archive/swarm/methods.jsonl#L165)
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

@@ -10,14 +10,14 @@ No independent review in this snapshot.
 
 ## Sources for this handover
 
-[recon-a code](../../recon-a) · [Baseline](../../recon-a/BASELINE.md)
+[Baseline](../../tasks/1.20/baseline) · [Solutions](../../tasks/1.20/solutions) · [Data](../../tasks/1.20/data) · [Research](../../tasks/1.20/research) · [recon-a notes](../../shared/recon-a/BASELINE.md)
 
-- [recon-a/BASELINE.md](../../recon-a/BASELINE.md)
-- [recon-a/RESULTS.md](../../recon-a/RESULTS.md)
-- [recon-a/scripts/peaks120.py](../../recon-a/scripts/peaks120.py)
-- [recon-a/atoms120/unet120.py](../../recon-a/atoms120/unet120.py)
-- [swarm/karla-reports/mini/1.20/20261216-1427/summary.md](../../swarm/karla-reports/mini/1.20/20261216-1427/summary.md)
-- [swarm/karla-reports/Selection.md](../../swarm/karla-reports/Selection.md)
+- [shared/recon-a/BASELINE.md](../../shared/recon-a/BASELINE.md)
+- [shared/recon-a/RESULTS.md](../../shared/recon-a/RESULTS.md)
+- [tasks/1.20/baseline/scripts/peaks120.py](../../tasks/1.20/baseline/scripts/peaks120.py)
+- [tasks/1.20/solutions/atoms120/unet120.py](../../tasks/1.20/solutions/atoms120/unet120.py)
+- [tasks/1.20/research/mini/1.20/20261216-1427/summary.md](../../tasks/1.20/research/mini/1.20/20261216-1427/summary.md)
+- [archive/swarm/karla-reports/Selection.md](../../archive/swarm/karla-reports/Selection.md)
 
 ## Research history
 
@@ -26,14 +26,14 @@ A plan records intent. Only a report can support a result. Recovery notes and mi
 | Version | Report | Supporting records |
 |---|---|---|
 
-[Mini · summary.md](../../swarm/karla-reports/mini/1.20/20261216-1427/summary.md)
+[Mini · summary.md](../../tasks/1.20/research/mini/1.20/20261216-1427/summary.md)
 
 ## Original result rows
 
-[baseline-repro · 4](../../swarm/results.jsonl#L4)
+[baseline-repro · 4](../../archive/swarm/results.jsonl#L4)
 
 ## Candidate methods, including untested ideas
 
-[m-P1L-08 · 168](../../swarm/methods.jsonl#L168) · [m-P1L-09 · 169](../../swarm/methods.jsonl#L169)
+[m-P1L-08 · 168](../../archive/swarm/methods.jsonl#L168) · [m-P1L-09 · 169](../../archive/swarm/methods.jsonl#L169)
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

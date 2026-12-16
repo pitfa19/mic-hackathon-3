@@ -1,7 +1,7 @@
 {
   "id": "3.11",
   "title": "Find nanoparticles and align a zone axis",
-  "owner": null,
+  "owner": "Lovro",
   "priority": "P2",
   "effort": "high",
   "evidence": "negative",
@@ -18,8 +18,8 @@
   ],
   "submission": "Supply a vendor-API simulation entry point, saved images and per-specimen exposure and alignment evidence.",
   "sources": [
-    "mlm3-agents/BASELINE.md",
-    "swarm/karla-reports/reviews/07.md",
-    "swarm/karla-reports/experiments/3.11.md"
+    "shared/mlm3-agents/BASELINE.md",
+    "archive/swarm/karla-reports/reviews/07.md",
+    "tasks/3.11/research/experiments/3.11.md"
   ]
 }
