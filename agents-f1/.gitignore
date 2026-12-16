@@ -1,0 +1,5 @@
+logs/*.out
+work/
+__pycache__/
+out/
+data/
