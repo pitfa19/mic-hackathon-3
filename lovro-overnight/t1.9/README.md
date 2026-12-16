@@ -69,3 +69,30 @@ python combine.py synth/truth_s1.json fit_h1.json ref_s1.json comb_s1_corr.json 
 python partb.py                                          # part B on the real cases
 # predictions.csv: built from comb_real.json + partb_real.json (see the last command in the session log)
 ```
+
+## Optics fitters on the same saved cases, by dose (`compare_fitters.py`)
+
+Only saved fits are used, with no new fitting. All fitters are scored on the same 160 + 160 synthetic cases (40 per
+dose per set) with the official per-case formula. **s1 is the held-out set:** the bias and every arbitration choice
+were set on s0. Each cell is the mean score, with the number of failures (score < 50) in brackets.
+
+| s1, held out | 50 e/px | 200 | 1000 | noise-free | all |
+|---|---:|---:|---:|---:|---:|
+| reference | 89.5 (1) | 92.4 (0) | 86.4 (3) | 86.5 (2) | 88.7 (6) |
+| reference + bias | 93.2 (1) | 96.4 (0) | 90.6 (3) | 91.0 (2) | 92.8 (6) |
+| ours alone + bias | 91.8 (2) | 94.4 (1) | 87.8 (4) | 94.1 (0) | 92.0 (7) |
+| **combined (corr)**, the submitted fitter | **94.9 (1)** | **96.4 (0)** | **90.0 (3)** | **95.4 (0)** | **94.2 (4)** |
+| combined (ls objective) | 93.2 (1) | 94.7 (1) | 91.6 (2) | 93.9 (0) | 93.3 (4) |
+
+What this shows:
+* **The bias correction carries most of the gain:** +4.1 points on s1 for the reference, at every dose.
+* **Our fitter alone doesn't beat the bias-corrected reference on held-out data** (92.0 vs 92.8). On s0 it led
+  by 3.2 (94.1 vs 90.9), so part of that lead was tuned to s0.
+* **The combination adds +1.4 on s1, and only through fewer failures.** Per case against reference + bias it is:
+  * +1.7 at 50 e/px;
+  * 0.0 at 200;
+  * −0.6 at 1000;
+  * +4.4 noise-free, where both reference failures are removed.
+* **Dose is not what limits the score.** 50 e/px scores as well as 200, and 1000 e/px is the worst dose for every
+  fitter in s1. The losses are a few large failures (the alias near focus and the −155 nm alias), not noise. A
+  fitter change should target those failure cases, not low-dose precision.

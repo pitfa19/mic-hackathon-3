@@ -171,3 +171,38 @@ with λ = image × dose × pixel area × DQE-weighted gain, as the live view alr
 - Spatial and temporal coherence envelopes in `sim.lensWave` have the textbook form
   (exp(−½π²λ²Δ²k⁴), exp(−(πα/λ)²(Δf λk + Cs λ³k³)²)), and the information limit is (πλΔ/2)^½.
 - Diffraction projector ellipticity and STEM scan distortion act as documented; we recovered both blind in 3.7.
+
+---
+
+## Evidence table: global normalization vs within-image contrast (`python probe4.py`, 16 Dec)
+
+Finding 1 mixes two different claims. Here they are measured separately on the same frames:
+* **global level:** mean and maximum of the frame, which an absolute-scale measurement needs;
+* **within-image contrast:** p95/p5, the bright-column to dark-background ratio, which atom counting and Z
+  contrast inside one frame need.
+
+| HAADF, 5 nm field | 2 nm | 10 nm | 40 nm | 80 nm | Global level | Within-image contrast |
+|---|---|---|---|---|---|---|
+| SrTiO₃ mean / max | 0.060 / 0.332 | same | same | same | **frozen** | **frozen** (10.59 at every thickness; images are bit-identical) |
+| Si mean / max | 0.085 / 0.609 | 0.080 / 0.609 | 0.077 / 0.609 | 0.076 / 0.609 | max frozen, mean drifts slightly | **changes**: 29.5 → 36.8 → 44.2 → 48.5 |
+| Au on C mean / max | 0.044 / 0.340 | 0.059 / 0.358 | 0.107 / 0.439 | 0.155 / 0.579 | **changes** | **changes**: 80 → 22 → 8.4 → 6.8 |
+| SrTiO₃, camera length 300 / 1000 / 4000 mm | 0.060 / 0.332 each | | | | **frozen** | **frozen** (10.59); detector stays 66–200 mrad |
+
+What survives of Finding 1, claim by claim:
+1. **Global normalization (max-normalized maps).** This removes the absolute thickness scale for the uniform
+   crystals SrTiO₃ and Si: the maximum is fixed to 4 digits. It does not explain everything. Si still changes its
+   column/background contrast with thickness, so thickness does reach within-image contrast for Si.
+2. **SrTiO₃ is a separate, stronger failure.** Its within-image contrast is also exactly constant from 2 to 80 nm.
+   Real HAADF column/background contrast changes with thickness through channelling and background scattering.
+   So for SrTiO₃, thickness has no effect at all, which normalization alone can't explain.
+3. **Au on C is not frozen.** Particle and support mix differently as thickness changes, so both the level and the
+   contrast move. Here the thickness claim of Finding 1 is wrong and should be dropped for Au on C.
+4. **Camera length is a separate finding, not normalization.** Detector angles stay at 66–200 mrad whatever the
+   camera length, so both the level and the contrast are unchanged. This holds whatever the image scaling.
+
+Recommended rewrite of Finding 1, as three separate claims:
+* (a) the absolute HAADF scale is normalized away for uniform crystals;
+* (b) SrTiO₃ HAADF ignores thickness completely, including within-image contrast;
+* (c) camera length doesn't set the detector angles.
+
+The equal-column 8.21% check from review 32 belongs with (a)/(b) as a within-image test.

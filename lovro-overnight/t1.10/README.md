@@ -91,3 +91,39 @@ detector column defect 4, single-step image change 3.
 `classify.py` (rules, predictions, diagnostics) · `feat2.py` (loading, beam rule) · `feat3.py` (spectrum steps,
 detector residuals) · `feat5.py` (pairwise registration with the lattice-safe drift test and χ²) · `feats.py`
 (polar power spectrum) · `pairs.py`, `feat4.py` (earlier versions) · `baseline.py` (copy of the public baseline).
+
+## Same 30 labelled series: my thresholds, H2 and Guard, with tuned decisions marked
+
+`python compare_rules.py` writes `compare_dev.csv`, one row per dev series. Guard's per-case calls are not saved
+anywhere. They were rebuilt from the nine error IDs in review 1.10-r3, trying every wrong label. Exactly one
+assignment reproduces Guard's recorded 65.908. H2's per-case calls cannot be rebuilt uniquely (12 assignments fit its
+confusion matrix and 57.971), so H2 is shown only as a total.
+
+| Rule | Final (official formula) | Hits | Tuned on these labels? |
+|---|---:|---:|---|
+| Original baseline | 51.2 | 17/30 | no |
+| H2 material rule | 58.0 | 20/30 | no |
+| Guard | 65.9 | 21/30 | no |
+| **mine, thresholds fitted on all 30** | 100 | 30/30 | **yes: in sample** |
+| **mine, leave one out** | **90.7** | **27/30** | no: each case scored with thresholds fitted on the other 29 |
+
+Leave one out refits each image threshold from the other 29 series. Each threshold sits at the geometric middle of
+the gap between the largest value in a non-instrument series and the smallest value among the instrument series that
+only this criterion catches. The beam rule is physics with no fitted threshold, so it is kept. The three losses are
+artefacts with only one or two dev examples:
+* **017 (STO, detector column):** the only dev series that needs the detector test, so without it the test can't be
+  set at all.
+* **045 (Au, single-step image change):** the only series that needs the χ² step test.
+* **055 (ice, focus step):** one of two that need the spectrum test (with 079). Without it, the threshold set midway
+  to 079's 33.8 is 9.0, above 055's 8.5.
+
+None of the 20 sample or beam calls flips. All nine of Guard's errors are right in both of my versions:
+* Guard calls 4 samples and 1 beam series "instrument" (004, 009, 060, 070; 051).
+* Guard calls 2 samples and 2 instrument series "beam" (031, 085; 055, 079).
+
+Two choices were made after looking at dev, and leave one out doesn't test them:
+* excluding the apoferritin 1→2 step;
+* the 12 e/Å² ice dose limit, which comes from the 10–20 e/Å² critical-dose literature but was placed by looking at
+  dev.
+
+So 90.7 is an upper estimate of the out-of-sample score, still well above Guard's 65.9.
