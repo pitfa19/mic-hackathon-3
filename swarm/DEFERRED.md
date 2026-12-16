@@ -6,6 +6,8 @@
 
 Check [claims](CLAIMS.md) and the [research board](karla-reports/README.md) first. Record the task ID and branch in the claims file when you pick something up. Keep private datasets, access links, keys and credentials out of Git. A link on a task number opens the original brief.
 
+**Already on Frane’s branch** · [Frane’s notes](NOTES.md) also claim 3.12, 3.13 and 3.19. These three stay in the 41 for tracking. Check existing work before any further runs. Previous Karla results and the 3.19 archive can support review.
+
 ## Simulator access · 3
 
 | Task | Why it stopped | First check |
