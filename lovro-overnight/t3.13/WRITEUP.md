@@ -42,6 +42,7 @@ unseen seeds uses the official bench, also as a private Kaggle notebook so sever
 | s106 (106–108) | 3/3, 51 s | 3/3, 114 s | 0/3 (old) | none | 3/3, 143 s | 0.451 |
 | s109 (109–111), new C2 | 3/3, 52 s | 3/3, 108 s | 2/3, 248 s | 0/3 | 3/3, 147 s | 0.524 |
 | s112 (112–114), new C2 | 3/3, 49 s | 3/3, 110 s | 3/3, 226 s | 0/3 | 0/3 (focus left 30 µm off by find_particles; fixed after) | 0.432 |
+| s115 (115–117), all fixes | 3/3, 51 s | 3/3, 100 s | 2/3, 114 s | 0/3 | 2/3, 114 s | 0.514 |
 
 Locally (Apple laptop), the latest skills take 8 s (autofocus), 14–22 s (eucentric), 20–37 s (raster, 5/5 right
 after a randomized column) and 25–30 s (C2, 5/6), which puts the score at ≈ 0.72 (find_particles 0).
