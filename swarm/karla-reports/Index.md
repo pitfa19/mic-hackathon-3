@@ -640,3 +640,26 @@ Settlement evidence. All six completed notices matched one dispatch each. 80 int
 ## Worker-only 83 → 90 · 16 December 2026
 
 [Wave 83](experiments/1.23-r3.md) retained LK. Mixing 38.422% toward the adverse quadrant removes the small BMP advantage. This is a preliminary bound with zero fresh evaluations. Wave 90 now owns slot 2 for a separate position-response identifiability audit from published development summaries. Archive to dispatch took 124.3 seconds against a 60-second target. Matched 12 workers with no new reviewers. Qualifying count remains 27. Receipt.
+
+
+## Worker-only checkpoint through 101 · 2026-12-16T18:40:33.934152+00:00
+
+Dispatches, receipts and costs · Volume assignments and progress. Seventeen preliminary results were archived, with 194 evidence entries checked. Fifteen successful gated checks and two failed leases. No new scores or independent confirmations. The 27 historical outcomes remain unchanged. The 11 accepted Codex starts in waves 91–101 comprise eight analysis assignments and three input preparations. 3 of 11 slot replacements took under a minute from archive to dispatch. No reviewer added.
+
+BOUNDS-1903 appeared in both complete role briefs and the actual worker plans. [1.2](experiments/1.2-r3.md) shows that whole-frame switching permits zero PSNR gain at spectrum parity. [1.8](experiments/1.8-r3.md) requires 78 net rescues for 161 hits. Both candidates remain untested. [3.21](experiments/3.21-r3.md) failed the automated CSV read. Its manual calculation is separate. [1.5](experiments/1.5-r3.md) stopped on an unnamed manifest entry before starting the transfer. Prior negative results and the retained partial stand.
+
+Status at this checkpoint was 6 workers of 12, including the simulator waiter. Existing reviewer 07 retains exclusivity. No new independent evaluation balance has been established. Input-only work retains the same two-download limit. Slabs 15 and 11 remain held.
+
+
+## BOUNDS-1920 and reconciliation-1926 · 16 December 2026
+
+Shared methods · Planning snapshot · Coordinator checks. Zero positive balances demonstrated. Twelve zero grants and zero new evaluations. Four earlier single panels spent. Separately archived preliminary proofs for [99](experiments/3.12-r3.md), [100](experiments/1.23-r4.md) and [101](experiments/1.24-r4.md). No new workers, reviewers, permissions or credit from this handoff.
+
+
+## INPUT-1933 · 2026-12-16T18:47:52.018251+00:00
+
+Input decision and transfer evidence. Three existing task-specific releases match one delivery apiece. Wave 97 preserves the wave 40 planar base and covers only Slab10. Wave 98 owns the L15 medium and high pair in sequence. Wave 96 stopped before any fetch on an unnamed manifest row, with the original 1,051,256,056-byte checkpoint intact. The queued progress label does not confer permission to resume. No new start, score, reviewer or budget. NOMAD remains closed.
+
+## BOUNDS-1940 · 2026-12-16T19:56:36+01:00
+
+Methods and receipt adopted for future eligible briefs. Keep 1.24 matched selection costs separate from 2.4 accuracy breadth. Wave 101 stays aggregate-only. Wave 96 is a historical assignment with a blocked preflight. A new explicit decision is required. No new grants or credit. Metadata tests
