@@ -584,3 +584,86 @@ The five continuing assignments each received one non-interrupting steering mess
 ## Mini review planning 05 · 3.22 and 1.20
 
 Paired review plan · 3.22 · 1.20. Both remain preliminary and mini-owned. No further launches or raw transfers. The mini reports 9/10 automated, including 9/9 revised starts in one scenario. All 12 attempts used. The existing 1.20 summary has the same manifest. No new credit. The prior 3.22 blocker stands.
+
+## Refill 60–65 · 16 December
+
+Six T3 dispatches in admissions 60–65. Five returned to WAIT. The 3.25 archive passed all 1,376 member checks. 3.5 stopped at schema validation. No new credit. Dispatch IDs, evidence and next decisions.
+
+## FOCUS41 · transfer checkpoint and scope reconciliation
+
+Retained all 25 qualifying results and the exact 41/21 split. The cutoff audit identifies earlier transfer activity. No deferred research starts. Verified receipts · Scoped manifest
+
+## Frane claims · 78229af handoff
+
+Frane holds 3.12, 3.13 and 3.19 on frane within the 41. Keep the 21 deferrals separate, including reserved 1.11. No research, optimization, retry or new transfer on the claimed tasks. Only already authorized distinct non-overlapping verification or reviews may proceed. Preserve the 3.19 archive and dormant recovery. The explicit handoff is authoritative here. The reported commit is absent locally. Ledger receipt · Conflict tests.
+
+## FOCUS46 • 16 Dec • correction 8cee923
+
+The scope and checkpoint supersede earlier FOCUS41 and 78229af overlap instructions. Keep 62 tracked, 46 in scope, 16 deferred. Independent comparison is permitted for 3.12, 3.13 and 3.19 only under the current authority. Retain Frane's 1.11, mini 1.20 and 3.22, and both safety holds. Waves 66–71 have settled into the existing review queue. Never redispatch them. One 1.19 request was held on redirect, zero newly verified bytes. Keep all original verdicts and 25 qualifying outcomes. Eight follow-ups require independent review, no new starts. Continue oldest first on actual T3 events via the paired role. The earlier roster helper is historical. Use current gate status and refill_event.py.
+
+## 16 December • three independent reviews closed at 18:44 CET
+
+[36](reviews/36.md) rejected inverse radial weighting. Keep the earlier [03](reviews/03.md) nominal printing result. [39](reviews/39.md) rejected smoothing on reserved TIFF warp error. Strain accuracy remains unresolved. [33](reviews/33.md) confirmed additional misses and delay under the zero-alarm tip rule. The gate now counts 27 distinct outcomes including the 1.23 proxy negative. No additional wins or measured transfers. Settlement evidence.
+
+## DISCOVERY-1734 • 16 December 18:53 CET • coordinator evidence
+
+Method and storage checkpoint • Trial and cost records • Checksums. Seven of twelve fresh assignments recorded discovery and score sensitivity, five preparation assignments lacked these markers. Three earlier reviews closed. Zero new primary winners or independent confirmations. No new scores or credit. The ten-minute post-change interval lacked ordinary admissions.
+
+
+## FOCUS47 · BOUNDS-1903 · 16 December 2026 19:07 CET
+
+FOCUS47 checkpoint · board · current snapshot · verified public input status · shared methods supplement. All 62 tasks retained. 47 in scope, 15 deferred, 27 existing outcomes. Worker-only review hold is effective. No new starts, scientific scores or method uptake.
+
+
+## Worker-only migration · 72–82 · 16 Dec 2026 19:18:14 CET
+
+Worker-only checkpoint · actual dispatches and compute · live board. Thirty-two sealed preliminary versions, 27 existing qualifying outcomes, no new reviews or credit. All eleven new assignments are development audits with zero newly funded evaluations.
+
+
+## Worker-only 72 → 83 · 16 December 2026
+
+[3.13-r2](experiments/3.13-r2.md) archived once with 11 verified hashes. Six saved records lack the pre-stop information needed to validate a safe fallback. P2 retains its historical score. No new evaluation or credit. Slot 2 moved to the 1.23-r3 development audit on aggregate BMP losses only. Receipt.
+
+
+## Worker-only 73, 75–78 and 81 · 16 December 2026
+
+Settlement evidence. All six completed notices matched one dispatch each. 80 integrity checks passed. Six preliminary diagnostics, zero candidate evaluations and zero new credits. Wave 77 disclosed initial brief reads before CPU affinity. Dispatches 84–89 explicitly require the low-priority pin from the first command. All slots matched. Refill took 73.5–131.9 seconds per slot.
+
+- [3.12-r2](experiments/3.12-r2.md) — Symmetric pixel-change control cannot resolve direction. Retain single click.
+- [1.10-r3](experiments/1.10-r3.md) — Joint F1 ceiling without graphene 46.57 below H2 54.86.
+- [1.3-r3](experiments/1.3-r3.md) — GPT0 loss strictly increases. Retain H3.
+- [2.3-r4](experiments/2.3-r4.md) — Separated intervals rule out two needed reversals. Initial brief read before CPU pin.
+- [1.15-r3](experiments/1.15-r3.md) — Fixed-histogram gap floor 0.9438 samples. Retain H2.
+- [1.24-r3](experiments/1.24-r3.md) — Omitted cost exceeds break-even value. Field two untouched.
+
+
+## Worker-only 83 → 90 · 16 December 2026
+
+[Wave 83](experiments/1.23-r3.md) retained LK. Mixing 38.422% toward the adverse quadrant removes the small BMP advantage. This is a preliminary bound with zero fresh evaluations. Wave 90 now owns slot 2 for a separate position-response identifiability audit from published development summaries. Archive to dispatch took 124.3 seconds against a 60-second target. Matched 12 workers with no new reviewers. Qualifying count remains 27. Receipt.
+
+
+## Worker-only checkpoint through 101 · 2026-12-16T18:40:33.934152+00:00
+
+Dispatches, receipts and costs · Volume assignments and progress. Seventeen preliminary results were archived, with 194 evidence entries checked. Fifteen successful gated checks and two failed leases. No new scores or independent confirmations. The 27 historical outcomes remain unchanged. The 11 accepted Codex starts in waves 91–101 comprise eight analysis assignments and three input preparations. 3 of 11 slot replacements took under a minute from archive to dispatch. No reviewer added.
+
+BOUNDS-1903 appeared in both complete role briefs and the actual worker plans. [1.2](experiments/1.2-r3.md) shows that whole-frame switching permits zero PSNR gain at spectrum parity. [1.8](experiments/1.8-r3.md) requires 78 net rescues for 161 hits. Both candidates remain untested. [3.21](experiments/3.21-r3.md) failed the automated CSV read. Its manual calculation is separate. [1.5](experiments/1.5-r3.md) stopped on an unnamed manifest entry before starting the transfer. Prior negative results and the retained partial stand.
+
+Status at this checkpoint was 6 workers of 12, including the simulator waiter. Existing reviewer 07 retains exclusivity. No new independent evaluation balance has been established. Input-only work retains the same two-download limit. Slabs 15 and 11 remain held.
+
+
+## BOUNDS-1920 and reconciliation-1926 · 16 December 2026
+
+Shared methods · Planning snapshot · Coordinator checks. Zero positive balances demonstrated. Twelve zero grants and zero new evaluations. Four earlier single panels spent. Separately archived preliminary proofs for [99](experiments/3.12-r3.md), [100](experiments/1.23-r4.md) and [101](experiments/1.24-r4.md). No new workers, reviewers, permissions or credit from this handoff.
+
+
+## INPUT-1933 · 2026-12-16T18:47:52.018251+00:00
+
+Input decision and transfer evidence. Three existing task-specific releases match one delivery apiece. Wave 97 preserves the wave 40 planar base and covers only Slab10. Wave 98 owns the L15 medium and high pair in sequence. Wave 96 stopped before any fetch on an unnamed manifest row, with the original 1,051,256,056-byte checkpoint intact. The queued progress label does not confer permission to resume. No new start, score, reviewer or budget. NOMAD remains closed.
+
+## BOUNDS-1940 · 2026-12-16T19:56:36+01:00
+
+Methods and receipt adopted for future eligible briefs. Keep 1.24 matched selection costs separate from 2.4 accuracy breadth. Wave 101 stays aggregate-only. Wave 96 is a historical assignment with a blocked preflight. A new explicit decision is required. No new grants or credit. Metadata tests
+
+## LOCAL-DEV-1948 · 16 December 2026
+
+Seven matched T3 assignments and initial reservations. Development only. Check current usage in gate status before any later decision. Earlier task budgets and verdicts are unchanged.
