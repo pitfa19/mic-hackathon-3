@@ -1,0 +1,39 @@
+# ML for Microscopy Hackathon 3: overnight work log and deliverables
+
+Everything here was run locally (Apple M5, CPU) on the official challenge code. The shared write-up page
+(`microscopy-hackathon-3-llm-edge-analysis-oxur.pages.grok.bot`) sits behind a Grok/Cursor login and could not be read.
+The challenge statements come from `repo/` (KalininGroup/2026_ML_for_Microscopy) and the linked GitHub
+repositories in `ext/`. Skipped: 3.8 (done by the team) and 1.3 (a teammate's), plus tasks that need a real
+instrument, an account or invitation, or multi-GB downloads (3.1, 3.2, 3.3, 3.10, 3.15–3.17, 3.25's 2.7 GB dataset).
+
+| folder | challenge | result (official scorer unless noted) | read first |
+|---|---|---|---|
+| `t3.7/` | **3.7 TEM/STEM instrument calibration** (TEM-view ch. 1, mystery-A) | profile submitted; **86.9 mean** on 8 blind random instruments; finding: Cc/dE are not identifiable (only the focal spread is) | `t3.7/README.md` |
+| `t3.9/` | **3.9 TEM-view physics audit** (ch. 4) | 5 reproducible findings: HAADF independent of thickness and camera length, fixed Debye–Waller, wrong scattering factors at small s, `acquire()` noise-free at any dose, minor bugs | `t3.9/REPORT.md` |
+| `t3.21/` | **3.21 TwinLitho** inverse lithography | IoU **0.993** held-out (baseline 0.320), **1.000** unseen bowties (0.795), **0.959** process shift with one calibration exposure (0.082); physics-trained U-Net 0.968 in 8 ms; v2.0 virtual recipe | `t3.21/README.md` |
+| `t3.24/` | **3.24 SEM: image at a given resolution, sampled and dosed right** | **36/36 pass, mean 0.933** (S1-a 0.910, S1-b 0.931, S1-c 0.960) | `t3.24/README.md` |
+| `t3.23/` | **3.23 SEM S2: in focus everywhere + height map** | tin balls, mean over 5 seeds: S2-a **0.435**, S2-b **0.518** (example baseline 0.110 / 0.106); paper unsolved (≈ baseline); 4-task mean 0.24 vs 0.056 | `t3.23/README.md` |
+| `t1.9/` | **TEM-view ch. 3** (analysis against known truth) | CTF **94.2** on a held-out synthetic set (TEM-view's reference 88.7); diffraction ≈**99**; `predictions.csv` | `t1.9/README.md` |
+| `t1.10/` | **TEM-view ch. 5: sample, instrument or beam?** | dev **100** (30/30, official formula; baseline 51.2); test: 20/18/22 predicted, 4 flagged "not sure"; ≈92–94 if the not-sure calls are the errors. Beam from physics (knock-on, critical dose); lattice-safe drift, detector and knob tests | `t1.10/README.md` |
+| `t3.18/` | **3.18 AtomFab Gym: autonomous Si-in-graphene fabrication** | risk-aware expectimax planner on the published rates; **provably optimal** where exact DP fits (trimer, islands, periodic trimer). Hybrid JAX MD, 200 fresh trials: trimer **190/200**, hexagon **189/200**, our fenced hexagon **176/200** (graph planner 188/187/166, greedy 144/134/136; starter Q learner 1/500 on the hexagon). 4 verified `fabrication.zip` | `t3.18/README.md` |
+| `t3.11/` | **3.11 Zone-axis alignment (EDMORE TEM twin)**: partial, not submitted | working pieces: eucentric height in 6–13 s (< 0.05 µm), AutoAligner, particle centring, dose-safe nano-beam diffraction; orientation indexing and the tilt loop not written | `t3.11/NOTES.md` |
+
+## Environment
+
+* `.venv/` (uv, Python 3.13): numpy, scipy, scikit-image, torch (CPU), abtem, matplotlib, …
+* `tv/TEM-view` (commit 54f8bba, the hackathon pin, with the kit's patch) and `tv/TEM-view-hackathon-2026` (kit and
+  challenges). These are copies, so the team's 3.8 folder is untouched.
+* `ext/`: MLM3_Challenges (GeminiSEM harness), EDMORE (SEM twin, needed by the harness), TwinLitho, and others
+  that were cloned but not used.
+
+## Highlights for the pitch
+
+1. **3.24 never fails** (36/36), with a frame budget tuned for pass rate first. It works from images and read-backs only,
+   so it runs unchanged on the real GeminiSEM.
+2. **3.21:** optimising the scored quantity (the developed pattern) instead of exposure squared error lifts IoU from
+   0.32 to 0.99. The shift split cannot be solved open-loop; one calibration exposure solves it (0.96).
+3. **3.7/1.9 physics findings:** Cc and dE are degenerate in TEM-view (score Δ instead). The reference CTF fitter's
+   "small bias" is a constant −1.06 nm defocus offset that two independent fitters both see, so it sits in the twin.
+4. **3.23:** the twin's tin balls are full spheres. Segmentation plus a sphere model beats depth from focus by 5–8× in
+   height error, with 3–8 frames.
+5. **3.18:** the rates the agent needs are in the observation, so planning beats learning. Exact DP certifies the planner as optimal on the small targets, while the starter's tabular Q learner collapses on six atoms (1/500) even with 13× more training.
