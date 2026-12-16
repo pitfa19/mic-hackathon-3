@@ -23,6 +23,8 @@ Mean absolute error (MAE) on the same reference pairs for all seven methods. The
 
 ## Replay
 
+The [independent scorer summary](evidence/audit/summary.csv) and [paired comparisons by direction](evidence/audit/contrasts.csv) come from the separate review pass. The original run executed the stages individually. The combined script passed a syntax check and still needs an end-to-end replay.
+
 From this directory use Python 3.12 with the versions in [requirements.txt](requirements.txt) on Apple Silicon. Use separate Python environments for [Atomap](atomap_control/requirements.txt) and optional [abTEM](synthetic/ab-requirements.txt). The supplied folder must contain recipe.json, meta.csv, labels.csv and images/. Use absolute paths and a new output directory outside Git.
 
 ```sh

@@ -176,9 +176,12 @@ def inventory(tasks):
     return refs
 
 
-def review_summary(ref):
+def review_summary(ref, x):
     reviews = ref["review"]
     if not reviews:
+        if x["id"] == "1.20":
+            path = f"tasks/{FOLDERS['1.20']}/solutions/metrology/evidence/audit/summary.csv"
+            return local(path, "Independent synthetic review") + " · Separate from the archived review counts."
         return "No independent review in this snapshot."
     gains = [w for w, v in reviews if v == "+"]
     latest, v = reviews[-1]
@@ -211,7 +214,7 @@ def code_links(t, ref):
 def history(x, ref):
     t = x["id"]
     out = [f"# {t} · Evidence and code", "", f"[Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)", "",
-           x["best"], "", x["findings"], "", review_summary(ref), "", "## Sources for this handover", "",
+           x["best"], "", x["findings"], "", review_summary(ref, x), "", "## Sources for this handover", "",
            *([code_links(t, ref), ""] if t not in HOLD else [])]
     out += ["- " + local(p) for p in x["sources"]]
     if t in PARKED:
@@ -247,7 +250,7 @@ def task_page(x, ref):
     out = [f"# {t} · {x['title']}", "",
            f"[All tasks](../../README.md) · [Organizer brief]({x['brief']}) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)", "",
            f"**{state(x)}** · [{owner}](../../team/{owner.upper()}.md) · {x['priority']} · {x['effort']} effort · {STATUS[x['evidence']]}", "",
-           x["goal"], "", *([code_links(t, ref), ""] if t not in HOLD else []), f"**Local evidence** · {x['best']}", "", x["findings"], "", review_summary(ref), "",
+           x["goal"], "", *([code_links(t, ref), ""] if t not in HOLD else []), f"**Local evidence** · {x['best']}", "", x["findings"], "", review_summary(ref, x), "",
            "## Scoring", "", x["scoring"], "", "## Data and access", "", x["data"], "",
            "## Reproduction", "", x["reproduce"], ""]
     if t not in HOLD:
@@ -360,11 +363,11 @@ def board(tasks, refs, rows):
            "## Four results worth checking first", "",
            "- **[3.8 · TEM focus and corrector](tasks/3.8/)**. The final solution scores 99.95 on the official evaluator over 110 seeds never used for tuning, with the corrector at 100 on all 60. Replay it independently before relying on it.",
            "- **[3.13 · Reusable skills](tasks/3.13/)**. Frane’s five skills passed 48 of 50 local checks. Compare with Lovro under equal time and seeds. Earlier autofocus stayed faster but lost a pass on extra seeds.",
-           "- **[1.20 · Atomic distances](tasks/1.20/)**. The mini reduced pair error from 6.70 to 0.57 pm on shared pairs. One simulated crystal limits the claim. Check different spacings before relying on it.",
+           "- **[1.20 · Atomic distances](tasks/1.20/)**. On eight new simulated geometries, U-Net reduced distance error by 43% against Atomap with the same refinement (0.255 vs 0.448 pm). Experimental performance remains untested.",
            "- **[3.19 · SEM stopping](tasks/3.19/)**. Frane’s rule accepted 10 of 12 regions with no wrong accepts. The rule was chosen after seeing errors. Test the frozen policy on new specimens.",
            "", "See the [team view](TEAM.md) for workload and task ownership.",
            "", "## How to read the results", "",
-           f"Independent local checks reached a gain or a reproducible negative on **{compared} distinct tasks**. "
+           f"Archived local checks reached a gain or a reproducible negative on **{compared} distinct tasks**. "
            f"**{gains}** had a gain at least once. **{latest}** had a gain in their latest review. "
            "Later negative tests on [2.4](tasks/2.4/RESULTS.md), [2.5](tasks/2.5/RESULTS.md), [2.10](tasks/2.10/RESULTS.md) and [3.21](tasks/3.21/RESULTS.md) leave earlier gains intact.", "",
            "**Replayed gain** applies to a specific local comparison. A newer score in the same row may still be preliminary. "
