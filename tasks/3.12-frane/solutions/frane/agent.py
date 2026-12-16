@@ -24,11 +24,34 @@ class Detector:
     def __init__(self):
         import onnxruntime as ort
         self.meta = json.loads((MODEL / "meta.json").read_text()); self.names = self.meta["names"]
+        o = json.loads((MODEL / "other.json").read_text()); self.kind = None; self.ban = {k: [self.names.index(n) for n in v] for k, v in o.items()}
         o = ort.SessionOptions(); o.intra_op_num_threads = int(os.environ.get("GUI312_THREADS", 4)); self.s = ort.InferenceSession(str(MODEL / "gui.onnx"), o, providers=["CPUExecutionProvider"]); self.inp = self.s.get_inputs()[0]
 
+    def picture(self, im):
+        """Box of a large noisy or textured picture (a camera image), from pixel noise alone; None when there is none."""
+        g = im[:, :, :3].astype(np.float32).mean(2); T = 20; h, w = g.shape[0] // T * T, g.shape[1] // T * T
+        r = np.abs(g[1:h, 1:w] - g[:h - 1, 1:w]); r = np.pad(r, ((1, 0), (1, 0)))[:h, :w].reshape(h // T, T, w // T, T)
+        from scipy import ndimage as ndi
+        m = ndi.binary_opening((r > 4).mean((1, 3)) > .5, np.ones((3, 3))); L, n = ndi.label(m)
+        if not n: return None
+        k = 1 + int(np.argmax(ndi.sum(m, L, range(1, n + 1)))); y, x = np.nonzero(L == k)
+        return None if len(y) * T * T < 60000 else (int(x.min()) * T, int(y.min()) * T, int(x.max() + 1) * T, int(y.max() + 1) * T)
+
     def __call__(self, im, screen=None, conf=CONF):
+        """Controls on the screen. A grey, noisy camera picture misleads the network about the panels beside it, so the picture is painted as a plain
+        bright disc for a second pass; what that pass finds outside the picture counts first."""
+        b = self.picture(im) if self.kind == "TEM" else None
+        d = self.once(im, conf)
+        if not b: return d
+        x0, y0, x1, y1 = b; x = im.copy(); x[y0:y1, x0:x1] = (8, 8, 12); yy, xx = np.ogrid[y0:y1, x0:x1]; r = .36 * min(x1 - x0, y1 - y0)
+        x[y0:y1, x0:x1][(xx - (x0 + x1) / 2) ** 2 + (yy - (y0 + y1) / 2) ** 2 < r * r] = (200, 200, 200)
+        inside = lambda q: x0 - 5 < (q["box"][0] + q["box"][2]) / 2 < x1 + 5 and y0 - 5 < (q["box"][1] + q["box"][3]) / 2 < y1 + 5
+        return [q for q in d if inside(q)] + [q for q in self.once(x, conf) if not inside(q)]
+
+    def once(self, im, conf):
         h, w = im.shape[:2]; H, W = self.inp.shape[2:]; x = np.full((H, W, 3), 114, np.uint8); x[:h, :w] = im
         p = self.s.run(None, {self.inp.name: (x.transpose(2, 0, 1)[None] / 255).astype(np.float32)})[0][0].T
+        if self.kind: p[:, [4 + i for i in self.ban[self.kind]]] = 0   # the instrument is given (info): names that only exist on the other one are ruled out
         c = p[:, 4:].argmax(1); s = p[np.arange(len(p)), 4 + c]; k = s > conf; p, c, s = p[k], c[k], s[k]
         b = np.stack([p[:, 0] - p[:, 2] / 2, p[:, 1] - p[:, 3] / 2, p[:, 0] + p[:, 2] / 2, p[:, 1] + p[:, 3] / 2], 1).clip(0, [w, h, w, h])
         out = []; o = np.argsort(-s); area = (b[:, 2] - b[:, 0]) * (b[:, 3] - b[:, 1])
@@ -62,13 +85,14 @@ class Reader:
 
 
 _D = _R = None
-def eyes():
+def eyes(kind=None):
     global _D, _R
     if _R is None: _R = Reader()
     if _D is None:
         if os.environ.get("GUI312_DEV"):                    # development only: control logic tested before the detector existed
             import dev_oracle; _D = dev_oracle.Oracle()
         else: _D = Detector()
+    if hasattr(_D, "kind"): _D.kind = kind
     return _D, _R
 
 
@@ -87,7 +111,7 @@ mid = lambda b: ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
 
 class UI:
     def __init__(self, screen, info):
-        self.s, self.kind = screen, info["instrument"]; self.det, self.ocr = eyes(); self.d = []; self.im = None
+        self.s, self.kind = screen, info["instrument"]; self.det, self.ocr = eyes(self.kind); self.d = []; self.im = None
 
     def look(self, wait=0.0):
         if wait: self.s.wait(wait)
@@ -96,7 +120,18 @@ class UI:
     def get(self, name, conf=0.3):
         """Best detection of a control; a trailing ':on' marks the pressed state."""
         c = [d for d in self.d if (d["cls"] == name or d["cls"] == name + ":on") and d["conf"] >= conf]
+        if not c and name[-2:] in ("Up", "Dn") and name.startswith("act:"): return self.partner(name)
         return max(c, key=lambda d: d["conf"] + 0.2 * (d["box"][0] > 2 and d["box"][2] < 1598 and d["box"][3] < 997)) if c else None
+
+    def partner(self, name):
+        """The other half of an up/down pair: exactly one button of the same size right beside the half that was recognised."""
+        o = [d for d in self.d if d["cls"] == name[:-2] + {"Up": "Dn", "Dn": "Up"}[name[-2:]] and d["conf"] >= .5]
+        if len(o) != 1: return None
+        b = o[0]["box"]; w, h = b[2] - b[0], b[3] - b[1]; taken = lambda d: d["cls"].startswith(("act:", "val:", "in:")) and d["conf"] >= .5
+        n = [d for d in self.d if d is not o[0] and not taken(d) and abs(d["box"][1] - b[1]) < 4 and abs(d["box"][3] - b[3]) < 4 and abs(d["box"][2] - d["box"][0] - w) < .3 * w
+             and (0 <= d["box"][0] - b[2] < 14 or 0 <= b[0] - d["box"][2] < 14)]
+        if len({round(d["box"][0] / 6) for d in n}) != 1: return None
+        log("partner", name, "beside", o[0]["cls"]); return dict(max(n, key=lambda d: d["conf"]), cls=name)
 
     def click(self, d, wait=0.35): self.s.click(*mid(d["box"])); self.s.wait(wait)
 
@@ -156,7 +191,7 @@ class UI:
                     b = f[0]["box"]; self.s.drag(b[0] + 60, (b[1] + b[3]) / 2, b[0] + 60, 75); self.look(.3)
             else:                                              # a tall panel: scroll inside it (floating panel, else the docked column)
                 f = [d for d in self.d if d["cls"] == "type:title_bar" and 150 < d["box"][2] - d["box"][0] < 420]
-                for dy in (350, 350, -1500):
+                for dy in (350, 350, 350, 350, -4000):
                     if f: x, y = (f[0]["box"][0] + f[0]["box"][2]) / 2, f[0]["box"][3] + 120
                     else: q = [d["box"] for d in self.d if d["cls"].startswith(("act:", "val:"))]; x, y = (150 if np.median([b[0] for b in q] or [0]) < 800 else 1450), 500
                     self.s.scroll(x, y, dy=dy); self.look(.3)
@@ -203,7 +238,7 @@ def number(t, units):
 
 # ------------------------------------------------------------------------------------------------ tasks
 def parse_gui(screen, info):
-    D, R = eyes(); im = screen.screenshot(); meta = getattr(D, "meta", {"type": {}, "vocab": {}}); out = []
+    D, R = eyes(info["instrument"]); im = screen.screenshot(); meta = getattr(D, "meta", {"type": {}, "vocab": {}}); out = []
     for d in D(im, screen, .3):
         c = d["cls"].removesuffix(":on")
         if c.startswith("val:"): continue
@@ -381,6 +416,14 @@ def _sharp(v, s=1.5):
 def _sem_wd(u, wd): return _sem_set(u, "wd", "wd", wd, "%.4f", .0008, {"": 1})
 
 
+def _peak(w, v, guess):
+    """Top of a smooth peak (parabola through the logarithm, strong points count more): one noisy point cannot decide it."""
+    b = .95 * min(v.min(), 7e-4); k = v > b + .35 * (v.max() - b)
+    if k.sum() < 4: return guess
+    c = w[k].mean(); p = np.polyfit(w[k] - c, np.log(v[k] - b), 2, w=v[k] - b); x = c - p[1] / 2 / p[0] if p[0] < 0 else guess
+    return float(np.clip(x, w.min() - .012, w.max() + .012))
+
+
 def maximize_focus(screen, info):
     u = UI(screen, info).ready()
     if u.kind == "SEM":
@@ -394,11 +437,14 @@ def maximize_focus(screen, info):
                 for _ in range(3): u.look(1.0); q.append(_sharp(_view(u)))
                 S.append(float(np.median(q)))
             log("WD scan", [round(w, 4) for w in W], [round(v * 1e4, 2) for v in S]); return np.array(S)
-        for half, n in ((.10, 11), (.018, 7), (.006, 5)):
-            W = wd + np.linspace(-half, half, n); S = scan(W); i = int(S.argmax()); wd = W[i]
-            if 0 < i < n - 1: d = S[i - 1] - 2 * S[i] + S[i + 1]; wd += (W[1] - W[0]) * (0 if d >= 0 else .5 * (S[i - 1] - S[i + 1]) / d)
+        S = scan(wd + np.linspace(-.1, .1, 11))
+        for m in (20000, 10000):                               # every setting equally sharp: nothing in view, so zoom out to bring something in
+            if S.max() > 1.4 * np.median(S) or m1 <= m: break
+            m1 = m; log("flat scan: zoom out to", m); _sem_set(u, "mag", "mag", m1, "%d", .05, {"": 1, "k": 1e3}); S = scan(wd + np.linspace(-.1, .1, 11))
+        wd = (wd + np.linspace(-.1, .1, 11))[int(S.argmax())]; W = wd + np.linspace(-.018, .018, 7); S = scan(W); c = _peak(W, S, W[int(S.argmax())])
+        W2 = c + np.linspace(-.006, .006, 5); S2 = scan(W2); wd = _peak(np.r_[W, W2], np.r_[S, S2], c); log("WD peak", round(c, 4), "->", round(wd, 4))
         _sem_wd(u, wd)
-        if m1 > 1.1 * m0: _sem_set(u, "mag", "mag", m0, "%d", .05, {"": 1, "k": 1e3})
+        if abs(m1 / m0 - 1) > .1: _sem_set(u, "mag", "mag", m0, "%d", .05, {"": 1, "k": 1e3})
         return
     b, = u.need("act:fStd")                                    # standard (eucentric) lens setting, then the picture decides
     if b: u.click(b, 1.0); u.look()
