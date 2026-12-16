@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|
 | [1.2 Fill missing scan lines](../tasks/1.2-fabijan/) | Fabijan | Paused | [Replayed gain](../tasks/1.2-fabijan/RESULTS.md) | P0 · medium | Compare directional interpolation with and without spectral correction at the same measured pixels. |
 | [1.8 Rank segmentation quality](../tasks/1.8-fabijan/) | Fabijan | Paused | [Replayed gain](../tasks/1.8-fabijan/RESULTS.md) | P0 · medium | Measure how often each proposal set contains the proofread mask before tuning its ranking. |
-| [1.20 Measure interatomic distances in STEM](../tasks/1.20-fabijan/) | Fabijan | In progress | [Preliminary](../tasks/1.20-fabijan/RESULTS.md) | P0 · medium | Check transfer to α-In₂Se₃ and experimental images before claiming either. |
+| [1.20 Measure interatomic distances in STEM](../tasks/1.20-fabijan/) | Fabijan | Done | [Preliminary](../tasks/1.20-fabijan/RESULTS.md) | P0 · medium | Validate isolated shifts with local fits on independent images. Keep the pooled estimate for periodic spacings only. |
 | [2.3 Match graphene cascades](../tasks/2.3-fabijan/) | Fabijan | Paused | [Replayed gain](../tasks/2.3-fabijan/RESULTS.md) | P0 · medium | Audit all four changed near-hit decisions and the two lost hard exact hits. |
 | [2.5 Fast TEM image simulation](../tasks/2.5-fabijan/) | Fabijan | Paused | [Replayed gain](../tasks/2.5-fabijan/RESULTS.md) | P0 · high | Confirm that an exposed input has eligible particle or crystal windows before fitting. |
 | [1.7 Align X-ray and electron volumes](../tasks/1.7-fabijan/) | Fabijan | Paused | [Preliminary](../tasks/1.7-fabijan/RESULTS.md) | P1 · high | Confirm Slab10.zip has a verified final receipt before treating it as available. |

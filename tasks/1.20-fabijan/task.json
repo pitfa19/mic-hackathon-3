@@ -7,15 +7,21 @@
   "evidence": "preliminary",
   "goal": "Locate atomic columns with subpixel precision and measure distances within and between layers.",
   "scoring": "Match columns within 0.5 Å. Compare mean and standard deviation of errors in picometers against Atomap under identical scoring, including missed and extra columns.",
-  "best": "Independent synthetic review, 40,417 shared pairs. Mean absolute error was 0.255 pm for U-Net, 0.448 pm for Atomap with the same fit and 2.990 pm for standard Atomap.",
-  "findings": "U-Net found all 23,699 eligible columns with no extras and beat equally refined Atomap on seven of eight review geometries. On the supplied crystal, the adaptive fit traded higher error on unchanged spacings (1.017 vs 0.699 pm across all pairs) for better recovery of an imposed 5 pm shift (4.847 vs 3.049 pm). The review used a single family of simulated structures.",
-  "data": "The mini retains the original 1,000 simulated β-In₂Se₃ images, model weights and predictions. The supplied comparison uses frames 200–999 from one crystal. The projected test and independent review used 12 and 8 new geometries respectively. The three multislice images share one idealized geometry.",
-  "reproduce": "Follow `solutions/metrology/README.md` for environments and inputs. From that directory run `python3 test_metrology.py` and `python3 test_physics.py`. The mini ran the replay stages separately. The combined `bash run.sh` passed a syntax check only.",
+  "best": "On ten simulated geometries, mean spacing error was 0.373 pm clean and 0.559 pm noisy, versus 0.571 and 0.750 pm for Atomap with the same fit.",
+  "findings": "Averaging across repeated rows helps estimate periodic spacings. In a separate test, it retained only 0.400 pm of an isolated 7 pm shift. The local fit before averaging recovered 6.941 pm. The independent synthetic review gave 0.255 pm vs 0.448 pm over 40,417 shared pairs. No experimental or α-phase validation.",
+  "data": "The mini retains the original 1,000 simulated β-In₂Se₃ images, model weights and predictions. The projected test and independent review used 12 and 8 geometries. Ten new simulated structures tested repeated spacings, and 12 separate geometries tested single-column motion.",
+  "reproduce": "Follow solutions/metrology/README.md. The full M4 replay reproduced all seven checkpoints. Two regenerated pixels changed 80 of 2,642 aggregate rows, with a maximum absolute difference of 1.30 × 10⁻⁷. The affected predictions matched exactly with the original pixels.",
   "next": [
-    "Check transfer to α-In₂Se₃ and experimental images before claiming either."
+    "Validate isolated shifts with local fits on independent images. Keep the pooled estimate for periodic spacings only."
   ],
-  "submission": "Local synthetic comparison complete. The mini holds the coordinates and full distance tables. The solution includes the scorer, aggregate results and replay instructions. No official evaluation or submission.",
+  "submission": "Local simulation tests complete. The solution includes the scorer, aggregate results and replay instructions. The mini retains full coordinates and distance tables. No official evaluation or submission.",
   "sources": [
+    "tasks/1.20-fabijan/solutions/metrology/evidence/stress_metrics.csv",
+    "tasks/1.20-fabijan/solutions/metrology/evidence/stress_local.csv",
+    "tasks/1.20-fabijan/solutions/metrology/evidence/stress_contrasts.csv",
+    "tasks/1.20-fabijan/solutions/metrology/evidence/stress_curves.csv",
+    "tasks/1.20-fabijan/solutions/metrology/evidence/replay_diff.txt",
+    "tasks/1.20-fabijan/solutions/metrology/evidence/replay_m4.sha256",
     "tasks/1.20-fabijan/solutions/metrology/README.md",
     "tasks/1.20-fabijan/solutions/metrology/evidence/metrics.csv",
     "tasks/1.20-fabijan/solutions/metrology/evidence/curves.csv",
@@ -31,5 +37,5 @@
     "tasks/1.20-fabijan/research/mini/1.20/20261216-1427/summary.md",
     "archive/swarm/karla-reports/Selection.md"
   ],
-  "progress": "working"
+  "progress": "done"
 }

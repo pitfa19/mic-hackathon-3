@@ -363,7 +363,7 @@ def board(tasks, refs, rows):
            "## Four results worth checking first", "",
            "- **[3.8 · TEM focus and corrector](tasks/3.8/)**. The final solution scores 99.95 on the official evaluator over 110 seeds never used for tuning, with the corrector at 100 on all 60. Replay it independently before relying on it.",
            "- **[3.13 · Reusable skills](tasks/3.13/)**. Frane’s five skills passed 48 of 50 local checks. Compare with Lovro under equal time and seeds. Earlier autofocus stayed faster but lost a pass on extra seeds.",
-           "- **[1.20 · Atomic distances](tasks/1.20/)**. On eight new simulated geometries, U-Net reduced distance error by 43% against Atomap with the same refinement (0.255 vs 0.448 pm). Experimental performance remains untested.",
+           "- **[1.20 · Atomic distances](tasks/1.20/)**. U-Net reduced spacing error by 43% against equally refined Atomap on eight review geometries. Averaging across rows hid most of an isolated 7 pm shift. Use the local fit for that diagnostic.",
            "- **[3.19 · SEM stopping](tasks/3.19/)**. Frane’s rule accepted 10 of 12 regions with no wrong accepts. The rule was chosen after seeing errors. Test the frozen policy on new specimens.",
            "", "See the [team view](TEAM.md) for workload and task ownership.",
            "", "## How to read the results", "",

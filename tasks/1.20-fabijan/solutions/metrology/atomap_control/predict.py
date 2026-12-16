@@ -3,7 +3,6 @@
 import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
 for key in (
     "OPENBLAS_NUM_THREADS",
     "MKL_NUM_THREADS",
@@ -14,11 +13,8 @@ for key in (
     "NUMBA_NUM_THREADS",
 ):
     os.environ[key] = "1"
-os.environ.update(
-    MPLBACKEND="Agg",
-    MPLCONFIGDIR=str(ROOT / ".mpl"),
-    NUMBA_CACHE_DIR=str(ROOT / ".numba"),
-)
+# Respect caller cache locations so the source directory can be read-only.
+os.environ["MPLBACKEND"] = "Agg"
 import argparse
 import contextlib
 import csv

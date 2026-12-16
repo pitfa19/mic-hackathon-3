@@ -64,13 +64,13 @@ def edges(labels, m, scale):
     return g, keep, i, j, np.array(KINDS)[k], unit, truth
 
 
-def score(folder, paths):
+def score(folder, paths, deltas=DELTAS):
     meta = read(folder / "inputs.csv")
     assert meta.image_id.is_unique and set(meta.phase) == {"beta"}
     assert set(meta.change) == set(KINDS)
     for _, series in meta.groupby(["geometry_id", "replicate", "change"]):
-        assert sorted(series.delta_pm) == DELTAS
-    assert meta.groupby(["geometry_id", "replicate"]).size().eq(33).all()
+        assert sorted(series.delta_pm) == deltas
+    assert meta.groupby(["geometry_id", "replicate"]).size().eq(len(deltas) * len(KINDS)).all()
     labels = read(folder / "labels.csv").groupby("image_id")
     assert set(labels.groups) == set(meta.image_id)
     methods = {}
@@ -142,10 +142,11 @@ def main():
     parser.add_argument(
         "--check", type=Path, help="Compare to frozen seven-method review output"
     )
+    parser.add_argument("--stress", action="store_true", help="Expect 0 and ±3/7 pm sweeps")
     args = parser.parse_args()
     paths = dict(s.split("=", 1) for s in args.methods)
     names = list(paths)
-    p, f = score(args.folder, paths)
+    p, f = score(args.folder, paths, [-7, -3, 0, 3, 7] if args.stress else DELTAS)
     totals = f.groupby("method").sum(numeric_only=True)
     totals["penalized_pm"] = totals.penalty_sum / totals.pairs
     if "HILLCLIMB_RESULT" in os.environ:
