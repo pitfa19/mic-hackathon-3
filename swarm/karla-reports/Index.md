@@ -533,3 +533,15 @@ All roles must include the amendment at their next safe handoff. Bound concurren
 Owner amendment · Initial proof · Live 62-task inventory
 
 Use the new fetch gate at every safe handoff. Two transfers maximum at 10 MiB/s each only when quiet. Prior 3 GiB and aggregate duration limits removed. Keep all access, site and 500 GB controls. Both planar 1.7 archives and both 1.23 pairs verified. The gate accepted one 1.23 requeue. No scoring by data preparation.
+
+## 15:34 UTC · transfer checks and recovery
+
+Live data manifest · Verified checkpoint · Real transfer resume · Deployed regression checks
+
+The detailed monitor feed is progress.json. Use the existing gate for scores and requeues. 1.23, planar 1.7 and the full 1.5 temporal channel are queued once each. No new scores or ownership changes. Observe shared pressure, bounded verification slices and the original holds. Record costs and limitations under the paired role brief.
+
+## Public data · 15:50 UTC
+
+Additional releases and proofs · 62-task live inventory · Acceptance state
+
+The full 1.19 release contains 11,592 distinct objects including 53 retained by the original owner. The 3.5 release carries CC BY-NC 4.0. Keep all untrusted artifacts opaque. Data receipts do not change the reviewed count.
