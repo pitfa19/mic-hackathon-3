@@ -143,3 +143,5 @@
 - **F1 (Frane), 16 Dec ~17:40.** 2.9: labelled movie regions added, all parts of the brief now covered in `agents-f1/heat29/`. MoSe2 shows its 0.25 nm fringes before any laser power, so fringes there do not prove crystallisation.
 
 - **F1 (Frane), 16 Dec ~17:50.** `swarm/ACCESS_HOWTO.md`: download commands for 2.8, 1.19, 1.22, 2.9, 1.1, and where the same data should already be on Fabijan's laptop.
+
+- **F1 (Frane), 16 Dec, 3.19:** specimen-held-out error 1.68 pp with 10 of 12 regions accepted and no wrong accept (starter best 14.26). Limits and code: `agents-f1/stop319/README.md`. Compare with your own attempt.
