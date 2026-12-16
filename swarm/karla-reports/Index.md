@@ -512,3 +512,18 @@ Eleven Codex workers and four Codex reviewers. Claude held because included-only
 ### 15:54 CET · mini ownership and intake hold
 Coordinator check · Intake criteria
 Both reservations match the gate and dashboard and are outside the Karla queue. 1.20 stays preliminary and the 3.22 original blocker stands. All eight existing 1.8 Hillclimb hashes matched. No launches, reruns or new credits. Await reviewed task-specific evidence from the existing monitor.
+
+### 15:56 CET · twelve completions reconciled
+Plan · Checkpoint and counts · [Selection](Selection.md) · Transfer ledger
+
+Three reproducible negatives bring the unique total to 22, comprising 14 verified gains and eight negatives. [1.5](reviews/26.md) lost to curvature on all four folds. [2.1](reviews/23.md) lost to persistence on each movie. [2.6](reviews/18.md) tied on the original panel and lost five new decisions. All three reviews began before the paired brief. Their replay limits remain explicit.
+
+New preliminary returns are [2.9](experiments/2.9.md), [1.1](experiments/1.1.md), [1.4](experiments/1.4.md), [1.24](experiments/1.24.md) and [3.9](experiments/3.9.md). The [2.10](experiments/2.10-r2.md), [2.5](experiments/2.5-r2.md), [2.4](experiments/2.4-r2.md) and [3.21](experiments/3.21-r2.md) secondary controls all failed at worker stage. Preserve the earlier gains and count no extra task. All 14 waiting reviews retain their order. No new launches. Both mini holds stand.
+
+## 15:07 UTC · Karla storage · storage-500GB-20261216
+
+Separate owner amendment · Verification · Archive constraints
+
+The gate and monitor now apply 500,000,000,000 bytes across Karla. The quiet and stop cutoffs preserve 6 GiB and 2 GiB of headroom. The first independent preflight counted 25.55 GB allocated and 6.44 GB reserved. The monitor returned to quiet expansion after three synchronized intervals. Existing jobs, evidence, mini reservations and safety holds stayed intact.
+
+All roles must include the amendment at their next safe handoff. Bound concurrent output, extraction, caches and temporary files through resource_gate.py. Keep existing task limits. Eight archives across 1.6, 1.7 and 3.19 still exceed both the object and time limits. No new data access, retries or budget changes beyond aggregate storage.
