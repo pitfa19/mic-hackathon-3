@@ -545,3 +545,42 @@ The detailed monitor feed is progress.json. Use the existing gate for scores and
 Additional releases and proofs · 62-task live inventory · Acceptance state
 
 The full 1.19 release contains 11,592 distinct objects including 53 retained by the original owner. The 3.5 release carries CC BY-NC 4.0. Keep all untrusted artifacts opaque. Data receipts do not change the reviewed count.
+
+## 16 December · dispatch through admission 58
+
+Current scoped data · Gate reconciliation · [Selection](Selection.md) · Role and transfer tests
+
+- 1.17 inconclusive · [reviews](reviews/28.md) · [lessons](lessons/28.md) · [transfers](transfers/28.md) · [skills](skills/28.md)
+- 3.7 blocked · [reviews](reviews/21.md) · [lessons](lessons/21.md) · [transfers](transfers/21.md) · [skills](skills/21.md)
+- 3.6 verified · [reviews](reviews/11.md) · [lessons](lessons/11.md) · [transfers](transfers/11.md) · [skills](skills/11.md)
+- 3.5 blocked · [reviews](reviews/27.md) · [lessons](lessons/27.md) · [transfers](transfers/27.md) · [skills](skills/27.md)
+- 1.1 blocked · [reviews](reviews/34.md) · [lessons](lessons/34.md) · [transfers](transfers/34.md) · [skills](skills/34.md)
+- 2.9 blocked · [reviews](reviews/30.md) · [lessons](lessons/30.md) · [transfers](transfers/30.md) · [skills](skills/30.md)
+- 1.4 blocked · [reviews](reviews/31.md) · [lessons](lessons/31.md) · [transfers](transfers/31.md) · [skills](skills/31.md)
+- 1.25 negative · [reviews](reviews/13.md) · [lessons](lessons/13.md) · [transfers](transfers/13.md) · [skills](skills/13.md)
+- 2.10 negative · [reviews](reviews/37.md) · [lessons](lessons/37.md) · [transfers](transfers/37.md) · [skills](skills/37.md)
+- 1.24 inconclusive · [reviews](reviews/29.md) · [lessons](lessons/29.md) · [transfers](transfers/29.md) · [skills](skills/29.md)
+
+Review 11 verified the public reactor-log prior for 3.6. Shared images undermine the image-specific explanation. Review 13 verified the primary 25% loss for 1.25, with the 10% gain secondary. Review 37 rejected S3, leaving review 15 intact. Reviews 34 and 30 audited deferred evidence only. Reviews 28 and 29 found verifier gaps, so recompute from masks or observations and reject invalid outputs independently.
+
+Sealed panels awaiting review include 1.5 temporal, 3.20 experimental, 1.23 BMP, 1.7 planar, 3.10 and the subsequent local controls. The 1.10 refinement reached 65.9 in development only with one ice regression. No new credit. The [1.24 recovery](recovery/1.24-2.md) uses newly checked reverse sweeps, keeping the second field for review. The ledger contains 24 qualifying tasks.
+
+The public data handoff records 243/328 scans for 1.24 and eight CDXML files for 1.4. No graph accuracy claim. The original 3.19 HCCI receipt covers 48 pairs but the claim hold supersedes the earlier intake state. The 1.19 staging remains incomplete.
+
+### Public intake and controls · admissions 58–59
+
+Eight prior negatives and their new comparisons are paired to their original reports. They include one changed objective for 3.20. No independent review credit is implied. Review 29 found no tracking truth. [1.24](recovery/1.24-2.md) uses the reverse sweep on verified data, with a second field held back. [1.4](recovery/1.4-2.md) must first establish explicit structure assignments. No accuracy credit follows from matching filenames.
+
+The 3.25 archive passed digest verification at 2,688,527,958 bytes after two network checkpoints. Its offline validation uses the unchanged gate. Disk accounting timeouts can defer admission. The live gate remains authoritative for eligibility.
+
+### Personal Hillclimb evidence · 16 December
+
+Coverage and individual receipts · Machine-readable roster · Requirements for every subsequent assignment
+
+The five continuing assignments each received one non-interrupting steering message. Two others completed during intake. Three subsequent reviewers received the same requirements at assignment. Retain the completed command records, failures and pressure yields. Never count the coordinator’s replay for another role. Verify missing evidence at the next safe handoff under the same budget.
+
+[32](reviews/32.md) independently confirmed the local simulation negative. [35](reviews/35.md) and [38](reviews/38.md) rejected two follow-ups without new task credit. [1.4-r2](experiments/1.4-r2.md) falsified one-to-one pairing and [1.24-r2](experiments/1.24-r2.md) retained the second field for review. The 3.25 archive is digest-verified. The storage gate refused the member check on disk accounting timeout. No benchmark admission.
+
+## Mini review planning 05 · 3.22 and 1.20
+
+Paired review plan · 3.22 · 1.20. Both remain preliminary and mini-owned. No further launches or raw transfers. The mini reports 9/10 automated, including 9/9 revised starts in one scenario. All 12 attempts used. The existing 1.20 summary has the same manifest. No new credit. The prior 3.22 blocker stands.
