@@ -663,3 +663,7 @@ Input decision and transfer evidence. Three existing task-specific releases matc
 ## BOUNDS-1940 · 2026-12-16T19:56:36+01:00
 
 Methods and receipt adopted for future eligible briefs. Keep 1.24 matched selection costs separate from 2.4 accuracy breadth. Wave 101 stays aggregate-only. Wave 96 is a historical assignment with a blocked preflight. A new explicit decision is required. No new grants or credit. Metadata tests
+
+## LOCAL-DEV-1948 · 16 December 2026
+
+Seven matched T3 assignments and initial reservations. Development only. Check current usage in gate status before any later decision. Earlier task budgets and verdicts are unchanged.
