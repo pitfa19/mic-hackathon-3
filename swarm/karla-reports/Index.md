@@ -487,3 +487,28 @@ Shortlist sensitivity audit covered 328 contrasts. All original gains survive si
 ### 15:22 CET · quiet-load trial expired
 Trial report · Tests · Counts
 Four jobs observed in eight snapshots, 88 seconds eligible. The account guard backed off automatically at 19.4% short CPU. The equal ten-minute comparison found nine successful heavy batch exits in both windows and longer median worker and reviewer waits. All four qualifying outcomes closed from earlier starts. Automatic rollback confirmed. Retain the three-job ceiling and 8/4 positions. Post-upgrade rate excluding carryover was 4.26/hour at expiry. Fifteen closed reviews now account for 17 qualifying results, 324 hypothesis entries and 21 measured transfers including three diagnostics.
+
+### 15:41 CET · adaptive admission and independent closures
+Plan · First verified checkpoint · Assignment checks · [Selection](Selection.md)
+
+Twelve researchers and four fresh review assignments including the preserved 07 review. All sixteen receipts matched plans at the first full checkpoint. The two mini reservations, Frane ownership, safety holds and simulator queue are unchanged. The ceiling rose only on three quiet synchronized samples. I/O pressure caused actual backoff. No claim of sustained 10× throughput.
+
+[24](reviews/24.md) reproduced the 3.20 procedural negative. [25](reviews/25.md) confirmed 110 to 114 weighted units on 2.3 development data with two fewer hard exact hits. [12](reviews/12.md) confirmed missing 3.25 originals. Nineteen qualifying IDs, 340 closed hypothesis entries and 23 measured transfers. Independent reviews of 2.6, 1.5 and 2.1-r2 began. The original 07 review retains simulator priority. 1.17, 3.7, 1.25 and 3.5 await review. No synthetic benchmark credit.
+
+[Recovery](recovery/3.10-2.md) supports 3.10-r2 after all 200 public hashes passed. 3.19 still lacks 48 image and mask pairs. Research dispatches 29–34 covered 1.24, 2.9, 1.4, 3.9, 3.10-r2 and 1.1. The next four use the frozen controls for 2.4, 3.21, 2.10 and 2.5 in distinct second attempts. Prior verdicts stand. No repeat qualification.
+
+### 15:45 CET · download memory checkpoint
+Plan · Audit and limits · Offline regression results
+The original download completed at 15:26:57 CET. The adaptive rollout already reserved size-based memory. Cache hits now respect the requested size before hashing, fresh unique objects use one digest pass and duplicate objects are verified before linking. No additional downloads, service restarts, policy changes or research credits. Full-scale refault reduction remains unmeasured.
+
+### 15:50 CET · mandatory be-delusional and Hillclimb
+Coordinator plan · Paired assignment brief · Safe handoffs · Availability proof
+Use both requirements for every new role and at the next safe handoff. The isolated Hillclimb 0.8.2 replay matched all 169 archived outcomes and rejected invalid or incomplete predictions. No new scientific credit. The 62-task ledger and existing T3 budgets remain authoritative.
+
+### 15:53 CET · engine readiness and task 3.6
+Coordinator plan · Readiness · Actual assignment IDs
+Eleven Codex workers and four Codex reviewers. Claude held because included-only billing enforcement is unknown. All eight recorded Hillclimb verification hashes matched without another replay. [3.6](experiments/3.6.md) entered the review queue. Public W1 improved from 1.141 to 0.867 nm using the log alone. The fixed training frame scored slightly better than sample-specific imaging. No new qualifying credit.
+
+### 15:54 CET · mini ownership and intake hold
+Coordinator check · Intake criteria
+Both reservations match the gate and dashboard and are outside the Karla queue. 1.20 stays preliminary and the 3.22 original blocker stands. All eight existing 1.8 Hillclimb hashes matched. No launches, reruns or new credits. Await reviewed task-specific evidence from the existing monitor.
