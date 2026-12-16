@@ -1,0 +1,23 @@
+{
+  "id": "1.19",
+  "title": "TileBac membrane image assessment",
+  "owner": "Fabijan",
+  "priority": "P2",
+  "effort": "unknown",
+  "evidence": "blocked",
+  "goal": "Assess the reliability of membrane measurements in annotated microscopy images.",
+  "scoring": "The recorded metric is region overlap. Independent discontinuity labels are missing, so the requested reliability measure is unavailable.",
+  "best": "Historical inner-region overlap 0.866 on 52 tiles. No discontinuity score.",
+  "findings": "The earlier model and annotations use different outer-region definitions. Training overlap is unknown. The later recovery check produced no new score.",
+  "data": "Only the public annotated 640p subset was approved. The last recovery verified 51 of 52 images. A redirect blocked the remaining 165,529 bytes.",
+  "reproduce": "The recovery report lists verified coverage. The approved fetch ended without a complete set. No retry or model loading is authorized.",
+  "next": [
+    "Keep blocked because input recovery ended incomplete and there is no approved scoring run."
+  ],
+  "submission": "Quantitative reliability and independently supported outputs are outstanding.",
+  "sources": [
+    "shared/bio-seg/BASELINE.md",
+    "tasks/1.19-fabijan/research/experiments/1.19-r2.md",
+    "archive/swarm/karla-reports/Selection.md"
+  ]
+}

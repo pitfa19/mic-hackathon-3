@@ -1,0 +1,43 @@
+# 1.3 · Evidence and code
+
+[Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
+
+Chronological GPT choices, 57/210 → 81/210 correct (27.1% → 38.6%).
+
+Adding patch descriptors and distances to prior visits cut mean log loss from 2.196 to 1.979. All three GPT traces improved over baseline, but the additional distance benefit depends on one trace. Random folds leak future history.
+
+Last review [10](../../archive/swarm/karla-reports/reviews/10.md) · local gain. Credit applies only to the replayed comparison.
+
+## Sources for this handover
+
+[Baseline](../../tasks/1.3-lovro/baseline) · [Solutions](../../tasks/1.3-lovro/solutions) · [Research](../../tasks/1.3-lovro/research) · [Lovro](../../tasks/1.3-lovro/solutions/lovro) · [llm-ml notes](../../shared/llm-ml/BASELINE.md)
+
+- [shared/llm-ml/BASELINE.md](../../shared/llm-ml/BASELINE.md)
+- [tasks/1.3-lovro/baseline/t13/llm_decision_making.ipynb](../../tasks/1.3-lovro/baseline/t13/llm_decision_making.ipynb)
+- [tasks/1.3-lovro/baseline/t13_baseline.py](../../tasks/1.3-lovro/baseline/t13_baseline.py)
+- [archive/swarm/karla-reports/reviews/10.md](../../archive/swarm/karla-reports/reviews/10.md)
+- [tasks/1.3-lovro/research/experiments/1.3-r3.md](../../tasks/1.3-lovro/research/experiments/1.3-r3.md)
+
+## Independent checks
+
+| Wave | Local outcome | Supporting records |
+|---|---|---|
+| 10 | [Local gain](../../archive/swarm/karla-reports/reviews/10.md) | [Lessons](../../archive/swarm/karla-reports/lessons/10.md) · [Transfers](../../archive/swarm/karla-reports/transfers/10.md) · [Skills](../../archive/swarm/karla-reports/skills/10.md) |
+
+## Research history
+
+A plan records intent. Only a report can support a result. Recovery notes and mini runs are listed separately.
+
+| Version | Report | Supporting records |
+|---|---|---|
+| 3 | [Experiment](../../tasks/1.3-lovro/research/experiments/1.3-r3.md) | [Ideas](../../tasks/1.3-lovro/research/ideas/1.3-r3.md) · [Methods](../../tasks/1.3-lovro/research/methods/1.3-r3.md) · [Papers](../../tasks/1.3-lovro/research/papers/1.3-r3.md) · [Plans](../../tasks/1.3-lovro/research/plans/1.3-r3.md) |
+| 2 | [Experiment](../../tasks/1.3-lovro/research/experiments/1.3-r2.md) | [Ideas](../../tasks/1.3-lovro/research/ideas/1.3-r2.md) · [Methods](../../tasks/1.3-lovro/research/methods/1.3-r2.md) · [Papers](../../tasks/1.3-lovro/research/papers/1.3-r2.md) · [Plans](../../tasks/1.3-lovro/research/plans/1.3-r2.md) |
+| 1 | [Experiment](../../tasks/1.3-lovro/research/experiments/1.3.md) | [Ideas](../../tasks/1.3-lovro/research/ideas/1.3.md) · [Methods](../../tasks/1.3-lovro/research/methods/1.3.md) · [Papers](../../tasks/1.3-lovro/research/papers/1.3.md) · [Plans](../../tasks/1.3-lovro/research/plans/1.3.md) |
+
+[Recovery · 1.3-2.md](../../tasks/1.3-lovro/research/recovery/1.3-2.md)
+
+## Candidate methods, including untested ideas
+
+[m-S4-01 · 61](../../archive/swarm/methods.jsonl#L61) · [m-S4-02 · 62](../../archive/swarm/methods.jsonl#L62) · [m-S4-03 · 63](../../archive/swarm/methods.jsonl#L63) · [m-S4-04 · 64](../../archive/swarm/methods.jsonl#L64) · [m-S4-05 · 65](../../archive/swarm/methods.jsonl#L65) · [m-S4-06 · 66](../../archive/swarm/methods.jsonl#L66) · [m-S4-07 · 67](../../archive/swarm/methods.jsonl#L67) · [m-S4-08 · 68](../../archive/swarm/methods.jsonl#L68) · [m-S4-09 · 69](../../archive/swarm/methods.jsonl#L69) · [m-S4-10 · 70](../../archive/swarm/methods.jsonl#L70) · [m-S4-11 · 71](../../archive/swarm/methods.jsonl#L71) · [m-S4-12 · 72](../../archive/swarm/methods.jsonl#L72) · [m-S4-13 · 73](../../archive/swarm/methods.jsonl#L73) · [m-P6L-01 · 170](../../archive/swarm/methods.jsonl#L170) · [m-P6L-02 · 171](../../archive/swarm/methods.jsonl#L171) · [m-P6L-03 · 172](../../archive/swarm/methods.jsonl#L172) · [m-P6L-04 · 173](../../archive/swarm/methods.jsonl#L173) · [m-P6L-05 · 174](../../archive/swarm/methods.jsonl#L174) · [m-P6L-06 · 175](../../archive/swarm/methods.jsonl#L175) · [m-P6L-07 · 176](../../archive/swarm/methods.jsonl#L176) · [m-P6L-08 · 177](../../archive/swarm/methods.jsonl#L177) · [m-P6L-09 · 178](../../archive/swarm/methods.jsonl#L178) · [m-P6L-10 · 179](../../archive/swarm/methods.jsonl#L179)
+
+<!-- Built by tools/board.py. Edit task.json and regenerate. -->

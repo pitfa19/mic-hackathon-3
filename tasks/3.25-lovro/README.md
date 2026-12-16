@@ -1,0 +1,43 @@
+# 3.25 · SEM autofocus and astigmatism
+
+[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L979-L991) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+
+**Paused** · [Lovro](../../team/LOVRO.md) · P1 · high effort · Preliminary
+
+Find the expert focus and astigmatism settings in few observations across different specimens.
+
+[Baseline](../../tasks/3.25-lovro/baseline) · [Solutions](../../tasks/3.25-lovro/solutions) · [Data](../../tasks/3.25-lovro/data) · [Research](../../tasks/3.25-lovro/research) · [gyms-data notes](../../shared/gyms-data/BASELINE.md)
+
+**Local evidence** · Whole-frame selection 144/512 vs 138 matched stops, with worse distance. Pretrained 503/512 in sample.
+
+Whole-frame ranking found every optimum already visited, yet lost on terminal distance. Central ranking scored 113 against the historical hill baseline of 129. The pretrained controller saw all 40 volumes during training.
+
+Last review [12](../../archive/swarm/karla-reports/reviews/12.md) · blocked or inconclusive.
+
+## Scoring
+
+Measure exact stops, mean steps and terminal distance under a fixed observation limit. Hold entire volumes out of training for a generalization test.
+
+## Data and access
+
+SEM-FASTGym V1.0 totals 25,346 images in a 2.69 GB archive. The replay covers 1,372 frames from volumes 01, 02, 05 and 09 only.
+
+## Reproduction
+
+Check the 128 starts per volume in the second experiment against the historical sem_bench.py protocol, seed 0, cap 50 and margin two. The original frames are required for an exact replay.
+
+Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.25 /absolute/new/folder`. External inputs are separate.
+
+## Next tests after restart
+
+1. Separate failure to visit the optimum from failure to stop there.
+2. Compare exploration under equal observation counts while accounting for physical step sizes.
+3. Report per-volume distance effects and reserve unseen specimens for final validation.
+
+## Delivery requirements
+
+Provide a runnable offline controller, volume-level splits and error versus step counts. Disclose training overlap and limits on unseen-material claims.
+
+[Open result history](RESULTS.md) · [Edit task record](task.json)
+
+<!-- Built by tools/board.py. Edit task.json and regenerate. -->

@@ -1,0 +1,39 @@
+# 3.5 · Evidence and code
+
+[Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
+
+Historical crop, 0.172 Hz frequency error but 0.922 relative potential contrast error.
+
+Interpolation used 13,671 of 102,541 points. The large energy contrast error limits interpretation. A later metadata audit identified a bundled decoder but stopped before any numerical replay.
+
+Last review [27](../../archive/swarm/karla-reports/reviews/27.md) · blocked or inconclusive.
+
+## Sources for this handover
+
+[Baseline](../../tasks/3.5-frane/baseline) · [Research](../../tasks/3.5-frane/research) · [active-b notes](../../shared/active-b/BASELINE.md)
+
+- [shared/active-b/BASELINE.md](../../shared/active-b/BASELINE.md)
+- [tasks/3.5-frane/baseline/scripts/mapping.py](../../tasks/3.5-frane/baseline/scripts/mapping.py)
+- [archive/swarm/karla-reports/reviews/27.md](../../archive/swarm/karla-reports/reviews/27.md)
+- [tasks/3.5-frane/research/experiments/3.5-r2.md](../../tasks/3.5-frane/research/experiments/3.5-r2.md)
+- [tasks/3.5-frane/research/experiments/3.5-r3.md](../../tasks/3.5-frane/research/experiments/3.5-r3.md)
+
+## Independent checks
+
+| Wave | Local outcome | Supporting records |
+|---|---|---|
+| 27 | [Blocked or inconclusive](../../archive/swarm/karla-reports/reviews/27.md) | [Lessons](../../archive/swarm/karla-reports/lessons/27.md) · [Transfers](../../archive/swarm/karla-reports/transfers/27.md) · [Skills](../../archive/swarm/karla-reports/skills/27.md) |
+
+## Research history
+
+A plan records intent. Only a report can support a result. Recovery notes and mini runs are listed separately.
+
+| Version | Report | Supporting records |
+|---|---|---|
+| 3 | [Experiment](../../tasks/3.5-frane/research/experiments/3.5-r3.md) | [Ideas](../../tasks/3.5-frane/research/ideas/3.5-r3.md) · [Methods](../../tasks/3.5-frane/research/methods/3.5-r3.md) · [Papers](../../tasks/3.5-frane/research/papers/3.5-r3.md) · [Plans](../../tasks/3.5-frane/research/plans/3.5-r3.md) |
+| 2 | [Experiment](../../tasks/3.5-frane/research/experiments/3.5-r2.md) | [Ideas](../../tasks/3.5-frane/research/ideas/3.5-r2.md) · [Methods](../../tasks/3.5-frane/research/methods/3.5-r2.md) · [Papers](../../tasks/3.5-frane/research/papers/3.5-r2.md) · [Plans](../../tasks/3.5-frane/research/plans/3.5-r2.md) |
+| 1 | [Experiment](../../tasks/3.5-frane/research/experiments/3.5.md) | [Ideas](../../tasks/3.5-frane/research/ideas/3.5.md) · [Methods](../../tasks/3.5-frane/research/methods/3.5.md) · [Papers](../../tasks/3.5-frane/research/papers/3.5.md) · [Plans](../../tasks/3.5-frane/research/plans/3.5.md) |
+
+[Recovery · 3.5-2.md](../../tasks/3.5-frane/research/recovery/3.5-2.md)
+
+<!-- Built by tools/board.py. Edit task.json and regenerate. -->

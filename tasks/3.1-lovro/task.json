@@ -1,0 +1,23 @@
+{
+  "id": "3.1",
+  "title": "Tune AC-mode AFM imaging",
+  "owner": "Lovro",
+  "priority": "P2",
+  "effort": "high",
+  "evidence": "blocked",
+  "goal": "Automate image quality, force, speed, feedback and tip estimation on a simulated scanning probe.",
+  "scoring": "The hosted simulator randomizes the sample. The local example measures tracking error under a simulated force cap for one of five objectives.",
+  "best": "Synthetic tracking error fell from 0.1545 to 0.0344 on 16 lines. No hosted result.",
+  "findings": "The tuned controller reached 1.01963 against a force proxy cap of 1.02. The units are arbitrary and the example omits the full simulator dynamics.",
+  "data": "Deferred. The hosted AFM simulator requires authorized access. Only the local synthetic example is available.",
+  "reproduce": "The recorded local check is `python3 scripts/afm_smoke.py` from active-b. It uses synthetic lines and cannot score the hosted tasks.",
+  "next": [
+    "Keep deferred until permitted practice access or an authorized offline simulator is available."
+  ],
+  "submission": "A simulation controller and evidence for the five randomized challenges remain outstanding.",
+  "sources": [
+    "shared/active-b/BASELINE.md",
+    "tasks/3.1-lovro/baseline/scripts/afm_smoke.py",
+    "archive/swarm/DEFERRED.md"
+  ]
+}

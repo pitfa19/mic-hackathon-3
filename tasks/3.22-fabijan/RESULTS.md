@@ -1,0 +1,38 @@
+# 3.22 · Evidence and code
+
+[Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
+
+Mini recorded 9/10 automated successes, including 9/9 revised starts in one UCF scenario
+
+All four deliberate wrong turns reportedly recovered. The fixed 1280 × 800 viewport, persistent indicators and unpinned simulator revision limit transfer. Two exploratory sessions consumed the remaining attempts.
+
+Last review [04](../../archive/swarm/karla-reports/reviews/04.md) · blocked or inconclusive.
+
+## Sources for this handover
+
+[Baseline](../../tasks/3.22-fabijan/baseline) · [Research](../../tasks/3.22-fabijan/research) · [sem-agents notes](../../shared/sem-agents/BASELINE.md)
+
+- [shared/sem-agents/BASELINE.md](../../shared/sem-agents/BASELINE.md)
+- [tasks/3.22-fabijan/baseline/scripts/tem322_probe.py](../../tasks/3.22-fabijan/baseline/scripts/tem322_probe.py)
+- [archive/swarm/karla-reports/Selection.md](../../archive/swarm/karla-reports/Selection.md)
+- [archive/swarm/karla-reports/reviews/04.md](../../archive/swarm/karla-reports/reviews/04.md)
+
+## Independent checks
+
+| Wave | Local outcome | Supporting records |
+|---|---|---|
+| 04 | [Blocked or inconclusive](../../archive/swarm/karla-reports/reviews/04.md) | [Lessons](../../archive/swarm/karla-reports/lessons/04.md) · [Transfers](../../archive/swarm/karla-reports/transfers/04.md) · [Skills](../../archive/swarm/karla-reports/skills/04.md) |
+
+## Research history
+
+A plan records intent. Only a report can support a result. Recovery notes and mini runs are listed separately.
+
+| Version | Report | Supporting records |
+|---|---|---|
+| 1 | [Experiment](../../tasks/3.22-fabijan/research/experiments/3.22.md) | [Ideas](../../tasks/3.22-fabijan/research/ideas/3.22.md) · [Methods](../../tasks/3.22-fabijan/research/methods/3.22.md) · [Papers](../../tasks/3.22-fabijan/research/papers/3.22.md) · [Plans](../../tasks/3.22-fabijan/research/plans/3.22.md) |
+
+## Candidate methods, including untested ideas
+
+[m-S3-08 · 29](../../archive/swarm/methods.jsonl#L29) · [m-S3-09 · 30](../../archive/swarm/methods.jsonl#L30) · [m-S3-10 · 31](../../archive/swarm/methods.jsonl#L31) · [m-S3-11 · 32](../../archive/swarm/methods.jsonl#L32) · [m-S4-10 · 70](../../archive/swarm/methods.jsonl#L70)
+
+<!-- Built by tools/board.py. Edit task.json and regenerate. -->

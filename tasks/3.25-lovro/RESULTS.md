@@ -1,0 +1,48 @@
+# 3.25 · Evidence and code
+
+[Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
+
+Whole-frame selection 144/512 vs 138 matched stops, with worse distance. Pretrained 503/512 in sample.
+
+Whole-frame ranking found every optimum already visited, yet lost on terminal distance. Central ranking scored 113 against the historical hill baseline of 129. The pretrained controller saw all 40 volumes during training.
+
+Last review [12](../../archive/swarm/karla-reports/reviews/12.md) · blocked or inconclusive.
+
+## Sources for this handover
+
+[Baseline](../../tasks/3.25-lovro/baseline) · [Solutions](../../tasks/3.25-lovro/solutions) · [Data](../../tasks/3.25-lovro/data) · [Research](../../tasks/3.25-lovro/research) · [gyms-data notes](../../shared/gyms-data/BASELINE.md)
+
+- [shared/gyms-data/BASELINE.md](../../shared/gyms-data/BASELINE.md)
+- [tasks/3.25-lovro/baseline/scripts_local/sem_bench.py](../../tasks/3.25-lovro/baseline/scripts_local/sem_bench.py)
+- [archive/swarm/results.jsonl](../../archive/swarm/results.jsonl)
+- [tasks/3.25-lovro/research/experiments/3.25-r2.md](../../tasks/3.25-lovro/research/experiments/3.25-r2.md)
+- [tasks/3.25-lovro/research/experiments/3.25-r3.md](../../tasks/3.25-lovro/research/experiments/3.25-r3.md)
+- [archive/swarm/karla-reports/Selection.md](../../archive/swarm/karla-reports/Selection.md)
+
+## Independent checks
+
+| Wave | Local outcome | Supporting records |
+|---|---|---|
+| 12 | [Blocked or inconclusive](../../archive/swarm/karla-reports/reviews/12.md) | [Lessons](../../archive/swarm/karla-reports/lessons/12.md) · [Transfers](../../archive/swarm/karla-reports/transfers/12.md) · [Skills](../../archive/swarm/karla-reports/skills/12.md) |
+
+## Research history
+
+A plan records intent. Only a report can support a result. Recovery notes and mini runs are listed separately.
+
+| Version | Report | Supporting records |
+|---|---|---|
+| 3 | [Experiment](../../tasks/3.25-lovro/research/experiments/3.25-r3.md) | [Ideas](../../tasks/3.25-lovro/research/ideas/3.25-r3.md) · [Methods](../../tasks/3.25-lovro/research/methods/3.25-r3.md) · [Papers](../../tasks/3.25-lovro/research/papers/3.25-r3.md) · [Plans](../../tasks/3.25-lovro/research/plans/3.25-r3.md) |
+| 2 | [Experiment](../../tasks/3.25-lovro/research/experiments/3.25-r2.md) | [Ideas](../../tasks/3.25-lovro/research/ideas/3.25-r2.md) · [Methods](../../tasks/3.25-lovro/research/methods/3.25-r2.md) · [Papers](../../tasks/3.25-lovro/research/papers/3.25-r2.md) · [Plans](../../tasks/3.25-lovro/research/plans/3.25-r2.md) |
+| 1 | [Experiment](../../tasks/3.25-lovro/research/experiments/3.25.md) | [Ideas](../../tasks/3.25-lovro/research/ideas/3.25.md) · [Methods](../../tasks/3.25-lovro/research/methods/3.25.md) · [Papers](../../tasks/3.25-lovro/research/papers/3.25.md) · [Plans](../../tasks/3.25-lovro/research/plans/3.25.md) |
+
+[Recovery · 3.25-2.md](../../tasks/3.25-lovro/research/recovery/3.25-2.md)
+
+## Original result rows
+
+[baseline-stop · 61](../../archive/swarm/results.jsonl#L61) · [baseline-hill · 62](../../archive/swarm/results.jsonl#L62) · [baseline-pretrained · 63](../../archive/swarm/results.jsonl#L63) · [m-P8L-05 · 64](../../archive/swarm/results.jsonl#L64)
+
+## Candidate methods, including untested ideas
+
+[m-S6-19 · 59](../../archive/swarm/methods.jsonl#L59) · [m-P8L-05 · 151](../../archive/swarm/methods.jsonl#L151) · [m-P8b-04 · 156](../../archive/swarm/methods.jsonl#L156) · [m-P8b-05 · 157](../../archive/swarm/methods.jsonl#L157) · [m-P8b-06 · 158](../../archive/swarm/methods.jsonl#L158)
+
+<!-- Built by tools/board.py. Edit task.json and regenerate. -->
