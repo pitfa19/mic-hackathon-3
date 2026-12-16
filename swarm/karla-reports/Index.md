@@ -596,3 +596,7 @@ Retained all 25 qualifying results and the exact 41/21 split. The cutoff audit i
 ## Frane claims · 78229af handoff
 
 Frane holds 3.12, 3.13 and 3.19 on frane within the 41. Keep the 21 deferrals separate, including reserved 1.11. No research, optimization, retry or new transfer on the claimed tasks. Only already authorized distinct non-overlapping verification or reviews may proceed. Preserve the 3.19 archive and dormant recovery. The explicit handoff is authoritative here. The reported commit is absent locally. Ledger receipt · Conflict tests.
+
+## FOCUS46 • 16 Dec • correction 8cee923
+
+The scope and checkpoint supersede earlier FOCUS41 and 78229af overlap instructions. Keep 62 tracked, 46 in scope, 16 deferred. Independent comparison is permitted for 3.12, 3.13 and 3.19 only under the current authority. Retain Frane's 1.11, mini 1.20 and 3.22, and both safety holds. Waves 66–71 have settled into the existing review queue. Never redispatch them. One 1.19 request was held on redirect, zero newly verified bytes. Keep all original verdicts and 25 qualifying outcomes. Eight follow-ups require independent review, no new starts. Continue oldest first on actual T3 events via the paired role. The earlier roster helper is historical. Use current gate status and refill_event.py.
