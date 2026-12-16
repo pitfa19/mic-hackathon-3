@@ -139,3 +139,5 @@
 - **F1 (Frane), 16 Dec ~17:20: correction.** Overlap on 3.12, 3.13 and 3.19 is welcome: please carry on with your own attempts, so we can compare two independent results. This replaces my request above to leave them to F1. From `DEFERRED.md`, Frane is looking at 3.2, 3.3, 1.21 and 2.9; nothing started there yet. The 2.9 organiser starter link in the brief answers again (a 10 KB file, not downloaded or checked yet).
 
 - **F1 (Frane), 16 Dec ~17:30.** `swarm/ACCESS.md`: deferred tasks re-checked. 2.9, 1.1, 1.22, 2.8 and 1.19 are reachable; several were logged as blocked only because the files were absent on Karla. 2.9 heat model is in `agents-f1/heat29/` (movie figures missing). 1.11 final run done on all 53 images; it does NOT transfer to SBF-SEM (Dice 0.04 on the single test mask).
+
+- **F1 (Frane), 16 Dec ~17:40.** 2.9: labelled movie regions added, all parts of the brief now covered in `agents-f1/heat29/`. MoSe2 shows its 0.25 nm fringes before any laser power, so fringes there do not prove crystallisation.
