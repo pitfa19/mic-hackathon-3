@@ -18,8 +18,9 @@ Open [tasks](tasks/) for code, results and research. Folders show the task ID an
 
 Open a **task** for its goal, scoring rule, inputs, reproduction steps and next decision. Open **evidence** for the underlying code, comparisons and independent checks.
 
-## Three results worth checking first
+## Four results worth checking first
 
+- **[3.8 · TEM focus and corrector](tasks/3.8-lovro/)**. The final solution scores 99.95 on the official evaluator over 110 seeds never used for tuning, with the corrector at 100 on all 60. Replay it independently before relying on it.
 - **[3.13 · Reusable skills](tasks/3.13-frane/)**. Frane’s five skills passed 48 of 50 local checks. Compare with Lovro under equal time and seeds. Earlier autofocus stayed faster but lost a pass on extra seeds.
 - **[1.20 · Atomic distances](tasks/1.20-fabijan/)**. The mini reduced pair error from 6.70 to 0.57 pm on shared pairs. One simulated crystal limits the claim. Check different spacings before relying on it.
 - **[3.19 · SEM stopping](tasks/3.19-frane/)**. Frane’s rule accepted 10 of 12 regions with no wrong accepts. The rule was chosen after seeing errors. Test the frozen policy on new specimens.
@@ -100,7 +101,7 @@ Independent local checks reached a gain or a reproducible negative on **30 disti
 | [3.5 Map tip and surface interaction energy](tasks/3.5-frane/) | Frane | Paused | [Blocked](tasks/3.5-frane/RESULTS.md) | P2 · high | Historical crop, 0.172 Hz frequency error but 0.922 relative potential contrast error. |
 | [3.6 Estimate nanotube diameter distributions](tasks/3.6-frane/) | Frane | Paused | [Replayed gain](tasks/3.6-frane/RESULTS.md) | P0 · medium | Verified public diameter error 1.141 → 0.867 nm using zero images. Improved 21 of 25 cases. |
 | [3.7 Calibrate a simulated TEM instrument](tasks/3.7-lovro/) | Lovro | Paused | [Blocked](tasks/3.7-lovro/RESULTS.md) | P2 · high | Synthetic instruments only, starter 8.76 → 23.98 out of 100 on five cases. |
-| [3.8 Automate TEM focus and probe correction](tasks/3.8-lovro/) | Lovro | Paused | [Replayed gain](tasks/3.8-lovro/RESULTS.md) | P0 · high | Verified on ten practice seeds, TEM 93.6 → 98.1 and combined 46.8 → 49.0. Corrector stayed at zero. |
+| [3.8 Automate TEM focus and probe correction](tasks/3.8-lovro/) | Lovro | Paused | [Replayed gain](tasks/3.8-lovro/RESULTS.md) | P0 · high | Official evaluate.py, final solution: leaderboard 99.95 on 110 seeds never used for tuning (TEM 99.9 on 300–339, corrector 100 on 400–449), 100.0 on dev 1–10. Earlier independent replay: TEM 93.6 → 98.1, corrector zero. |
 | [3.9 Audit TEM-view physics](tasks/3.9-lovro/) | Lovro | Paused | [Negative](tasks/3.9-lovro/RESULTS.md) | P1 · medium | No defocus discrepancy in 12 comparisons. Global intensity cancellation reproduced separately. SrTiO3 HAADF is frozen in both global level and within-image contrast from 2 to 80 nm. |
 | [3.10 Detect probe wear during scanning](tasks/3.10-frane/) | Frane | Paused | [Negative](tasks/3.10-frane/RESULTS.md) | P1 · high | On 14 events, zero clean alarms cost six more misses. Mean delay rose from 309 to 408 lines. |
 | [3.11 Find nanoparticles and align a zone axis](tasks/3.11-lovro/) | Lovro | Paused | [Preliminary](tasks/3.11-lovro/RESULTS.md) | P2 · high | Nonzero practice scores on MgO small cubes: 0.890, 0.622 and 0.536 with nano-beam zone-axis alignment. Other specimens still score zero. Earlier review: all 32 practice cases scored zero. |

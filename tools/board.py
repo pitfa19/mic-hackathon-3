@@ -357,7 +357,8 @@ def board(tasks, refs, rows):
            "briefs and family baselines. [Archive](archive/) preserves previous coordination records and independent reviews.", "",
            "Open a **task** for its goal, scoring rule, inputs, reproduction steps and next decision. "
            "Open **evidence** for the underlying code, comparisons and independent checks.", "",
-           "## Three results worth checking first", "",
+           "## Four results worth checking first", "",
+           "- **[3.8 · TEM focus and corrector](tasks/3.8/)**. The final solution scores 99.95 on the official evaluator over 110 seeds never used for tuning, with the corrector at 100 on all 60. Replay it independently before relying on it.",
            "- **[3.13 · Reusable skills](tasks/3.13/)**. Frane’s five skills passed 48 of 50 local checks. Compare with Lovro under equal time and seeds. Earlier autofocus stayed faster but lost a pass on extra seeds.",
            "- **[1.20 · Atomic distances](tasks/1.20/)**. The mini reduced pair error from 6.70 to 0.57 pm on shared pairs. One simulated crystal limits the claim. Check different spacings before relying on it.",
            "- **[3.19 · SEM stopping](tasks/3.19/)**. Frane’s rule accepted 10 of 12 regions with no wrong accepts. The rule was chosen after seeing errors. Test the frozen policy on new specimens.",

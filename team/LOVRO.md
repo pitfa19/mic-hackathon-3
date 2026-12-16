@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|
 | [1.3 Predict microscopy patch choices](../tasks/1.3-lovro/) | Lovro | Paused | [Replayed gain](../tasks/1.3-lovro/RESULTS.md) | P0 · medium | Change future choices and verify that earlier predictions stay identical. |
 | [1.10 Sample, instrument or beam?](../tasks/1.10-lovro/) | Lovro | Paused | [Replayed gain](../tasks/1.10-lovro/RESULTS.md) | P0 · medium | Test the apoferritin step exclusion and the ice dose limit on held-out series before relying on 90.7. |
-| [3.8 Automate TEM focus and probe correction](../tasks/3.8-lovro/) | Lovro | Paused | [Replayed gain](../tasks/3.8-lovro/RESULTS.md) | P0 · high | Keep the repeated focus adjustment as the reference at a fixed call budget. |
+| [3.8 Automate TEM focus and probe correction](../tasks/3.8-lovro/) | Lovro | Paused | [Replayed gain](../tasks/3.8-lovro/RESULTS.md) | P0 · high | Replay solutions/final/submission.py independently on fresh seeds before treating 99.95 as verified. |
 | [3.18 AtomFab fabrication policy](../tasks/3.18-lovro/) | Lovro | Paused | [Preliminary](../tasks/3.18-lovro/RESULTS.md) | P0 · medium | Compare exposure and damage on identical paired targets. |
 | [3.21 TwinLitho dose optimization](../tasks/3.21-lovro/) | Lovro | Paused | [Replayed gain](../tasks/3.21-lovro/RESULTS.md) | P0 · medium | Check that each layout family has measurable remaining error before tuning. |
 | [3.24 SEM resolution, sampling and dose](../tasks/3.24-lovro/) | Lovro | Paused | [Replayed gain](../tasks/3.24-lovro/RESULTS.md) | P0 · low | Recompute pass and time contributions for each condition. |
