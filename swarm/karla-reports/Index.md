@@ -434,3 +434,56 @@ The organizer proposal confirms 143/20/7 for 1.21. This supersedes the earlier s
 Transfer kit verified eight archived contrasts with zero additional credits. Ten future tests proposed. Admissions 19–22 are 1.9, 3.18, 3.7 and 2.7. Dispatch. No new heavy slots. Review capacity increased to four with a shared resource gate.
 
 Storage and uptime notes · Measured footprint. The footprint outside the task tree is dominated by T3 activity and Git checkpoints. The 30 s sampling loop includes brief telemetry reloads. No experiment or reviewer was stopped.
+
+### Admission 15 · closed · 11 qualifying tasks
+[2.10 review](reviews/15.md) · Rerun · [Lessons](lessons/15.md) · [Skill](skills/15.md) · [Transfers](transfers/15.md) · 15 measured comparisons
+Local simulation only. The original demonstration permits generated inputs. Both required temperature plateaus were simulated. Coordinator matched all 16 CSVs and four figures across full, clean and independent runs, verified the organizer PDF and 123 protected inputs, and checked all nine metrics against three controls on B and ten power variants. Scan RMSE fell from 1.399 to 0.287 nm on B. On exact temperature schedules C1 and C2, two lags lost to instantaneous by 1.243 and 1.565 nm. The transferred control design counts once. Ten hypotheses, three future proposals. 1.22 is now in fresh review, 2.2 awaits capacity. No qualifying credit for proposals or pending work.
+
+### Data checkpoint · 2.1
+[Recovery proof](recovery/2.1-2.md) · Manifest · [Original blocked report](experiments/2.1.md). Three source GIFs and the metadata file match the public Git tree. All 200 frame positions passed the metadata check. The next open research position is reserved in the recovery queue for 2.1-r2. No research or review started for the retry. Eleven qualifying tasks remain recorded. Karla keeps eight research workers and four reviewers while the heavy queue is backlogged. The 1.9 service lease waits behind the two retained simulator reviews.
+
+### Accepted 3.22 handoff · 13:55 UTC
+Plan · Gate verification · 3.22 evidence inbox · Placement and safeguards
+The existing mini monitor accepted exclusive 3.22 ownership. Only the public virtual browser simulator is approved. No accounts, physical instruments or Karla starts. The original 04 verdict and all in-flight slots are unchanged. Keep 1.20 mini-owned and preliminary. 1.21 still requires the separate 170-pair package. No new credit.
+
+### Procedural recovery and simulator check · 13:58 UTC
+[3.20](recovery/3.20-2.md) passed seven staged file hashes, the Git tree and blob checks, pinned private Pillow and static scorer checks. Replay only the original procedural generation and policies before evaluating any changes. [2.3](recovery/2.3-2.md) passed eight code and 388 data hashes including 240 original development arrays. Original 60 IDs verified, zero overlap with replacement development IDs. Historical revision inferred from metadata and card. Preserve original attempts. Queue order is 2.1-r2, 3.20-r2 and 2.3-r2 when worker capacity opens. Data preparation moved on to 2.8 and 1.18. Simulator check found one live, unstarted 1.9 request after 827 s. The actual shared lock had a holder and waiter. Legacy reviews retain priority until both close. No starts forced. Eleven qualifying tasks.
+
+### Admissions 14 and 16 closed · 11 qualifying outcomes
+[3.14 independent review](reviews/14.md) matched 45 outputs across both runs. Four demo presets and 40 injected cases do not establish physical novelty. All strong patches were missed. Missing independent labels, split and scorer. [1.22 independent review](reviews/16.md) confirmed 21 missing exports and a 10.0585 µm landmark conflict. Before any recovery run, resolve H2's signed versus absolute residual and validate alignment on independent landmarks. Both blocked. [14 proposals](transfers/14.md) and [16 proposals](transfers/16.md) are untested. Closed reviews record 264 hypothesis entries after previously identified reuse, 15 exercised transfer comparisons including diagnostics, ten gains and one reproducible negative. No new credit.
+
+### Fresh attempts and review queue · 14:04 UTC
+[2.1-r2](plans/2.1-r2.md) and [3.20-r2](plans/3.20-r2.md) dispatched in admissions 23 and 24. Admission 25 now holds 2.3-r2. 2.3 input seal and 388 data digests passed. Use public development data only. The original blocked verdicts remain in the history. No measured credit yet. Dispatch record
+ 
+2.2 and 2.7 have fresh reviewers. In the 2.7 simulation height improved on all ten fast profiles but no speed satisfied the joint force criterion. [3.18](experiments/3.18.md) replayed 13 outputs. Conditional retry tied always at 532/640, behind the unchanged learner at 534. [3.25](experiments/3.25.md) replayed seven fixture arms and input hashes. Official model self-check passed, but the original dataset was unavailable. These last two await independent review in that order. Support work continues on 2.8 and 1.18 recovery and the next matched controls. [Selection board](Selection.md)
+
+### Monitor and access checkpoint · 14:06 UTC
+Ten access decisions · 14 unique plans and dispatches · Footprint · Simulator constraint
+Eight Karla research workers, four reviewers, one data worker and one cross-task researcher each have a separate plan. No duplicated assignment. 69 samples through 14:05:10 UTC, longest interval 30.37 s, zero errors. The Karla tree held 10.33 GiB. Outside it the owner-specific inventory found about 93 MiB of touched files in the project and 540 MiB in control, none in sampled caches. Touched allocations are not net growth. 1.9 waited 1,229 seconds at inspection, still first after the existing simulator lock and legacy reviews. Keep automatic backpressure. No throughput claim based on a single new closure.
+
+### Admissions 17 and 22 · two reproducible negatives
+[2.2 review](reviews/17.md) confirmed ten prediction archives against both runs. Species-aware forecasts lost to persistence on nine frames. Only 49 of 178 Si sites matched. One movie cannot validate a force field. [2.7 review](reviews/22.md) matched all eight replay files. The simulator meets the software brief. Lag improved ten fast height traces but failed the force constraint. Joint wins were zero out of 30, with ten independent generated profiles. No hardware validation or official scores. Both outcomes count as reproducible negatives. Total 13 distinct qualifying outcomes, 284 hypothesis entries and 17 measured comparisons including two diagnostic endpoints. [17 proposals](transfers/17.md) · [22 proposals](transfers/22.md) · Kit 03. No proposal credit. Independent reviews of 3.18 and 3.25 now assigned.
+
+Data check 03 verified the 2.8 training release and dependency wheels. Evaluation access remains unresolved. 1.18 archives are unavailable. Neither qualifies for requeue. All nine staged hashes passed. No hidden data accessed.
+
+### Admissions 25 and 24 sealed · 26 and 27 dispatched
+[2.3 retry](experiments/2.3-r2.md) replayed exactly on the 60 original public development cases. The weighted near-hit rose from 110 to 114 of 120, but hard exact fell from 15 to 13 of 20. The midrank transfer failed. [3.20 retry](experiments/3.20-r2.md) reproduced the procedural baseline. Gradient and fringe priority agreed, accepting no test scenes. Five equal-budget alternatives retained one correct test scene. All result files matched on replay. The Matplotlib cache differed only in font ordering. Both await independent review. No new credit.
+
+Karla admitted 1.5 and 3.5 in the freed worker positions. Dispatch. Public data preparation covers 3.19 and 3.10, and the cross-task audit checks shortlist sensitivity on closed files only.
+
+### Wave 10 closed · three earlier assignments verified
+[Independent review](reviews/10.md) · [Lessons](lessons/10.md) · [Controls](transfers/10.md) · [Workflow](skills/10.md). All 1,965 pre/post checks matched. The 1.3 chronological comparison improved GPT selections from 57 to 81 of 210 on one scan. The 3.8 practice comparison improved combined score from 46.8 to 49.0 with eight more TEM calls per seed. The 1.10 specimen rule gained three development cases without losses, scoring 58.0 after 51.2. Contested performance did not change. The 59.0 combination lost two instrument cases. Three new measured failures include a stage-compensation diagnostic with no changed decisions.
+ 
+16 distinct qualifying tasks, including three negatives. 314 recorded hypothesis entries across closed reviews, 20 measured comparisons including three feature or diagnostic endpoints. All three wave 10 experiments and their review were already in progress before the scheduling upgrade. Do not attribute them to the new capacity. Independent review now covers the recovered 2.3 public roster. Retain the 07 simulator reservation.
+
+### Admission 18 sealed · 28 dispatched
+[2.6 evidence](experiments/2.6.md) passed 403 recorded hashes plus 123 protected inputs. Midranks lost five decisions to raw pooling on the added seeds. Hybrid tied notebook physics on 2,399 of 2,400 correct in aggregate but lost to radial features under shift. These are local diagnostics pending review, with official criteria unspecified. The freed slot is assigned to 1.17 for the original microscopy images and grain controls.
+
+### Admission 20 closed · 17 qualifying results
+[AtomFab independent review](reviews/20.md) matched all 13 files against both worker runs, 52 evidence hashes and 279 protected checks. Conditional retry tied always at 532/640 with two extra exposure units, behind the unchanged learner at 534. The two losses persisted on 548 distinct starts. Offline only. One failed transfer, ten hypotheses including two untested. [Workflow](skills/20.md) · [Lessons](lessons/20.md) · [Proposals](transfers/20.md). A fresh reviewer now holds the 3.20 retry.
+
+Shortlist sensitivity audit covered 328 contrasts. All original gains survive single-group deletions. ILT beats 3.21 under shift in all four groups. Whole-frame correction remains faster and higher-scoring than taper for 2.5. Clipping beats base ridge on 2.4 mean score. Keep the provisional order with these limits. No new transfer or task credit.
+
+### 15:22 CET · quiet-load trial expired
+Trial report · Tests · Counts
+Four jobs observed in eight snapshots, 88 seconds eligible. The account guard backed off automatically at 19.4% short CPU. The equal ten-minute comparison found nine successful heavy batch exits in both windows and longer median worker and reviewer waits. All four qualifying outcomes closed from earlier starts. Automatic rollback confirmed. Retain the three-job ceiling and 8/4 positions. Post-upgrade rate excluding carryover was 4.26/hour at expiry. Fifteen closed reviews now account for 17 qualifying results, 324 hypothesis entries and 21 measured transfers including three diagnostics.
