@@ -1,0 +1,26 @@
+{
+  "problem_number": "1.14",
+  "title": "Reconstruct sparse force curves",
+  "description": "",
+  "modality_tags": [
+    "Student team"
+  ],
+  "keywords": [],
+  "links": {
+    "repo": "",
+    "video": "",
+    "paper": ""
+  },
+  "results_commit": "",
+  "headline": {
+    "metric": "",
+    "baseline": null,
+    "ours": null,
+    "cases": "",
+    "scorer": ""
+  },
+  "prior_work": [],
+  "credits": [],
+  "ai_tools": [],
+  "status": "draft"
+}
