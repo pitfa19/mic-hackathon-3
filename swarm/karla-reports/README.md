@@ -24,7 +24,7 @@ Scores use task-specific metrics. A review covers its entire wave. Work in progr
 | 1.4 Molecule from AFM | Wait | Karla | 50 → 56/57 retrieved | [Report](experiments/1.4.md) · [Method](methods/1.4.md) · [Ideas](ideas/1.4.md) · [Papers](papers/1.4.md) · [Plan](plans/1.4.md) |
 | 1.5 Sharper Light Maps | Negative | Karla | 127.63 vs 108.19 RMSE | [Report](experiments/1.5.md) · [Method](methods/1.5.md) · [Ideas](ideas/1.5.md) · [Papers](papers/1.5.md) · [Plan](plans/1.5.md) · [Review](reviews/26.md) |
 | 1.6 Multiscale Tomograms | Blocked | Karla | — | [Report](experiments/1.6.md) · [Method](methods/1.6.md) · [Ideas](ideas/1.6.md) · [Papers](papers/1.6.md) · [Plan](plans/1.6.md) · [Review](reviews/05.md) |
-| 1.7 X-ray to EM Reg | Blocked | Karla | — | [Report](experiments/1.7.md) · [Method](methods/1.7.md) · [Ideas](ideas/1.7.md) · [Papers](papers/1.7.md) · [Plan](plans/1.7.md) · [Review](reviews/06.md) |
+| 1.7 X-ray to EM Reg | Ready | Karla | — | [Report](experiments/1.7.md) · [Method](methods/1.7.md) · [Ideas](ideas/1.7.md) · [Papers](papers/1.7.md) · [Plan](plans/1.7.md) · [Recovery](recovery/1.7-2.md) |
 | 1.8 Segmentation Quality | Verified | Karla | 73 → 83 of 169 | [Report](experiments/1.8.md) · [Method](methods/1.8.md) · [Ideas](ideas/1.8.md) · [Papers](papers/1.8.md) · [Plan](plans/1.8.md) · [Review](reviews/01.md) |
 | 1.9 TEM Focus & Diff | Work | Karla | — | [Method](methods/1.9.md) · [Ideas](ideas/1.9.md) · [Papers](papers/1.9.md) · [Plan](plans/1.9.md) |
 | 1.10 Sample/Inst/Beam | Verified | Karla | 51.2 → 58.0 | [Report](experiments/1.10.md) · [Method](methods/1.10.md) · [Ideas](ideas/1.10.md) · [Papers](papers/1.10.md) · [Plan](plans/1.10.md) · [Review](reviews/10.md) |
@@ -40,7 +40,7 @@ Scores use task-specific metrics. A review covers its entire wave. Work in progr
 | 1.20 Atom Distances | Reserved | mini | Detection 0.8732 → 1.0000 · radial 7.76 → 3.797789 pm | [Mini pilot](mini/1.20/20261216-1427/summary.md) |
 | 1.21 Agent Steel Seg | Access Check | Karla | — | Pending |
 | 1.22 Find It, Measure It | Blocked | Karla | No benchmark score | [Report](experiments/1.22.md) · [Method](methods/1.22.md) · [Ideas](ideas/1.22.md) · [Papers](papers/1.22.md) · [Plan](plans/1.22.md) · [Review](reviews/16.md) |
-| 1.23 Fast Strain Maps | Blocked | Karla | — | [Report](experiments/1.23.md) · [Method](methods/1.23.md) · [Ideas](ideas/1.23.md) · [Papers](papers/1.23.md) · [Plan](plans/1.23.md) · [Review](reviews/08.md) |
+| 1.23 Fast Strain Maps | Ready | Karla | — | [Report](experiments/1.23.md) · [Method](methods/1.23.md) · [Ideas](ideas/1.23.md) · [Papers](papers/1.23.md) · [Plan](plans/1.23.md) · [Recovery](recovery/1.23-2.md) |
 | 1.24 Defects in MoS2 | Wait | Karla | 44.3% lower disagreement | [Report](experiments/1.24.md) · [Method](methods/1.24.md) · [Ideas](ideas/1.24.md) · [Papers](papers/1.24.md) · [Plan](plans/1.24.md) |
 | 1.25 Sparse STEM Defects | Wait | Karla | 0.4153 → 0.4068 F1 | [Report](experiments/1.25.md) · [Method](methods/1.25.md) · [Ideas](ideas/1.25.md) · [Papers](papers/1.25.md) · [Plan](plans/1.25.md) |
 | 1.26 Viral Attachment | Reserved | safety | — | Pending |

@@ -12,7 +12,7 @@ The coordinator ranks the current shortlist by demonstrated gains, independent r
 | 1.4 Molecule from AFM | Preliminary | 50 → 56/57 retrieved | Medium | Independent graph labels | High | High | Seven stacks. Shift integration retrieved 44/49 vs 48 AFM alone. Molecular identification remains unverified. |
 | 1.5 Sharper Light Maps | Reproduced negative | 127.63 vs 108.19 RMSE | Medium | Timing traces | High | Medium | Timing lost to curvature on all four nominal folds. All 420 predictions changed. Full timing traces unavailable. |
 | 1.6 Multiscale Tomograms | Blocked | — | Unrated | Unknown | Unrated | High | Zenodo 24986409 high + 24981332 medium, RFI 07daee4, mrcfile + mdocfile, reconcile slice scorer first |
-| 1.7 X-ray to EM Reg | Blocked | — | Unrated | Unknown | Unrated | High | Zenodo 25072419 planar pair first, 25104872 slabs 10/11 and 25104929 slab 15 only after 3D pairing and footprint agreement, same RFI readers |
+| 1.7 X-ray to EM Reg | Inventory | — | Unrated | Unknown | Unrated | High | Zenodo 25072419 planar pair first, 25104872 slabs 10/11 and 25104929 slab 15 only after 3D pairing and footprint agreement, same RFI readers |
 | 1.8 Segmentation Quality | Reproduced gain | 73 → 83 of 169 | Medium | Replication | High | Low | Secondary rule. Weak paired evidence. |
 | 1.9 TEM Focus & Diff | In progress | — | Unrated | Unknown | High | Assess | Check original truth and local TEM-view dependency |
 | 1.10 Sample/Inst/Beam | Reproduced gain | 51.2 → 58.0 | Medium | Contested labels | High | Medium | Specimen rule gained three without losses. The 59.0 combination lost two instrument cases. Contested unchanged. |
@@ -28,7 +28,7 @@ The coordinator ranks the current shortlist by demonstrated gains, independent r
 | 1.20 Atom Distances | Preliminary | Detection 0.8732 → 1.0000 · radial 7.76 → 3.797789 pm | Unrated | Pair distances | High | Medium | Mini M4, simulated development images 200–999. 71,735 eligible columns. Alternate scorer found zero misses, extras or collisions on the same checkpoint. Training 78 s, total 222 s. Needs separate retraining, independent review and interatomic distance error. |
 | 1.21 Agent Steel Seg | Access check | — | Unrated | Exact membership | High | Access review | Separate prepared DP800 split 143/20/7 required. Historical 144/20/7 is a proxy. Archive returned HTTP 403. No training. |
 | 1.22 Find It, Measure It | Blocked | No benchmark score | Unrated | 21 measurement files | Medium | Access review | Missing 21 exports. Independent metadata check found a 10.0585 µm landmark discrepancy. Reconcile signed and absolute residuals before testing H2. |
-| 1.23 Fast Strain Maps | Blocked | — | Unrated | Unknown | Unrated | Access review | Saarland ZIP Referenz/Test BMP and TIFF pairs, require conventional DIC reference and timing definition |
+| 1.23 Fast Strain Maps | Inventory | — | Unrated | Unknown | Unrated | Assess | Saarland ZIP Referenz/Test BMP and TIFF pairs, require conventional DIC reference and timing definition |
 | 1.24 Defects in MoS2 | Preliminary | 44.3% lower disagreement | Medium | Physical validation | High | Medium | 82 scans from one field. 34 of 82 candidate–bias pairs passed checks. No median selection gain. Repeatability only. |
 | 1.25 Sparse STEM Defects | Preliminary | 0.4153 → 0.4068 F1 | Medium | Sparse sampling | High | Medium | Failed at 25%. Improved 0.1265 to 0.2058 at 10% with 26.4% recall. Public local evaluation only. |
 | 1.26 Viral Attachment | Reserved | — | Unrated | Unknown | Unrated | Assess | Safety hold |
