@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L416-L433) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · [Fabijan](../../team/FABIJAN.md) · P1 · high effort · Negative
+**In progress** · [Fabijan](../../team/FABIJAN.md) · P1 · high effort · Negative
 
 Find defects directly from sampled pixels and compare with reconstructing the image first.
 
