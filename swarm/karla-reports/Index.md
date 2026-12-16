@@ -527,3 +527,9 @@ Separate owner amendment · Verification · Archive constraints
 The gate and monitor now apply 500,000,000,000 bytes across Karla. The quiet and stop cutoffs preserve 6 GiB and 2 GiB of headroom. The first independent preflight counted 25.55 GB allocated and 6.44 GB reserved. The monitor returned to quiet expansion after three synchronized intervals. Existing jobs, evidence, mini reservations and safety holds stayed intact.
 
 All roles must include the amendment at their next safe handoff. Bound concurrent output, extraction, caches and temporary files through resource_gate.py. Keep existing task limits. Eight archives across 1.6, 1.7 and 3.19 still exceed both the object and time limits. No new data access, retries or budget changes beyond aggregate storage.
+
+## 15:20 UTC · public-data-20261216
+
+Owner amendment · Initial proof · Live 62-task inventory
+
+Use the new fetch gate at every safe handoff. Two transfers maximum at 10 MiB/s each only when quiet. Prior 3 GiB and aggregate duration limits removed. Keep all access, site and 500 GB controls. Both planar 1.7 archives and both 1.23 pairs verified. The gate accepted one 1.23 requeue. No scoring by data preparation.
