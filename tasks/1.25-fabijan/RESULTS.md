@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-At 25% sampling F1 fell from 0.415 to 0.407. At 10% it rose from 0.127 to 0.206.
+At 25% sampling, adding the sampling mask improved F1 from 0.8450 to 0.8719. Both networks reconstructed missing pixels.
 
-The primary 25% test added 163 hits and 913 false positives. At 10% the gain repeated on extra cases. A later filter raised 25% F1 from 0.421 to 0.427 against unweighted detection but increased mean location error and removed 40 true hits.
+On 20 held-out frames with three masks each, the mask-aware model found 304 more targets and made 152 fewer false detections. Mean localization error improved from 0.497 to 0.488 px. The earlier negative test used a different panel. Acquisition independence is unknown.
 
 Last review [13](../../archive/swarm/karla-reports/reviews/13.md) · negative.
 
@@ -12,6 +12,11 @@ Last review [13](../../archive/swarm/karla-reports/reviews/13.md) · negative.
 
 [Baseline](../../tasks/1.25-fabijan/baseline) · [Solutions](../../tasks/1.25-fabijan/solutions) · [Data](../../tasks/1.25-fabijan/data) · [Research](../../tasks/1.25-fabijan/research) · [recon-a notes](../../shared/recon-a/BASELINE.md)
 
+- [tasks/1.25-fabijan/solutions/masked/README.md](../../tasks/1.25-fabijan/solutions/masked/README.md)
+- [tasks/1.25-fabijan/solutions/masked/comparison.ipynb](../../tasks/1.25-fabijan/solutions/masked/comparison.ipynb)
+- [tasks/1.25-fabijan/solutions/masked/evidence/summary.json](../../tasks/1.25-fabijan/solutions/masked/evidence/summary.json)
+- [tasks/1.25-fabijan/solutions/masked/evidence/paired.json](../../tasks/1.25-fabijan/solutions/masked/evidence/paired.json)
+- [tasks/1.25-fabijan/solutions/masked/evidence/coverage.json](../../tasks/1.25-fabijan/solutions/masked/evidence/coverage.json)
 - [shared/recon-a/BASELINE.md](../../shared/recon-a/BASELINE.md)
 - [tasks/1.25-fabijan/baseline/scripts/defect125.py](../../tasks/1.25-fabijan/baseline/scripts/defect125.py)
 - [archive/swarm/karla-reports/reviews/13.md](../../archive/swarm/karla-reports/reviews/13.md)

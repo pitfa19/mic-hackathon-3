@@ -8,9 +8,9 @@ Find defects directly from sampled pixels and compare with reconstructing the im
 
 [Baseline](../../tasks/1.25-fabijan/baseline) · [Solutions](../../tasks/1.25-fabijan/solutions) · [Data](../../tasks/1.25-fabijan/data) · [Research](../../tasks/1.25-fabijan/research) · [recon-a notes](../../shared/recon-a/BASELINE.md)
 
-**Local evidence** · At 25% sampling F1 fell from 0.415 to 0.407. At 10% it rose from 0.127 to 0.206.
+**Local evidence** · At 25% sampling, adding the sampling mask improved F1 from 0.8450 to 0.8719. Both networks reconstructed missing pixels.
 
-The primary 25% test added 163 hits and 913 false positives. At 10% the gain repeated on extra cases. A later filter raised 25% F1 from 0.421 to 0.427 against unweighted detection but increased mean location error and removed 40 true hits.
+On 20 held-out frames with three masks each, the mask-aware model found 304 more targets and made 152 fewer false detections. Mean localization error improved from 0.497 to 0.488 px. The earlier negative test used a different panel. Acquisition independence is unknown.
 
 Last review [13](../../archive/swarm/karla-reports/reviews/13.md) · negative.
 
@@ -20,19 +20,17 @@ Match detections within four pixels. Compare precision, recall, F1, localization
 
 ## Data and access
 
-The EMSeek WSe₂ subset has 107 images and labels, about 93 MB. The reviewed panel used 40 images plus ten extra. Sequence identities are unavailable.
+107 WSe₂ images and bounding-box labels. Train on frames 1–63, validate on 69–82 and evaluate on 88–107. Gaps separate the groups. No specimen IDs were available.
 
 ## Reproduction
 
-With a complete local subset, the historical recon-a baseline is `python3 scripts/defect125.py data125/atomic_defects/WSe2`. It uses eight processes. Review 13 gives the matched panel and counts for the later comparison.
+Follow solutions/masked/README.md for the two reconstruction controls. The coordinate replay checked all 540 cases including the classical baseline.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.25 /absolute/new/folder`. External inputs are separate.
 
-## Next tests after restart
+## Next decision
 
-1. Recover candidate sites missed by both methods at fixed sampling cost.
-2. Compare with interpolation and unweighted detection on the same masks without increasing location error.
-3. Check the low-sampling gain on separate sequences and include reconstruction time.
+1. Compare a direct detector using only measured intensities and the binary mask with the strongest reconstruction control on identical masks.
 
 ## Delivery requirements
 
