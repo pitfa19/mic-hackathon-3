@@ -2,7 +2,9 @@
 
 [Team split](TEAM.md) · [Fabijan](team/FABIJAN.md) · [Frane](team/FRANE.md) · [Lovro](team/LOVRO.md) · [Source guide](SOURCES.md) · [Original brief](shared/brief/problems.md)
 
-![Team 0 done, 0 in progress, 30 reviewed, 9 open, 21 waiting. Fabijan 0 done, 0 in progress, 9 reviewed, 4 open, 7 waiting. Frane 0 done, 0 in progress, 10 reviewed, 3 open, 7 waiting. Lovro 0 done, 0 in progress, 11 reviewed, 2 open, 7 waiting](team/progress.svg)
+![Team 0 done, 1 in progress, 30 reviewed, 8 open, 21 waiting. Fabijan 0 done, 1 in progress, 9 reviewed, 3 open, 7 waiting. Frane 0 done, 0 in progress, 10 reviewed, 3 open, 7 waiting. Lovro 0 done, 0 in progress, 11 reviewed, 2 open, 7 waiting](team/progress.svg)
+
+**In progress** · Fabijan [1.20](tasks/1.20-fabijan/)
 
 **60 assigned** · 2 on [safety hold](team/UNASSIGNED.md) · [Update progress](TEAM.md#update-progress)
 
@@ -59,7 +61,7 @@ Independent local checks reached a gain or a reproducible negative on **30 disti
 | [1.17 Segment grains in oxide films](tasks/1.17-frane/) | Frane | Paused | [Negative](tasks/1.17-frane/RESULTS.md) | P2 · high | No stability wins across nine fields. Grain accuracy remains unknown. |
 | [1.18 Check atomic measurements after denoising](tasks/1.18-fabijan/) | Fabijan | Deferred | [Blocked](tasks/1.18-fabijan/RESULTS.md) | P2 · medium | Historical experimental F1 fell from 0.9436 to 0.9274 after smoothing across ten images. |
 | [1.19 TileBac membrane image assessment](tasks/1.19-fabijan/) | Fabijan | Paused | [Blocked](tasks/1.19-fabijan/RESULTS.md) | P2 · unknown | Historical inner-region overlap 0.866 on 52 tiles. No discontinuity score. |
-| [1.20 Measure interatomic distances in STEM](tasks/1.20-fabijan/) | Fabijan | Paused | [Preliminary](tasks/1.20-fabijan/RESULTS.md) | P0 · medium | Mini simulation, mean absolute pair error 6.702 → 0.567 pm over 100,365 shared pairs. |
+| [1.20 Measure interatomic distances in STEM](tasks/1.20-fabijan/) | Fabijan | In progress | [Preliminary](tasks/1.20-fabijan/RESULTS.md) | P0 · medium | Mini simulation, mean absolute pair error 6.702 → 0.567 pm over 100,365 shared pairs. |
 | [1.21 Compare agent designs for steel segmentation](tasks/1.21-fabijan/) | Fabijan | Deferred | [Blocked](tasks/1.21-fabijan/RESULTS.md) | P2 · high | Proxy split, Otsu test overlap 0.700. Small U-Net validation overlap 0.812 at epoch 10. |
 | [1.22 Rank features across microscopy channels](tasks/1.22-frane/) | Frane | Paused | [Blocked](tasks/1.22-frane/RESULTS.md) | P2 · high | Brass only, top-40 enrichment 1.294× → 1.376×. All-sample evaluation blocked. |
 | [1.23 Estimate displacement and strain faster](tasks/1.23-frane/) | Frane | Paused | [Negative](tasks/1.23-frane/RESULTS.md) | P1 · high | TIFF, optical flow took 2.32 s vs 16.47 s for correlation, with higher image error of 19.17 vs 15.00. |
