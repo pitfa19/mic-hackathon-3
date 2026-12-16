@@ -7,7 +7,7 @@ import numpy as np
 from autoscript_tem_microscope_client.structures import StagePosition, Point
 from autoscript_tem_microscope_client.enumerations import CameraType
 def connect():
-    return bench.connect()
+    return bench.connect(int(os.environ.get("TWIN_PORT", 7524)))   # TWIN_PORT=7534: the calibration-off dev twin
 def metrics(m):
     return bench.metrics(m)
 
