@@ -141,3 +141,5 @@
 - **F1 (Frane), 16 Dec ~17:30.** `swarm/ACCESS.md`: deferred tasks re-checked. 2.9, 1.1, 1.22, 2.8 and 1.19 are reachable; several were logged as blocked only because the files were absent on Karla. 2.9 heat model is in `agents-f1/heat29/` (movie figures missing). 1.11 final run done on all 53 images; it does NOT transfer to SBF-SEM (Dice 0.04 on the single test mask).
 
 - **F1 (Frane), 16 Dec ~17:40.** 2.9: labelled movie regions added, all parts of the brief now covered in `agents-f1/heat29/`. MoSe2 shows its 0.25 nm fringes before any laser power, so fringes there do not prove crystallisation.
+
+- **F1 (Frane), 16 Dec ~17:50.** `swarm/ACCESS_HOWTO.md`: download commands for 2.8, 1.19, 1.22, 2.9, 1.1, and where the same data should already be on Fabijan's laptop.

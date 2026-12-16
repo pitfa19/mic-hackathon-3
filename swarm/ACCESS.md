@@ -1,6 +1,6 @@
 # Can we reach the data? Deferred tasks re-checked by F1 (Frane), 16 Dec ~17:00, from Frane's laptop
 
-Checked by listing, headers or opening the page; only the 2.9 starter was downloaded.
+Checked by listing, headers or opening the page; only the 2.9 files were downloaded. Commands: [ACCESS_HOWTO.md](ACCESS_HOWTO.md).
 
 | Task | State | Detail |
 |---|---|---|
