@@ -1,0 +1,9 @@
+numpy
+scipy
+pandas
+matplotlib
+igor2
+scikit-image
+jupytext
+nbclient
+ipykernel
