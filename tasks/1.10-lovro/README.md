@@ -8,9 +8,9 @@ Classify the cause of image changes in a TEM sequence using the frames and acqui
 
 [Baseline](../../tasks/1.10-lovro/baseline) · [Solutions](../../tasks/1.10-lovro/solutions) · [Results](../../tasks/1.10-lovro/results) · [Research](../../tasks/1.10-lovro/research) · [Lovro](../../tasks/1.10-lovro/solutions/lovro) · [temview notes](../../shared/temview/BASELINE.md)
 
-**Local evidence** · 30 labelled series, 51.2 → 58.0 verified. Guard reached 65.9 in a preliminary comparison.
+**Local evidence** · 30 labelled series, 51.2 → 58.0 verified. Guard reached 65.9 in a preliminary comparison. Lovro’s thresholds score 90.7 (27/30) under leave-one-out, against 30/30 in sample.
 
-Material constraints recovered three cases without losses. Guard gained one net hit over that rule but regressed on ice. Lovro reports 30/30 after tuning on the same labels, so the true test score remains open.
+Material constraints recovered three cases without losses. Guard gained one net hit over that rule but regressed on ice. On identical inputs, leave-one-out flips only the three instrument cases whose criterion has one or two dev examples (017, 045, 055); no sample or beam call flips. Guard’s nine errors, rebuilt uniquely from the review case IDs, are correct in both of Lovro’s variants. The apoferritin step exclusion and the ice dose limit were set on dev and are not covered, so 90.7 is an upper estimate. Not independently reviewed.
 
 Last review [10](../../archive/swarm/karla-reports/reviews/10.md) · local gain. Credit applies only to the replayed comparison.
 
@@ -24,13 +24,13 @@ The TEM-view challenge 05 kit contains 90 simulated series, about 9 MB. Only 30 
 
 ## Reproduction
 
-Use the external kit with temview/scripts/c5_probe.py on the labelled subset. Compare the two confusion matrices to review 10. The exact Guard implementation is absent from the tracked reports.
+Use the external kit with temview/scripts/c5_probe.py on the labelled subset. Compare the two confusion matrices to review 10. The exact Guard implementation is absent from the tracked reports. For the paired table and leave-one-out run solutions/lovro/classify.py, then compare_rules.py.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.10 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 
-1. Compare the material rule, Guard and Lovro’s thresholds on identical labelled inputs, marking tuned cases.
+1. Test the apoferritin step exclusion and the ice dose limit on held-out series before relying on 90.7.
 2. Trace sample-to-beam mistakes and lost instrument calls separately.
 3. Remove each specimen group in turn and report sensitivity of both F1 components.
 

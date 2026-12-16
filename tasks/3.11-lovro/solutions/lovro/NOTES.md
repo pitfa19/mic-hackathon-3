@@ -1,5 +1,7 @@
 # 3.11 Zone-axis alignment: progress notes (not a submission)
 
+**Update, 16 Dec:** superseded by `za_sol.py` (method in `za_mini.py`). Saved runs and which score factor is zero: [FACTORS.md](FACTORS.md).
+
 Status: **stopped after about 1.5 h**. The pieces below work on the EDMORE TEM twin, scored with the practice truth
 for checking only. Orientation determination and the tilt loop are not written, so `sol.py` does not yet score.
 

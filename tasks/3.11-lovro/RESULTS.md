@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-All 32 reviewed practice cases scored zero. Three tracking methods located two of eight particles each.
+Nonzero practice scores on MgO small cubes: 0.890, 0.622 and 0.536 with nano-beam zone-axis alignment. Other specimens still score zero. Earlier review: all 32 practice cases scored zero.
 
-Even the smallest measured tilt error was 25.69 mrad and the smallest absolute focus error was 276.5 nm. Improving centering alone cannot earn points. Only simulation is in scope.
+A fitted Laue circle in a nano-beam pattern gives the tilt error. A coarse 1° grid brings the crystal within reach, and a fixed-calibration loop converges to 0.2–2 mrad. Over 10 saved runs, 7 zeros come from orientation (40–143 mrad on cubes on lacey, Au, FeOx, the powder and one cube seed) and 3 from not finding the particle. Focus and camera never zero. Practice truth was used for scoring only. Not independently reviewed.
 
 Last review [07](../../archive/swarm/karla-reports/reviews/07.md) · negative.
 
@@ -15,6 +15,8 @@ Last review [07](../../archive/swarm/karla-reports/reviews/07.md) · negative.
 - [shared/mlm3-agents/BASELINE.md](../../shared/mlm3-agents/BASELINE.md)
 - [archive/swarm/karla-reports/reviews/07.md](../../archive/swarm/karla-reports/reviews/07.md)
 - [tasks/3.11-lovro/research/experiments/3.11.md](../../tasks/3.11-lovro/research/experiments/3.11.md)
+- [tasks/3.11-lovro/solutions/lovro/FACTORS.md](../../tasks/3.11-lovro/solutions/lovro/FACTORS.md)
+- [tasks/3.11-lovro/solutions/lovro/za_sol.py](../../tasks/3.11-lovro/solutions/lovro/za_sol.py)
 
 ## Independent checks
 

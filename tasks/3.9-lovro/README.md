@@ -8,9 +8,9 @@ Demonstrate a reproducible physical discrepancy and quantify its impact on a mea
 
 [Baseline](../../tasks/3.9-lovro/baseline) · [Solutions](../../tasks/3.9-lovro/solutions) · [Results](../../tasks/3.9-lovro/results) · [Research](../../tasks/3.9-lovro/research) · [Lovro](../../tasks/3.9-lovro/solutions/lovro) · [temview notes](../../shared/temview/BASELINE.md)
 
-**Local evidence** · No defocus discrepancy in 12 comparisons. Global intensity cancellation reproduced separately.
+**Local evidence** · No defocus discrepancy in 12 comparisons. Global intensity cancellation reproduced separately. SrTiO3 HAADF is frozen in both global level and within-image contrast from 2 to 80 nm.
 
-The original defocus hypothesis failed. A follow-up reproduced Lovro’s finding that doubling the whole specimen can leave normalized output unchanged. Within-image contrast survived, and equal columns differed by 8.21%, exceeding the 5% control limit.
+The original defocus hypothesis failed. A follow-up reproduced Lovro’s finding that doubling the whole specimen can leave normalized output unchanged. Within-image contrast survived, and equal columns differed by 8.21%, exceeding the 5% control limit. Separated on the same frames: max normalization removes the absolute scale for SrTiO3 and Si, but Si column contrast still changes with thickness (29.5 → 48.5). Au on carbon changes in both level and contrast, so the thickness claim is dropped for Au. Camera length never changes the 66–200 mrad detector, independent of normalization.
 
 Last review [32](../../archive/swarm/karla-reports/reviews/32.md) · negative.
 
@@ -24,13 +24,13 @@ The offline TEM-view revision 54f8bba and organizer kit supplied synthetic image
 
 ## Reproduction
 
-Review 32 records the defocus sweep. The second experiment lists the matched uniform and variable-thickness contrasts. Compare the equal-column control first, then inspect the position sensitivity bound in the third report.
+Review 32 records the defocus sweep. The second experiment lists the matched uniform and variable-thickness contrasts. Compare the equal-column control first, then inspect the position sensitivity bound in the third report. For the split table run solutions/lovro/probe4.py with the TEM-view kit.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.9 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 
-1. Separate global normalization from within-image contrast in the evidence table.
+1. Rewrite finding 1 as three claims: global scale, SrTiO3 thickness insensitivity and camera length.
 2. Compare equal-thickness controls at swapped positions under a frozen protocol.
 3. Quantify physical bias against an independent reference and record the extra acquisition cost.
 
