@@ -6,7 +6,7 @@ Karla processed 664 experimental frames and exported 1,361 provisional reflectio
 
 In the earlier run, 46 of the 59 provisional frames admitted an alternative axis assignment under a changed detector model. The team calibration rule excluded all 59 from the confidence-filtered table. Earlier peak counts, synthetic targets and confidence cutoffs document prior experiments only.
 
-Last review [34](../../archive/swarm/karla-reports/reviews/34.md) · blocked or inconclusive.
+[Current restart brief](../../tasks/1.1-fabijan/RESTART.md) · Pre-restart review [34](../../archive/swarm/karla-reports/reviews/34.md) · blocked or inconclusive.
 
 ## Sources for this handover
 

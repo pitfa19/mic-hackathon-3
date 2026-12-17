@@ -12,7 +12,7 @@ Reconstruct missing SICM measurements, quantify uncertainty and compare fixed an
 
 On 31 frames in eight historically exposed sequences at 75% measured rows, adaptive scheduling raised error by 2.65% with local reconstruction and lowered it by 14.14% with temporal reconstruction. The earlier smoothing gain on 24 images came with worse texture. The 250 ms cutoff, synthetic targets and run caps applied to earlier experiments.
 
-Last review [01](../../archive/swarm/karla-reports/reviews/01.md) · local gain. Credit applies only to the replayed comparison.
+[Current restart brief](../../tasks/1.2-fabijan/RESTART.md) · Pre-restart review [01](../../archive/swarm/karla-reports/reviews/01.md) · local gain. Credit applies only to the replayed comparison.
 
 ## Scoring
 

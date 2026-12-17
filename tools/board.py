@@ -190,7 +190,11 @@ def review_summary(ref, x):
         return "No independent review in this snapshot."
     gains = [w for w, v in reviews if v == "+"]
     latest, v = reviews[-1]
-    result = f"Last review [{latest}](../../{ARCH}/reviews/{latest}.md) · {VERDICT[v].lower()}."
+    restart = f"tasks/{FOLDERS[x['id']]}/RESTART.md"
+    label = "Last review"
+    if restart in x["sources"]:
+        label = local(restart, "Current restart brief") + " · Pre-restart review"
+    result = f"{label} [{latest}](../../{ARCH}/reviews/{latest}.md) · {VERDICT[v].lower()}."
     if gains and v != "+":
         result += f" Earlier gain [{gains[-1]}](../../{ARCH}/reviews/{gains[-1]}.md) still stands."
     if gains:
@@ -360,8 +364,7 @@ def board(tasks, refs, rows):
     out = ["# Graz MIC Hackathon 3", "",
            "[Team split](TEAM.md) · [Fabijan](team/FABIJAN.md) · [Frane](team/FRANE.md) · [Lovro](team/LOVRO.md) · [Source guide](SOURCES.md) · [Original brief](shared/brief/problems.md)", "",
            *dashboard(tasks, rows),
-           "The automated run and report sync are paused. Old “Work” and “In progress” labels describe the last export. "
-           "The 1.7 data download was the sole exception at pause. Its completion is unconfirmed.", "",
+           "The archived swarm export records the earlier pause. Current task pages carry the latest owner decisions and links to approved restart briefs.", "",
            "## Workspace", "",
            "Open [tasks](tasks/) for code, results and research. Folders show the task ID and owner. [Shared](shared/) contains cross-task dependencies, "
            "briefs and family baselines. [Archive](archive/) preserves previous coordination records and independent reviews.", "",

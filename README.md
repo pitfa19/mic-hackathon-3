@@ -12,7 +12,7 @@
 
 Each segment is one task. Owners mark work in progress or done. Reviewed means an independent local check reached a result. Waiting includes blockers, deferrals and reservations.
 
-The automated run and report sync are paused. Old “Work” and “In progress” labels describe the last export. The 1.7 data download was the sole exception at pause. Its completion is unconfirmed.
+The archived swarm export records the earlier pause. Current task pages carry the latest owner decisions and links to approved restart briefs.
 
 ## Workspace
 
@@ -51,7 +51,7 @@ Archived local checks reached a gain or a reproducible negative on **30 distinct
 | [1.4 Molecular structure from AFM](tasks/1.4-frane/) | Frane | In progress | [Baseline](tasks/1.4-frane/RESULTS.md) | P2 · high | Nearest slice identified the right stack for 56/57 queries vs 50/57. Molecular accuracy unknown. |
 | [1.5 Predict nanoscale light emission](tasks/1.5-fabijan/) | Fabijan | In progress | [Negative](tasks/1.5-fabijan/RESULTS.md) | P2 · high | Historical row-block replay on 880 optical pixels of one field: surface shape gave 70.57 counts RMS error, amplitude 70.51, timing 79.67 and shuffled timing 71.13. |
 | [1.6 Align multiscale tomograms](tasks/1.6-fabijan/) | Fabijan | In progress | [Baseline](tasks/1.6-fabijan/RESULTS.md) | P2 · high | One real high volume was compared against 33 of 150 medium planes in a historical projection test. No verified real 3D placement or organizer score for the 14 volumes. |
-| [1.7 Align X-ray and electron volumes](tasks/1.7-fabijan/) | Fabijan | Paused | [Preliminary](tasks/1.7-fabijan/RESULTS.md) | P1 · high | 2/3 planar slabs matched by both magnitude and displaced controls. No verified 3D registration. |
+| [1.7 Align X-ray and electron volumes](tasks/1.7-fabijan/) | Fabijan | Paused | [Preliminary](tasks/1.7-fabijan/RESULTS.md) | P1 · high | No verified 3D placement on organizer data. On three real 2D slab pairs the original matched 0/3. Both magnitude matching and a deliberately displaced control matched 2/3. |
 | [1.8 Rank segmentation quality](tasks/1.8-fabijan/) | Fabijan | Paused | [Replayed gain](tasks/1.8-fabijan/RESULTS.md) | P0 · medium | 73/169 → 83/169 correct on public lamella images. Unseen set unscored. |
 | [1.9 TEM focus and diffraction](tasks/1.9-lovro/) | Lovro | Done | [Preliminary](tasks/1.9-lovro/RESULTS.md) | P1 · medium | 82.7 → 84.8 combined on 64 locally simulated cases. All 92 organizer cases remain unscored. On the held-out synthetic set s1 (160 cases) Lovro’s combined fitter scores 94.2 against 92.8 for the bias-corrected reference. |
 | [1.10 Sample, instrument or beam?](tasks/1.10-lovro/) | Lovro | Done | [Replayed gain](tasks/1.10-lovro/RESULTS.md) | P0 · medium | 30 labelled series, 51.2 → 58.0 verified. Guard reached 65.9 in a preliminary comparison. Lovro’s thresholds score 90.7 (27/30) under leave-one-out, against 30/30 in sample. |

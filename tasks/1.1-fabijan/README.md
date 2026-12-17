@@ -12,7 +12,7 @@ Assign reflection indices consistently when two crystal axes differ by only 0.3%
 
 In the earlier run, 46 of the 59 provisional frames admitted an alternative axis assignment under a changed detector model. The team calibration rule excluded all 59 from the confidence-filtered table. Earlier peak counts, synthetic targets and confidence cutoffs document prior experiments only.
 
-Last review [34](../../archive/swarm/karla-reports/reviews/34.md) · blocked or inconclusive.
+[Current restart brief](../../tasks/1.1-fabijan/RESTART.md) · Pre-restart review [34](../../archive/swarm/karla-reports/reviews/34.md) · blocked or inconclusive.
 
 ## Scoring
 

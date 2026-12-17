@@ -12,7 +12,7 @@ Register organizer optical and AFM measurements and predict photoluminescence br
 
 Electrical timing gains depended on the spatial split. The Zenodo and helper coordinates for the six spots differ by three to four optical rows. The display fit put 100 optical centers outside the AFM footprint. Earlier error targets and timing gates are historical. The fine brightness map requires optical-scale validation and sensitivity analysis.
 
-Last review [26](../../archive/swarm/karla-reports/reviews/26.md) · negative.
+[Current restart brief](../../tasks/1.5-fabijan/RESTART.md) · Pre-restart review [26](../../archive/swarm/karla-reports/reviews/26.md) · negative.
 
 ## Scoring
 

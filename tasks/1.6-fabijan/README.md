@@ -12,7 +12,7 @@ Locate each high-magnification tomogram inside a shared medium-resolution volume
 
 The strongest correlation and structural similarity favored different medium depths in the partial test. Later 5.24-fold translation gains came from synthetic data. The mini validator passed 674 of 674 fresh fixture checks. Metadata-only scope, synthetic targets and start limits were historical team choices. Earlier evidence remains in the linked audit records.
 
-Last review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or inconclusive.
+[Current restart brief](../../tasks/1.6-fabijan/RESTART.md) · Pre-restart review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or inconclusive.
 
 ## Scoring
 

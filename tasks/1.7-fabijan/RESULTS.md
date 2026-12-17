@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-2/3 planar slabs matched by both magnitude and displaced controls. No verified 3D registration.
+No verified 3D placement on organizer data. On three real 2D slab pairs the original matched 0/3. Both magnitude matching and a deliberately displaced control matched 2/3.
 
-All 51 electron volume lengths match their headers at 7.76 Å. Slabs 10, 11 and 15 have 10, 23 and 18 entries. Position 023 has matching CRC32, compressed and uncompressed lengths in slabs 11 and 15. Treat it as a possible duplicate pending byte comparison. Physical pairing is still open. The original missed all three and the orientation method chose slab 11 every time. A displaced control can retrieve the correct identity with the wrong location, so the apparent gain is inconclusive. On 56 synthetic translations, mean landmark error fell from 0.795 to 0.066 voxels with local orientation matching. Removing one influential volume reduced the gain from 12.09× to 8.62×. A shortened method achieved 6.88× on a separate panel. Physical alignment remains unverified. On synthetic mixed rotations, affine registration lowered landmark error from 0.977 to 0.655 voxels against the strongest control. Its 449 ms mean exceeded the 400 ms limit. Earlier synthetic comparisons are archived in research/public-1217/evidence.json. Boundary weighting reduced error from 0.053848 to 0.046915 voxels and rejected all 60 unrelated pairs. Its earlier tilt regression of 0.000075 voxels still blocks promotion. Residual shrinkage increased mixed and pooled error.
+The first planar baseline ran on the M5 laptop, followed by planar comparisons on Karla and archive and fixture checks coordinated on the mini. The synthetic translation experiment reduced mean error from 0.795 to 0.066 voxels on 56 cases. Historical team plans restricted workers to headers, prohibited image decoding or downloads, capped starts and compute time, and used synthetic improvement targets and a 400 ms limit. Those restrictions belonged to individual runs. The organizers ask for real cross-modal 3D correspondence and quantified confidence.
 
 Last review [06](../../archive/swarm/karla-reports/reviews/06.md) · blocked or inconclusive.
 
@@ -12,6 +12,7 @@ Last review [06](../../archive/swarm/karla-reports/reviews/06.md) · blocked or 
 
 [Baseline](../../tasks/1.7-fabijan/baseline) · [Solutions](../../tasks/1.7-fabijan/solutions) · [Data](../../tasks/1.7-fabijan/data) · [Research](../../tasks/1.7-fabijan/research) · [registration notes](../../shared/registration/BASELINE.md) · [Shared registration](../../shared/registration/scripts/rfi_match.py)
 
+- [tasks/1.7-fabijan/data/karla-inventory.json](../../tasks/1.7-fabijan/data/karla-inventory.json)
 - [shared/registration/BASELINE.md](../../shared/registration/BASELINE.md)
 - [shared/registration/scripts/rfi_match.py](../../shared/registration/scripts/rfi_match.py)
 - [tasks/1.7-fabijan/research/recovery/1.7-2.md](../../tasks/1.7-fabijan/research/recovery/1.7-2.md)
