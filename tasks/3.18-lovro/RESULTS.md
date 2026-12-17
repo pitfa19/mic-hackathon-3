@@ -4,7 +4,7 @@
 
 Lovro’s fenced hexagon 176/200 vs graph planner 166/200 and greedy 136/200 on paired simulations
 
-Lovro reports 190/200 trimer and 189/200 hexagon completions. His planner learns a rejection rate and ignores the reward, so clarify how it satisfies the reinforcement learning requirement. A separate local exposure policy trailed the planner 41/48 to 43/48. Synthetic placement score rose from 0.814 to 0.853 over 24 targets. The candidate spent 0.239 more dose units per episode and slightly increased damage. Independent local replay (synthetic diagnostic). Belief planning gained 0.0032 against balanced planning. The result remains inconclusive. Independent synthetic check. The planning change lost 143 completions against balanced planning despite 34 fewer damage events. Independent synthetic check. Switching gained 107 faulty completions against balanced planning but lost 26 clean completions. Against belief it lost 18 faulty completions. Independent synthetic check. The threshold gained 118 faulty completions and lost 40 clean ones against balanced. Six of nine targets lost clean yield after matching exposure.
+Lovro reports 190/200 trimer and 189/200 hexagon completions. His planner learns a rejection rate and ignores the reward, so clarify how it satisfies the reinforcement learning requirement. A separate local exposure policy trailed the planner 41/48 to 43/48. Synthetic placement score rose from 0.814 to 0.853 over 24 targets. The candidate spent 0.239 more dose units per episode and slightly increased damage. Independent local replay (synthetic diagnostic). Belief planning gained 0.0032 against balanced planning. The result remains inconclusive. Independent synthetic check. The planning change lost 143 completions against balanced planning despite 34 fewer damage events. Independent synthetic check. Switching gained 107 faulty completions against balanced planning but lost 26 clean completions. Against belief it lost 18 faulty completions. Independent synthetic check. The threshold gained 118 faulty completions and lost 40 clean ones against balanced. Six of nine targets lost clean yield after matching exposure. Independent synthetic replay. Faulty completion improved after dose matching. Clean completion declined and the overall raw difference interval included zero.
 
 Last review [20](../../archive/swarm/karla-reports/reviews/20.md) · negative.
 
@@ -21,6 +21,7 @@ Last review [20](../../archive/swarm/karla-reports/reviews/20.md) · negative.
 - [tasks/3.18-lovro/research/zou47-audit-0304.json](../../tasks/3.18-lovro/research/zou47-audit-0304.json)
 - [tasks/3.18-lovro/research/zou47-audit-0333.json](../../tasks/3.18-lovro/research/zou47-audit-0333.json)
 - [tasks/3.18-lovro/research/zou47-audit-0407.json](../../tasks/3.18-lovro/research/zou47-audit-0407.json)
+- [tasks/3.18-lovro/research/zou47-audit-0444.json](../../tasks/3.18-lovro/research/zou47-audit-0444.json)
 
 ## Independent checks
 
