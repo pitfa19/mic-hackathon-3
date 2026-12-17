@@ -34,12 +34,13 @@ if tl is not None:
     run(["scripts/trends.py"], "trends against formulas"); run(["scripts/compare_literature.py"], "comparison with published results"); run(["scripts/compare_literature.py", "0.3"], "  same, first assumption (a0 0.3 nm)")
     if "--page" in sys.argv: run(["page/build_html.py"], "page (with tapping images)")
     run(["page/page_agreement.py"], "page vs Python agreement", fatal=False); run(["scripts/figs.py"], "figures")
+if os.path.isdir(os.path.join(RES, "before_review_fixes")) and tl is not None: run(["scripts/compare_before_after.py"], "before/after the review fixes")
 ld = lambda n: json.load(open(os.path.join(RES, n))) if os.path.exists(os.path.join(RES, n)) else None
 def strip(o):
     if isinstance(o, dict): return {k: strip(v) for k, v in o.items() if k not in ("wall_s", "js_ms")}
     if isinstance(o, list): return [strip(v) for v in o]
     return o
-names = ["checks_contact", "checks_tapping", "checks_tapping_posthoc", "checks_energy_posthoc", "trends_contact", "trends_tapping", "compare_literature", "compare_literature_a0_0.3", "page_agreement"]
+names = ["checks_contact", "checks_tapping", "checks_tapping_posthoc", "checks_energy_posthoc", "trends_contact", "trends_tapping", "compare_literature", "compare_literature_a0_0.3", "page_agreement", "before_after"]
 allres = strip({n: ld(n+".json") for n in names}); allres["unit_tests_ok"] = tests_ok
 s = json.dumps(allres, sort_keys=True, indent=1); h = hashlib.sha256(s.encode()).hexdigest(); open(os.path.join(RES, "results.json"), "w").write(s); open(os.path.join(RES, "results.sha256"), "w").write(h+"\n")
 summ = {}

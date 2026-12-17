@@ -42,7 +42,7 @@ def run_frame(P, nx, ny, hs, dtab, out, st):
         m = 0.5*(lo+hi)
         if tab(m) < d_sp: lo = m
         else: hi = m
-    csp = 0.5*(lo+hi); fmax = 0.0; tline0 = 0.0; nzn = 0.0; z_tr, z_rt, e_tr, e_rt, f_tr, f_rt = out
+    csp = 0.5*(lo+hi); fmax = -1e300; tline0 = 0.0; nzn = 0.0; z_tr, z_rt, e_tr, e_rt, f_tr, f_rt = out
     for j in range(ny):
         y = (j+0.5)*L/ny; kd0 = (tau_th*math.exp(-t0/tau_th)*(1-math.exp(-tline0/tau_th))) if tau_th > 0 else tline0
         z = _interp2(hs, nxs, nys, ds, pad, 0.5*pw+vx*kd0, y+vy*kd0)+vz*kd0-csp; zv = 0.0; integ = z; d = d_sp; buf = [z]*nb; bi = 0
@@ -55,8 +55,9 @@ def run_frame(P, nx, ny, hs, dtab, out, st):
                     kdec = (tau_th*math.exp(-t0/tau_th)*(1-math.exp(-t/tau_th))) if tau_th > 0 else t
                     surf = _interp2(hs, nxs, nys, ds, pad, x+vx*kdec, y+vy*kdec)+vz*kdec; c = surf-z; de = tab(c); d += (de-d)*alpha
                     nzn = nzn*an+bn*rng.standard_normal(); e = d+sd*nzn-d_sp; integ += Ki*e*h; u = Kp*e+integ
-                    ud = buf[bi]; buf[bi] = u; bi += 1
+                    buf[bi] = u; bi += 1
                     if bi >= nb: bi = 0
+                    ud = buf[bi]
                     if wz*h > 0.3: zv = (ud-z)/h; z = ud
                     else: za = wz*wz*(ud-z)-2*zeta*wz*zv; zv += za*h; z += zv*h
                     F = ks*d; fpk = max(fpk, F); fmax = max(fmax, F)

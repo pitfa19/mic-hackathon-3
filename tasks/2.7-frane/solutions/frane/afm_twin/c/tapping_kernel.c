@@ -52,7 +52,7 @@ int osc_run(const double*P,double zc,double*st,int nper,double*out){
 }
 // ---- frame scan
 // P: 0 L 1 v(nm/us) 2 dt 3 m 4 k 5 om0 6 Q 7 om 8 Fd 9 R 10 Es 11 H 12 a0 13 eta 14 A_sp 15 Ki(1/us) 16 Kp 17 omz(rad/us) 18 zeta 19 tau_d(us) 20 tau_lp(us)
-// 21 noise_x(nm) 22 vx 23 vy 24 vz (nm/us) 25 tau_th(us,0 none) 26 t0(us) 27 pad 28 ds 29 seed 30 line_skip(us) 31 gap0 (nm free gap above oscillation) 32 preroll_max(us) 33 A_free
+// 21 noise_x(nm rms in a 500 kHz band) 22 vx 23 vy 24 vz (nm/us) 25 tau_th(us,0 none) 26 t0(us) 27 pad 28 ds 29 seed 30 line_skip(us) 31 gap0 (nm free gap above oscillation) 32 preroll_max(us) 33 A_free
 int run_tap(const double*P,int nx,int ny,const double*hs,int nxs,int nys,
             double*z_tr,double*z_rt,double*a_tr,double*a_rt,double*p_tr,double*p_rt,double*f_tr,double*f_rt,double*stats){
   double L=P[0],vs=P[1],dt=P[2],m=P[3],k=P[4],om0=P[5],Q=P[6],om=P[7],Fd=P[8]; FP f; f.R=P[9];f.Es=P[10];f.H=P[11];f.a0=P[12];f.eta=P[13]; f.Fadh=f.H*f.R/(6*f.a0*f.a0); f.A43=4.0/3.0*f.Es*sqrt(f.R);
@@ -63,7 +63,8 @@ int run_tap(const double*P,int nx,int ny,const double*hs,int nxs,int nys,
   int nd=(int)lround(tau_d/h); if(nd<0)nd=0; int nb=nd+1; double*buf=(double*)malloc(sizeof(double)*nb);
   // free steady state at drive om
   double r=om/om0; double Af=Fd/k/sqrt((1-r*r)*(1-r*r)+(r/Q)*(r/Q)); double phif=atan2(r/Q,1-r*r);
-  double fmax=0; double tline0=0; double t=0;
+  double fmax=-1e300; double tline0=0; double t=0; int nfail=0;
+  double nsx_eff=nsx*sqrt(1.0/h);   /* detector noise: nsx is the rms in a 500 kHz band (white, 1 us sampling); scaled so the lock-in noise does not depend on the time step */
   double x=0,v=0,I=0,Qs=0,z=0,zv=0,integ=0; int bi=0;
   for(int j=0;j<ny;j++){
     double y=(j+0.5)*L/ny;
@@ -72,19 +73,20 @@ int run_tap(const double*P,int nx,int ny,const double*hs,int nxs,int nys,
     double sf=interp2(hs,nxs,nys,ds,pad,0.5*pw+vx*kd0,y+vy*kd0)+vz*kd0;
     z=sf+Afree+gap0; zv=0; integ=z; for(int i=0;i<nb;i++)buf[i]=z; bi=0;
     x=Af*cos(om*t-phif); v=-Af*om*sin(om*t-phif); I=Af*cos(phif); Qs=Af*sin(phif);
-    double tp=0; int stable=0; double nsteps_pre=0;
+    double tp=0; int stable=0; int engaged=0;
     while(tp<pre_max){
       for(int s=0;s<nst;s++){
         rk4step(&f,&x,&v,t,h,z-sf,k,c,m,Fd,om); t+=h; tp+=h;
         I+=((2*x*cos(om*t))-I)*alpha; Qs+=((2*x*sin(om*t))-Qs)*alpha;
         double Am=sqrt(I*I+Qs*Qs); double e=Asp-Am; integ+=Ki*e*h; double u=Kp*e+integ;
-        double ud=buf[bi]; buf[bi]=u; bi++; if(bi>=nb)bi=0;
+        buf[bi]=u; bi++; if(bi>=nb)bi=0; double ud=buf[bi];   /* delay = nd steps exactly (nd=0: no delay) */
         if(wz*h>0.3){ zv=(ud-z)/h; z=ud; } else { double za=wz*wz*(ud-z)-2*zeta*wz*zv; zv+=za*h; z+=zv*h; }
       }
       double Am=sqrt(I*I+Qs*Qs);
       if(fabs(Am-Asp)<0.03*Asp && tp>2000.0) stable++; else stable=0;
-      if(stable>=(int)(1500.0/T)) break;
+      if(stable>=(int)(1500.0/T)){ engaged=1; break; }
     }
+    if(!engaged) nfail++;
     // ---- scan trace then retrace
     double tl=tline0;
     for(int dir=0;dir<2;dir++){
@@ -97,10 +99,10 @@ int run_tap(const double*P,int nx,int ny,const double*hs,int nxs,int nys,
           double kdec=(tau_th>0)?(tau_th*exp(-t0/tau_th)*(1-exp(-tt/tau_th))):tt;
           double surf=interp2(hs,nxs,nys,ds,pad,xp+vx*kdec,y+vy*kdec)+vz*kdec;
           double F=fts(&f,z+x-surf,v); rk4step(&f,&x,&v,t,h,z-surf,k,c,m,Fd,om); t+=h;
-          double xm=x+nsx*rgauss();
+          double xm=x+nsx_eff*rgauss();
           I+=((2*xm*cos(om*t))-I)*alpha; Qs+=((2*xm*sin(om*t))-Qs)*alpha;
           double Am=sqrt(I*I+Qs*Qs); double e=Asp-Am; integ+=Ki*e*h; double u=Kp*e+integ;
-          double ud=buf[bi]; buf[bi]=u; bi++; if(bi>=nb)bi=0;
+          buf[bi]=u; bi++; if(bi>=nb)bi=0; double ud=buf[bi];   /* delay = nd steps exactly (nd=0: no delay) */
           if(wz*h>0.3){ zv=(ud-z)/h; z=ud; } else { double za=wz*wz*(ud-z)-2*zeta*wz*zv; zv+=za*h; z+=zv*h; }
           if(F>fpk)fpk=F; if(F>fmax)fmax=F; sI+=I; sQ+=Qs;
           if(s==nsub/2){ zrec=z; }
@@ -113,5 +115,5 @@ int run_tap(const double*P,int nx,int ny,const double*hs,int nxs,int nys,
     }
     tline0+=line_skip;
   }
-  stats[0]=fmax; free(buf); return 0;
+  stats[0]=fmax; stats[1]=nfail; free(buf); return 0;
 }

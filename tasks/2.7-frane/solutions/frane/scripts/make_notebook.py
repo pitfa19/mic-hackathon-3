@@ -86,7 +86,7 @@ print("A/A0 target | E* (GPa) | A/A0 | phase (deg) | asin(A/A0) predicted | peak
 for q in rows: print("%11.2f | %8.1f | %.3f | %11.1f | %20.1f | %7.2f" % q)
 r = scan(smp, Tip(10.0), Material(1.0), Tapping(0.8, 4000.0, 1500.0, nx=48, ny=12, cantilever=Cantilever(3.0, 70.0, 120.0, 20.0)), quiet)
 fig, ax = plt.subplots(1, 3, figsize=(11, 3.2))
-for a, img, ti, un in zip(ax, (r.height_trace, np.degrees(r.phase_trace), r.force_peak_trace), ("height", "phase", "peak force"), ("nm", "deg", "nN")): h = a.imshow(img, extent=[0, 500, 500*12/48, 0], aspect="auto"); a.set_title("tapping: "+ti, fontsize=9); plt.colorbar(h, ax=a, label=un)
+for a, img, ti, un in zip(ax, (r.height_trace, np.degrees(r.phase_trace), r.force_peak_trace), ("height", "phase", "peak force"), ("nm", "deg", "nN")): h = a.imshow(img, extent=[0, 500, 500, 0], aspect="auto"); a.set_title("tapping: "+ti, fontsize=9); plt.colorbar(h, ax=a, label=un)
 plt.tight_layout()
 """)
 md("""## What these examples do not show

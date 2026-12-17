@@ -16,7 +16,7 @@ n_ok = n_all = 0
 for nm in ("A0_5nm", "A0_40nm"):
     for p in d[nm]["points"]:
         if not p["interacting"]: continue
-        rep = p["F_peak"] > 1e-3; n_all += 1; n_ok += int(rep == (p["phase_deg"] < 90.0) and rep == (p["F_mean"] > 0 or rep))
+        rep = p["F_peak"] > 1e-3; n_all += 1; n_ok += int(rep == (p["phase_deg"] < 90.0) and rep == (p["F_mean"] > 0))
         # attractive <=> no net repulsion: phase>90 and F_mean<0 ; repulsive: phase<90
 OUT["T4_force_based_agreement"] = dict(n=n_all, n_ok=n_ok, fraction=n_ok/n_all)
 # finer sweep for hysteresis (A0 = 5 nm set), 0.05 nm steps

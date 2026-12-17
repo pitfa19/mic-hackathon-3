@@ -62,7 +62,7 @@ int run_frame(const double*P,int nx,int ny,const double*hs,int nxs,int nys,const
   double ypos0=0.0;
   double dr0=0; // drift at t=0 is zero by construction
   double z=interp2(hs,nxs,nys,ds,pad,0.5*pw,ypos0)-csp; double zv=0, integ=z, d=d_sp, nzn=0, nzz=0; for(int i=0;i<nb;i++)buf[i]=z; int bi=0;
-  double fmax=0; double tline0=0;
+  double fmax=-1e300; double tline0=0;
   double sat=P[25];
   for(int j=0;j<ny;j++){
     double y=(j+0.5)*L/ny; 
@@ -91,7 +91,7 @@ int run_frame(const double*P,int nx,int ny,const double*hs,int nxs,int nys,const
           integ+=Ki*e*h;
           double u=Kp*e+integ;
           if(sat>0){ if(u>z+sat)u=z+sat; if(u<z-sat)u=z-sat; }
-          double ud=buf[bi]; buf[bi]=u; bi++; if(bi>=nb)bi=0;
+          buf[bi]=u; bi++; if(bi>=nb)bi=0; double ud=buf[bi];   /* delay = nd steps exactly (nd=0: no delay) */
           if(wz*h>0.3){ zv=(ud-z)/h; z=ud; } else { double za=wz*wz*(ud-z)-2*zeta*wz*zv; zv+=za*h; z+=zv*h; }
           double F=ks*d; if(F>fpk)fpk=F; if(F>fmax)fmax=F;
           if(s==nsub/2){ zrec=z; erec=e; }

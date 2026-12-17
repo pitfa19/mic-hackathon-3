@@ -72,7 +72,7 @@ function runContact(surf, p, env) {
   let lo = c0, hi = c0 + (nt - 1) * dc; for (let it = 0; it < 80; it++) { const m = 0.5 * (lo + hi); if (tab(m) < dsp) lo = m; else hi = m; } const csp = 0.5 * (lo + hi);
   const out = { zTr: new Float64Array(nx * ny), zRt: new Float64Array(nx * ny), eTr: new Float64Array(nx * ny), eRt: new Float64Array(nx * ny), fTr: new Float64Array(nx * ny), fRt: new Float64Array(nx * ny), fmax: 0 };
   const lineSkip = (nx / ny) * 2 * L / v; const tauTh = p.tauTh || 0, t0 = p.t0 || 0; const vx = p.vx || 0, vy = p.vy || 0, vz = p.vz || 0;
-  let z = 0, zv = 0, integ = 0, d = dsp, nzn = 0, bi = 0, fmax = 0, tline0 = 0;
+  let z = 0, zv = 0, integ = 0, d = dsp, nzn = 0, bi = 0, fmax = -1e300, tline0 = 0;
   const drift = (t) => (tauTh > 0) ? tauTh * Math.exp(-t0 / tauTh) * (1 - Math.exp(-t / tauTh)) : t;
   for (let j = 0; j < ny; j++) {
     const y = (j + 0.5) * L / ny;
@@ -87,7 +87,7 @@ function runContact(surf, p, env) {
           d += (de - d) * alpha;
           let meas = d; if (rng && p.noiseD > 0) { nzn = nzn * an + bn * rng(); meas = d + p.noiseD * nzn; }
           const e = meas - dsp; integ += p.Ki * e * h; const u = Kp * e + integ;
-          const ud = buf[bi]; buf[bi] = u; bi++; if (bi >= nb) bi = 0;
+          buf[bi] = u; bi++; if (bi >= nb) bi = 0; const ud = buf[bi];
           if (wz * h > 0.3) { zv = (ud - z) / h; z = ud; } else { const za = wz * wz * (ud - z) - 2 * p.zeta * wz * zv; zv += za * h; z += zv * h; }
           const F = p.k * d; if (F > fpk) fpk = F; if (F > fmax) fmax = F;
           if (s === (nsub >> 1)) { zrec = z; erec = e; }

@@ -64,9 +64,10 @@ class Contact:
         self.setpoint_nN, self.speed, self.Ki, self.kp_ratio, self.cantilever, self.nx, self.ny, self.seed = setpoint_nN, speed_nm_s, gain_per_s, kp_ratio, cantilever or Cantilever(0.3), nx, ny, seed
 
 class Tapping:
-    """Amplitude-modulation tapping mode. setpoint_ratio = A_sp / A0 (free amplitude). gain_per_s = integral gain (1/s of z per nm of amplitude error)."""
+    """Amplitude-modulation tapping mode. setpoint_ratio = A_sp / A0 (free amplitude). gain_per_s = integral gain (1/s of z per nm of amplitude error), kp_ratio in s.
+    noise_nm: detector noise (rms in a 500 kHz band, nm); None = use Instrument.noise. Instrument.z_noise is added to the recorded height. ny <= nx."""
     mode = "tapping"
-    def __init__(self, setpoint_ratio=0.8, speed_nm_s=3000.0, gain_per_s=2000.0, kp_ratio=0.0, cantilever=None, nx=48, ny=8, seed=1, dt_per_period=256, tau_lp_periods=10.0, noise_nm=0.0):
+    def __init__(self, setpoint_ratio=0.8, speed_nm_s=3000.0, gain_per_s=2000.0, kp_ratio=0.0, cantilever=None, nx=48, ny=8, seed=1, dt_per_period=256, tau_lp_periods=10.0, noise_nm=None):
         self.setpoint_ratio, self.speed, self.Ki, self.kp_ratio, self.cantilever, self.nx, self.ny, self.seed = setpoint_ratio, speed_nm_s, gain_per_s, kp_ratio, cantilever or Cantilever(3.0), nx, ny, seed
         self.dt_per_period, self.tau_lp_periods, self.noise_nm = dt_per_period, tau_lp_periods, noise_nm
 
@@ -98,6 +99,8 @@ def scan(sample, tip, material, settings, instrument=None, drift=None, seed=None
     cant = settings.cantilever.tapping_model(); A_sp = settings.setpoint_ratio*cant.A0
     t = _tap.scan_tapping(env, sample.ds, sample.pad, L, nx, ny, settings.speed, cant, _tap.Tip(tip.radius_nm, tip.hamaker, tip.a0_nm), _tap.Material(material.E_star, material.eta), A_sp,
                           Ki=settings.Ki, kp_ratio=settings.kp_ratio, fz_kHz=ins.fz_kHz, zeta_z=ins.zeta, tau_delay_us=ins.delay_us, tau_lp_periods=settings.tau_lp_periods,
-                          noise_x=settings.noise_nm, drift=drift.v, tau_th_s=drift.tau_s, t0_s=drift.t0_s, seed=seed, dt_per_period=settings.dt_per_period)
+                          noise_x=(ins.noise if settings.noise_nm is None else settings.noise_nm), drift=drift.v, tau_th_s=drift.tau_s, t0_s=drift.t0_s, seed=seed, dt_per_period=settings.dt_per_period)
+    if ins.z_noise > 0:
+        rz = np.random.default_rng([int(seed), 7]); t["z_tr"] = t["z_tr"]+ins.z_noise*rz.standard_normal(t["z_tr"].shape); t["z_rt"] = t["z_rt"]+ins.z_noise*rz.standard_normal(t["z_rt"].shape)
     return Result(mode="tapping", height_trace=t["z_tr"], height_retrace=t["z_rt"], amplitude_trace=t["amp_tr"], amplitude_retrace=t["amp_rt"], phase_trace=t["phase_tr"],
                   phase_retrace=t["phase_rt"], force_peak_trace=t["f_tr"], force_peak_retrace=t["f_rt"], peak_force=t["fmax"], truth=truth, setpoint_amplitude=A_sp, nx=nx, ny=ny, L=L, speed=settings.speed)

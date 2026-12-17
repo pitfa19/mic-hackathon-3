@@ -60,7 +60,8 @@ def scan(surf, ds, pad, L, nx, ny, v, k, E, R, F0, Ki, kp_ratio, fz, zeta, tau_d
          tau_n=30e-6, Fad=0.0, drift=(0,0,0), tau_th=0.0, t0=0.0, seed=1, dt=2e-6, tip_R_for_dilate=None, env=None, zsat=0.0):
     """Run one frame. surf: 2D true surface on grid (spacing ds, origin -pad). Returns dict.
     If env is given it is used as the apex envelope; else computed from tip radius R (geometric dilation).
-    line_skip: real time between simulated lines = (nx/ny)*2L/v (we simulate every (nx/ny)-th line of an nx-line frame)."""
+    line_skip: real time between simulated lines = (nx/ny)*2L/v (we simulate every (nx/ny)-th line of an nx-line frame), so ny must not exceed nx."""
+    if ny > nx: raise ValueError("ny (%d) must not exceed nx (%d): ny lines are sampled evenly from an nx-line frame (line time = (nx/ny)*2L/v); use ny <= nx" % (ny, nx))
     if env is None: env = dilate(surf, ds, R if tip_R_for_dilate is None else tip_R_for_dilate)
     c_off, dc, dtab = hertz_table(k, E, R, Fad)
     d_sp = F0/k

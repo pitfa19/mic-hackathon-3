@@ -63,20 +63,29 @@ def sweep_zc(cant, tip, mat, zcs, **kw):
     return res
 
 def dissipation_phase_prediction(cant, A, E_dis):
-    """Energy balance (Cleveland et al.): sin(phi) = (om/om0)(A/A0) + Q E_dis /(pi k A0 A), A0 = free amplitude at om."""
-    A0 = cant.free_amplitude(); return (cant.om/cant.om0)*A/A0 + cant.Q*E_dis/(np.pi*cant.k*A0*A)
+    """Energy balance (power balance of a driven damped oscillator, as in Cleveland et al.): sin(phi) = (om/om0)(A/A0) + Q E_dis /(pi k A0 A),
+    where A0 = Q Fd / k is the free amplitude AT RESONANCE (not at the drive frequency; the two are equal only for a resonant drive)."""
+    A0 = cant.free_amplitude(cant.om0); return (cant.om/cant.om0)*A/A0 + cant.Q*E_dis/(np.pi*cant.k*A0*A)
 
 def scan_tapping(env, ds, pad, L, nx, ny, v_nm_s, cant, tip, mat, A_sp, Ki=2000.0, kp_ratio=0.0, fz_kHz=3.0, zeta_z=0.5, tau_delay_us=50.0,
                  tau_lp_periods=10.0, noise_x=0.0, drift=(0, 0, 0), tau_th_s=0.0, t0_s=0.0, seed=1, dt_per_period=128, gap0=12.0, preroll_max_us=60000.0):
-    """env: apex envelope (nm) on a grid (spacing ds, origin -pad). v in nm/s, drift in nm/s, Ki in 1/s. Returns dict of ny x nx arrays."""
+    """env: apex envelope (nm) on a grid (spacing ds, origin -pad). v in nm/s, drift in nm/s, Ki in 1/s, kp_ratio in s (Kp = Ki*kp_ratio, dimensionless).
+    noise_x: rms of the detector noise in a 500 kHz band (nm), white, scaled with the time step so the lock-in noise does not depend on dt_per_period.
+    ny lines are spread over the frame as if the frame had nx lines (time between simulated lines = (nx/ny) * 2L/v), so ny must not exceed nx.
+    Engagement: each line starts in free oscillation and approaches until the amplitude is within 3 % of the setpoint; the allowed time grows as 1/gain
+    (at most 10 s of simulated time); if a line still has not engaged a RuntimeError is raised."""
+    if ny > nx: raise ValueError("ny (%d) must not exceed nx (%d): ny lines are sampled evenly from an nx-line frame (line time = (nx/ny)*2L/v); use ny <= nx" % (ny, nx))
     T = 2*np.pi/cant.om
     P = np.zeros(34)
     P[0] = L; P[1] = v_nm_s*1e-6; P[2] = T/dt_per_period; P[3] = cant.m; P[4] = cant.k; P[5] = cant.om0; P[6] = cant.Q; P[7] = cant.om; P[8] = cant.Fd
-    P[9] = tip.R; P[10] = mat.E; P[11] = tip.H; P[12] = tip.a0; P[13] = mat.eta; P[14] = A_sp; P[15] = Ki*1e-6; P[16] = Ki*1e-6*kp_ratio
+    P[9] = tip.R; P[10] = mat.E; P[11] = tip.H; P[12] = tip.a0; P[13] = mat.eta; P[14] = A_sp; P[15] = Ki*1e-6; P[16] = Ki*kp_ratio     # Kp is dimensionless: Ki (1/s) times kp_ratio (s), as in contact mode
     P[17] = 2*np.pi*fz_kHz*1e-3; P[18] = zeta_z; P[19] = tau_delay_us; P[20] = tau_lp_periods*T; P[21] = noise_x
     P[22], P[23], P[24] = [d*1e-6 for d in drift]; P[25] = tau_th_s*1e6; P[26] = t0_s*1e6; P[27] = pad; P[28] = ds; P[29] = seed
-    P[30] = (nx/ny)*2*L/(v_nm_s*1e-6); P[31] = gap0; P[32] = preroll_max_us; P[33] = cant.free_amplitude()
-    env = np.ascontiguousarray(env, float); out = [np.zeros((ny, nx)) for _ in range(8)]; st = np.zeros(1)
+    Afree = cant.free_amplitude(); Ki_us = max(Ki*1e-6, 1e-12); need = 8.0*(Afree+gap0)/(Ki_us*max(Afree-A_sp, 0.02*Afree))     # approach time at the integral rate, microseconds
+    pre = float(min(max(preroll_max_us, need), 1e7))
+    P[30] = (nx/ny)*2*L/(v_nm_s*1e-6); P[31] = gap0; P[32] = pre; P[33] = Afree
+    env = np.ascontiguousarray(env, float); out = [np.zeros((ny, nx)) for _ in range(8)]; st = np.zeros(2)
     _lib.run_tap(_p(P), nx, ny, _p(env), env.shape[1], env.shape[0], *[_p(o) for o in out], _p(st))
+    if st[1] > 0: raise RuntimeError("tapping: %d of %d lines did not reach the setpoint amplitude during engagement (setpoint ratio %.3f, gain %.3g 1/s, %.1f s allowed). Raise the gain, lower the setpoint ratio or reduce the free amplitude." % (int(st[1]), ny, A_sp/Afree, Ki, pre*1e-6))
     z_tr, z_rt, a_tr, a_rt, p_tr, p_rt, f_tr, f_rt = out
     return dict(z_tr=z_tr, z_rt=z_rt, amp_tr=a_tr, amp_rt=a_rt, phase_tr=p_tr, phase_rt=p_rt, f_tr=f_tr, f_rt=f_rt, fmax=float(st[0]), A_sp=A_sp, v=v_nm_s, L=L, nx=nx, ny=ny)
