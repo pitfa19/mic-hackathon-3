@@ -8,9 +8,9 @@ Separate tip-apex and bulk contributions to a potential energy map from limited 
 
 [Baseline](../../tasks/3.5-frane/baseline) · [Research](../../tasks/3.5-frane/research) · [active-b notes](../../shared/active-b/BASELINE.md)
 
-**Local evidence** · Measured CoPc frequency reconstruction. At 31 heights per pixel, near-surface spacing reduced error from 0.03365 to 0.01284 Hz.
+**Local evidence** · Cleaned CoPc scan. Near-surface spacing reduced interpolation error from 0.03365 to 0.01284 Hz. On three shifted grids it reduced error by factors of 2.67 to 3.43.
 
-On the same exposed 200 by 200 by 301 grid, placing heights by a power of 1.5 improved shape-preserving interpolation. Relative error in integrated contrast fell from 0.0317 to 0.0152. At exactly 1,240,000 measurements, the mixed-density rank-two model lost at 0.05304 Hz. The noise estimate is not a lower bound for interpolation on this recorded cube. The experiment measures neither scanner time nor separation of the tip apex and bulk contributions. See research/public-1217/evidence.json for the prior comparisons and limitations.
+The independent implementation used 31 heights at all 40,000 pixels. Shifted grids share the same cleaned scan, so they check sensitivity to height placement only. Some distant heights regressed. The raw corner-region noise statistic does not bound interpolation error on cleaned data. No result here establishes performance on a new specimen, acquisition time or separation of the tip apex and bulk contributions.
 
 Last review [27](../../archive/swarm/karla-reports/reviews/27.md) · blocked or inconclusive.
 
@@ -24,13 +24,13 @@ The 286 MB CoPc HDF5 file is on Fabijan’s laptop and passed integrity checks. 
 
 ## Reproduction
 
-Run python3 research/public-1217/equal.py COPC_HDF5 with Python 3.11 or newer, h5py, NumPy and SciPy. Compare full-grid, common missing and integrated contrast errors.
+Run python3 research/public-1217/equal.py COPC_HDF5 with Python 3.11 or newer, h5py, NumPy and SciPy. Compare full-grid, common missing and integrated contrast errors. For the shifted-grid check run python3 research/public-1217/review.py COPC_HDF5 1 5 9.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.5 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 
-1. Check the frozen nonuniform schedule on separate height slices and quantify motion cost independently.
+1. Measure the cost of changing height schedules and test on a separate scan with raw, independent measurements.
 2. Compare a shape-preserving depth interpolation against trilinear and a displaced control at matched sampling.
 3. Claim no apex or bulk separation without independently labelled maps.
 

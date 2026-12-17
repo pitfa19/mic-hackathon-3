@@ -18,12 +18,12 @@
 | [2.6 Learn symmetry-aware image features](../tasks/2.6-fabijan/) | Fabijan | Paused | [Negative](../tasks/2.6-fabijan/RESULTS.md) | P1 · medium | Separate errors in the middle temperature class from other mistakes. |
 | [3.22 Browser-based virtual TEM agent](../tasks/3.22-fabijan/) | Fabijan | Paused | [Preliminary](../tasks/3.22-fabijan/RESULTS.md) | P1 · medium | Stop until a separate allowance exists for independent replay of the retained evidence. |
 | [1.1 Aspirin diffraction indexing](../tasks/1.1-fabijan/) | Fabijan | Paused | [Baseline](../tasks/1.1-fabijan/RESULTS.md) | P2 · high | Compare both axis assignments on identical spots using metric residuals without structural information. |
-| [1.5 Predict nanoscale light emission](../tasks/1.5-fabijan/) | Fabijan | Paused | [Negative](../tasks/1.5-fabijan/RESULTS.md) | P2 · high | Obtain an independent displacement estimate at the final edge before extrapolating its motion. |
+| [1.5 Predict nanoscale light emission](../tasks/1.5-fabijan/) | Fabijan | Paused | [Negative](../tasks/1.5-fabijan/RESULTS.md) | P2 · high | Establish why the published and HDF5 timing maps differ before selecting another feature set. |
 | [1.6 Align multiscale tomograms](../tasks/1.6-fabijan/) | Fabijan | Paused | [Baseline](../tasks/1.6-fabijan/RESULTS.md) | P2 · high | Confirm the scorer’s exact bands and exclude their full resampling footprint from fitting. |
 | [1.18 Check atomic measurements after denoising](../tasks/1.18-fabijan/) | Fabijan | Paused | [Baseline](../tasks/1.18-fabijan/RESULTS.md) | P2 · medium | Replay raw and smoothed detection on the nine validation groups with the fixed finder and two-pixel matching. |
 | [1.19 TileBac membrane image assessment](../tasks/1.19-fabijan/) | Fabijan | Paused | [Baseline](../tasks/1.19-fabijan/RESULTS.md) | P2 · unknown | Define membrane discontinuity from the existing COCO annotations or request labels from the organizer. |
 | [1.21 Compare agent designs for steel segmentation](../tasks/1.21-fabijan/) | Fabijan | Paused | [Baseline](../tasks/1.21-fabijan/RESULTS.md) | P2 · high | Replay the earlier U-Net with the same split, crop, ignored labels and pooled overlap. |
-| [3.20 Reliable holographic phase measurements](../tasks/3.20-fabijan/) | Fabijan | Paused | [Negative](../tasks/3.20-fabijan/RESULTS.md) | P2 · high | Measure whether disagreement predicts error after matching fringe quality. |
+| [3.20 Reliable holographic phase measurements](../tasks/3.20-fabijan/) | Fabijan | Paused | [Negative](../tasks/3.20-fabijan/RESULTS.md) | P2 · high | Include a time-separated validation split alongside the interleaved check at fixed dose and resolution. |
 
 ## Reserved, deferred or held
 
