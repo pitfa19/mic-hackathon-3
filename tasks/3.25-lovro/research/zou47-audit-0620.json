@@ -1,0 +1,30 @@
+{
+  "task": "3.25",
+  "finding": "Neighbor slope gave 530 exact stops versus 597 with cautious. Zero exits did not compensate for fewer stripe visits.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Synthetic fabrication replay",
+      "review": "113",
+      "report_sha256": "005f095e2968acd9f55636c74470e7d2b936c3fe088ed45d697d2fbc3a54ccd4",
+      "charges": [
+        {
+          "id": 3745,
+          "rc": 0
+        },
+        {
+          "id": 3755,
+          "rc": 0
+        },
+        {
+          "id": 3763,
+          "rc": 0
+        }
+      ],
+      "results": {
+        "result": "530 exact stops from 541 visits across 756 starts. 11 missed stops after visiting, 215 missed visits and 0 exits. Stripe visits 152 versus 184 cautious and 126 axisveto.",
+        "all_panels": false
+      }
+    }
+  ]
+}
