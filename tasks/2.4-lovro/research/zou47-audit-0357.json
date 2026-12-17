@@ -1,0 +1,27 @@
+{
+  "task": "2.4",
+  "finding": "Independent synthetic check. Scaling reduced mean error from 0.992 to 0.954 against products. One group drove the gain. Both the mean and upper-tail intervals included zero.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Synthetic replay",
+      "review": "65",
+      "report_sha256": "b315639f28d62a883bf2ac9b3e8c80cae4e9438aa17a1456079f07a393de8059",
+      "charges": [
+        {
+          "id": 2176,
+          "rc": 0
+        },
+        {
+          "id": 2185,
+          "rc": 0
+        },
+        {
+          "id": 2201,
+          "rc": 0
+        }
+      ],
+      "results": null
+    }
+  ]
+}
