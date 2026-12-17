@@ -1,0 +1,27 @@
+{
+  "task": "2.4",
+  "finding": "Independent synthetic check. The large-case 95th percentile fell to 3.295 from 7.729 for bridge. The paired mean and tail intervals included zero gain. Earlier panels still veto the change.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Synthetic replay",
+      "review": "55",
+      "report_sha256": "527803c4f476b6812b88a1ab0f9e3a6c8430f96e64e96e48a8cf5f7420c75a53",
+      "charges": [
+        {
+          "id": 1814,
+          "rc": 0
+        },
+        {
+          "id": 1816,
+          "rc": 0
+        },
+        {
+          "id": 1819,
+          "rc": 0
+        }
+      ],
+      "results": null
+    }
+  ]
+}
