@@ -1,0 +1,32 @@
+{
+  "task": "1.3",
+  "finding": "Independent synthetic check. The written confidence ceiling was 0.695, but the code applied 0.70. Five replay predictions exceeded the written limit. At equal coverage, the capped method made 1,941 errors in 3,072 accepted predictions versus 1,939 for reset. Retain reset.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Synthetic replay",
+      "review": "51",
+      "report_sha256": "b2c8f8b917f34efd7f6de41a443e60ba2160db83a6df80fc2eb89afb3372e309",
+      "charges": [
+        {
+          "id": 1763,
+          "rc": 0
+        },
+        {
+          "id": 1776,
+          "rc": 0
+        },
+        {
+          "id": 1792,
+          "rc": 0
+        }
+      ],
+      "results": {
+        "scorers": {
+          "score.py": "73c413c61f5d1842a1b4c2cdb5340f7f799a112fa91ed9681bd9009b5e7438b7"
+        },
+        "panel": "r5-alder"
+      }
+    }
+  ]
+}
