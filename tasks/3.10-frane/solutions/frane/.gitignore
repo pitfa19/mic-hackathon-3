@@ -1,0 +1,5 @@
+out/
+__pycache__/
+*.pyc
+# model weights and saved example scans are part of the package
+!*.npz
