@@ -10,7 +10,7 @@ Estimate carbide area fraction and decide whether to accept, request a second vi
 
 **Local evidence** · Frane’s rule accepted 10/12. Error 1.68 percentage points, zero wrong accepts, 3.91M cost per region.
 
-Always low scored 2.40 points with one wrong accept. Always high scored 1.62 at 10.91M cost and full coverage. Models excluded the test specimen, but the decision rule was chosen after seeing errors. One region drives much of the benefit.
+Always low scored 2.40 points with one wrong accept. Always high scored 1.62 at 10.91M cost and full coverage. Models excluded the test specimen, but the decision rule was chosen after seeing errors. One region drives much of the benefit. On 240 synthetic specimens, wrong acceptance fell from 27.29% to 26.25% at equal cost and coverage. The earlier panel was inconclusive and shared bias worsened. Retain the control.
 
 Last review [02](../../archive/swarm/karla-reports/reviews/02.md) · blocked or inconclusive.
 

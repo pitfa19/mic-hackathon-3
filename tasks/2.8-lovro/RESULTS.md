@@ -4,7 +4,7 @@
 
 Historical lattice error 0.165 → 0.094 Å. Only 104/352 structures passed the 0.1 Å position check.
 
-Formula-constrained retrieval improved lattice length but averaged 0.487 Å position error on 345 comparable structures. A learned ranker gained one position pass. Earlier exposure prevents a fresh validation claim.
+Formula-constrained retrieval improved lattice length but averaged 0.487 Å position error on 345 comparable structures. A learned ranker gained one position pass. Earlier exposure prevents a fresh validation claim. On 296 training-only queries in 185 formula groups, position failure fell from 76.35% to 65.20%. The targeted Fourier ranker alone reached 65.54%. Splitting lattice estimation mainly reduced lattice error, from 0.0978 to 0.0638 angstrom. The split excluded shared formulas.
 
 Last review [09](../../archive/swarm/karla-reports/reviews/09.md) · blocked or inconclusive.
 
@@ -18,6 +18,7 @@ Last review [09](../../archive/swarm/karla-reports/reviews/09.md) · blocked or 
 - [archive/swarm/DEFERRED.md](../../archive/swarm/DEFERRED.md)
 - [tools/public_inputs.json](../../tools/public_inputs.json)
 - [tools/verify_input.py](../../tools/verify_input.py)
+- [tasks/2.8-lovro/research/zou47-audit-0200.json](../../tasks/2.8-lovro/research/zou47-audit-0200.json)
 
 ## Independent checks
 

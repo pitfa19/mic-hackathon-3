@@ -1,0 +1,32 @@
+{
+  "task": "1.3",
+  "scope": "Offline synthetic replay, shared generator assumptions. No official evaluation.",
+  "finding": "On 32 synthetic traces, shortening the history reduced error from 0.6406 to 0.6386. The paired interval included no gain. Keep the full history.",
+  "charges": [
+    695,
+    696
+  ],
+  "results": [
+    {
+      "control": "full",
+      "challenger": "short",
+      "panel": "replay",
+      "groups": 32,
+      "control_summary": {
+        "error": 0.640625,
+        "loss": 2.2735623098007927,
+        "confident_miss": 0.017663043478260868
+      },
+      "challenger_summary": {
+        "error": 0.6385869565217391,
+        "loss": 2.128652785581438,
+        "confident_miss": 0.012907608695652174
+      },
+      "paired95_reviewer": [
+        -0.030570652173913054,
+        0.025815217391304345
+      ]
+    }
+  ],
+  "report_sha256": "485db23f44fb35245a14133c759fff540a4d27f82314708082a6fad234fbc49b"
+}
