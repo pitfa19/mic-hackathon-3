@@ -4,19 +4,17 @@
   "owner": "Fabijan",
   "priority": "P2",
   "effort": "high",
-  "evidence": "baseline",
+  "evidence": "preliminary",
   "goal": "Compare researcher-led and agent-led development of steel phase segmentation models.",
   "scoring": "Compare overlap, phase fraction error, time, human effort and model usage on common inputs and a common starting model. Label any unavailable comparison arm or official split.",
-  "best": "Public steel proxy, 144 training and 20 validation images. Mean overlap rose from 0.680 for smoothed Otsu to 0.760 for gradient boosting.",
-  "findings": "Karla verified the public ZIP. On our 144/20 proxy split, smoothed Otsu reached 0.680 overlap and gradient boosting reached 0.760. Fraction error fell from 6.68 to 4.83 percentage points. The earlier U-Net’s 0.812 came from a different evaluation. Proxy-only intake and the 18-start, 100-compute-minute allocation belonged to the old run.",
+  "best": "On the 20-field validation proxy, the selected B2 model raised mean overlap from 0.7509 to 0.7927 and reduced phase-fraction error from 4.884 to 3.690 percentage points. Error fell from 5.564 to 4.060 points on seven exposed public fields.",
+  "findings": "Continued training accounted for most of the overlap gain. The foreground Dice term added 0.0025 mean IoU over the compute-matched continuation. One training field and one validation field share microstructure. The seven public fields had prior aggregate exposure. The earlier proxy-only and execution caps were team choices.",
   "data": "The SKKU brief asks for reproducible phase maps and ferrite and martensite area fractions from SEM. Its prepared DP800 benchmark has 143 training, 20 validation and seven internal-test pairs. The public Zenodo ZIP has 164 training pairs and seven testing pairs. Its own list splits the 164 into 131 and 33. The task-channel history supplied no official prepared membership. A participant’s results link cannot establish that membership.",
-  "reproduce": "Run python3 research/public-1217/seg.py PROXY_DIRECTORY with split.json and the verified input and output folders. Only the 164 training pairs are required.",
+  "reproduce": "On Slavica verify steel-1.21-slavica.tar.gz with its SHA-256 file in steel-phase-segmentation. A clean extraction reproduced all 54 frozen B0 and B2 maps. Follow wave1/slavica/REPORT.md and the bundled replay commands.",
   "next": [
-    "Worker running on Slavica with personal Codex Astra 6.2 High Fast. Return the first review in the approved brief.",
-    "Recover exact DP800 membership and report proxy results separately.",
-    "Run the common baseline and only authentic, attributable development arms."
+    "Retain official split membership, a genuine researcher-led B1 history and a task-dependent second-model B3 history as outstanding."
   ],
-  "submission": "Deliver phase maps, fractions and matched development comparisons with effort and model usage.",
+  "submission": "Private proxy deliverable complete for B0 and B2. The official-split and four-arm comparisons remain unresolved.",
   "sources": [
     "tasks/1.21-fabijan/RESTART.md",
     "shared/llm-ml/BASELINE.md",
@@ -39,5 +37,5 @@
     "tasks/1.21-fabijan/research/public-1217/evidence.json",
     "tasks/1.21-fabijan/research/public-1217/seg.py"
   ],
-  "progress": "working"
+  "progress": "done"
 }

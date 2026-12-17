@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Public steel proxy, 144 training and 20 validation images. Mean overlap rose from 0.680 for smoothed Otsu to 0.760 for gradient boosting.
+On the 20-field validation proxy, the selected B2 model raised mean overlap from 0.7509 to 0.7927 and reduced phase-fraction error from 4.884 to 3.690 percentage points. Error fell from 5.564 to 4.060 points on seven exposed public fields.
 
-Karla verified the public ZIP. On our 144/20 proxy split, smoothed Otsu reached 0.680 overlap and gradient boosting reached 0.760. Fraction error fell from 6.68 to 4.83 percentage points. The earlier U-Net’s 0.812 came from a different evaluation. Proxy-only intake and the 18-start, 100-compute-minute allocation belonged to the old run.
+Continued training accounted for most of the overlap gain. The foreground Dice term added 0.0025 mean IoU over the compute-matched continuation. One training field and one validation field share microstructure. The seven public fields had prior aggregate exposure. The earlier proxy-only and execution caps were team choices.
 
 No independent review in this snapshot.
 
