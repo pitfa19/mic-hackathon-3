@@ -47,3 +47,5 @@ No web access was used. Checked against local sources: afMLevel, Pyne 2021 and D
 ## How to rebuild
 
 `cd tasks/3.10-frane/solutions/frane && python3 reproduce.py` (seconds). It checks 19 numbers against the values the original runs saved. Tests: `python3 -m unittest discover -s tests`. Do not rerun the final validation scoring.
+
+Checked online by MAIN on 17 Dec: all six journal DOIs exist and match title, journal, volume and year (Crossref).

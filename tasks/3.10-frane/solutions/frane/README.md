@@ -18,7 +18,7 @@ An AFM tip can break, go blunt or pick up debris in the middle of a scan. This c
 | Real DNA surfaces (afMLevel), public training scans | 3 of 8 caught (the 3 validation ones were all caught) |
 | Validation scans used before | 20 of the 50 were used in older repo work (11 of 14 caught there; 24 of 26 on the other 30) |
 | How the network was chosen | one checkpoint picked from several; public training scans (4 looks) took part in that decision |
-| Training data | simulated scans from the organisers' simulator only. **Whether that is allowed is an open question to the organisers** (not asked yet) |
+| Training data | simulated scans from the organisers' simulator only. **Whether that is allowed is an open question to the organisers** (asked on 17 Dec, no answer yet) |
 
 The robustness rows (glitch, onset spread, drift, rough textures) were made **after the final result**, on new simulated scans and training scans only, with the detector unchanged. Plan: [ROBUSTNESS_PLAN.md](ROBUSTNESS_PLAN.md), full table: `out/tables.md`, made by [`reproduce.py`](#rebuild-every-number-and-figure).
 
