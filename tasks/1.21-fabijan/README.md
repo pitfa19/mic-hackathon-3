@@ -8,9 +8,9 @@ Compare researcher-led and agent-led development of steel phase segmentation mod
 
 [Baseline](../../tasks/1.21-fabijan/baseline) · [Research](../../tasks/1.21-fabijan/research) · [llm-ml notes](../../shared/llm-ml/BASELINE.md)
 
-**Local evidence** · Proxy split, Otsu test overlap 0.700. Small U-Net validation overlap 0.812 at epoch 10.
+**Local evidence** · Public steel proxy, 144 training and 20 validation images. Mean overlap rose from 0.680 for smoothed Otsu to 0.760 for gradient boosting.
 
-The measurements cover different splits. Training stopped at epoch 11 with no U-Net test score. The four development strategies have no matched comparison. On the 20 public proxy validation images, the Otsu threshold scored 0.633 mean overlap against 0.391 for the synthetic winner. Mean absolute phase fraction error was 5.88 versus 21.17 percentage points. Retain Otsu for this proxy. Synthetic replay reduced overlap loss from 0.263 to 0.103. The earlier public proxy run used a fixed centre of 31.5 pixels on 512-pixel images. That result cannot settle transfer. Keep Otsu pending a corrected comparison. On public training proxy panel C, the centering repair raised overlap from 0.62502 to 0.66775 but increased fraction error by 0.0313 percentage points. Panel B also missed the guard. Prior polarity selection included C. Keep Otsu. Independent synthetic check. Scaling increased pooled overlap loss by 0.01251 against fixed windows. It helped at 128 pixels but hurt at 256. Synthetic proxy only. Independent synthetic check. Background scaling reduced pooled loss by 6.91% but lost both 128-pixel comparisons. This is a generated proxy. Independent synthetic check. Illumination selection matched enlarged background windows on 23 of 24 synthetic sources. The remaining source added 54 errors at width 128 and 441 at width 256. Independent synthetic check. Local fitting reduced phase fraction error from 9.7573 to 1.2455 percentage points versus Otsu. It corrected 6,592 previously agreed pixels and broke 8,473. The larger scales lacked reliable gains. Row correction preserved 64-wide maps but failed to beat joint fitting at both larger widths. Failed transfer 3064 yielded a verified saved result without rerunning. Clipping correction kept all 64-wide decisions but worsened both overlap loss and fraction error against row correction at larger widths.
+The classifier improved overlap on all 20 images. Mean absolute phase fraction error fell from 6.68 to 4.83 percentage points. The control selected blur and polarity on training images. The model sampled 3,000 labelled pixels per training image. Both used the same masks and ignored damage and unlabelled pixels. Plain Otsu reproduced 0.633. Earlier U-Net validation reached 0.812 under a separate protocol, so this does not establish a new overall best. See research/public-1217/evidence.json for the prior comparisons and limitations.
 
 No independent review in this snapshot.
 
@@ -24,13 +24,13 @@ Karla verified the public archive against its published MD5. The 164 public trai
 
 ## Reproduction
 
-The t121_b0.py baseline and archive listing document the proxy. The original comparison cannot be reconstructed without the official split and ignore labels.
+Run python3 research/public-1217/seg.py PROXY_DIRECTORY with split.json and the verified input and output folders. Only the 164 training pairs are required.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.21 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 
-1. Check that each comparison uses the same proxy training and validation names and ignore labels.
+1. Replay the earlier U-Net with the same split, crop, ignored labels and pooled overlap.
 2. Request the official 170-pair membership from the organizer and rerun on it if it arrives.
 3. Run B0 to B3 on the frozen split under a common budget and report overlap, phase fraction error, time and effort.
 

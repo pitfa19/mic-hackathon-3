@@ -1,0 +1,79 @@
+{
+  "task": "2.8",
+  "base": "5fc16d7",
+  "results": {
+    "scope": "training parquet only (sha256 f42c88...); test file never opened; formula-grouped dev holdout sha256(formula)%5==0",
+    "split": {
+      "sha256": "f42c8853b99fac8c1d114baa1621f220171a6e4ee7967cf0b0ce5538df2cdddd",
+      "rows": 3155,
+      "train_rows": 2535,
+      "hold_rows": 620,
+      "train_groups": 1603,
+      "hold_groups": 393,
+      "overlap": 0
+    },
+    "metric": "lattice length MAE over a, b, c (A); atom types and coordinates not scored",
+    "methods": {
+      "C0_median": {
+        "mae_abc": 1.0348870967741934,
+        "mae_a": 0.9131129032258064,
+        "mae_b": 0.9437903225806451,
+        "mae_c": 1.2477580645161286,
+        "frac_rows_mean_err_le_0p1": 0.016129032258064516
+      },
+      "C1_composition_gb": {
+        "mae_abc": 0.4733290841564113,
+        "mae_a": 0.39210571993315047,
+        "mae_b": 0.5009803109585016,
+        "mae_c": 0.5269012215775817,
+        "frac_rows_mean_err_le_0p1": 0.10806451612903226
+      },
+      "C2_fft_retrieval_k5": {
+        "mae_abc": 0.43813978494623657,
+        "mae_a": 0.27548387096774196,
+        "mae_b": 0.22761290322580646,
+        "mae_c": 0.8113225806451613,
+        "frac_rows_mean_err_le_0p1": 0.3064516129032258
+      },
+      "CAND_comp_plus_imagephysics_gb": {
+        "mae_abc": 0.3728897711875129,
+        "mae_a": 0.28591115947066637,
+        "mae_b": 0.34235527375899155,
+        "mae_c": 0.49040288033288076,
+        "frac_rows_mean_err_le_0p1": 0.15161290322580645
+      },
+      "REMOVAL_imagephysics_only_gb": {
+        "mae_abc": 0.5632182205311899,
+        "mae_a": 0.3875683340098828,
+        "mae_b": 0.39200379144577785,
+        "mae_c": 0.9100825361379089,
+        "frac_rows_mean_err_le_0p1": 0.05967741935483871
+      }
+    },
+    "check": {
+      "strongest_control": "C2_fft_retrieval_k5",
+      "ratio_control_over_candidate": 1.174984724174458,
+      "ten_x": false,
+      "gain_A": 0.06525001375872369,
+      "gain_ci95_group_bootstrap": [
+        0.025671467957333154,
+        0.10718914351908433
+      ],
+      "win": true,
+      "beats_removal": true,
+      "rows": 620,
+      "groups": 393
+    },
+    "predictions_sha256": "7a30acf12500206d93bcbfcf5086941462cf799a44ccc68cc1380000fe97be20"
+  },
+  "previous": {
+    "findings": "Formula-constrained retrieval improved lattice length but averaged 0.487 Å position error on 345 comparable structures. A learned ranker gained one position pass. Earlier exposure prevents a fresh validation claim. On 296 training-only queries in 185 formula groups, position failure fell from 76.35% to 65.20%. The targeted Fourier ranker alone reached 65.54%. Splitting lattice estimation mainly reduced lattice error, from 0.0978 to 0.0638 angstrom. The split excluded shared formulas. Independent local replay (training split only). Position failures fell from 185 to 173 with uncertain gain. The absolute position tolerance differs from structure matching with distance normalized by volume per atom to the one-third power. Training-only audit. Among 258 previously exposed training queries, 99 had no shortlisted structure below the 0.1 Å position threshold. All 187 nonmatches among 3,063 proposals counted as failures. This limits the current shortlist only. Training-library diagnostic. On 204 previously exposed training queries, geometry diversity left 85 failures versus 89 for set12. The paired interval reached zero. Each method had 71 species nonmatches among 2,371 options. No independent test-set claim. On 98 previously exposed training queries in 55 element sets, 50 template shortlists had no passing structure versus 52 for diversity and 54 for set12. The paired interval against diversity reached zero. All gains came on clean images. Independent synthetic replay. Protecting template choices failed 40 of 144 synthetic lists versus 39 for diversity and 43 for templates. Diversity supplied 385 passing options versus 148 for protection. The intervals include a tie. All real training groups had prior exposure. Independent synthetic replay. Passing proposals rose from 343 to 369 while coverage fell from 109 to 94 of 144 queries. Support lost 16 queries and gained one. All methods passed 56 first choices. Synthetic replay. Reserved and diverse lists covered 108 of 144 queries each. First choices were identical, with 57 passes. Ordered synthetic replay confirmed 137 swaps. Coverage fell from 106 to 105 of 144. All five methods kept the same 45 correct first choices.",
+    "best": "Historical lattice error 0.165 → 0.094 Å. Only 104/352 structures passed the 0.1 Å position check.",
+    "reproduce": "Read the aggregate comparison in gyms-data/RESULTS.md and confirm comparable counts against all 352 rows. Do not rerun historical scripts that read test answers.",
+    "next": [
+      "Build a training-only development split grouped by formula so no structure family crosses the split.",
+      "Write a scorer for lattice error and matched position error that alone reads answer columns.",
+      "Compare formula-constrained retrieval with the learned ranker on the development split before predicting the 352 test images."
+    ]
+  }
+}
