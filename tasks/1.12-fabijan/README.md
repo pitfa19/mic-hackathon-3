@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next decision
 
-1. Build and test the score on the 40 silicon scans. Keep one whole series closed until the end.
+1. Build and test the score on the 40 silicon scans. Take the scanned place from item_name inside the file, not from the file name. Keep one whole series closed until the end.
 
 ## Delivery requirements
 

@@ -12,7 +12,7 @@
   "data": "Open since 17 December: 40 silicon scans in four series on the organizer’s Google Drive. No labels for noise or tip wear and no stated licence. The earlier proxy used the SBS-PS polymer example.",
   "reproduce": "Inspect the recorded t112_quality.py output in nanosurf/BASELINE.md. The listed python3 t112_quality.py command from nanosurf uses only the package example and cannot reproduce the silicon task.",
   "next": [
-    "Build and test the score on the 40 silicon scans. Keep one whole series closed until the end."
+    "Build and test the score on the 40 silicon scans. Take the scanned place from item_name inside the file, not from the file name. Keep one whole series closed until the end."
   ],
   "submission": "A silicon quality score and examples distinguishing signal, artifacts and tip degradation are still missing.",
   "sources": [
