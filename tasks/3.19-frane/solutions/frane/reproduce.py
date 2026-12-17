@@ -17,6 +17,8 @@ for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
     os.environ.setdefault(v, "2")
 
 import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import audit
 
 HERE = Path(__file__).resolve().parent
 FULL = HERE / "full_test"
@@ -91,54 +93,15 @@ def replay_set(U):
     return out, e, r0, s7, con
 
 
-def write_audit(rows, U, prim, e, r0, con):
-    """Export organizer-facing row trace and per-specimen metrics from frozen predictions."""
-    outdir = HERE / "full_test/results"
-    rule = prim["rule"]
-    # Metadata comparator: post-hoc slow BSE at 5 kV, quick otherwise.
-    meta_slow = np.array([kv == 5 for _, kv in con])
-    meta_e = np.where(meta_slow, e[:, 1], e[:, 0])
-    # A decision is helped/hurt/wasted relative to the quick image by whether upgrade
-    # moves absolute error in the right direction and whether the rule upgrades.
-    with (outdir / "decision_trace_124.csv").open("w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["region", "specimen", "sem", "kv", "quick_error_pp", "slow_error_pp", "S0_pp", "risk0_pp", "action", "accepted", "chosen_error_pp", "wrong_stop_of_all", "wrong_stop_of_accepted", "cost_M_us", "upgrade_effect"])
-        for i, ((key, pair), (sem, kv)) in enumerate(zip(U, con)):
-            low, high = pair["low"], pair["high"]
-            upgrade, accepted = bool(rule["u"][i]), bool(rule["a"][i])
-            chosen = float(rule["fe"][i])
-            effect = "wasted" if not upgrade else ("helped" if abs(e[i,1]) < abs(e[i,0]) else "hurt")
-            w.writerow([key[0], low["specimen"], sem, kv, e[i,0], e[i,1], low["S0"], low["risk0"], "slow" if upgrade else "quick", int(accepted), chosen, int(accepted and chosen>5), int(accepted and chosen>5), (low["dwell"] + (high["dwell"] if upgrade else 0)), effect])
-    # Per-specimen organizer-style breakdown; both wrong-stop denominators and IoU.
-    with (outdir / "per_specimen_macro.csv").open("w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["specimen", "policy", "n", "coverage_pct", "mae_pp", "wrong_of_all_pct", "wrong_of_accepted_pct", "iou", "cost_M_us"])
-        for s in SPEC:
-            idx = np.array([x["low"]["specimen"] == s for _,x in U])
-            for name, slow, accept in [("quick", np.zeros(len(U),bool), np.ones(len(U),bool)), ("rule", rule["u"], rule["a"]), ("slow", np.ones(len(U),bool), np.ones(len(U),bool))]:
-                chosen = np.where(slow,e[:,1],e[:,0]); n=int(idx.sum()); na=int((idx&accept).sum()); wrong=int((idx&accept&(chosen>5)).sum())
-                costs=np.array([(x["low"]["dwell"]+(x["high"]["dwell"] if slow[i] else 0)) for i,(_,x) in enumerate(U)])
-                ious=np.array([x["low"].get("iou", float("nan")) if not slow[i] else x["high"].get("iou",float("nan")) for i,(_,x) in enumerate(U)])
-                w.writerow([s,name,n,100*na/n,float(np.mean(chosen[idx&accept])) if na else "",100*wrong/n,100*wrong/na if na else "",float(np.nanmean(ious[idx&accept])),float(np.mean(costs[idx]))])
-    return meta_slow, meta_e
-
-
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--plot", action="store_true", help="also save result319full.png in current folder")
-    args = ap.parse_args()
-
-    n_frozen = verify_freeze()
-    print(f"=== 3.19 When to stop SEM imaging (full HCCI test, 124 unused BSE pairs) ===")
-    print(f"PLAN.sha1 verified cleanly ({n_frozen}/{n_frozen} frozen files).")
-
+def analyse():
+    """Replay the frozen rule, write the audit files, and assert everything against summary.json and the trace file."""
+    verify_freeze()
     rows = json.loads((FULL / "results/per_image.json").read_text())
     summary = json.loads((FULL / "results/summary.json").read_text())
 
     prim_u = build_units(rows, "BSE", new=True)
     known_u = build_units(rows, "BSE", new=False)
     prim, e_p, r0_p, s7_p, con_p = replay_set(prim_u)
-    meta_slow, meta_e = write_audit(rows, prim_u, prim, e_p, r0_p, con_p)
     known, _, _, _, _ = replay_set(known_u)
 
     # Assert exact match against frozen summary.json
@@ -150,20 +113,66 @@ def main():
     assert known["rule"]["wrong"] == 0 and known["rule"]["n_acc"] == 10
     assert abs(known["rule"]["mae_state"] - 1.681) < 0.005
 
-    print("\nPrimary test: 124 unused quick/slow BSE pairs of the SAME 12 regions (no new samples)")
-    print(f"{'Policy':30s} {'MAE (pp)':>9s} {'Answered':>10s} {'Wrong (>5 pp)':>16s} {'Cost (M us)':>12s}")
+    # Audit files and the headline table, all from the same arrays
+    res = HERE / "full_test/results"
+    pol, sp, e_arr, c_arr, tmeans = audit.policies(rows, prim_u, prim, con_p)
+    audit.write_trace(res / "decision_trace_124.csv", prim_u, con_p, pol, e_arr, c_arr, tmeans)
+    audit.write_specimen_table(res / "per_specimen_macro.csv", pol, sp, e_arr, c_arr)
+    diag = audit.diagnostics(rows, prim_u, pol)
+    diag["training_mean_pct_per_held_out_specimen"] = tmeans
+    (res / "failure_diagnostics.json").write_text(json.dumps(diag, indent=1, default=float) + "\n")
+    everyone = np.ones(len(prim_u), bool)
+    M = {k: audit.metrics(pol[k], everyone) for k in pol}
+    R = audit.random_expectation(e_arr, c_arr, pol["rule"]["slow"], pol["rule"]["acc"])
+
+    # Assertions: the trace file alone must give back the headline numbers for every policy
+    T = audit.rebuild_from_trace(res / "decision_trace_124.csv")
+    for k in ("quick", "slow", "rule", "slow_at_5kV_posthoc", "training_mean"):
+        m, t = M[k], T[k]
+        assert (m["n_accepted"], m["n_wrong"]) == (t["n_accepted"], t["wrong"]), (k, m, t)
+        assert abs(m["mae"] - t["mae"]) < 1e-4 and abs(m["coverage"] - t["cov"]) < 1e-9 and abs(m["cost"] - t["cost"]) < 1e-4, (k, m, t)
+    for k, kk in (("quick", "low"), ("slow", "high"), ("rule", "rule")):        # and the frozen replay + summary.json
+        assert (M[k]["n_wrong"], M[k]["n_accepted"]) == (prim[kk]["wrong"], prim[kk]["n_acc"]), k
+        assert abs(M[k]["mae"] - prim[kk]["mae"]) < 1e-9 and abs(M[k]["cost"] - prim[kk]["cost"]) < 1e-9, k
     rnd = summary["primary"]["rule"]["random_all"]
-    table_rows = [
-        ("Post-hoc: slow at 5 kV", float(meta_e.mean()), 1.0, "24/124 (19%)", float(np.mean([x["low"]["dwell"] + (x["high"]["dwell"] if meta_slow[i] else 0) for i,(_,x) in enumerate(prim_u)]) * (1024**2))),
-        ("Always quick", prim["low"]["mae"], prim["low"]["cov"], f"{prim['low']['wrong']}/{prim['low']['n_acc']} ({100*prim['low']['wshare']:.0f}%)", prim["low"]["cost"]),
-        ("Random, same cost & refusals", rnd["rand_mae"], prim["rule"]["cov"], f"{rnd['rand_wrong']:.1f}/{prim['rule']['n_acc']} ({100*rnd['rand_wrong']/prim['rule']['n_acc']:.0f}%)", prim["rule"]["cost"]),
-        ("Current rule", prim["rule"]["mae"], prim["rule"]["cov"], f"{prim['rule']['wrong']}/{prim['rule']['n_acc']} ({100*prim['rule']['wshare']:.0f}%)", prim["rule"]["cost"]),
-        ("Rule + familiarity (line F)", prim["F"]["mae"], prim["F"]["cov"], f"{prim['F']['wrong']}/{prim['F']['n_acc']} ({100*prim['F']['wshare']:.0f}%)", prim["F"]["cost"]),
-        ("Rule + familiarity (alarm C)", prim["C"]["mae"], prim["C"]["cov"], f"{prim['C']['wrong']}/{prim['C']['n_acc']} ({100*prim['C']['wshare']:.0f}%)", prim["C"]["cost"]),
-        ("Always slow", prim["high"]["mae"], prim["high"]["cov"], f"{prim['high']['wrong']}/{prim['high']['n_acc']} ({100*prim['high']['wshare']:.0f}%)", prim["high"]["cost"]),
-    ]
-    for name, mae, cov, w_str, cost in table_rows:
-        print(f"{name:30s} {mae:9.2f} {100*cov:9.0f}% {w_str:>16s} {cost:12.2f}")
+    assert abs(R["mae"] - T["random"]["mae"]) < 1e-4 and abs(R["n_wrong"] - T["random"]["wrong"]) < 1e-4 and abs(R["cost"] - T["random"]["cost"]) < 1e-4
+    assert abs(R["mae"] - rnd["rand_mae"]) < 0.02 and abs(R["n_wrong"] - rnd["rand_wrong"]) < 0.1, (R, rnd)   # summary.json used 20 000 simulated draws
+    assert M["training_mean"]["n_wrong"] == 124 and abs(M["training_mean"]["mae"] - 14.17) < 0.005
+    assert sum(T["effects"].values()) == 124
+
+    return dict(rows=rows, summary=summary, prim_u=prim_u, known=known, prim=prim, e_p=e_p, con_p=con_p, pol=pol, sp=sp, e_arr=e_arr,
+                c_arr=c_arr, tmeans=tmeans, diag=diag, M=M, R=R, T=T, everyone=everyone)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--plot", action="store_true", help="also save result319full.png in current folder")
+    args = ap.parse_args()
+
+    n_frozen = verify_freeze()
+    print(f"=== 3.19 When to stop SEM imaging (full HCCI test, 124 unused BSE pairs) ===")
+    print(f"PLAN.sha1 verified cleanly ({n_frozen}/{n_frozen} frozen files).")
+
+    ctx = analyse()
+    rows, summary, prim_u, known, prim, e_p, con_p = (ctx[k] for k in ("rows", "summary", "prim_u", "known", "prim", "e_p", "con_p"))
+    pol, M, R, T, everyone = (ctx[k] for k in ("pol", "M", "R", "T", "everyone"))
+
+    print("\nPrimary test: 124 unused quick/slow BSE pairs of the SAME 12 regions (no new samples)")
+    print(f"{'Policy':46s} {'MAE (pp)':>9s} {'Answered':>9s} {'Wrong/accepted':>16s} {'Wrong/all':>10s} {'IoU':>6s} {'Cost (M us)':>12s}")
+    def line(name, m):
+        print(f"{name:46s} {m['mae']:9.2f} {100*m['coverage']:8.0f}% {m['n_wrong']:>7d}/{m['n_accepted']:<4d}({100*m['wrong_of_accepted']:3.0f}%) {100*m['wrong_of_all']:9.1f}% {('-' if m['iou'] != m['iou'] else format(m['iou'], '.3f')):>6s} {m['cost']:12.2f}")
+    line(audit.LABEL["training_mean"], M["training_mean"])
+    line(audit.LABEL["quick"], M["quick"])
+    print(f"{audit.LABEL['random']:46s} {R['mae']:9.2f} {100*R['n_accepted']/R['n']:8.0f}% {R['n_wrong']:7.1f}/{R['n_accepted']:<4d}({100*R['n_wrong']/R['n_accepted']:3.0f}%) {100*R['n_wrong']/R['n']:9.1f}% {'-':>6s} {R['cost']:12.2f}")
+    line(audit.LABEL["slow_at_5kV_posthoc"], M["slow_at_5kV_posthoc"])
+    line(audit.LABEL["rule"], M["rule"])
+    line(audit.LABEL["F"], audit.metrics(pol["F"], everyone))
+    line(audit.LABEL["C"], audit.metrics(pol["C"], everyone))
+    line(audit.LABEL["slow"], M["slow"])
+    print("(slow at 5 kV is post-hoc: found after seeing the results. Training mean takes no image, so cost 0 and no IoU.)")
+    print(f"IoU over accepted pairs only: quick {M['quick']['iou']:.3f}, rule {M['rule']['iou']:.3f}, slow {M['slow']['iou']:.3f}, slow at 5 kV {M['slow_at_5kV_posthoc']['iou']:.3f}.")
+    print(f"Upgrades by effect (rule): {T['effects']}; refusals: {T['refusals']}")
+    print("Wrote full_test/results/decision_trace_124.csv, per_specimen_macro.csv, failure_diagnostics.json; all assertions on the trace passed.")
 
     # Planned Q1 verdict
     ci_r = summary["primary"]["rule"]["ci"]
@@ -198,16 +207,16 @@ def main():
         import matplotlib.pyplot as plt
         from matplotlib.colors import LinearSegmentedColormap
         fig, (A, B) = plt.subplots(1, 2, figsize=(11.5, 4.4), gridspec_kw=dict(width_ratios=[1.35, 1.0], wspace=0.38))
-        labels = ["Always quick", "Random (same cost)", "Current rule", "Rule + fam. (C)", "Always slow"]
-        wvals = [100 * prim["low"]["wshare"], 100 * rnd["rand_wrong"] / prim["rule"]["n_acc"],
-                 100 * prim["rule"]["wshare"], 100 * prim["C"]["wshare"], 100 * prim["high"]["wshare"]]
-        cols = ["#91a4ba", "#91a4ba", "#3286f6", "#91a4ba", "#91a4ba"]
+        labels = ["Training mean", "Always quick", "Random (same slow count)", "Slow at 5 kV (post-hoc)", "Current rule", "Rule + fam. (C)", "Always slow"]
+        wvals = [100 * M["training_mean"]["wrong_of_accepted"], 100 * M["quick"]["wrong_of_accepted"], 100 * R["n_wrong"] / R["n_accepted"],
+                 100 * M["slow_at_5kV_posthoc"]["wrong_of_accepted"], 100 * M["rule"]["wrong_of_accepted"], 100 * prim["C"]["wshare"], 100 * M["slow"]["wrong_of_accepted"]]
+        cols = ["#91a4ba", "#91a4ba", "#91a4ba", "#e8a33d", "#3286f6", "#91a4ba", "#91a4ba"]
         y = np.arange(len(labels))[::-1]
         A.barh(y, wvals, height=0.55, color=cols)
         A.axvline(5, color="#d1495b", ls="--", lw=1.5)
         for yi, wv in zip(y, wvals):
             A.text(wv + 0.8, yi, f"{wv:.0f}%", va="center", fontsize=10, fontweight="bold")
-        A.set_yticks(y, labels); A.set_xlim(0, 38); A.set_xlabel("Wrong accepts (>5 pp) %")
+        A.set_yticks(y, labels); A.set_xlim(0, 112); A.set_xlabel("Wrong accepts (>5 pp) %")
         A.set_title("124 unused BSE pairs: safety limit (5%) failed")
         sem = ["Helios G4 PFIB CXe", "Helios NanoLab", "Zeiss Gemini", "VEGA3 XMH"]; kvs = [20, 10, 5]
         cm = LinearSegmentedColormap.from_list("b", ["#eef4fc", "#9ec5f4", "#3286f6", "#184f95"])
