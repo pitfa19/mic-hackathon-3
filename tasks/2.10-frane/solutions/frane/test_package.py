@@ -67,5 +67,20 @@ class Documents(unittest.TestCase):
             self.assertIn("30", tx)
 
 
+class Judge(unittest.TestCase):
+    """Fixes after the strict judge: the live re-visit number is no headline and its assumptions are written next to it; the offset claim has its scope."""
+    def test_live_revisit_number_has_assumptions_and_is_no_headline(self):
+        r = T("README.md"); self.assertIn("no scan time", r); self.assertIn("up to 1 s", r)
+        if FULL:
+            for p in ("README.md", "RESULTS.md", "task.json"):
+                tx = (TASK / p).read_text(); self.assertNotIn("live: 1.9", tx, p)
+            tx = (SUB / "paper/main.tex").read_text(); self.assertRegex(tx, r"zero re-visit time|costs no scan time"); self.assertIn("look-ahead", tx)
+            self.assertIn("assumptions", json.loads((SUB / "submission.json").read_text())["headline"]["sensors_plus_revisits_live"])
+
+    def test_constant_offset_claim_has_scope(self):
+        r = T("README.md"); self.assertNotIn("does no harm.", r); self.assertIn("10.7", r); self.assertIn("relative to the scan start", r)
+        self.assertEqual(round(case("O1a")["C"][0], 1), 6.0)
+
+
 if __name__ == "__main__":
     unittest.main()

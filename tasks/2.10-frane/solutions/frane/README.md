@@ -28,9 +28,11 @@ The frozen final estimator test (`final.py`, 40 random simulated instruments) wa
 | Old two-lag (1 power run) | 24.2 [17.2, 32.9] | 7.7 [5.9, 9.7] | 29.8 [21.6, 39.7] |
 | **This work: sensors only (slow-lag bank)** | **6.3 [5.3, 7.5]** | **1.7 [1.5, 1.9]** | **13.8 [11.4, 16.3]** |
 | Re-visits only, live (every 64 s) | 29.5 [25.5, 33.6] | 1.39 [1.34, 1.44] | 8.2 [7.3, 9.1] |
-| **This work: sensors + re-visits, live** | **1.9 [1.7, 2.2]** | **1.2 [1.1, 1.3]** | **2.0 [1.8, 2.2]** |
+| **This work: sensors + re-visits, live** (see note) | **1.9 [1.7, 2.2]** | **1.2 [1.1, 1.3]** | **2.0 [1.8, 2.2]** |
 | Re-visits only, after scan | 1.8 [1.6, 2.0] | 1.02 [0.97, 1.07] | 1.03 [0.99, 1.06] |
 | Sensors + re-visits, after scan | 1.25 [1.16, 1.34] | 0.98 [0.88, 1.09] | 1.14 [1.03, 1.26] |
+
+Note on the two "live" rows with re-visits (1.9 nm and 29.5 nm for early holds): they assume that a re-visit costs **no scan time**, and the live estimate may look **up to 1 s ahead** (it interpolates the 1 s sensor readings linearly). With a real time cost per re-visit the picture changes, see the stress test below (re-visits cost an assumed 20 s each). The headline of this package is the sensors-only result, 108 to 6.3 nm, which needs neither assumption.
 
 ## Extra stress test after the final result (simulation only)
 
@@ -48,7 +50,7 @@ Folder [stress/](stress/README.md), made after the headline was frozen; the corr
 | Main sensor lag 40 s after calibration | 111 | **breaks** (no correction 125) |
 | All four sensors lag 60 s after calibration | 157 | **breaks**, worse than no correction |
 
-- **It holds for realistic physics changes and breaks when the sensors themselves change after calibration.** A constant offset does no harm.
+- **It holds for realistic physics changes and breaks when the sensors themselves change after calibration.** A constant offset on two of the four sensors (+2 K and -1 K, appearing after calibration, simulation) changed nothing (6.0 nm), because the correction is relative to the scan start; offsets that change in time are not covered (heater pick-up on all four sensors, up to 1.5 K after calibration: 10.7 nm) and neither is sensor lag.
 - **It loses on accuracy to re-visits that cost extra time per scan and need no calibration:** 2.05 nm for re-visits every 64 s interpolated after the scan (+180 s per scan) and 1.22 nm for waiting 10 min then two re-visits (+640 s), against 6.0 nm at +0 s. It beats waiting 10 min alone (16.7 nm), two re-visits with a straight line (45.6) and live re-visits (35.3). Calibration costs 3.15 h of instrument time once.
 
 ## Assumed values and sensitivity
