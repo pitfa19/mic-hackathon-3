@@ -12,8 +12,8 @@
   "data": "The organizer lists benchmark annotations, raw and normalized tiles, stitched montages, five model families and benchmark code. The flagella collection is separate. All 52 test JPEGs passed a fresh hash check on Karla. The test annotations describe 57 inner and 57 outer regions. The audited Karla weight directories contained placeholder notes.",
   "reproduce": "Use the archived tilebac_infer.py with the organizer 640-YOLOv11 weights and 640-pixel COCO test split to reproduce the laptop overlap baseline. Preserve the three outer-mask conventions. Source montage independence and model training exposure remain unverified.",
   "next": [
-    "Present the agreed brief for launch approval on Karla with personal Codex Astra 6.2 High Fast.",
-    "On launch, stage organizer membrane inputs and show the real candidate-gap and likely-artifact review.",
+    "Worker running on Karla with personal Codex Astra 6.2 High Fast. Stage the organizer membrane inputs and replay the 52-tile baseline.",
+    "Show one real apparent gap and one likely artifact with source crops, registered context where available and uncertainty.",
     "Measure both membranes, report unresolved sites and deliver spatial summaries with independent replay evidence."
   ],
   "submission": "Remaining deliverables include real-image gap measurements and overlays, spatial and morphology summaries, and an assessment of reliability supported by the available reference evidence.",
@@ -32,5 +32,6 @@
     "tasks/1.19-fabijan/research/zou47-audit-0517.json",
     "tasks/1.19-fabijan/research/zou47-audit-0620.json",
     "tasks/1.19-fabijan/research/public-1217/evidence.json"
-  ]
+  ],
+  "progress": "working"
 }

@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L309-L336) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · unknown effort · Baseline
+**In progress** · [Fabijan](../../team/FABIJAN.md) · P2 · unknown effort · Baseline
 
 Locate apparent gaps in bacterial inner and outer membranes and quantify their count, missing length, distribution and measurement reliability on TileBac cryo-EM images.
 
@@ -30,8 +30,8 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Present the agreed brief for launch approval on Karla with personal Codex Astra 6.2 High Fast.
-2. On launch, stage organizer membrane inputs and show the real candidate-gap and likely-artifact review.
+1. Worker running on Karla with personal Codex Astra 6.2 High Fast. Stage the organizer membrane inputs and replay the 52-tile baseline.
+2. Show one real apparent gap and one likely artifact with source crops, registered context where available and uncertainty.
 3. Measure both membranes, report unresolved sites and deliver spatial summaries with independent replay evidence.
 
 ## Delivery requirements

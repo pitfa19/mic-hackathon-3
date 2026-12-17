@@ -1,6 +1,6 @@
 # 1.19 · Measure TileBac membrane gaps
 
-Worker brief for launch approval. Use the established T3 Agent SDK setup on Karla with personal Codex, Astra 6.2, high reasoning and Fast service. Record effective runtime settings and a reproducible work directory.
+Approved worker brief, 17 December 2026. Use the established T3 Agent SDK setup on Karla with personal Codex, Astra 6.2, high reasoning and Fast service. Record effective runtime settings and a reproducible work directory.
 
 ## Objective and inputs
 
