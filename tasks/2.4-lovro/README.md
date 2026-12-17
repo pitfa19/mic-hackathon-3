@@ -10,7 +10,7 @@ Infer hidden lens and deflector parameters from simulated detector observations 
 
 **Local evidence** · Retained four-shot ridge 0.40957 → 0.43117, winning on nine of ten public columns.
 
-Coverage fell from 176 to 172 of 180 parameters. Clipped ridge reached 0.433528 with 173 covered on reused columns, an exploratory result. With full ridge point estimates fixed, even ideal interval widths cannot reach 0.537. Better estimates matter more than adjusting widths. The saved lens-only fit scores 0.172 on seed 211, below nominal, because its image analysis agrees with the model on only 5 of 17 settings.
+Coverage fell from 176 to 172 of 180 parameters. Clipped ridge reached 0.433528 with 173 covered on reused columns, an exploratory result. With full ridge point estimates fixed, even ideal interval widths cannot reach 0.537. Better estimates matter more than adjusting widths. The saved lens-only fit scores 0.172 on seed 211, below nominal, because its image analysis agrees with the model on only 5 of 17 settings. Synthetic replay reduced column error from 0.570 to 0.530 prior units. Sensitivity to the assumed prior scale limits the result. The organizer calls solve.py with level, seed, URL, output path and team. Each level averages three seeds. Each seed allows 3,000 full acquisitions and 5,400 seconds from the first column call. Ties use acquisition count. Synthetic inversion has not validated this interface.
 
 Last review [35](../../archive/swarm/karla-reports/reviews/35.md) · negative. Earlier gain [06](../../archive/swarm/karla-reports/reviews/06.md) still stands. Credit applies only to the replayed comparison.
 

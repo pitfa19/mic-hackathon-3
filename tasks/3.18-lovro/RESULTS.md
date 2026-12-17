@@ -4,7 +4,7 @@
 
 Lovro’s fenced hexagon 176/200 vs graph planner 166/200 and greedy 136/200 on paired simulations
 
-Lovro reports 190/200 trimer and 189/200 hexagon completions. His planner learns a rejection rate and ignores the reward, so clarify how it satisfies the reinforcement learning requirement. A separate local exposure policy trailed the planner 41/48 to 43/48.
+Lovro reports 190/200 trimer and 189/200 hexagon completions. His planner learns a rejection rate and ignores the reward, so clarify how it satisfies the reinforcement learning requirement. A separate local exposure policy trailed the planner 41/48 to 43/48. Synthetic placement score rose from 0.814 to 0.853 over 24 targets. The candidate spent 0.239 more dose units per episode and slightly increased damage.
 
 Last review [20](../../archive/swarm/karla-reports/reviews/20.md) · negative.
 
@@ -16,6 +16,7 @@ Last review [20](../../archive/swarm/karla-reports/reviews/20.md) · negative.
 - [tasks/3.18-lovro/solutions/p8_atom.py](../../tasks/3.18-lovro/solutions/p8_atom.py)
 - [archive/swarm/results.jsonl](../../archive/swarm/results.jsonl)
 - [tasks/3.18-lovro/research/experiments/3.18-r2.md](../../tasks/3.18-lovro/research/experiments/3.18-r2.md)
+- [tasks/3.18-lovro/research/zou47-audit-0158.json](../../tasks/3.18-lovro/research/zou47-audit-0158.json)
 
 ## Independent checks
 

@@ -4,7 +4,7 @@
 
 Nominal overlap 0.3198 to 0.9922 on 12 layouts in replay. Lovro reports 0.993 on his branch.
 
-Targeting the development threshold improved all 12 nominal layouts. Mean dose rose 65.9% and planning took 6.67× as long, excluding training. Review 36 rejected the follow-up. Lovro’s Ours-L scored 1.000 on bowties and 0.220 under shift. His 0.959 shifted score uses an extra calibration exposure and belongs in a separate comparison.
+Targeting the development threshold improved all 12 nominal layouts. Mean dose rose 65.9% and planning took 6.67× as long, excluding training. Review 36 rejected the follow-up. Lovro’s Ours-L scored 1.000 on bowties and 0.220 under shift. His 0.959 shifted score uses an extra calibration exposure and belongs in a separate comparison. Synthetic replay scored 0.442 against 0.422 for the control and 0.415 for uniform exposure. The earlier panel did not clear the uniform comparison. Keep the control pending confirmation.
 
 Last review [36](../../archive/swarm/karla-reports/reviews/36.md) · negative. Earlier gain [03](../../archive/swarm/karla-reports/reviews/03.md) still stands. Credit applies only to the replayed comparison.
 
@@ -17,6 +17,7 @@ Last review [36](../../archive/swarm/karla-reports/reviews/36.md) · negative. E
 - [archive/swarm/karla-reports/reviews/03.md](../../archive/swarm/karla-reports/reviews/03.md)
 - [archive/swarm/karla-reports/reviews/36.md](../../archive/swarm/karla-reports/reviews/36.md)
 - [tasks/3.21-lovro/research/experiments/3.21-r3.md](../../tasks/3.21-lovro/research/experiments/3.21-r3.md)
+- [tasks/3.21-lovro/research/zou47-audit-0158.json](../../tasks/3.21-lovro/research/zou47-audit-0158.json)
 
 ## Independent checks
 

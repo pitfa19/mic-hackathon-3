@@ -10,7 +10,7 @@ Detect tip degradation from incoming scan lines while limiting false alarms.
 
 **Local evidence** · On 14 events, zero clean alarms cost six more misses. Mean delay rose from 309 to 408 lines.
 
-The original detector triggered on one of six clean scans. The best zero-alarm variants detected just one event. Thirty clean calibration scans cannot establish a 5% risk bound at 95% confidence.
+The original detector triggered on one of six clean scans. The best zero-alarm variants detected just one event. Thirty clean calibration scans cannot establish a 5% risk bound at 95% confidence. Grating median delay fell from 78 lines to one. The two false alarms among nine clean fiber scans still prevent promotion.
 
 Last review [33](../../archive/swarm/karla-reports/reviews/33.md) · negative.
 

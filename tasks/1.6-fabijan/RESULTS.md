@@ -4,7 +4,7 @@
 
 Only 33/150 medium planes in the historical projection test. No verified 3D result.
 
-The best image correlation and structural similarity came from different depths in a truncated volume. None of the 14 high volumes provides independent evidence about a second medium specimen.
+The best image correlation and structural similarity came from different depths in a truncated volume. None of the 14 high volumes provides independent evidence about a second medium specimen. Synthetic replay recovered all 48 poses. Each comparison with the two closest controls rested on two groups out of 24, with uncertainty reaching zero gain. Independent synthetic off-grid replay reduced mean corner error from 5.869 to 0.201 voxels across 72 volumes. The candidate searched more angles. Real registration remains unverified.
 
 Last review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or inconclusive.
 
@@ -17,6 +17,8 @@ Last review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or 
 - [archive/swarm/karla-reports/reviews/05.md](../../archive/swarm/karla-reports/reviews/05.md)
 - [tasks/1.6-fabijan/research/experiments/1.6-r2.md](../../tasks/1.6-fabijan/research/experiments/1.6-r2.md)
 - [tasks/1.6-fabijan/research/methods/1.6-r2.md](../../tasks/1.6-fabijan/research/methods/1.6-r2.md)
+- [tasks/1.6-fabijan/research/zou47-audit-0158.json](../../tasks/1.6-fabijan/research/zou47-audit-0158.json)
+- [tasks/1.6-fabijan/research/zou47-audit-0224.json](../../tasks/1.6-fabijan/research/zou47-audit-0224.json)
 
 ## Independent checks
 

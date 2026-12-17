@@ -4,7 +4,7 @@
 
 Whole-frame selection 144/512 vs 138 matched stops, with worse distance. Pretrained 503/512 in sample.
 
-Whole-frame ranking found every optimum already visited, yet lost on terminal distance. Central ranking scored 113 against the historical hill baseline of 129. The pretrained controller saw all 40 volumes during training.
+Whole-frame ranking found every optimum already visited, yet lost on terminal distance. Central ranking scored 113 against the historical hill baseline of 129. The pretrained controller saw all 40 volumes during training. Synthetic autofocus score rose from 0.601 to 0.724 but seven of 28 volumes regressed. Removing the gain adjustment scored 0.780. Keep the control under the frozen rule.
 
 Last review [12](../../archive/swarm/karla-reports/reviews/12.md) · blocked or inconclusive.
 
@@ -18,6 +18,7 @@ Last review [12](../../archive/swarm/karla-reports/reviews/12.md) · blocked or 
 - [tasks/3.25-lovro/research/experiments/3.25-r2.md](../../tasks/3.25-lovro/research/experiments/3.25-r2.md)
 - [tasks/3.25-lovro/research/experiments/3.25-r3.md](../../tasks/3.25-lovro/research/experiments/3.25-r3.md)
 - [archive/swarm/karla-reports/Selection.md](../../archive/swarm/karla-reports/Selection.md)
+- [tasks/3.25-lovro/research/zou47-audit-0158.json](../../tasks/3.25-lovro/research/zou47-audit-0158.json)
 
 ## Independent checks
 

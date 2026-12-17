@@ -1,0 +1,27 @@
+{
+  "task": "2.8",
+  "scope": "Independent local replay. Training subset only.",
+  "finding": "On 296 training-only queries in 185 formula groups, position failure fell from 76.35% to 65.20%. The targeted Fourier ranker alone reached 65.54%. Splitting lattice estimation mainly reduced lattice error, from 0.0978 to 0.0638 angstrom. The split excluded shared formulas.",
+  "charges": [
+    693,
+    694,
+    697,
+    699
+  ],
+  "results": {
+    "panel": "296 replay queries, 185 formula groups",
+    "failure_rate": {
+      "fusion": 0.7635,
+      "fft": 0.7568,
+      "targetfft": 0.6554,
+      "splitiso": 0.652
+    },
+    "a_mae": {
+      "fusion": 0.1248,
+      "fft": 0.0638,
+      "targetfft": 0.0978,
+      "splitiso": 0.0638
+    }
+  },
+  "report_sha256": "837104484b611ef00c4817a02a2276570b6714b63551a1de56723ea13bc50e54"
+}

@@ -10,7 +10,7 @@ Recover full force curves from fewer samples while preserving peak force and adh
 
 **Local evidence** · On 2,500 final curves scored once, 15 of 150 points: curve error 7.21% with straight lines and 1.07% with ours, adhesion error 4.94% and 0.53%. Peak is a tie. Neighbouring rows of one map, not independent cases.
 
-Backward scan 6.18% to 1.07%. The final curves are 25 neighbouring rows of the map the model learned from, not 2,500 independent cases. At 15 points on development rows about 94% of the gain over straight lines (5.70%) is learning (1.33% with even points) and 6% point choice (1.06%); the mean curve alone has 14.26%, a cubic spline 5.51%. With 8 points 15.94% to 1.52%, with 38 points 3.80% to 0.63%. Counting calibration curves and model, 10,000 curves take 3.02 MB raw, 1.66 MB lossless and 2.29 MB for the headline model with 7,000 calibration curves; 1,000 calibration curves give 0.67 MB at 1.12%. A simpler learned version loses on a new material without new full curves (4.02% for straight lines, 10.79% learned), but with 50 full curves it won on 12 of 12 Bruker maps (about 7 times smaller curve error on development maps, 5.5 times on three final maps). On a third set of polymer blends the plan's main claim (5, 10 and 25% of the points) failed, mostly on adhesion, while 13 and 26 points passed on all 4 independent areas. A constant force offset of 25% raises our error from 1.06% to about 12%; an offset-safe version stays at 1.08% but fails its own rule at 8 points and was never scored on the final rows. 15 points are too few for stiffness. No independent review of these results yet. The archived review covers only an older interpolation blend.
+Backward scan 6.18% to 1.07%. Final curves are 25 rows of the training map, not 2,500 independent cases. At 15 points on development rows about 94% of the gain over straight lines (5.70%) is learning (1.33% with even points) and 6% point choice (1.06%); the mean curve alone has 14.26%, a cubic spline 5.51%. With 8 points 15.94% to 1.52%, with 38 points 3.80% to 0.63%. Counting calibration curves and model, 10,000 curves take 3.02 MB raw, 1.66 MB lossless and 2.29 MB for the headline model with 7,000 calibration curves; 1,000 calibration curves give 0.67 MB at 1.12%. A simpler learned version loses on a new material without new full curves (4.02% for straight lines, 10.79% learned), but with 50 full curves it won on 12 of 12 Bruker maps (about 7 times smaller curve error on development maps, 5.5 times on three final maps). On a third set of polymer blends the plan's main claim (5, 10 and 25% of the points) failed, mostly on adhesion, while 13 and 26 points passed on all 4 independent areas. A constant force offset of 25% raises our error from 1.06% to about 12%; an offset-safe version stays at 1.08% but fails its own rule at 8 points and was never scored on the final rows. 15 points cannot give stiffness. No independent review yet (the archived one covers an older blend). Fabijan's separate audit (not our final version): median and tail error improved, 15-point peak and worst 38-point adhesion worsened.
 
 Last review [04](../../archive/swarm/karla-reports/reviews/04.md) · local gain. Credit applies only to the replayed comparison.
 
@@ -20,7 +20,7 @@ Compute root mean squared error over all 150 samples divided by each curve’s r
 
 ## Data and access
 
-The nanosurf 2.0.7 package includes one 14.8 MB SBS-PS polymer map (MIT licence). The second set is 12 Bruker PeakForce maps from 4TU.ResearchData (CC BY-NC-SA 4.0, 880 MB, not stored here). The third set is force volume maps of polymer blends from Zenodo record 15326266 (CC BY-NC-ND 4.0, numbers only, not stored here). The original multi-probe collection requires access.
+The nanosurf 2.0.7 package includes one 14.8 MB SBS-PS polymer map (MIT licence). The second set is 12 Bruker PeakForce maps from 4TU.ResearchData (CC BY-NC-SA 4.0, 880 MB, not stored). The third set is force volume maps of polymer blends from Zenodo record 15326266 (CC BY-NC-ND 4.0, numbers only, not stored here). The original multi-probe collection requires access.
 
 ## Reproduction
 
@@ -36,7 +36,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Delivery requirements
 
-Package in submission/ with paper, figures and video draft. Nothing is public and nothing has been submitted.
+Package in submission/ with paper, figures and video draft. Nothing public or submitted.
 
 [Open result history](RESULTS.md) · [Edit task record](task.json)
 

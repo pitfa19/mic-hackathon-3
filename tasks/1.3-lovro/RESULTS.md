@@ -4,7 +4,7 @@
 
 Chronological GPT choices, 57/210 → 81/210 correct (27.1% → 38.6%).
 
-Adding patch descriptors and distances to prior visits cut mean log loss from 2.196 to 1.979. All three GPT traces improved over baseline, but the additional distance benefit depends on one trace. Random folds leak future history.
+Adding patch descriptors and distances to prior visits cut mean log loss from 2.196 to 1.979. All three GPT traces improved over baseline, but the additional distance benefit depends on one trace. Random folds leak future history. On 32 synthetic traces, shortening the history reduced error from 0.6406 to 0.6386. The paired interval included no gain. Keep the full history. On new synthetic traces the switch missed seven more choices out of 3,840 than decay. At 80% coverage both had 65.85% selective error. Keep decay.
 
 Last review [10](../../archive/swarm/karla-reports/reviews/10.md) · local gain. Credit applies only to the replayed comparison.
 
@@ -17,6 +17,8 @@ Last review [10](../../archive/swarm/karla-reports/reviews/10.md) · local gain.
 - [tasks/1.3-lovro/baseline/t13_baseline.py](../../tasks/1.3-lovro/baseline/t13_baseline.py)
 - [archive/swarm/karla-reports/reviews/10.md](../../archive/swarm/karla-reports/reviews/10.md)
 - [tasks/1.3-lovro/research/experiments/1.3-r3.md](../../tasks/1.3-lovro/research/experiments/1.3-r3.md)
+- [tasks/1.3-lovro/research/zou47-audit-0200.json](../../tasks/1.3-lovro/research/zou47-audit-0200.json)
+- [tasks/1.3-lovro/research/zou47-audit-0224.json](../../tasks/1.3-lovro/research/zou47-audit-0224.json)
 
 ## Independent checks
 

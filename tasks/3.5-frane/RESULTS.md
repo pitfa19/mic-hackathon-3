@@ -4,7 +4,7 @@
 
 Historical crop, 0.172 Hz frequency error but 0.922 relative potential contrast error.
 
-Interpolation used 13,671 of 102,541 points. The large energy contrast error limits interpretation. A later metadata audit identified a bundled decoder but stopped before any numerical replay.
+Interpolation used 13,671 of 102,541 points. The large energy contrast error limits interpretation. A later metadata audit identified a bundled decoder but stopped before any numerical replay. Adaptive contrast improved in all four measured quadrants. Held-column similarity reached 0.413 against a required 0.5. The failed transport was separately charged before a successful retry.
 
 Last review [27](../../archive/swarm/karla-reports/reviews/27.md) · blocked or inconclusive.
 
@@ -19,6 +19,7 @@ Last review [27](../../archive/swarm/karla-reports/reviews/27.md) · blocked or 
 - [tasks/3.5-frane/research/experiments/3.5-r3.md](../../tasks/3.5-frane/research/experiments/3.5-r3.md)
 - [tools/public_inputs.json](../../tools/public_inputs.json)
 - [tools/verify_input.py](../../tools/verify_input.py)
+- [tasks/3.5-frane/research/zou47-audit-0224.json](../../tasks/3.5-frane/research/zou47-audit-0224.json)
 
 ## Independent checks
 

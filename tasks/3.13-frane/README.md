@@ -10,7 +10,7 @@ Build a factory that produces five standalone Python skills for a simulated TEM.
 
 **Local evidence** · Frane 0.934 on seeds 201–210 (48/50), 0.905 on 1–3. Earlier speed gain independently replayed.
 
-Frane’s logs supersede the general F1 progress note. Particle detection and raster counting each missed one of ten new seeds. Earlier autofocus stayed faster on extra seeds but one fewer pass reversed the score gain. That independent replay covers only the earlier method. The example scored 0.193 on its own seeds.
+Frane’s logs supersede the general F1 progress note. Particle detection and raster counting each missed one of ten new seeds. Earlier autofocus stayed faster on extra seeds but one fewer pass reversed the score gain. That independent replay covers only the earlier method. The example scored 0.193 on its own seeds. On synthetic one-pixel artifacts, clipping cut failures from 43 to one in 160 scenes. Neighbor support cut failures from 76 to zero in 320 mixed scenes. Only overcounts failed. These cases do not test localization errors or larger artifacts. Synthetic fallback reduced failures from 142 to 55 across 400 scenes. All 55 remaining failures were overcounts on adjacent bright artifacts. The public harness averages all five tasks even when a subset is requested. Missing skills count as zero. A run exception passes an empty result to the checker. The evaluate function has no explicit timeout.
 
 Last review [01](../../archive/swarm/karla-reports/reviews/01.md) · local gain. Credit applies only to the replayed comparison.
 

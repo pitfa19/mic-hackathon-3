@@ -10,7 +10,7 @@ Assign reflection indices consistently when two crystal axes differ by only 0.3%
 
 **Local evidence** · 663/664 frames had at least 20 candidate spots on the laptop. Indexing remains untested.
 
-The detector found 127,788 spots. That says little about whether each frame has the correct axis assignment. The detector also checks saturation at 255 on 32-bit images.
+The detector found 127,788 spots. That says little about whether each frame has the correct axis assignment. The detector also checks saturation at 255 on 32-bit images. On 144 distinguishable synthetic frames the selected aspect fit made eight mistakes, least squares made 49 and the penalized switch made four. The switch also made fewer mistakes on the earlier two panels. Original diffraction frames remain unavailable.
 
 Last review [34](../../archive/swarm/karla-reports/reviews/34.md) · blocked or inconclusive.
 

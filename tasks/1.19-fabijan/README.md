@@ -10,7 +10,7 @@ Assess the reliability of membrane measurements in annotated microscopy images.
 
 **Local evidence** · Historical inner-region overlap 0.866 on 52 tiles. No discontinuity score.
 
-The earlier model and annotations use different outer-region definitions. Training overlap is unknown. The later recovery check produced no new score.
+The earlier model and annotations use different outer-region definitions. Training overlap is unknown. The later recovery check produced no new score. On 1,200 abstract polygon shifts, two methods tied at zero magnitude error. An axis swap can pass this metric. No biological inputs or weights were used. On 48 abstract polygons, contour matching reduced shift magnitude error from 0.1881 to 0.0045 px. Only generated shapes were used.
 
 Last review [09](../../archive/swarm/karla-reports/reviews/09.md) · blocked or inconclusive.
 

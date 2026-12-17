@@ -1,0 +1,41 @@
+{
+  "task": "3.11",
+  "scope": "Independent replay on fresh synthetic cases from the same generator family. No official or instrument results.",
+  "review": "04",
+  "review_sha256": "0b26618ac2f109acb7b1dbc99ac6a5c5eb30449daedcc119dbb4836ef8fd998d",
+  "charges": [
+    599,
+    601,
+    598,
+    600
+  ],
+  "results": [
+    {
+      "reference": "huber",
+      "candidate": "pairs",
+      "panel": "replay",
+      "groups": 144,
+      "ref_mean": 4.835506625043856,
+      "cand_mean": 0.0851779207984921,
+      "gain": 4.750328704245364,
+      "ci95": [
+        3.155873893386494,
+        6.583540158184707
+      ]
+    },
+    {
+      "reference": "huber",
+      "candidate": "pairs",
+      "panel": "reservecheck",
+      "groups": 144,
+      "ref_mean": 10.003468753622867,
+      "cand_mean": 0.08245393090790619,
+      "gain": 9.921014822714962,
+      "ci95": [
+        7.6421258878171106,
+        12.394106590307764
+      ]
+    }
+  ],
+  "finding": "Synthetic centre error fell from 4.836 to 0.085 mrad over 144 groups. The baseline was about twice as accurate on clean narrow arcs. The stress panel had exactly the number of true spots the trim retained."
+}

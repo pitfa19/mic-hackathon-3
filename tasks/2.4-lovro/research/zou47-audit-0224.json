@@ -1,0 +1,11 @@
+{
+  "task": "2.4",
+  "finding": "The organizer calls solve.py with level, seed, URL, output path and team. Each level averages three seeds. Each seed allows 3,000 full acquisitions and 5,400 seconds from the first column call. Ties use acquisition count. Synthetic inversion has not validated this interface.",
+  "evidence": [
+    {
+      "scope": "Organizer interface check only. No official attempt.",
+      "url": "https://github.com/christophys/MLM3_Challenges/blob/22869598d4662abd09d95ef509d1f6e68bbcf054/titan_column_L1/README.md",
+      "blob": "b077eb95659dd37f22152f2c0f543505782aa660"
+    }
+  ]
+}

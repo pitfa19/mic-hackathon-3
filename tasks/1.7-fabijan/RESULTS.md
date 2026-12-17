@@ -4,7 +4,7 @@
 
 2/3 planar slabs matched by both magnitude and displaced controls. No verified 3D registration.
 
-The original missed all three and the orientation method chose slab 11 every time. A displaced control can retrieve the correct identity with the wrong location, so the apparent gain is inconclusive. On 56 synthetic translations, mean landmark error fell from 0.795 to 0.066 voxels with local orientation matching. Removing one influential volume reduced the gain from 12.09× to 8.62×. A shortened method achieved 6.88× on a separate panel. Physical alignment remains unverified.
+The original missed all three and the orientation method chose slab 11 every time. A displaced control can retrieve the correct identity with the wrong location, so the apparent gain is inconclusive. On 56 synthetic translations, mean landmark error fell from 0.795 to 0.066 voxels with local orientation matching. Removing one influential volume reduced the gain from 12.09× to 8.62×. A shortened method achieved 6.88× on a separate panel. Physical alignment remains unverified. On synthetic mixed rotations, affine registration lowered landmark error from 0.977 to 0.655 voxels against the strongest control. Its 449 ms mean exceeded the 400 ms limit.
 
 Last review [06](../../archive/swarm/karla-reports/reviews/06.md) · blocked or inconclusive.
 
@@ -21,6 +21,7 @@ Last review [06](../../archive/swarm/karla-reports/reviews/06.md) · blocked or 
 - [tools/public_inputs.json](../../tools/public_inputs.json)
 - [tools/verify_input.py](../../tools/verify_input.py)
 - [tasks/1.7-fabijan/research/zou47-reconstruction.json](../../tasks/1.7-fabijan/research/zou47-reconstruction.json)
+- [tasks/1.7-fabijan/research/zou47-audit-0224.json](../../tasks/1.7-fabijan/research/zou47-audit-0224.json)
 
 ## Independent checks
 

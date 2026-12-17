@@ -4,7 +4,7 @@
 
 Nonzero practice scores on MgO small cubes: 0.890, 0.622 and 0.536 with nano-beam zone-axis alignment. Other specimens still score zero. Earlier review: all 32 practice cases scored zero.
 
-A fitted Laue circle in a nano-beam pattern gives the tilt error. A coarse 1° grid brings the crystal within reach, and a fixed-calibration loop converges to 0.2–2 mrad. Over 10 saved runs, 7 zeros come from orientation (40–143 mrad on cubes on lacey, Au, FeOx, the powder and one cube seed) and 3 from not finding the particle. Focus and camera never zero. Practice truth was used for scoring only. Not independently reviewed.
+A fitted Laue circle in a nano-beam pattern gives the tilt error. A coarse 1° grid brings the crystal within reach, and a fixed-calibration loop converges to 0.2–2 mrad. Over 10 saved runs, 7 zeros come from orientation (40–143 mrad on cubes on lacey, Au, FeOx, the powder and one cube seed) and 3 from not finding the particle. Focus and camera never zero. Practice truth was used for scoring only. Not independently reviewed. Synthetic centre error fell from 4.836 to 0.085 mrad over 144 groups. The baseline was about twice as accurate on clean narrow arcs. The stress panel had exactly the number of true spots the trim retained. The corrected scorer measures orientation against the optical axis. Exact alignment earns full orientation credit. The factor at 3 mrad is 0.70 with no step there. Separate the ten historical practice runs with unverified scorer versions from corrected runs. Spot-centre error is a different metric.
 
 Last review [07](../../archive/swarm/karla-reports/reviews/07.md) · negative.
 
@@ -17,6 +17,8 @@ Last review [07](../../archive/swarm/karla-reports/reviews/07.md) · negative.
 - [tasks/3.11-lovro/research/experiments/3.11.md](../../tasks/3.11-lovro/research/experiments/3.11.md)
 - [tasks/3.11-lovro/solutions/lovro/FACTORS.md](../../tasks/3.11-lovro/solutions/lovro/FACTORS.md)
 - [tasks/3.11-lovro/solutions/lovro/za_sol.py](../../tasks/3.11-lovro/solutions/lovro/za_sol.py)
+- [tasks/3.11-lovro/research/zou47-audit-0158.json](../../tasks/3.11-lovro/research/zou47-audit-0158.json)
+- [tasks/3.11-lovro/research/zou47-audit-0224.json](../../tasks/3.11-lovro/research/zou47-audit-0224.json)
 
 ## Independent checks
 

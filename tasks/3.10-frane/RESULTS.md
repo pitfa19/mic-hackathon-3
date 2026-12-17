@@ -4,7 +4,7 @@
 
 On 14 events, zero clean alarms cost six more misses. Mean delay rose from 309 to 408 lines.
 
-The original detector triggered on one of six clean scans. The best zero-alarm variants detected just one event. Thirty clean calibration scans cannot establish a 5% risk bound at 95% confidence.
+The original detector triggered on one of six clean scans. The best zero-alarm variants detected just one event. Thirty clean calibration scans cannot establish a 5% risk bound at 95% confidence. Grating median delay fell from 78 lines to one. The two false alarms among nine clean fiber scans still prevent promotion.
 
 Last review [33](../../archive/swarm/karla-reports/reviews/33.md) · negative.
 
@@ -17,6 +17,7 @@ Last review [33](../../archive/swarm/karla-reports/reviews/33.md) · negative.
 - [tasks/3.10-frane/research/recovery/3.10-2.md](../../tasks/3.10-frane/research/recovery/3.10-2.md)
 - [archive/swarm/karla-reports/reviews/33.md](../../archive/swarm/karla-reports/reviews/33.md)
 - [tasks/3.10-frane/research/experiments/3.10-r3.md](../../tasks/3.10-frane/research/experiments/3.10-r3.md)
+- [tasks/3.10-frane/research/zou47-audit-0224.json](../../tasks/3.10-frane/research/zou47-audit-0224.json)
 
 ## Independent checks
 
