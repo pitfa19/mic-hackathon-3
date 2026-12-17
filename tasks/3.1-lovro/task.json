@@ -4,15 +4,17 @@
   "owner": "Lovro",
   "priority": "P2",
   "effort": "high",
-  "evidence": "blocked",
+  "evidence": "baseline",
   "goal": "Automate image quality, force, speed, feedback and tip estimation on a simulated scanning probe.",
   "scoring": "The hosted simulator randomizes the sample. The local example measures tracking error under a simulated force cap for one of five objectives.",
   "best": "Synthetic tracking error fell from 0.1545 to 0.0344 on 16 lines. No hosted result.",
   "findings": "The tuned controller reached 1.01963 against a force proxy cap of 1.02. The units are arbitrary and the example omits the full simulator dynamics.",
-  "data": "Access is open to everyone who registers: create an account through the forum invitation on the challenge card. The organizers then send the simulator login as a private message. Until then only the local synthetic example is available.",
+  "data": "Frane was accepted to the organizer forum on 17 December. The simulator login follows as a private message. Until then only the local synthetic example is available.",
   "reproduce": "The recorded local check is `python3 scripts/afm_smoke.py` from active-b. It uses synthetic lines and cannot score the hosted tasks.",
   "next": [
-    "Register on the forum now, because the login arrives by hand. Then read the simulator guide and API page before any run."
+    "Frane waits for the simulator login. Logins are personal and never go into the repo.",
+    "Lovro: register on the forum too, see the shared note on opened tasks.",
+    "Read the simulator guide and its programming page before the first run."
   ],
   "submission": "A simulation controller and evidence for the five randomized challenges remain outstanding.",
   "sources": [

@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Synthetic novelty recall 1.000 at full strength, 0.003 at half strength. Physical labels missing.
+Simulation on stored spectra: asking more questions gave 0.148 correct decisions per cost unit, below 0.177 for PCA alone.
 
-The detector loses weak patches before classification. On the real 1.7 µm scan, PCA and Isolation Forest agreed on only 68 of 200 flagged pixels. Repeated outputs establish consistency alone.
+Two rounds with fresh injected cases missed their main limits. Asking again cost more than it gained. With the questions tried, fixed contamination looks the same as a real local change. Nothing here measures physical discovery.
 
 Last review [14](../../archive/swarm/karla-reports/reviews/14.md) · blocked or inconclusive.
 
@@ -15,6 +15,7 @@ Last review [14](../../archive/swarm/karla-reports/reviews/14.md) · blocked or 
 - [shared/active-a/BASELINE.md](../../shared/active-a/BASELINE.md)
 - [tasks/3.14-lovro/baseline/baseline_314.py](../../tasks/3.14-lovro/baseline/baseline_314.py)
 - [tasks/3.14-lovro/research/experiments/3.14.md](../../tasks/3.14-lovro/research/experiments/3.14.md)
+- [shared/OPENED_2026-12-17.md](../../shared/OPENED_2026-12-17.md)
 
 ## Independent checks
 

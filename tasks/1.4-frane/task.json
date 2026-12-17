@@ -4,24 +4,25 @@
   "owner": "Frane",
   "priority": "P2",
   "effort": "high",
-  "evidence": "blocked",
+  "evidence": "baseline",
   "goal": "Infer atoms, bonds and out-of-plane side groups from probe images with confidence estimates.",
   "scoring": "The brief requires molecular identity and connectivity. Local stack retrieval measures whether a slice matches the right image stack. No independent molecular scorer is available.",
   "best": "Nearest slice identified the right stack for 56/57 queries vs 50/57. Molecular accuracy unknown.",
   "findings": "The seven stacks share specimens between templates and queries. The raw-channel combination lost four hits against AFM alone. Captions and region polygons cannot uniquely assign a molecular graph to each region.",
-  "data": "The experimental archive yielded 117 PNGs and eight CDXML files. Acquisition-to-structure labels and a specimen-disjoint test set are missing.",
+  "data": "The organizers shared raw scans with height, current and frequency channels. Four compounds come with a known structure, the meteorite samples have none. The data was downloaded on 17 December and stays outside the repo.",
   "reproduce": "With the experimental archive restored under data-access-a/d14/unz, run python3 structure14.py from data-access-a. Compare alternating-slice retrieval with the 50/57 reference in review 31.",
   "next": [
-    "Establish a source-backed map from each imaged region to an independently assigned structure.",
-    "Group related slices and regions together before splitting by specimen.",
-    "Compare candidate connectivity and side-group confidence on unseen specimens when labels exist."
+    "Develop on PTCDA and TOAT, where the structure is known.",
+    "Freeze the method, then test it once on the two sealed compounds.",
+    "Give ranked candidates for the meteorite molecules with an honest option to abstain."
   ],
   "submission": "Provide the structure workflow, candidate atom and bond assignments, side groups and uncertainty. Retrieval alone cannot establish molecular identity.",
   "sources": [
     "shared/data-access-a/BASELINE.md",
     "tasks/1.4-frane/baseline/structure14.py",
     "archive/swarm/karla-reports/reviews/31.md",
-    "tasks/1.4-frane/research/experiments/1.4-r3.md"
+    "tasks/1.4-frane/research/experiments/1.4-r3.md",
+    "shared/OPENED_2026-12-17.md"
   ],
   "progress": "working"
 }

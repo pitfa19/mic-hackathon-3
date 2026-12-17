@@ -16,6 +16,7 @@ Last review [21](../../archive/swarm/karla-reports/reviews/21.md) · blocked or 
 - [tasks/3.7-lovro/baseline/scripts/c1_local.py](../../tasks/3.7-lovro/baseline/scripts/c1_local.py)
 - [archive/swarm/karla-reports/reviews/21.md](../../archive/swarm/karla-reports/reviews/21.md)
 - [tasks/3.7-lovro/research/experiments/3.7.md](../../tasks/3.7-lovro/research/experiments/3.7.md)
+- [shared/OPENED_2026-12-17.md](../../shared/OPENED_2026-12-17.md)
 
 ## Independent checks
 

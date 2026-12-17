@@ -2,15 +2,15 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L836-L848) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Deferred** · [Frane](../../team/FRANE.md) · P2 · high effort · Blocked
+**Deferred** · [Frane](../../team/FRANE.md) · P2 · high effort · Preliminary
 
 Relocate an optically identified feature with minimal tip travel and sample contact.
 
 [nanosurf notes](../../shared/nanosurf/BASELINE.md) · [Shared baseline](../../shared/nanosurf/t315_317_smoke.py)
 
-**Local evidence** · Synthetic grid search averaged 0.409 model units over 100 trials with 36 contacts each.
+**Local evidence** · Real repeated scans with simulated touches: 69 percent of places found within 30 nm, none of 81 confidently wrong.
 
-The shrinking grid finds an isolated simulated bump. Repeated contacts count toward cost and the synthetic coordinates have no demonstrated physical calibration.
+The search used a median of 31 touches. A raster reached 54 percent. The touches were simulated from a later real scan with 0.10 nm noise. At 0.30 nm noise the method stays silent. Several of its own limits were missed.
 
 No independent review in this snapshot.
 
@@ -20,7 +20,7 @@ Report localization error against distance traveled and contact count. Nanometer
 
 ## Data and access
 
-Real optical references paired with AFM measurements, contact logs and travel records are missing.
+The test used 27 pairs of real silicon scans from Nanosurf at 12 places. Real touch records and paired optical images are still missing.
 
 ## Reproduction
 
@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next decision
 
-1. Keep deferred until permitted paired optical and AFM records include reference locations, contacts and travel.
+1. Finish the second round with a better prior, then package the result.
 
 ## Delivery requirements
 

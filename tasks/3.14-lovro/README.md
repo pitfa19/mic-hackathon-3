@@ -2,15 +2,15 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L810-L820) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Deferred** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Blocked
+**Deferred** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Negative
 
 Distinguish physically meaningful spectral anomalies from acquisition artifacts.
 
 [Baseline](../../tasks/3.14-lovro/baseline) · [Results](../../tasks/3.14-lovro/results) · [Research](../../tasks/3.14-lovro/research) · [active-a notes](../../shared/active-a/BASELINE.md)
 
-**Local evidence** · Synthetic novelty recall 1.000 at full strength, 0.003 at half strength. Physical labels missing.
+**Local evidence** · Simulation on stored spectra: asking more questions gave 0.148 correct decisions per cost unit, below 0.177 for PCA alone.
 
-The detector loses weak patches before classification. On the real 1.7 µm scan, PCA and Isolation Forest agreed on only 68 of 200 flagged pixels. Repeated outputs establish consistency alone.
+Two rounds with fresh injected cases missed their main limits. Asking again cost more than it gained. With the questions tried, fixed contamination looks the same as a real local change. Nothing here measures physical discovery.
 
 Last review [14](../../archive/swarm/karla-reports/reviews/14.md) · blocked or inconclusive.
 
@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next decision
 
-1. Keep deferred until independently labeled real patches and an evaluation split are available.
+1. Write it up as an honest negative result with the table of which question separates which case, or leave it out.
 
 ## Delivery requirements
 

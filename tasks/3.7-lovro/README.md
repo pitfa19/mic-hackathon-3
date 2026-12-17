@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L705-L716) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Done** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Blocked
+**Done** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Baseline
 
 Infer eleven instrument parameters from a focus series, diffraction and scanning transmission images.
 
@@ -28,9 +28,11 @@ Review 21 lists synthetic cases and paired scores. The c1_local.py example docum
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.7 /absolute/new/folder`. External inputs are separate.
 
-## Next decision
+## Next tests after restart
 
-1. Keep official evaluation blocked pending an organizer-provided scoring route. No external attempts are authorized.
+1. Frane's agent builds a new fit on simulated instruments. It started on 17 December at 12:22.
+2. Submit the estimated profile through the normal form. The organizers hold the answer key, so never claim a score for it.
+3. Credit Lovro's earlier fit as the baseline.
 
 ## Delivery requirements
 

@@ -18,7 +18,7 @@
 | [2.9 Laser pulse heating in TEM](../tasks/2.9-frane/) | Frane | Paused | [Preliminary](../tasks/2.9-frane/RESULTS.md) | P1 · medium | Verify the exposure table and power assigned to frame 78 in both movies. |
 | [3.10 Detect probe wear during scanning](../tasks/3.10-frane/) | Frane | In progress | [Negative](../tasks/3.10-frane/RESULTS.md) | P1 · high | Separate missed events by wear type and onset visibility using the saved counts. |
 | [3.12 Screenshot-only microscope control](../tasks/3.12-frane/) | Frane | In progress | [Replayed gain](../tasks/3.12-frane/RESULTS.md) | P1 · high | Separate template source screenshots from evaluation sessions. |
-| [1.4 Molecular structure from AFM](../tasks/1.4-frane/) | Frane | In progress | [Blocked](../tasks/1.4-frane/RESULTS.md) | P2 · high | Establish a source-backed map from each imaged region to an independently assigned structure. |
+| [1.4 Molecular structure from AFM](../tasks/1.4-frane/) | Frane | In progress | [Baseline](../tasks/1.4-frane/RESULTS.md) | P2 · high | Develop on PTCDA and TOAT, where the structure is known. |
 | [1.17 Segment grains in oxide films](../tasks/1.17-frane/) | Frane | Paused | [Negative](../tasks/1.17-frane/RESULTS.md) | P2 · high | Obtain independent outlines and confirm the available channel labels. |
 | [1.22 Rank features across microscopy channels](../tasks/1.22-frane/) | Frane | Paused | [Preliminary](../tasks/1.22-frane/RESULTS.md) | P2 · high | Resolve the 10.0585 µm brass landmark discrepancy before trusting any alignment. |
 | [3.5 Map tip and surface interaction energy](../tasks/3.5-frane/) | Frane | Paused | [Baseline](../tasks/3.5-frane/RESULTS.md) | P2 · high | Measure the cost of changing height schedules and test on a separate scan with raw, independent measurements. |
@@ -28,8 +28,8 @@
 | Task | Owner | State | Evidence history | Priority / effort | Next decision |
 |---|---|---|---|---|---|
 | [1.11 Lung basement membrane segmentation](../tasks/1.11-frane/) | Frane | Reserved | [Held](../tasks/1.11-frane/RESULTS.md) | P2 · high | Reserved for Frane. Do not duplicate his runs or report the external morphology measurements as validated. |
-| [3.15 Faster WaveMode imaging](../tasks/3.15-frane/) | Frane | Deferred | [Blocked](../tasks/3.15-frane/RESULTS.md) | P2 · high | Keep deferred until permitted archived scan pairs include settings, timings and agreed quality limits. |
-| [3.16 Locate the AFM tip](../tasks/3.16-frane/) | Frane | Deferred | [Blocked](../tasks/3.16-frane/RESULTS.md) | P2 · high | Keep deferred until permitted paired optical and AFM records include reference locations, contacts and travel. |
-| [3.17 Navigate vertical AFM surfaces](../tasks/3.17-frane/) | Frane | Deferred | [Blocked](../tasks/3.17-frane/RESULTS.md) | P2 · high | Test the planner on hidden patches of the real cloud and ask Nanosurf for permission to show the files. |
+| [3.15 Faster WaveMode imaging](../tasks/3.15-frane/) | Frane | Deferred | [Preliminary](../tasks/3.15-frane/RESULTS.md) | P2 · high | Present the comparison with its limits and the one-minute experiment that would settle it. |
+| [3.16 Locate the AFM tip](../tasks/3.16-frane/) | Frane | Deferred | [Preliminary](../tasks/3.16-frane/RESULTS.md) | P2 · high | Finish the second round with a better prior, then package the result. |
+| [3.17 Navigate vertical AFM surfaces](../tasks/3.17-frane/) | Frane | Deferred | [Preliminary](../tasks/3.17-frane/RESULTS.md) | P2 · high | Ask Nanosurf for permission to show the files, then package the viewer. |
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

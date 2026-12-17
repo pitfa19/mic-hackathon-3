@@ -2,15 +2,15 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L262-L276) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · unknown effort · Baseline
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · unknown effort · Preliminary
 
 Reconstruct a patterned film from fewer microscope frames and outline its defects.
 
 [Baseline](../../tasks/1.16-fabijan/baseline) · [Data](../../tasks/1.16-fabijan/data) · [data-access-a notes](../../shared/data-access-a/BASELINE.md)
 
-**Local evidence** · Four synthetic frames reached 28.20 dB and 0.9095 Dice overlap. No experimental score.
+**Local evidence** · Official portal, Pattern 1: 95.41 of 100 with one 500 V frame (submission 25, 17 December).
 
-The synthetic example uses a known stripe period. Single-frame quality was 13.21 dB. The result gives no evidence of performance against the 64-frame experimental baseline.
+The stripes repeat along the lines and every 8 pixels, so one noisy frame holds enough copies to average. At home the similarity against the mean of five cleaner frames was 0.985 and the defect was found in all eleven frames. Pattern 2 has much stronger noise, drift and several defects.
 
 No independent review in this snapshot.
 
@@ -20,23 +20,23 @@ The hidden evaluation requires minimum similarity, then rewards reconstruction q
 
 ## Data and access
 
-Open since 15 December. The challenge card now links a portal with rules, frames, starter code and a live leaderboard. The frames appear after sign-in. The old GitHub link still returns 404.
+The portal gives 11 frames for Pattern 1 and 17 frames for Pattern 2. They stay outside the repo because no license is stated.
 
 ## Reproduction
 
-The recorded synthetic example is `python3 spare16.py` from data-access-a. Experimental replay requires the missing release.
+Run `python3 spare_pattern1_v1.py --inputs inputs.json --output prediction.zip` on the Pattern 1 frames from the portal. It needs only NumPy. The older synthetic example is spare16.py.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.16 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 
-1. Register one team account on the portal (team name, no invitation needed) and download the public frames.
-2. Pattern 1: at least SSIM 0.88 and defect F1 0.8, as few frames as possible. Two scored uploads per UTC day. A score of 60 opens Pattern 2.
-3. Test every upload at home first. Portal scoring closes on 18 December at 05:59 Zagreb.
+1. Build Pattern 2 from as few frames as possible. Frane's agent started on 17 December at 12:40.
+2. Use the last Pattern 1 try of the day only for a version that is better on all six 500 V frames.
+3. Only Frane uploads. Never store anything learned from undeclared frames in the program.
 
 ## Delivery requirements
 
-A real reconstruction, defect outlines, current and frame count are still missing.
+The official entry needs the portal submission number and the matching code commit.
 
 [Open result history](RESULTS.md) · [Edit task record](task.json)
 

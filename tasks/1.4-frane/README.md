@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L60-L81) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**In progress** · [Frane](../../team/FRANE.md) · P2 · high effort · Blocked
+**In progress** · [Frane](../../team/FRANE.md) · P2 · high effort · Baseline
 
 Infer atoms, bonds and out-of-plane side groups from probe images with confidence estimates.
 
@@ -20,7 +20,7 @@ The brief requires molecular identity and connectivity. Local stack retrieval me
 
 ## Data and access
 
-The experimental archive yielded 117 PNGs and eight CDXML files. Acquisition-to-structure labels and a specimen-disjoint test set are missing.
+The organizers shared raw scans with height, current and frequency channels. Four compounds come with a known structure, the meteorite samples have none. The data was downloaded on 17 December and stays outside the repo.
 
 ## Reproduction
 
@@ -30,9 +30,9 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Establish a source-backed map from each imaged region to an independently assigned structure.
-2. Group related slices and regions together before splitting by specimen.
-3. Compare candidate connectivity and side-group confidence on unseen specimens when labels exist.
+1. Develop on PTCDA and TOAT, where the structure is known.
+2. Freeze the method, then test it once on the two sealed compounds.
+3. Give ranked candidates for the meteorite molecules with an honest option to abstain.
 
 ## Delivery requirements
 

@@ -19,17 +19,17 @@
 | [3.25 SEM autofocus and astigmatism](../tasks/3.25-lovro/) | Lovro | In progress | [Preliminary](../tasks/3.25-lovro/RESULTS.md) | P1 · high | Separate failure to visit the optimum from failure to stop there. |
 | [2.2 Graphene interaction model](../tasks/2.2-lovro/) | Lovro | Done | [Negative](../tasks/2.2-lovro/RESULTS.md) | P2 · high | Reconcile the nominal pixel scale with observed carbon pair distances. |
 | [2.8 Recover crystals from STEM](../tasks/2.8-lovro/) | Lovro | Done | [Baseline](../tasks/2.8-lovro/RESULTS.md) | P2 · high | Test a predeclared per-axis combination on a separate formula split with both mean and tight-match checks. |
-| [3.7 Calibrate a simulated TEM instrument](../tasks/3.7-lovro/) | Lovro | Done | [Blocked](../tasks/3.7-lovro/RESULTS.md) | P2 · high | Keep official evaluation blocked pending an organizer-provided scoring route. No external attempts are authorized. |
+| [3.7 Calibrate a simulated TEM instrument](../tasks/3.7-lovro/) | Lovro | Done | [Baseline](../tasks/3.7-lovro/RESULTS.md) | P2 · high | Frane's agent builds a new fit on simulated instruments. It started on 17 December at 12:22. |
 | [3.11 Find nanoparticles and align a zone axis](../tasks/3.11-lovro/) | Lovro | Paused | [Preliminary](../tasks/3.11-lovro/RESULTS.md) | P2 · high | Make orientation work beyond MgO small cubes, starting with cubes on lacey and the random-orientation specimens. |
 
 ## Reserved, deferred or held
 
 | Task | Owner | State | Evidence history | Priority / effort | Next decision |
 |---|---|---|---|---|---|
-| [3.1 Tune AC-mode AFM imaging](../tasks/3.1-lovro/) | Lovro | Deferred | [Blocked](../tasks/3.1-lovro/RESULTS.md) | P2 · high | Register on the forum now, because the login arrives by hand. Then read the simulator guide and API page before any run. |
+| [3.1 Tune AC-mode AFM imaging](../tasks/3.1-lovro/) | Lovro | Deferred | [Baseline](../tasks/3.1-lovro/RESULTS.md) | P2 · high | Frane waits for the simulator login. Logins are personal and never go into the repo. |
 | [3.2 Find defects in a simulated SEM](../tasks/3.2-lovro/) | Lovro | Slack parked | [Blocked](../tasks/3.2-lovro/RESULTS.md) | P2 · high | Fabijan and Lovro: join team anpit and get your own keys, see shared/sem-agents/ACCESS.md. |
 | [3.3 Measure features in a simulated SEM](../tasks/3.3-lovro/) | Lovro | Slack parked | [Blocked](../tasks/3.3-lovro/RESULTS.md) | P2 · high | Fabijan and Lovro: join team anpit and get your own keys, see shared/sem-agents/ACCESS.md. |
 | [3.4 RAINBOT color calibration](../tasks/3.4-lovro/) | Lovro | Deferred | [Baseline](../tasks/3.4-lovro/RESULTS.md) | P2 · medium | Build the filter against the official scorer, with one whole color left out for testing. Frane's agent started on 17 December at 12:10. |
-| [3.14 Novelty or imaging artifact](../tasks/3.14-lovro/) | Lovro | Deferred | [Blocked](../tasks/3.14-lovro/RESULTS.md) | P2 · high | Keep deferred until independently labeled real patches and an evaluation split are available. |
+| [3.14 Novelty or imaging artifact](../tasks/3.14-lovro/) | Lovro | Deferred | [Negative](../tasks/3.14-lovro/RESULTS.md) | P2 · high | Write it up as an honest negative result with the table of which question separates which case, or leave it out. |
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

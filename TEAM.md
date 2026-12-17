@@ -7,8 +7,8 @@ The initial split assigned 20 tasks per person. Frane retains his reservation on
 | Worklist | Total | In scope | In scope without a recorded blocker | P0 | Deferred, reserved or held | Effort in scope (low / medium / high / unknown) |
 |---|---:|---:|---:|---:|---:|---|
 | [Fabijan](team/FABIJAN.md) | 22 | 22 | 22 | 5 | 0 | 2 / 8 / 10 / 2 |
-| [Frane](team/FRANE.md) | 20 | 16 | 15 | 5 | 4 | 0 / 9 / 7 / 0 |
-| [Lovro](team/LOVRO.md) | 20 | 15 | 14 | 6 | 5 | 1 / 6 / 8 / 0 |
+| [Frane](team/FRANE.md) | 20 | 16 | 16 | 5 | 4 | 0 / 9 / 7 / 0 |
+| [Lovro](team/LOVRO.md) | 20 | 15 | 15 | 6 | 5 | 1 / 6 / 8 / 0 |
 | [Unassigned](team/UNASSIGNED.md) | 0 | 0 | 0 | 0 | 0 | 0 / 0 / 0 / 0 |
 
 ## How the initial split works

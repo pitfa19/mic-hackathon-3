@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Synthetic speed 1 to 8 increased tracking error from 0.0355 to 0.3272 in arbitrary units.
+Seven real maps: forward and backward scans differ by 5.69 nm at high drive angle and 2.07 nm at low angle (p = 0.11).
 
-The simple tracker demonstrates a speed penalty. It cannot establish acceptable settings on an atomic force microscope.
+This is an association in a few maps, not proof of a faster setting. The simulation missed its agreement limit, so no speed claim is made.
 
 No independent review in this snapshot.
 
@@ -14,5 +14,6 @@ No independent review in this snapshot.
 
 - [shared/nanosurf/BASELINE.md](../../shared/nanosurf/BASELINE.md)
 - [shared/nanosurf/t315_317_smoke.py](../../shared/nanosurf/t315_317_smoke.py)
+- [shared/OPENED_2026-12-17.md](../../shared/OPENED_2026-12-17.md)
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

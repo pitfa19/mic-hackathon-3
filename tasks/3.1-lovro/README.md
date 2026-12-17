@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L595-L616) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Deferred** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Blocked
+**Deferred** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Baseline
 
 Automate image quality, force, speed, feedback and tip estimation on a simulated scanning probe.
 
@@ -20,7 +20,7 @@ The hosted simulator randomizes the sample. The local example measures tracking 
 
 ## Data and access
 
-Access is open to everyone who registers: create an account through the forum invitation on the challenge card. The organizers then send the simulator login as a private message. Until then only the local synthetic example is available.
+Frane was accepted to the organizer forum on 17 December. The simulator login follows as a private message. Until then only the local synthetic example is available.
 
 ## Reproduction
 
@@ -28,9 +28,11 @@ The recorded local check is `python3 scripts/afm_smoke.py` from active-b. It use
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.1 /absolute/new/folder`. External inputs are separate.
 
-## Next decision
+## Next tests after restart
 
-1. Register on the forum now, because the login arrives by hand. Then read the simulator guide and API page before any run.
+1. Frane waits for the simulator login. Logins are personal and never go into the repo.
+2. Lovro: register on the forum too, see the shared note on opened tasks.
+3. Read the simulator guide and its programming page before the first run.
 
 ## Delivery requirements
 

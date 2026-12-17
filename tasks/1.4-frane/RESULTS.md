@@ -16,6 +16,7 @@ Last review [31](../../archive/swarm/karla-reports/reviews/31.md) · blocked or 
 - [tasks/1.4-frane/baseline/structure14.py](../../tasks/1.4-frane/baseline/structure14.py)
 - [archive/swarm/karla-reports/reviews/31.md](../../archive/swarm/karla-reports/reviews/31.md)
 - [tasks/1.4-frane/research/experiments/1.4-r3.md](../../tasks/1.4-frane/research/experiments/1.4-r3.md)
+- [shared/OPENED_2026-12-17.md](../../shared/OPENED_2026-12-17.md)
 
 ## Independent checks
 

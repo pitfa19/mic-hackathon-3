@@ -2,15 +2,15 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L822-L834) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Deferred** · [Frane](../../team/FRANE.md) · P2 · high effort · Blocked
+**Deferred** · [Frane](../../team/FRANE.md) · P2 · high effort · Preliminary
 
 Shorten WaveMode scans while preserving image quality on a polymer blend.
 
 [nanosurf notes](../../shared/nanosurf/BASELINE.md) · [Shared baseline](../../shared/nanosurf/t315_317_smoke.py)
 
-**Local evidence** · Synthetic speed 1 to 8 increased tracking error from 0.0355 to 0.3272 in arbitrary units.
+**Local evidence** · Seven real maps: forward and backward scans differ by 5.69 nm at high drive angle and 2.07 nm at low angle (p = 0.11).
 
-The simple tracker demonstrates a speed penalty. It cannot establish acceptable settings on an atomic force microscope.
+This is an association in a few maps, not proof of a faster setting. The simulation missed its agreement limit, so no speed claim is made.
 
 No independent review in this snapshot.
 
@@ -20,7 +20,7 @@ Compare acquisition time subject to agreed limits for trace versus retrace disag
 
 ## Data and access
 
-The organizer folder contains a brief only. Real matched WaveMode scans, acquisition settings and quality limits are missing.
+Nanosurf opened nine real polymer maps on 17 December. A matched series at different speeds is still missing.
 
 ## Reproduction
 
@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next decision
 
-1. Keep deferred until permitted archived scan pairs include settings, timings and agreed quality limits.
+1. Present the comparison with its limits and the one-minute experiment that would settle it.
 
 ## Delivery requirements
 

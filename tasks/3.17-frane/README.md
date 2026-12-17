@@ -2,15 +2,15 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L850-L863) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Deferred** · [Frane](../../team/FRANE.md) · P2 · high effort · Blocked
+**Deferred** · [Frane](../../team/FRANE.md) · P2 · high effort · Preliminary
 
 Visualize irregular sensor points and nominate the next measurement region in instrument coordinates.
 
 [nanosurf notes](../../shared/nanosurf/BASELINE.md) · [Shared baseline](../../shared/nanosurf/t315_317_smoke.py)
 
-**Local evidence** · Synthetic wall with 300 points and 583 triangles yielded 0.00125 model-unit wall error.
+**Local evidence** · One real wall scan: hidden patches filled with 1.22 nm error, against 1.44 nm for a spline.
 
-The demonstration triangulates a simulated wall and selects a large gap. Its analytic wall error says nothing about actual instrument registration.
+The points show that the probe came from one side, so the other side of the block was never seen. The planner proposes the next scan there. It beat the spline by 15 percent, below its own limit of 20 percent.
 
 No independent review in this snapshot.
 
@@ -20,7 +20,7 @@ The brief requires operator validation on real position-sensor data. No numeric 
 
 ## Data and access
 
-One real point cloud with a steep wall and two top-view photos arrived by mail on 17 December. They are not in the repo. The coordinate transform and operator checks are still missing.
+One real point cloud with a steep wall and two top-view photos arrived by mail on 17 December. They are not in the repo. No operator has checked the plan.
 
 ## Reproduction
 
@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next decision
 
-1. Test the planner on hidden patches of the real cloud and ask Nanosurf for permission to show the files.
+1. Ask Nanosurf for permission to show the files, then package the viewer.
 
 ## Delivery requirements
 
