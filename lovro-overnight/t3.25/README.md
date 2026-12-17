@@ -1,5 +1,7 @@
 # 3.25 SEM autofocus and astigmatism: failure to visit vs failure to stop (17 Dec 2026)
 
+**Status: partial.** Analysis and GP-UCB search delivered on 9 of the 40 SEM-FASTGym volumes; the other 31 were not fetched.
+
 Task record, next test 1: "Separate failure to visit the optimum from failure to stop there."
 
 **Protocol:** the same as the team's `sem_bench.py`.

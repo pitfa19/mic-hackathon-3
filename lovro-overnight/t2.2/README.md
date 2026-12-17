@@ -1,5 +1,7 @@
 # 2.2 Graphene interaction model: pixel scale and Si matching (17 Dec 2026)
 
+**Status: in progress.** Done: next tests 1 (pixel scale) and 2 (Si matching across radii). Open: test 3, motion prediction vs persistence on identical links; no force law is claimed.
+
 This covers the board decision ("reconcile the nominal pixel scale with observed carbon pair distances") and next
 test 2 (lost and unmatched Si sites across matching radii).
 

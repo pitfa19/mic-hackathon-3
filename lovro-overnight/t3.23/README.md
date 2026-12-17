@@ -1,5 +1,7 @@
 # 3.23 SEM S2: in focus everywhere, with a height map (tin balls; silk paper attempted)
 
+**Status: partial.** Tin balls delivered (S2-a 0.435, S2-b 0.518); the silk-paper case is unsolved (about baseline).
+
 **Tool:** `s2_tool.py` (`S2Tool.run_tin`, `S2Tool.run_paper`) with `spheres.py` and `dff.py`. **Evaluation:**
 `eval_s2.py` on the official harness (option B) with the official `mlm3.sem.score.score_s2`.
 Score = in-focus fraction × 1/(1 + height RMS/100 nm) × 1/(1 + t/600 s).

@@ -1,5 +1,7 @@
 # 2.8 Training-only development split, grouped by formula family (17 Dec 2026)
 
+**Status: in progress.** Done: next test 1 (formula-grouped dev split). Open: test 2 (an answer-reading scorer on the dev ids) and test 3 (formula-constrained retrieval vs learned ranker on this split); the test-formula overlap check belongs to the scorer role.
+
 This answers the board decision for 2.8: "Build a training-only development split grouped by formula so no structure
 family crosses the split."
 

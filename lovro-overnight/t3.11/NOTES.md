@@ -1,5 +1,7 @@
 # 3.11 Zone-axis alignment: working notes
 
+**Status: in progress, paused (17 Dec, at the user's request).** Full pipeline built; not submitted.
+
 The solution is `za_sol.py`. `sol.py` and `za_mini.py` are earlier drafts. Pattern analysis is in `nbdlib.py`; the
 `t_*.py` / `ana_*.py` files are development scripts.
 
