@@ -17,10 +17,12 @@
 | [2.1 Ferroelectric domain motion](../tasks/2.1-fabijan/) | Fabijan | Paused | [Negative](../tasks/2.1-fabijan/RESULTS.md) | P1 · medium | Measure local signed wall displacement against the area-change estimate. |
 | [2.6 Learn symmetry-aware image features](../tasks/2.6-fabijan/) | Fabijan | Paused | [Negative](../tasks/2.6-fabijan/RESULTS.md) | P1 · medium | Separate errors in the middle temperature class from other mistakes. |
 | [3.22 Browser-based virtual TEM agent](../tasks/3.22-fabijan/) | Fabijan | Paused | [Preliminary](../tasks/3.22-fabijan/RESULTS.md) | P1 · medium | Stop until a separate allowance exists for independent replay of the retained evidence. |
-| [1.1 Aspirin diffraction indexing](../tasks/1.1-fabijan/) | Fabijan | Paused | [Blocked](../tasks/1.1-fabijan/RESULTS.md) | P2 · high | Verify source permission, file identities and detector calibration for all 664 frames. |
+| [1.1 Aspirin diffraction indexing](../tasks/1.1-fabijan/) | Fabijan | Paused | [Baseline](../tasks/1.1-fabijan/RESULTS.md) | P2 · high | Compare both axis assignments on identical spots using metric residuals without structural information. |
 | [1.5 Predict nanoscale light emission](../tasks/1.5-fabijan/) | Fabijan | Paused | [Negative](../tasks/1.5-fabijan/RESULTS.md) | P2 · high | Validate the manifest parser on unnamed legacy entries, duplicate targets and changed checksums before any authorized continuation. |
-| [1.6 Align multiscale tomograms](../tasks/1.6-fabijan/) | Fabijan | Paused | [Blocked](../tasks/1.6-fabijan/RESULTS.md) | P2 · high | Require verified archives and complete headers for medium ts_014 and high ts_007 before fitting. |
-| [1.19 TileBac membrane image assessment](../tasks/1.19-fabijan/) | Fabijan | Paused | [Blocked](../tasks/1.19-fabijan/RESULTS.md) | P2 · unknown | Keep blocked because input recovery ended incomplete and there is no approved scoring run. |
+| [1.6 Align multiscale tomograms](../tasks/1.6-fabijan/) | Fabijan | Paused | [Baseline](../tasks/1.6-fabijan/RESULTS.md) | P2 · high | Confirm the scorer’s exact bands and exclude their full resampling footprint from fitting. |
+| [1.18 Check atomic measurements after denoising](../tasks/1.18-fabijan/) | Fabijan | Paused | [Baseline](../tasks/1.18-fabijan/RESULTS.md) | P2 · medium | Replay raw and smoothed detection on the nine validation groups with the fixed finder and two-pixel matching. |
+| [1.19 TileBac membrane image assessment](../tasks/1.19-fabijan/) | Fabijan | Paused | [Baseline](../tasks/1.19-fabijan/RESULTS.md) | P2 · unknown | Define membrane discontinuity from the existing COCO annotations or request labels from the organizer. |
+| [1.21 Compare agent designs for steel segmentation](../tasks/1.21-fabijan/) | Fabijan | Paused | [Baseline](../tasks/1.21-fabijan/RESULTS.md) | P2 · high | Freeze the 144, 20 and seven proxy split and record its membership so all four strategies share it. |
 | [3.20 Reliable holographic phase measurements](../tasks/3.20-fabijan/) | Fabijan | Paused | [Negative](../tasks/3.20-fabijan/RESULTS.md) | P2 · high | Measure whether disagreement predicts error after matching fringe quality. |
 
 ## Reserved, deferred or held
@@ -29,7 +31,5 @@
 |---|---|---|---|---|---|
 | [1.12 Grade silicon AFM scans](../tasks/1.12-fabijan/) | Fabijan | Deferred | [Blocked](../tasks/1.12-fabijan/RESULTS.md) | P2 · high | Deferred until an authorized silicon stack, acquisition metadata and independent quality references are available. No instrument work. |
 | [1.16 SPARE low-exposure SEM recovery](../tasks/1.16-fabijan/) | Fabijan | Deferred | [Blocked](../tasks/1.16-fabijan/RESULTS.md) | P2 · unknown | Keep deferred until the organizer releases authorized stacks, current and frame metadata, and evaluation rules. |
-| [1.18 Check atomic measurements after denoising](../tasks/1.18-fabijan/) | Fabijan | Deferred | [Blocked](../tasks/1.18-fabijan/RESULTS.md) | P2 · medium | Keep deferred until a permitted numeric export isolates the nine validation groups from hidden evaluation data. |
-| [1.21 Compare agent designs for steel segmentation](../tasks/1.21-fabijan/) | Fabijan | Deferred | [Blocked](../tasks/1.21-fabijan/RESULTS.md) | P2 · high | Keep deferred until the organizer confirms the 170 prepared pairs and exact split membership. |
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

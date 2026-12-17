@@ -2,13 +2,13 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L368-L382) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · [Frane](../../team/FRANE.md) · P2 · high effort · Blocked
+**Paused** · [Frane](../../team/FRANE.md) · P2 · high effort · Preliminary
 
 Combine surface and chemical images to rank useful sites for a slower follow-up measurement.
 
 [Baseline](../../tasks/1.22-frane/baseline) · [Solutions](../../tasks/1.22-frane/solutions) · [Data](../../tasks/1.22-frane/data) · [Research](../../tasks/1.22-frane/research) · [data-access-b notes](../../shared/data-access-b/BASELINE.md)
 
-**Local evidence** · Brass only, top-40 enrichment 1.294× → 1.376×. All-sample evaluation blocked.
+**Local evidence** · Brass only, top-40 enrichment 1.294× → 1.376×. Polymer and wire are unevaluated.
 
 The mixture model improved the selected set but lowered rank correlation from 0.2093 to 0.1638. A 10.0585 µm landmark discrepancy remains unresolved. Metadata alone cannot validate alignment.
 
@@ -20,17 +20,19 @@ The brass proxy measures zinc variation in 40 selected tiles relative to all 380
 
 ## Data and access
 
-An earlier laptop run used the brass archive. The recovery cache contained 121 files but none of the 21 required measurements across brass, polymer and wire.
+The measured files for brass, polymer and wire are on Fabijan’s laptop under data-access-b/dl_qd. They cover the 21 required measurements by category. The exact path list from Karla was unavailable for a line-by-line match. The Karla cache held sidecar files only, which caused the earlier stop. Independent landmarks are still missing.
 
 ## Reproduction
 
-An extracted brass package under data-access-b/dl_qd/unz enables `python3 scripts/rank22.py` from data-access-b. Compare against the recorded mixture-model row in swarm/results.jsonl. Complete replay needs measured exports.
+An extracted brass package under data-access-b/dl_qd/unz enables `python3 scripts/rank22.py` from data-access-b. Compare against the recorded mixture-model row in swarm/results.jsonl. Polymer and wire sit under dl_qd/unz2 and have no ranking run yet.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.22 /absolute/new/folder`. External inputs are separate.
 
-## Next decision
+## Next tests after restart
 
-1. Keep blocked until authorized measured arrays and independent landmarks are available for the three samples.
+1. Resolve the 10.0585 µm brass landmark discrepancy before trusting any alignment.
+2. Replay the brass ranking and extend it to polymer fine, polymer broad and the 60 µm wire pair.
+3. Hold landmarks out of fitting and report uncertainty on all three samples.
 
 ## Delivery requirements
 

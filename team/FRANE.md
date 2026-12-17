@@ -20,8 +20,8 @@
 | [3.12 Screenshot-only microscope control](../tasks/3.12-frane/) | Frane | In progress | [Replayed gain](../tasks/3.12-frane/RESULTS.md) | P1 · high | Separate template source screenshots from evaluation sessions. |
 | [1.4 Molecular structure from AFM](../tasks/1.4-frane/) | Frane | In progress | [Blocked](../tasks/1.4-frane/RESULTS.md) | P2 · high | Establish a source-backed map from each imaged region to an independently assigned structure. |
 | [1.17 Segment grains in oxide films](../tasks/1.17-frane/) | Frane | Paused | [Negative](../tasks/1.17-frane/RESULTS.md) | P2 · high | Obtain independent outlines and confirm the available channel labels. |
-| [1.22 Rank features across microscopy channels](../tasks/1.22-frane/) | Frane | Paused | [Blocked](../tasks/1.22-frane/RESULTS.md) | P2 · high | Keep blocked until authorized measured arrays and independent landmarks are available for the three samples. |
-| [3.5 Map tip and surface interaction energy](../tasks/3.5-frane/) | Frane | Paused | [Blocked](../tasks/3.5-frane/RESULTS.md) | P2 · high | Keep numerical work blocked pending a validated reader, complete schema checks and explicit crop permission. |
+| [1.22 Rank features across microscopy channels](../tasks/1.22-frane/) | Frane | Paused | [Preliminary](../tasks/1.22-frane/RESULTS.md) | P2 · high | Resolve the 10.0585 µm brass landmark discrepancy before trusting any alignment. |
+| [3.5 Map tip and surface interaction energy](../tasks/3.5-frane/) | Frane | Paused | [Baseline](../tasks/3.5-frane/RESULTS.md) | P2 · high | Replay the historical 0.171701 Hz frequency error and 0.921972 contrast error with the mapping.py split. |
 
 ## Reserved, deferred or held
 

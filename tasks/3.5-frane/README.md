@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L673-L686) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · [Frane](../../team/FRANE.md) · P2 · high effort · Blocked
+**Paused** · [Frane](../../team/FRANE.md) · P2 · high effort · Baseline
 
 Separate tip-apex and bulk contributions to a potential energy map from limited simulated measurements.
 
@@ -20,17 +20,19 @@ Compare energy accuracy, uncertainty and acquisition time. Historical interpolat
 
 ## Data and access
 
-The 286 MB CoPc HDF5 file passed integrity checks. Its compression filter 32000 fell outside the approved reader policy. Runtime validation and permission to read a crop are missing.
+The 286 MB CoPc HDF5 file is on Fabijan’s laptop and passed integrity checks. Filter 32000 is the LZF codec bundled with h5py. One 40×40×64 chunk of each map read cleanly with stock h5py 3.16.0 and no plugin.
 
 ## Reproduction
 
-Review 27 describes the historical crop. The later schema and decoder reports explain the stop. No approved numeric replay is available.
+Review 27 describes the historical crop. From active-b, opening the file with h5py and reading one chunk of Current and FrequencyShift confirms the reader. The historical numbers have no replay yet.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.5 /absolute/new/folder`. External inputs are separate.
 
-## Next decision
+## Next tests after restart
 
-1. Keep numerical work blocked pending a validated reader, complete schema checks and explicit crop permission.
+1. Replay the historical 0.171701 Hz frequency error and 0.921972 contrast error with the mapping.py split.
+2. Compare a shape-preserving depth interpolation against trilinear and a displaced control at matched sampling.
+3. Claim no apex or bulk separation without independently labelled maps.
 
 ## Delivery requirements
 

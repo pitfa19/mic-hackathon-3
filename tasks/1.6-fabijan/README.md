@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L98-L116) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Blocked
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Baseline
 
 Locate each high-magnification tomogram inside a shared medium-resolution volume and measure alignment quality.
 
@@ -20,19 +20,19 @@ The RFI notebook transforms the lower-resolution volume before projecting three 
 
 ## Data and access
 
-Wave 98 stopped at 191,701,292 bytes of the 23.23 GB medium archive. The 41.10 GB high archive was never requested in that attempt. Neither archive passed full verification.
+One pair is on Fabijan’s laptop under registration/data. High ts_007 is 552×552×68 at 11 Å and medium ts_014 is 1122×1122×150 at 40 Å. Both file sizes equal their header dimensions. Publisher checksums cover the archives only, so the extracted members are unchecked against them. The other 13 high volumes are absent.
 
 ## Reproduction
 
-The historical projection test uses python3 scripts/rfi_match.py 1.6 from registration with local MRC files. It cannot reproduce the full 3D scorer. Complete paired volumes are missing.
+The historical projection test uses python3 scripts/rfi_match.py 1.6 from registration with local MRC files. It cannot reproduce the full 3D scorer. The complete medium volume is under data/et_med_full and a truncated 33-plane copy under data/et_med.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.6 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 
-1. Require verified archives and complete headers for medium ts_014 and high ts_007 before fitting.
-2. Confirm the scorer’s exact bands and exclude their full resampling footprint from fitting.
-3. Compare a physical-scale transform with a displaced control and report each high volume separately.
+1. Confirm the scorer’s exact bands and exclude their full resampling footprint from fitting.
+2. Fit a physical-scale transform for ts_007 inside the complete ts_014 volume and compare it with a displaced control.
+3. Fetch the remaining high volumes within the storage cap and report each one separately.
 
 ## Delivery requirements
 

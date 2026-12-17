@@ -6,9 +6,9 @@ The initial split assigned 20 tasks per person. The two safety holds stay unassi
 
 | Worklist | Total | In scope | In scope without a recorded blocker | P0 | Deferred, reserved or held | Effort in scope (low / medium / high / unknown) |
 |---|---:|---:|---:|---:|---:|---|
-| [Fabijan](team/FABIJAN.md) | 20 | 16 | 13 | 5 | 4 | 0 / 7 / 8 / 1 |
-| [Frane](team/FRANE.md) | 20 | 16 | 13 | 5 | 4 | 0 / 9 / 7 / 0 |
-| [Lovro](team/LOVRO.md) | 20 | 15 | 13 | 6 | 5 | 1 / 6 / 8 / 0 |
+| [Fabijan](team/FABIJAN.md) | 20 | 18 | 18 | 5 | 2 | 0 / 8 / 9 / 1 |
+| [Frane](team/FRANE.md) | 20 | 16 | 15 | 5 | 4 | 0 / 9 / 7 / 0 |
+| [Lovro](team/LOVRO.md) | 20 | 15 | 14 | 6 | 5 | 1 / 6 / 8 / 0 |
 | [Unassigned](team/UNASSIGNED.md) | 2 | 0 | 0 | 0 | 2 | 0 / 0 / 0 / 0 |
 
 ## How the initial split works

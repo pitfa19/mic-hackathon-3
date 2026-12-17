@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L293-L307) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Deferred** · [Fabijan](../../team/FABIJAN.md) · P2 · medium effort · Blocked
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · medium effort · Baseline
 
 Flag enhanced images where atom detection or position measurements become unreliable.
 
@@ -20,17 +20,19 @@ Use one fixed finder, match columns one-to-one within two pixels and report miss
 
 ## Data and access
 
-Deferred. Historical laptop results exist, but the available release combines validation and hidden evaluation content. The nine-group validation export is unavailable.
+Both raw files are on Fabijan’s laptop and match the published sizes and MD5 values. The prepared ladder-30 set lists 108 validation images in nine groups and 252 test images in 21 groups, with no shared group. The ten experimental images are prepared separately.
 
 ## Reproduction
 
-The baseline table separates synthetic and experimental results. Review 05 documents the missing inputs. No isolated validation replay is available.
+From dl4em/michack3-trustworthy-atoms, the ladder-30 manifest separates validation from test by group. Use the nine validation groups only. The historical laptop numbers have no replay yet.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.18 /absolute/new/folder`. External inputs are separate.
 
-## Next decision
+## Next tests after restart
 
-1. Keep deferred until a permitted numeric export isolates the nine validation groups from hidden evaluation data.
+1. Replay raw and smoothed detection on the nine validation groups with the fixed finder and two-pixel matching.
+2. Build the reliability flag and coverage curves on validation groups only.
+3. Run the experimental transfer check once, after the flag is frozen.
 
 ## Delivery requirements
 

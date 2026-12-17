@@ -4,15 +4,17 @@
   "owner": "Frane",
   "priority": "P2",
   "effort": "high",
-  "evidence": "blocked",
+  "evidence": "baseline",
   "goal": "Separate tip-apex and bulk contributions to a potential energy map from limited simulated measurements.",
   "scoring": "Compare energy accuracy, uncertainty and acquisition time. Historical interpolation checks frequency error at omitted points and relative error of derived contrast.",
   "best": "Historical crop, 0.172 Hz frequency error but 0.922 relative potential contrast error.",
   "findings": "Interpolation used 13,671 of 102,541 points. The large energy contrast error limits interpretation. A later metadata audit identified a bundled decoder but stopped before any numerical replay.",
-  "data": "The 286 MB CoPc HDF5 file passed integrity checks. Its compression filter 32000 fell outside the approved reader policy. Runtime validation and permission to read a crop are missing.",
-  "reproduce": "Review 27 describes the historical crop. The later schema and decoder reports explain the stop. No approved numeric replay is available.",
+  "data": "The 286 MB CoPc HDF5 file is on Fabijan’s laptop and passed integrity checks. Filter 32000 is the LZF codec bundled with h5py. One 40×40×64 chunk of each map read cleanly with stock h5py 3.16.0 and no plugin.",
+  "reproduce": "Review 27 describes the historical crop. From active-b, opening the file with h5py and reading one chunk of Current and FrequencyShift confirms the reader. The historical numbers have no replay yet.",
   "next": [
-    "Keep numerical work blocked pending a validated reader, complete schema checks and explicit crop permission."
+    "Replay the historical 0.171701 Hz frequency error and 0.921972 contrast error with the mapping.py split.",
+    "Compare a shape-preserving depth interpolation against trilinear and a displaced control at matched sampling.",
+    "Claim no apex or bulk separation without independently labelled maps."
   ],
   "submission": "An energy reconstruction with separated contributions, confidence estimates and acquisition costs is outstanding.",
   "sources": [

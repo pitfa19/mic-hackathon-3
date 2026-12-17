@@ -4,15 +4,17 @@
   "owner": "Fabijan",
   "priority": "P2",
   "effort": "medium",
-  "evidence": "blocked",
+  "evidence": "baseline",
   "goal": "Flag enhanced images where atom detection or position measurements become unreliable.",
   "scoring": "Use one fixed finder, match columns one-to-one within two pixels and report missing and extra columns, position error and error at retained coverage. Keep scene variants grouped.",
   "best": "Historical experimental F1 fell from 0.9436 to 0.9274 after smoothing across ten images.",
   "findings": "Smoothing improved matched position error from 0.4103 to 0.2609 pixels but doubled misses from 25 to 51. The synthetic test improved from 0.8429 to 0.9692 F1. The experimental reversal makes transfer the main issue.",
-  "data": "Deferred. Historical laptop results exist, but the available release combines validation and hidden evaluation content. The nine-group validation export is unavailable.",
-  "reproduce": "The baseline table separates synthetic and experimental results. Review 05 documents the missing inputs. No isolated validation replay is available.",
+  "data": "Both raw files are on Fabijan’s laptop and match the published sizes and MD5 values. The prepared ladder-30 set lists 108 validation images in nine groups and 252 test images in 21 groups, with no shared group. The ten experimental images are prepared separately.",
+  "reproduce": "From dl4em/michack3-trustworthy-atoms, the ladder-30 manifest separates validation from test by group. Use the nine validation groups only. The historical laptop numbers have no replay yet.",
   "next": [
-    "Keep deferred until a permitted numeric export isolates the nine validation groups from hidden evaluation data."
+    "Replay raw and smoothed detection on the nine validation groups with the fixed finder and two-pixel matching.",
+    "Build the reliability flag and coverage curves on validation groups only.",
+    "Run the experimental transfer check once, after the flag is frozen."
   ],
   "submission": "The notebook still needs grouped validation, failure overlays, coverage curves and a separate authorized transfer check.",
   "sources": [
