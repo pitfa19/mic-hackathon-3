@@ -14,7 +14,7 @@
 % facts (Summary, 2-3 sentences, also the form description of at most 500 characters):
 %  - EVERYTHING IS SIMULATION; nothing was tested on a real instrument. Say so explicitly.
 %  - A 6-part AFM thermal twin (heater, stage, holder, sample, head, frame) shows that even when the stage holds a steady temperature (within 0.02 K), hidden slower parts keep warming so drift continues 87 / 50 / 182 nm (X / Y / Z) in the first 10 min of a hold.
-%  - Across 40 random simulated instruments (160 early temperature holds, scored once), a slow-lag bank on 4 temperature sensors cuts 3D drift error from 108 to 6.3 nm (old two-lag: 24.2 nm; sensors + 64 s feature re-visits live: 1.9 nm).
+%  - Across 40 random simulated instruments (160 early temperature holds, scored once), a slow-lag bank on 4 temperature sensors cuts 3D drift error from 108 to 6.3 nm (old two-lag: 24.2 nm). Keep the live re-visit number (1.9 nm) out of the summary: it assumes zero re-visit time and up to 1 s look-ahead.
 %  - Key limits: needs three ~1 h calibration runs on the same instrument; an uncalibrated twin is worse than nothing (207 nm); 15 min into a hold, 10 of 160 cases get worse than no correction.
 %  - Source: solutions/frane/results/final_summary.json; one command: uv run reproduce.py
 %  - Extra stress test after the final result (simulation only, headline unchanged): holds for realistic physics changes, breaks when the sensors lag after calibration (main sensor 5 s: 15.8 nm, 10 s: 31, 40 s: 111, no correction 125), loses on accuracy to re-visits that cost extra time per scan, calibration costs 3.15 h once. See the facts under Results and Table 2.
@@ -39,9 +39,9 @@
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.76\textwidth]{figures/fig1.pdf}
-  % facts: simulation only. (a) Default twin Run 1 (5 K/min to +15 K, hold 40 min): stage flat in grey hold while holder/head/frame warm, giving +87/+50/+182 nm drift in first 10 min. (b) Timed 512 s scan at hold start (lines levelled); dotted circles = true 20 nm pillar positions, bottom middle pillar shifted 86 nm in X. (c) One simulated test world (seed 3000, world 1), unwarped with sensors-only slow-lag bank.
-  \caption{\owner{one-sentence caption (state simulation only)} Simulation only. Dotted circles mark true pillar positions; white areas in (c) were never scanned.}
+  \includegraphics[width=0.98\textwidth]{figures/fig1.pdf}
+  % facts: simulation only. (a) Default twin Run 1 (5 K/min to +15 K, hold 40 min): stage flat in grey hold while holder/head/frame warm, giving +87/+50/+182 nm drift in first 10 min. (b) Raw height of the timed 512 s scan at hold start, no levelling: 0 to about 200 nm for 20 nm pillars (drawn from the saved simulation, not final.py). (c) The same scan with every line levelled; dotted circles = true 20 nm pillar positions, bottom middle pillar shifted 86 nm in X. (d) One simulated test world (seed 3000, world 1), unwarped with sensors-only slow-lag bank.
+  \caption{\owner{one-sentence caption (state simulation only)} Simulation only. Panel (b) is the raw height (the pillars are 20\,nm high); (c) is the same scan with each line levelled. Dotted circles mark true pillar positions; white areas in (d) were never scanned.}
 \end{figure*}
 
 \section{Results}
@@ -58,16 +58,16 @@
     Old two-lag (1 power run) & 24.2 & 7.7 & 29.8 \\
     \textcolor{ours}{\textbf{Ours: sensors only (bank)}} & \textbf{6.3} & 1.7\textsuperscript{*} & 13.8 \\
     Re-visits only, live (64\,s) & 29.5 & 1.39 & \textbf{8.2} \\
-    \textcolor{ours}{\textbf{Ours: sensors + re-visits, live}} & \textbf{1.9} & \textbf{1.18} & \textbf{2.0} \\
+    Ours: sensors + re-visits, live\textsuperscript{\dag} & 1.9 & 1.18 & 2.0 \\
     End-to-end line (2 re-visits) & 37.9 & \textbf{0.88} & 68.2 \\
     Re-visits / + sensors, after & 1.8 / \textbf{1.25} & 1.02 / 0.98 & \textbf{1.03} / \textcolor{negative}{1.14} \\
     \bottomrule
   \end{tabular}
-  \caption{Simulation only. Mean 3D drift RMSE (nm, lower is better) over a 512\,s scan across 40 random simulated instruments $\times$ 4 programmes/mode (160 cases), scored once with our scorer (\texttt{final.py}, \texttt{FREEZE.txt}). Columns: temperature hold from start (Early), 15\,min later (+15\,m), constant power hold (Power). \textsuperscript{*}At +15\,m, 10/160 cases got worse than no correction (14.7\,\% median left); end-to-end line beat sensors only in 144/160 cases.}
+  \caption{Simulation only. Mean 3D drift RMSE (nm, lower is better) over a 512\,s scan across 40 random simulated instruments $\times$ 4 programmes/mode (160 cases), scored once with our scorer (\texttt{final.py}, \texttt{FREEZE.txt}). Columns: temperature hold from start (Early), 15\,min later (+15\,m), constant power hold (Power). \textsuperscript{*}At +15\,m, 10/160 cases got worse than no correction (14.7\,\% median left); end-to-end line beat sensors only in 144/160 cases. \textsuperscript{\dag}Assumes a re-visit costs no scan time and allows up to 1\,s look-ahead; not our headline.}
 \end{table}
 % facts (final_summary.json, programme_effect.json, explore.json):
 %  - Simulation only. Early temperature holds (160 cases): sensors-only slow-lag bank cuts 3D error 108 [96, 122] -> 6.3 [5.3, 7.5] nm (diff -102 [-116, -90] nm, better 160/160 vs none; 152/160 vs old two-lag 24.2 nm; 154/160 vs instant map 48 nm). By axis: X 47.7 -> 2.1, Y 27.9 -> 1.6, Z 87.0 -> 5.1 nm. Median 5.9% drift left, 0/160 worse than none.
-%  - Live fusion with 64 s re-visits: 29.5 -> 1.9 [1.7, 2.2] nm (better 160/160 vs re-visits only).
+%  - Live fusion with 64 s re-visits: 29.5 -> 1.9 [1.7, 2.2] nm (better 160/160 vs re-visits only). ASSUMPTIONS to state wherever it appears (table footnote does): a re-visit costs no scan time; the live estimate may look up to 1 s ahead. Not a headline.
 %  - Hidden slow part (24/40 worlds, H5): bank still cuts error by -102 nm (6.8 nm left vs 5.6 nm without it).
 %  - Programme sweeps (default twin, 15 K step): heating at 20 vs 1 K/min cuts scan drift from 135/79/297 to 25/15/42 nm; waiting 10 min after 20 K/min cuts it to 4/3/7 nm; hold duration (5 vs 90 min) barely changes post-cooling drift (30/2/83 vs 33/3/78 nm).
 %  - LOSSES (state plainly):
@@ -76,7 +76,7 @@
 %    3. Failed pre-registered claims: H2 (mixed V3 vs 3 power runs P3 for the slow-lag bank: -0.11 [-0.43, +0.21] nm, 79/81); H6 (pre-scan tracking + bank: +3.05 [-0.23, +7.75] nm, 100/60, hurts some cases badly).
 %    4. Power holds: re-visits alone beat sensors alone live (8.2 vs 13.8 nm) and beat fusion after the scan (1.03 vs 1.14 nm).
 %  - EXTRA STRESS TEST, run once AFTER the final result, simulation only, correction not changed or retuned (stress/, rules in stress/PLAN.md written first; numbers in stress/results/final_summary.json, table below). 22 planned cases x 40 instruments x 4 programmes: 17 HOLDS, 4 DEGRADES, 1 BREAKS. Headline stays 108 -> 6.3 nm (replayed exactly, stress/results/repro.json); the new unbroken control on 40 other random instruments gives 124.6 -> 6.0 nm.
-%    HOLDS for realistic physics changes: temperature-dependent links and expansion (6.2; three times stronger 8.0 nm), radiation and convection (5.6; 4.9), drifting room (8.1; strong 11.2), warm start after 30 min (9.9), many small pieces (6.0 / 5.8), heater pick-up and constant offsets (6.0-10.7). All together: 10.0 nm DEGRADES (median 10.5 % left, just over the 10 % limit).
+%    HOLDS for realistic physics changes: temperature-dependent links and expansion (6.2; three times stronger 8.0 nm), radiation and convection (5.6; 4.9), drifting room (8.1; strong 11.2), warm start after 30 min (9.9), many small pieces (6.0 / 5.8), heater pick-up and constant offsets (6.0-10.7). A constant offset on two sensors (+2 K / -1 K, after calibration) changed nothing (6.0 nm) because drift is measured relative to the scan start; offsets that change with heater power (up to 1.5 K on all four sensors) gave 10.7 nm; sensor lag breaks it. All together: 10.0 nm DEGRADES (median 10.5 % left, just over the 10 % limit).
 %    BREAKS when the sensors themselves change after calibration: lag of the main sensor appearing after calibration 5 s -> 15.8 nm, 10 s -> 31, 20 s -> 61 (all DEGRADES), 40 s -> 111 nm (BREAKS, no correction 125 nm); all four sensors 60 s -> 157 nm, worse than no correction. If the lag was already there during calibration: 8.2 nm (one sensor), 23 nm (all four).
 %    Loses on accuracy to re-visits that cost extra time per scan: control, drift left 6.0 nm with 0 s extra per scan against 2.05 nm for re-visits every 64 s interpolated after the scan (+180 s per scan, no calibration) and 1.22 nm for waiting 10 min then 2 re-visits (+640 s). It beats waiting 10 min alone (16.7 nm, +600 s), 2 re-visits with a straight line (45.6, +40 s) and live re-visits (35.3, +180 s). Calibration costs 3.15 h of instrument time once (mean 11,343 s of the three runs).
 %    Re-visit time (20 s each) is an assumption. Only temperature holds at the start of the hold were scored. Two cases sit at the 10 % limit (M2, A1).
@@ -87,7 +87,7 @@
 \begin{figure*}[t]
   \centering
   \includegraphics[width=0.76\textwidth]{figures/fig2.pdf}
-  \caption{Simulation only. (a) Early temperature hold (40 random instruments, mean and 95\,\% CI, log scale): sensors cut error from 108 to 6.3\,nm; uncalibrated twin worsens to 207\,nm. (b) 15\,min into the hold: end-to-end line (0.88\,nm) beats sensors only (1.7\,nm), and 10/160 cases worsen vs no correction. (c) Exploratory (24 worlds): one sensor near the stage (S1, 6.5\,nm) beats three farther sensors (14.9\,nm).}
+  \caption{Simulation only. (a) Early temperature hold (40 random instruments, mean and 95\,\% CI, log scale): sensors cut error from 108 to 6.3\,nm; uncalibrated twin worsens to 207\,nm; re-visits live (1.9\,nm) assume zero re-visit time and up to 1\,s look-ahead. (b) 15\,min into the hold: end-to-end line (0.88\,nm) beats sensors only (1.7\,nm), and 10/160 cases worsen vs no correction. (c) Exploratory (24 worlds): one sensor near the stage (S1, 6.5\,nm) beats three farther sensors (14.9\,nm).}
 \end{figure*}
 
 \begin{table*}[t]

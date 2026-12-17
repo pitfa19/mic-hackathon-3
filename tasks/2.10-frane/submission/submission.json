@@ -21,7 +21,7 @@
     "video": "",
     "paper": ""
   },
-  "results_commit": "c9be7c1",
+  "results_commit": "4c15687",
   "headline": {
     "metric": "mean 3D drift RMSE over a 512 s scan during early temperature holds, nm (lower is better; simulation only)",
     "baseline": 108.0,
@@ -37,7 +37,8 @@
       "value": 1.9,
       "unit": "nm",
       "revisits_only_live": 29.5,
-      "paired_diff": "-27.6 [-31.7, -23.6] nm (160/160 better)"
+      "paired_diff": "-27.6 [-31.7, -23.6] nm (160/160 better)",
+      "assumptions": "Not a headline. Assumes a re-visit costs no scan time and the live estimate may look up to 1 s ahead (linear interpolation of 1 s sensor readings). With an assumed 20 s per re-visit see extra_stress_test_after_final_result."
     },
     "default_twin_run1_first_10min": {
       "X_nm": 87.1,
@@ -97,7 +98,8 @@
         "beaten_by_correction": "wait 10 min 16.7 nm (+600 s), 2 re-visits straight line 45.6 nm (+40 s), live re-visits 35.3 nm (+180 s)"
       },
       "calibration_cost_hours": 3.15,
-      "assumption": "re-visit time of 20 s each is assumed; sizes of the changes are assumed (stress/PLAN.md)"
+      "assumption": "re-visit time of 20 s each is assumed; sizes of the changes are assumed (stress/PLAN.md)",
+      "constant_offset_scope": "A constant offset of +2 K / -1 K on two of four sensors after calibration changed nothing (6.0 nm) because drift is relative to scan start; offsets that change with heater power (up to 1.5 K on all four) gave 10.7 nm, sensor lag breaks it."
     },
     "assumed_values_and_sensitivity": "Part sizes (lengths), heat capacities, heat links, sensor positions and noise, cantilever bending (-15 nm/K) and the geometry are assumed round values; only expansion coefficients are handbook values. Saved-result sensitivity, not a full sweep: the 40 instruments vary capacities, links and lever arms by about 30 % (one standard deviation) and the corrected error stays 6.3 [5.3, 7.5] nm; links and expansion changing with temperature by 4.5 / 13.5 / 27 % give 6.2 / 8.0 / 11.2 nm. No one-at-a-time sweep of part sizes or the bending constant."
   },

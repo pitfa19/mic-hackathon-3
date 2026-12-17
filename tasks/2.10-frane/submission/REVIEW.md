@@ -18,7 +18,7 @@ Build a digital twin of thermal drift in a heated-stage AFM showing how temperat
   - No correction: **108** [96, 122] nm
   - Old two-lag (1 power run): **24.2** [17.2, 32.9] nm
   - **Ours, sensors only (slow-lag bank):** **6.3** [5.3, 7.5] nm (better in **160/160** vs none, **152/160** vs old two-lag; median 5.9% drift left)
-  - **Ours, sensors + 64 s re-visits (live):** **1.9** [1.7, 2.2] nm (vs **29.5** nm for re-visits only live; better in **160/160**)
+  - Sensors + 64 s re-visits (live): 1.9 [1.7, 2.2] nm (vs 29.5 nm for re-visits only live; better in 160/160). **Not a headline:** assumes a re-visit costs no scan time and live estimates may look up to 1 s ahead.
 - **Exploratory (24 fresh worlds):** placing one sensor near the stage (S1 alone = 6.5 nm) beats three sensors elsewhere (14.9 nm) and nearly matches all four (5.2 nm).
 
 ## What failed (stated plainly)
