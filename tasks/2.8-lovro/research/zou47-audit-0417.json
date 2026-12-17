@@ -1,0 +1,27 @@
+{
+  "task": "2.8",
+  "finding": "Independent synthetic replay. Protecting template choices failed 40 of 144 synthetic lists versus 39 for diversity and 43 for templates. Diversity supplied 385 passing options versus 148 for protection. The intervals include a tie. All real training groups had prior exposure.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Synthetic replay",
+      "review": "76",
+      "report_sha256": "a35fc0b4d6b5b1a64f918e39406c7de6a9d6cc5808b9e803c77e2ee25277a941",
+      "charges": [
+        {
+          "id": 2452,
+          "rc": 0
+        },
+        {
+          "id": 2456,
+          "rc": 0
+        },
+        {
+          "id": 2462,
+          "rc": 0
+        }
+      ],
+      "results": null
+    }
+  ]
+}
