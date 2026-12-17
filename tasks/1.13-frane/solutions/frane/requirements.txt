@@ -1,0 +1,8 @@
+# Default command (tables, figures, checks from saved files): numpy, matplotlib.
+numpy
+matplotlib
+# Only for --rerun (re-scoring simulated maps, SBS-PS, cross-scan): also
+scipy
+scikit-learn
+h5py
+nanosurf==2.0.7

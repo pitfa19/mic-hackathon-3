@@ -1,0 +1,621 @@
+{
+ "real10": {
+  "methods": {
+   "vpr": {
+    "label": "Ours, locked (VPR)",
+    "maps_right": 7,
+    "samples_right": 5
+   },
+   "otsu": {
+    "label": "Otsu on adhesion, always 2",
+    "maps_right": 9,
+    "samples_right": 6
+   },
+   "pass": {
+    "label": "Pass agreement",
+    "maps_right": 7,
+    "samples_right": 4
+   },
+   "sil": {
+    "label": "Silhouette",
+    "maps_right": 6,
+    "samples_right": 3
+   },
+   "stab": {
+    "label": "Resample stability",
+    "maps_right": 5,
+    "samples_right": 3
+   },
+   "gap": {
+    "label": "Gap statistic",
+    "maps_right": 1,
+    "samples_right": 0
+   },
+   "bic": {
+    "label": "BIC",
+    "maps_right": 0,
+    "samples_right": 0
+   },
+   "old4": {
+    "label": "Old 4 clusters",
+    "maps_right": 0,
+    "samples_right": 0
+   }
+  },
+  "n_maps": 10,
+  "n_samples": 7,
+  "maps_confidently_right": 6,
+  "confidently_right_maps": [
+   "SBS-PS",
+   "FV_FigS5_m01",
+   "FV_FigS5_p01",
+   "FV_ZeroScan",
+   "FV_Fig4_1493",
+   "FV_Fig4_1472"
+  ],
+  "v2": {
+   "SBS-PS": {
+    "k": 2,
+    "low": 2,
+    "high": 2,
+    "status": "confident",
+    "outcome": "right",
+    "v1_outcome": "right"
+   },
+   "FV_FigS5_m01": {
+    "k": 2,
+    "low": 2,
+    "high": 2,
+    "status": "confident",
+    "outcome": "right",
+    "v1_outcome": "right"
+   },
+   "FV_FigS5_p01": {
+    "k": 2,
+    "low": 2,
+    "high": 2,
+    "status": "confident",
+    "outcome": "right",
+    "v1_outcome": "right"
+   },
+   "FV_Fig2_1730": {
+    "k": 1,
+    "low": 1,
+    "high": 1,
+    "status": "confident",
+    "outcome": "confident_wrong",
+    "v1_outcome": "confident_wrong"
+   },
+   "FV_Fig2_1492": {
+    "k": 1,
+    "low": 1,
+    "high": 1,
+    "status": "confident",
+    "outcome": "confident_wrong",
+    "v1_outcome": "confident_wrong"
+   },
+   "FV_ZeroScan": {
+    "k": 1,
+    "low": 1,
+    "high": 1,
+    "status": "confident",
+    "outcome": "right",
+    "v1_outcome": "right"
+   },
+   "FV_Fig4_1493": {
+    "k": 2,
+    "low": 2,
+    "high": 2,
+    "status": "confident",
+    "outcome": "right",
+    "v1_outcome": "right"
+   },
+   "FV_Fig4_1472": {
+    "k": 2,
+    "low": 2,
+    "high": 2,
+    "status": "confident",
+    "outcome": "right",
+    "v1_outcome": "right"
+   },
+   "FV_Fig1_dPS": {
+    "k": 1,
+    "low": 1,
+    "high": 2,
+    "status": "not_sure",
+    "outcome": "unsure_in_range",
+    "v1_outcome": "confident_wrong"
+   },
+   "FV_Fig5_dPS": {
+    "k": 2,
+    "low": 1,
+    "high": 4,
+    "status": "not_sure",
+    "outcome": "unsure_in_range",
+    "v1_outcome": "unsure_in_range"
+   }
+  }
+ },
+ "sim": {
+  "locked": {
+   "name": "locked final sim",
+   "n": 12,
+   "multi": 8,
+   "nulls": 3,
+   "multi_exact": 8,
+   "multi_in_range": 8,
+   "nulls_one": 3,
+   "median_ari": 0.909
+  },
+  "dev_frozen": {
+   "name": "dev sim (frozen code)",
+   "n": 12,
+   "multi": 8,
+   "nulls": 3,
+   "multi_exact": 8,
+   "multi_in_range": 8,
+   "nulls_one": 3,
+   "median_ari": 0.992
+  },
+  "fresh120": {
+   "name": "reviewer fresh 120",
+   "n": 120,
+   "multi": 80,
+   "nulls": 30,
+   "multi_exact": 79,
+   "multi_in_range": 80,
+   "nulls_one": 30,
+   "median_ari": 0.993
+  },
+  "fresh120_misses": [
+   [
+    "NEW9007_k2_clean",
+    9007,
+    2,
+    3,
+    2,
+    3,
+    "not_sure"
+   ]
+  ]
+ },
+ "dev_real": {
+  "maps": 5,
+  "exact": 3,
+  "otsu_exact": 5,
+  "found_both_minorities": "see sim: dev k2_minority_1p5 and 3p5 both returned 2"
+ },
+ "hard_review": {
+  "similar": {
+   "n": 10,
+   "nulls": 2,
+   "v1": {
+    "right": 6,
+    "unsure_in_range": 3,
+    "unsure_out_of_range": 0,
+    "confident_wrong": 1
+   },
+   "v2": {
+    "right": 6,
+    "unsure_in_range": 3,
+    "unsure_out_of_range": 0,
+    "confident_wrong": 1
+   },
+   "v1_exact": 8,
+   "v1_in_range": 9,
+   "v2_in_range_or_right": 9,
+   "v2_exact_and_committed": 6,
+   "median_ari": 0.828,
+   "rule_fired": 1,
+   "rule_fired_on_truth_1": 0,
+   "rule_fired_on_truth_gt1": 1,
+   "otsu_exact": 5,
+   "silhouette_exact": 5,
+   "bic_exact": 3,
+   "gap_exact": 5,
+   "pass_exact": 6
+  },
+  "similar12": {
+   "n": 10,
+   "nulls": 2,
+   "v1": {
+    "right": 2,
+    "unsure_in_range": 1,
+    "unsure_out_of_range": 1,
+    "confident_wrong": 6
+   },
+   "v2": {
+    "right": 2,
+    "unsure_in_range": 5,
+    "unsure_out_of_range": 2,
+    "confident_wrong": 1
+   },
+   "v1_exact": 2,
+   "v1_in_range": 3,
+   "v2_in_range_or_right": 7,
+   "v2_exact_and_committed": 2,
+   "median_ari": 0.0,
+   "rule_fired": 7,
+   "rule_fired_on_truth_1": 0,
+   "rule_fired_on_truth_gt1": 7,
+   "otsu_exact": 5,
+   "silhouette_exact": 5,
+   "bic_exact": 4,
+   "gap_exact": 3,
+   "pass_exact": 5
+  },
+  "soft": {
+   "n": 10,
+   "nulls": 2,
+   "v1": {
+    "right": 5,
+    "unsure_in_range": 4,
+    "unsure_out_of_range": 0,
+    "confident_wrong": 1
+   },
+   "v2": {
+    "right": 5,
+    "unsure_in_range": 4,
+    "unsure_out_of_range": 0,
+    "confident_wrong": 1
+   },
+   "v1_exact": 8,
+   "v1_in_range": 9,
+   "v2_in_range_or_right": 9,
+   "v2_exact_and_committed": 5,
+   "median_ari": 0.679,
+   "rule_fired": 0,
+   "rule_fired_on_truth_1": 0,
+   "rule_fired_on_truth_gt1": 0,
+   "otsu_exact": 5,
+   "silhouette_exact": 6,
+   "bic_exact": 1,
+   "gap_exact": 2,
+   "pass_exact": 5
+  },
+  "thick": {
+   "n": 10,
+   "nulls": 2,
+   "v1": {
+    "right": 8,
+    "unsure_in_range": 2,
+    "unsure_out_of_range": 0,
+    "confident_wrong": 0
+   },
+   "v2": {
+    "right": 6,
+    "unsure_in_range": 4,
+    "unsure_out_of_range": 0,
+    "confident_wrong": 0
+   },
+   "v1_exact": 9,
+   "v1_in_range": 10,
+   "v2_in_range_or_right": 10,
+   "v2_exact_and_committed": 6,
+   "median_ari": 0.75,
+   "rule_fired": 2,
+   "rule_fired_on_truth_1": 2,
+   "rule_fired_on_truth_gt1": 0,
+   "otsu_exact": 5,
+   "silhouette_exact": 5,
+   "bic_exact": 0,
+   "gap_exact": 0,
+   "pass_exact": 6
+  },
+  "wear": {
+   "n": 10,
+   "nulls": 2,
+   "v1": {
+    "right": 1,
+    "unsure_in_range": 8,
+    "unsure_out_of_range": 0,
+    "confident_wrong": 1
+   },
+   "v2": {
+    "right": 1,
+    "unsure_in_range": 8,
+    "unsure_out_of_range": 0,
+    "confident_wrong": 1
+   },
+   "v1_exact": 4,
+   "v1_in_range": 9,
+   "v2_in_range_or_right": 9,
+   "v2_exact_and_committed": 1,
+   "median_ari": 0.0,
+   "rule_fired": 0,
+   "rule_fired_on_truth_1": 0,
+   "rule_fired_on_truth_gt1": 0,
+   "otsu_exact": 5,
+   "silhouette_exact": 0,
+   "bic_exact": 0,
+   "gap_exact": 0,
+   "pass_exact": 4
+  }
+ },
+ "newmaps": {
+  "similar12": {
+   "n": 20,
+   "nulls": 4,
+   "v1": {
+    "right": 3,
+    "unsure_in_range": 4,
+    "unsure_out_of_range": 0,
+    "confident_wrong": 13
+   },
+   "v2": {
+    "right": 3,
+    "unsure_in_range": 11,
+    "unsure_out_of_range": 6,
+    "confident_wrong": 0
+   },
+   "v1_exact": 4,
+   "v1_in_range": 7,
+   "v2_in_range_or_right": 14,
+   "v2_exact_and_committed": 3,
+   "median_ari": 0.0,
+   "rule_fired": 15,
+   "rule_fired_on_truth_1": 0,
+   "rule_fired_on_truth_gt1": 15,
+   "otsu_exact": 10,
+   "silhouette_exact": 10,
+   "bic_exact": 9,
+   "gap_exact": 5,
+   "pass_exact": 9
+  },
+  "similar30": {
+   "n": 20,
+   "nulls": 4,
+   "v1": {
+    "right": 9,
+    "unsure_in_range": 7,
+    "unsure_out_of_range": 0,
+    "confident_wrong": 4
+   },
+   "v2": {
+    "right": 9,
+    "unsure_in_range": 7,
+    "unsure_out_of_range": 0,
+    "confident_wrong": 4
+   },
+   "v1_exact": 13,
+   "v1_in_range": 16,
+   "v2_in_range_or_right": 16,
+   "v2_exact_and_committed": 9,
+   "median_ari": 0.819,
+   "rule_fired": 0,
+   "rule_fired_on_truth_1": 0,
+   "rule_fired_on_truth_gt1": 0,
+   "otsu_exact": 10,
+   "silhouette_exact": 10,
+   "bic_exact": 3,
+   "gap_exact": 9,
+   "pass_exact": 11
+  },
+  "soft": {
+   "n": 20,
+   "nulls": 4,
+   "v1": {
+    "right": 8,
+    "unsure_in_range": 10,
+    "unsure_out_of_range": 0,
+    "confident_wrong": 2
+   },
+   "v2": {
+    "right": 8,
+    "unsure_in_range": 11,
+    "unsure_out_of_range": 0,
+    "confident_wrong": 1
+   },
+   "v1_exact": 13,
+   "v1_in_range": 18,
+   "v2_in_range_or_right": 19,
+   "v2_exact_and_committed": 8,
+   "median_ari": 0.667,
+   "rule_fired": 1,
+   "rule_fired_on_truth_1": 0,
+   "rule_fired_on_truth_gt1": 1,
+   "otsu_exact": 10,
+   "silhouette_exact": 11,
+   "bic_exact": 0,
+   "gap_exact": 4,
+   "pass_exact": 6
+  },
+  "standard": {
+   "n": 24,
+   "nulls": 8,
+   "v1": {
+    "right": 24,
+    "unsure_in_range": 0,
+    "unsure_out_of_range": 0,
+    "confident_wrong": 0
+   },
+   "v2": {
+    "right": 24,
+    "unsure_in_range": 0,
+    "unsure_out_of_range": 0,
+    "confident_wrong": 0
+   },
+   "v1_exact": 24,
+   "v1_in_range": 24,
+   "v2_in_range_or_right": 24,
+   "v2_exact_and_committed": 24,
+   "median_ari": 0.996,
+   "rule_fired": 0,
+   "rule_fired_on_truth_1": 0,
+   "rule_fired_on_truth_gt1": 0,
+   "otsu_exact": 10,
+   "silhouette_exact": 15,
+   "bic_exact": 2,
+   "gap_exact": 6,
+   "pass_exact": 11
+  },
+  "thick_multi": {
+   "n": 20,
+   "nulls": 0,
+   "v1": {
+    "right": 14,
+    "unsure_in_range": 2,
+    "unsure_out_of_range": 0,
+    "confident_wrong": 4
+   },
+   "v2": {
+    "right": 14,
+    "unsure_in_range": 2,
+    "unsure_out_of_range": 0,
+    "confident_wrong": 4
+   },
+   "v1_exact": 14,
+   "v1_in_range": 16,
+   "v2_in_range_or_right": 16,
+   "v2_exact_and_committed": 14,
+   "median_ari": 0.752,
+   "rule_fired": 0,
+   "rule_fired_on_truth_1": 0,
+   "rule_fired_on_truth_gt1": 0,
+   "otsu_exact": 12,
+   "silhouette_exact": 12,
+   "bic_exact": 0,
+   "gap_exact": 0,
+   "pass_exact": 13
+  },
+  "thick_null": {
+   "n": 20,
+   "nulls": 20,
+   "v1": {
+    "right": 20,
+    "unsure_in_range": 0,
+    "unsure_out_of_range": 0,
+    "confident_wrong": 0
+   },
+   "v2": {
+    "right": 0,
+    "unsure_in_range": 20,
+    "unsure_out_of_range": 0,
+    "confident_wrong": 0
+   },
+   "v1_exact": 20,
+   "v1_in_range": 20,
+   "v2_in_range_or_right": 20,
+   "v2_exact_and_committed": 0,
+   "median_ari": 1.0,
+   "rule_fired": 20,
+   "rule_fired_on_truth_1": 20,
+   "rule_fired_on_truth_gt1": 0,
+   "otsu_exact": 0,
+   "silhouette_exact": 0,
+   "bic_exact": 0,
+   "gap_exact": 0,
+   "pass_exact": 0
+  },
+  "wear": {
+   "n": 20,
+   "nulls": 4,
+   "v1": {
+    "right": 2,
+    "unsure_in_range": 16,
+    "unsure_out_of_range": 0,
+    "confident_wrong": 2
+   },
+   "v2": {
+    "right": 2,
+    "unsure_in_range": 16,
+    "unsure_out_of_range": 0,
+    "confident_wrong": 2
+   },
+   "v1_exact": 9,
+   "v1_in_range": 18,
+   "v2_in_range_or_right": 18,
+   "v2_exact_and_committed": 2,
+   "median_ari": 0.679,
+   "rule_fired": 0,
+   "rule_fired_on_truth_1": 0,
+   "rule_fired_on_truth_gt1": 0,
+   "otsu_exact": 10,
+   "silhouette_exact": 0,
+   "bic_exact": 0,
+   "gap_exact": 0,
+   "pass_exact": 6
+  }
+ },
+ "newmaps_all": {
+  "n": 144,
+  "nulls": 44,
+  "v1": {
+   "right": 80,
+   "unsure_in_range": 39,
+   "unsure_out_of_range": 0,
+   "confident_wrong": 25
+  },
+  "v2": {
+   "right": 60,
+   "unsure_in_range": 67,
+   "unsure_out_of_range": 6,
+   "confident_wrong": 11
+  },
+  "v1_exact": 97,
+  "v1_in_range": 119,
+  "v2_in_range_or_right": 127,
+  "v2_exact_and_committed": 60,
+  "median_ari": 0.791,
+  "rule_fired": 36,
+  "rule_fired_on_truth_1": 20,
+  "rule_fired_on_truth_gt1": 16,
+  "otsu_exact": 62,
+  "silhouette_exact": 58,
+  "bic_exact": 14,
+  "gap_exact": 24,
+  "pass_exact": 56
+ },
+ "rule_on_saved": {
+  "locked 20": [
+   "FV_Fig1_dPS",
+   "PF_S15"
+  ],
+  "dev 27": [],
+  "fresh 120": []
+ },
+ "cross_scan": {
+  "pair": "FV_FigS5_m01 / FV_FigS5_p01",
+  "note": "development pair, same area, two scans; numbers only",
+  "k": [
+   2,
+   2
+  ],
+  "shapes": [
+   [
+    128,
+    128
+   ],
+   [
+    128,
+    128
+   ]
+  ],
+  "cross_scan_ari": 0.959,
+  "valid_fraction": 1.0,
+  "best_shift_ari": 0.959,
+  "best_shift": [
+   0,
+   0
+  ]
+ },
+ "sbs_ps": {
+  "map": "SBS-PS",
+  "grid": [
+   100,
+   100
+  ],
+  "k": 2,
+  "low": 2,
+  "high": 2,
+  "status": "confident",
+  "pass_ari": 0.865,
+  "area_fractions": [
+   0.551,
+   0.449
+  ],
+  "uncertain_fraction_gt_0p5": 0.01,
+  "mean_uncertainty": 0.052,
+  "note": "Region labels are mechanical regions, not chemical identity. No ground-truth label map exists for this file."
+ }
+}

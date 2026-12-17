@@ -1,0 +1,2324 @@
+[
+  {
+    "name": "FV_ZeroScan",
+    "kind": "forcevolume",
+    "pass_mode": "evenodd",
+    "grid": "32x64",
+    "expected_k": 1,
+    "is_shuffled": false,
+    "shift": [
+      1,
+      0
+    ],
+    "align_corr": 0.1,
+    "r_pass_top3": 0.138,
+    "r_spatial_top3": 0.174,
+    "bad_frac": 0.0249,
+    "nc_frac": 0.0,
+    "slope_r2_max": 0.024,
+    "row_r2_max": 0.079,
+    "vpr_k": 1,
+    "vpr_low": 1,
+    "vpr_high": 1,
+    "vpr_status": "confident",
+    "vpr_cand_k": 1,
+    "vpr_reason": "no_repeatable_signal (r_pass=0.138)",
+    "vpr_artifacts": {},
+    "vpr_pass_ari": null,
+    "area_fracs": [
+      1.0
+    ],
+    "k_otsu": 2,
+    "k_old4": 4,
+    "k_sil": 2,
+    "k_bic": 5,
+    "k_gap": 3,
+    "k_stab": 2,
+    "k_pass": 2,
+    "cand_summary": [],
+    "wall_s": 1.0
+  },
+  {
+    "name": "FV_Fig4_1493",
+    "kind": "forcevolume",
+    "pass_mode": "evenodd",
+    "grid": "128x128",
+    "expected_k": 2,
+    "is_shuffled": false,
+    "shift": [
+      1,
+      0
+    ],
+    "align_corr": 0.32,
+    "r_pass_top3": 0.496,
+    "r_spatial_top3": 0.492,
+    "bad_frac": 0.0123,
+    "nc_frac": 0.0,
+    "slope_r2_max": 0.251,
+    "row_r2_max": 0.003,
+    "vpr_k": 2,
+    "vpr_low": 2,
+    "vpr_high": 2,
+    "vpr_status": "confident",
+    "vpr_cand_k": 2,
+    "vpr_reason": "verified",
+    "vpr_artifacts": {},
+    "vpr_pass_ari": 0.758,
+    "area_fracs": [
+      0.855,
+      0.145
+    ],
+    "k_otsu": 2,
+    "k_old4": 4,
+    "k_sil": 2,
+    "k_bic": 6,
+    "k_gap": 3,
+    "k_stab": 2,
+    "k_pass": 2,
+    "cand_summary": [
+      {
+        "k": 2,
+        "pass_ari": 0.758,
+        "min_dice": 0.841,
+        "min_int": 0.653,
+        "min_nb_rel": 0.789,
+        "areas": [
+          0.153,
+          0.847
+        ],
+        "max_sl_auc": 0.888,
+        "min_d": 2.3,
+        "max_row_r2": 0.0,
+        "max_valley": 0.28
+      },
+      {
+        "k": 3,
+        "pass_ari": 0.766,
+        "min_dice": 0.41,
+        "min_int": 0.096,
+        "min_nb_rel": 0.28,
+        "areas": [
+          0.056,
+          0.105,
+          0.84
+        ],
+        "max_sl_auc": 0.927,
+        "min_d": 1.0,
+        "max_row_r2": 0.01,
+        "max_valley": 0.93
+      },
+      {
+        "k": 4,
+        "pass_ari": 0.489,
+        "min_dice": 0.057,
+        "min_int": 0.0,
+        "min_nb_rel": 0.249,
+        "areas": [
+          0.033,
+          0.101,
+          0.032,
+          0.835
+        ],
+        "max_sl_auc": 0.92,
+        "min_d": 0.47,
+        "max_row_r2": 0.01,
+        "max_valley": 0.98
+      },
+      {
+        "k": 5,
+        "pass_ari": 0.35,
+        "min_dice": 0.14,
+        "min_int": 0.0,
+        "min_nb_rel": 0.162,
+        "areas": [
+          0.044,
+          0.1,
+          0.674,
+          0.159,
+          0.023
+        ],
+        "max_sl_auc": 0.919,
+        "min_d": 0.93,
+        "max_row_r2": 0.01,
+        "max_valley": 0.95
+      },
+      {
+        "k": 6,
+        "pass_ari": 0.244,
+        "min_dice": 0.151,
+        "min_int": 0.0,
+        "min_nb_rel": 0.17,
+        "areas": [
+          0.349,
+          0.098,
+          0.479,
+          0.015,
+          0.028,
+          0.031
+        ],
+        "max_sl_auc": 0.987,
+        "min_d": 0.3,
+        "max_row_r2": 0.01,
+        "max_valley": 1.0
+      }
+    ],
+    "wall_s": 3.98
+  },
+  {
+    "name": "FV_Fig4_1472",
+    "kind": "forcevolume",
+    "pass_mode": "evenodd",
+    "grid": "128x128",
+    "expected_k": 2,
+    "is_shuffled": false,
+    "shift": [
+      0,
+      0
+    ],
+    "align_corr": 0.376,
+    "r_pass_top3": 0.573,
+    "r_spatial_top3": 0.563,
+    "bad_frac": 0.0129,
+    "nc_frac": 0.0,
+    "slope_r2_max": 0.273,
+    "row_r2_max": 0.003,
+    "vpr_k": 2,
+    "vpr_low": 2,
+    "vpr_high": 2,
+    "vpr_status": "confident",
+    "vpr_cand_k": 2,
+    "vpr_reason": "verified",
+    "vpr_artifacts": {},
+    "vpr_pass_ari": 0.811,
+    "area_fracs": [
+      0.857,
+      0.143
+    ],
+    "k_otsu": 2,
+    "k_old4": 4,
+    "k_sil": 3,
+    "k_bic": 5,
+    "k_gap": 4,
+    "k_stab": 2,
+    "k_pass": 2,
+    "cand_summary": [
+      {
+        "k": 2,
+        "pass_ari": 0.811,
+        "min_dice": 0.877,
+        "min_int": 0.695,
+        "min_nb_rel": 0.832,
+        "areas": [
+          0.847,
+          0.153
+        ],
+        "max_sl_auc": 0.918,
+        "min_d": 2.39,
+        "max_row_r2": 0.0,
+        "max_valley": 0.14
+      },
+      {
+        "k": 3,
+        "pass_ari": 0.783,
+        "min_dice": 0.124,
+        "min_int": 0.091,
+        "min_nb_rel": 0.331,
+        "areas": [
+          0.839,
+          0.103,
+          0.057
+        ],
+        "max_sl_auc": 0.925,
+        "min_d": 1.13,
+        "max_row_r2": 0.01,
+        "max_valley": 0.79
+      },
+      {
+        "k": 4,
+        "pass_ari": 0.766,
+        "min_dice": 0.386,
+        "min_int": 0.002,
+        "min_nb_rel": 0.257,
+        "areas": [
+          0.063,
+          0.102,
+          0.826,
+          0.008
+        ],
+        "max_sl_auc": 0.925,
+        "min_d": 1.01,
+        "max_row_r2": 0.08,
+        "max_valley": 1.0
+      },
+      {
+        "k": 5,
+        "pass_ari": 0.747,
+        "min_dice": 0.165,
+        "min_int": 0.0,
+        "min_nb_rel": 0.093,
+        "areas": [
+          0.041,
+          0.029,
+          0.823,
+          0.007,
+          0.1
+        ],
+        "max_sl_auc": 0.922,
+        "min_d": 1.17,
+        "max_row_r2": 0.16,
+        "max_valley": 0.99
+      },
+      {
+        "k": 6,
+        "pass_ari": 0.741,
+        "min_dice": 0.15,
+        "min_int": 0.0,
+        "min_nb_rel": 0.077,
+        "areas": [
+          0.032,
+          0.039,
+          0.09,
+          0.004,
+          0.012,
+          0.823
+        ],
+        "max_sl_auc": 0.956,
+        "min_d": 1.17,
+        "max_row_r2": 0.7,
+        "max_valley": 1.0
+      }
+    ],
+    "wall_s": 3.83
+  },
+  {
+    "name": "FV_Fig1_dPS",
+    "kind": "forcevolume",
+    "pass_mode": "evenodd",
+    "grid": "128x128",
+    "expected_k": 2,
+    "is_shuffled": false,
+    "shift": [
+      1,
+      0
+    ],
+    "align_corr": 0.709,
+    "r_pass_top3": 0.806,
+    "r_spatial_top3": 0.805,
+    "bad_frac": 0.0336,
+    "nc_frac": 0.0,
+    "slope_r2_max": 0.044,
+    "row_r2_max": 0.085,
+    "vpr_k": 1,
+    "vpr_low": 1,
+    "vpr_high": 1,
+    "vpr_status": "confident",
+    "vpr_cand_k": 1,
+    "vpr_reason": "no_verified_multimaterial_split",
+    "vpr_artifacts": {},
+    "vpr_pass_ari": null,
+    "area_fracs": [
+      1.0
+    ],
+    "k_otsu": 2,
+    "k_old4": 4,
+    "k_sil": 3,
+    "k_bic": 6,
+    "k_gap": 1,
+    "k_stab": 6,
+    "k_pass": 2,
+    "cand_summary": [
+      {
+        "k": 2,
+        "pass_ari": 0.64,
+        "min_dice": 0.787,
+        "min_int": 0.589,
+        "min_nb_rel": 0.777,
+        "areas": [
+          0.797,
+          0.203
+        ],
+        "max_sl_auc": 0.645,
+        "min_d": 1.95,
+        "max_row_r2": 0.0,
+        "max_valley": 0.91
+      },
+      {
+        "k": 3,
+        "pass_ari": 0.693,
+        "min_dice": 0.805,
+        "min_int": 0.587,
+        "min_nb_rel": 0.781,
+        "areas": [
+          0.644,
+          0.178,
+          0.178
+        ],
+        "max_sl_auc": 0.657,
+        "min_d": 1.85,
+        "max_row_r2": 0.1,
+        "max_valley": 0.96
+      },
+      {
+        "k": 4,
+        "pass_ari": 0.714,
+        "min_dice": 0.534,
+        "min_int": 0.322,
+        "min_nb_rel": 0.586,
+        "areas": [
+          0.216,
+          0.037,
+          0.583,
+          0.164
+        ],
+        "max_sl_auc": 0.72,
+        "min_d": 1.57,
+        "max_row_r2": 0.14,
+        "max_valley": 0.95
+      },
+      {
+        "k": 5,
+        "pass_ari": 0.677,
+        "min_dice": 0.049,
+        "min_int": 0.136,
+        "min_nb_rel": 0.483,
+        "areas": [
+          0.596,
+          0.086,
+          0.112,
+          0.107,
+          0.099
+        ],
+        "max_sl_auc": 0.635,
+        "min_d": 1.43,
+        "max_row_r2": 0.13,
+        "max_valley": 0.91
+      },
+      {
+        "k": 6,
+        "pass_ari": 0.682,
+        "min_dice": 0.083,
+        "min_int": 0.0,
+        "min_nb_rel": 0.175,
+        "areas": [
+          0.561,
+          0.068,
+          0.046,
+          0.182,
+          0.011,
+          0.132
+        ],
+        "max_sl_auc": 0.763,
+        "min_d": 1.27,
+        "max_row_r2": 0.46,
+        "max_valley": 0.97
+      }
+    ],
+    "wall_s": 5.14
+  },
+  {
+    "name": "FV_Fig5_dPS",
+    "kind": "forcevolume",
+    "pass_mode": "evenodd",
+    "grid": "128x128",
+    "expected_k": 2,
+    "is_shuffled": false,
+    "shift": [
+      0,
+      0
+    ],
+    "align_corr": 0.629,
+    "r_pass_top3": 0.82,
+    "r_spatial_top3": 0.82,
+    "bad_frac": 0.0349,
+    "nc_frac": 0.0,
+    "slope_r2_max": 0.053,
+    "row_r2_max": 0.096,
+    "vpr_k": 2,
+    "vpr_low": 1,
+    "vpr_high": 4,
+    "vpr_status": "not_sure",
+    "vpr_cand_k": 2,
+    "vpr_reason": "verified",
+    "vpr_artifacts": {},
+    "vpr_pass_ari": 0.837,
+    "area_fracs": [
+      0.85,
+      0.15
+    ],
+    "k_otsu": 2,
+    "k_old4": 4,
+    "k_sil": 2,
+    "k_bic": 6,
+    "k_gap": 6,
+    "k_stab": 4,
+    "k_pass": 4,
+    "cand_summary": [
+      {
+        "k": 2,
+        "pass_ari": 0.837,
+        "min_dice": 0.893,
+        "min_int": 0.734,
+        "min_nb_rel": 0.869,
+        "areas": [
+          0.147,
+          0.853
+        ],
+        "max_sl_auc": 0.532,
+        "min_d": 2.78,
+        "max_row_r2": 0.1,
+        "max_valley": 0.6
+      },
+      {
+        "k": 3,
+        "pass_ari": 0.804,
+        "min_dice": 0.836,
+        "min_int": 0.643,
+        "min_nb_rel": 0.838,
+        "areas": [
+          0.715,
+          0.145,
+          0.14
+        ],
+        "max_sl_auc": 0.641,
+        "min_d": 1.7,
+        "max_row_r2": 0.4,
+        "max_valley": 0.75
+      },
+      {
+        "k": 4,
+        "pass_ari": 0.787,
+        "min_dice": 0.818,
+        "min_int": 0.475,
+        "min_nb_rel": 0.773,
+        "areas": [
+          0.684,
+          0.12,
+          0.055,
+          0.141
+        ],
+        "max_sl_auc": 0.63,
+        "min_d": 1.76,
+        "max_row_r2": 0.4,
+        "max_valley": 0.8
+      },
+      {
+        "k": 5,
+        "pass_ari": 0.784,
+        "min_dice": 0.643,
+        "min_int": 0.244,
+        "min_nb_rel": 0.625,
+        "areas": [
+          0.117,
+          0.077,
+          0.029,
+          0.11,
+          0.667
+        ],
+        "max_sl_auc": 0.655,
+        "min_d": 1.3,
+        "max_row_r2": 0.58,
+        "max_valley": 0.83
+      },
+      {
+        "k": 6,
+        "pass_ari": 0.404,
+        "min_dice": 0.0,
+        "min_int": 0.0,
+        "min_nb_rel": -0.002,
+        "areas": [
+          0.658,
+          0.059,
+          0.097,
+          0.002,
+          0.074,
+          0.11
+        ],
+        "max_sl_auc": 0.672,
+        "min_d": 1.79,
+        "max_row_r2": 0.74,
+        "max_valley": 1.0
+      }
+    ],
+    "wall_s": 5.16
+  },
+  {
+    "name": "PF_S15",
+    "kind": "peakforce",
+    "pass_mode": "nb",
+    "grid": "128x128",
+    "expected_k": null,
+    "is_shuffled": false,
+    "shift": [
+      0,
+      0
+    ],
+    "align_corr": 0.702,
+    "r_pass_top3": 0.916,
+    "r_spatial_top3": 0.679,
+    "bad_frac": 0.0,
+    "nc_frac": 0.0,
+    "slope_r2_max": 0.032,
+    "row_r2_max": 0.032,
+    "vpr_k": 1,
+    "vpr_low": 1,
+    "vpr_high": 1,
+    "vpr_status": "confident",
+    "vpr_cand_k": 1,
+    "vpr_reason": "no_verified_multimaterial_split",
+    "vpr_artifacts": {},
+    "vpr_pass_ari": null,
+    "area_fracs": [
+      1.0
+    ],
+    "k_otsu": 2,
+    "k_old4": 4,
+    "k_sil": 2,
+    "k_bic": 6,
+    "k_gap": 2,
+    "k_stab": 2,
+    "k_pass": 2,
+    "cand_summary": [
+      {
+        "k": 2,
+        "pass_ari": 0.92,
+        "min_dice": 0.956,
+        "min_int": 0.857,
+        "min_nb_rel": 0.928,
+        "areas": [
+          0.8,
+          0.2
+        ],
+        "max_sl_auc": 0.558,
+        "min_d": 2.28,
+        "max_row_r2": 0.02,
+        "max_valley": 0.87
+      },
+      {
+        "k": 3,
+        "pass_ari": 0.895,
+        "min_dice": 0.511,
+        "min_int": 0.051,
+        "min_nb_rel": 0.427,
+        "areas": [
+          0.017,
+          0.793,
+          0.191
+        ],
+        "max_sl_auc": 0.576,
+        "min_d": 2.19,
+        "max_row_r2": 0.05,
+        "max_valley": 0.98
+      },
+      {
+        "k": 4,
+        "pass_ari": 0.872,
+        "min_dice": 0.704,
+        "min_int": 0.092,
+        "min_nb_rel": 0.444,
+        "areas": [
+          0.744,
+          0.17,
+          0.007,
+          0.079
+        ],
+        "max_sl_auc": 0.611,
+        "min_d": 2.12,
+        "max_row_r2": 0.09,
+        "max_valley": 0.99
+      },
+      {
+        "k": 5,
+        "pass_ari": 0.688,
+        "min_dice": 0.828,
+        "min_int": 0.111,
+        "min_nb_rel": 0.423,
+        "areas": [
+          0.478,
+          0.003,
+          0.142,
+          0.309,
+          0.068
+        ],
+        "max_sl_auc": 0.606,
+        "min_d": 1.51,
+        "max_row_r2": 0.06,
+        "max_valley": 0.98
+      },
+      {
+        "k": 6,
+        "pass_ari": 0.462,
+        "min_dice": 0.712,
+        "min_int": 0.105,
+        "min_nb_rel": 0.443,
+        "areas": [
+          0.003,
+          0.115,
+          0.116,
+          0.063,
+          0.461,
+          0.24
+        ],
+        "max_sl_auc": 0.616,
+        "min_d": 1.54,
+        "max_row_r2": 0.05,
+        "max_valley": 1.0
+      }
+    ],
+    "wall_s": 6.72
+  },
+  {
+    "name": "PF_X15",
+    "kind": "peakforce",
+    "pass_mode": "nb",
+    "grid": "128x128",
+    "expected_k": null,
+    "is_shuffled": false,
+    "shift": [
+      0,
+      0
+    ],
+    "align_corr": 0.917,
+    "r_pass_top3": 0.986,
+    "r_spatial_top3": 0.908,
+    "bad_frac": 0.0,
+    "nc_frac": 0.0,
+    "slope_r2_max": 0.453,
+    "row_r2_max": 0.099,
+    "vpr_k": 3,
+    "vpr_low": 2,
+    "vpr_high": 4,
+    "vpr_status": "not_sure",
+    "vpr_cand_k": 3,
+    "vpr_reason": "verified",
+    "vpr_artifacts": {},
+    "vpr_pass_ari": 0.827,
+    "area_fracs": [
+      0.452,
+      0.317,
+      0.231
+    ],
+    "k_otsu": 2,
+    "k_old4": 4,
+    "k_sil": 5,
+    "k_bic": 6,
+    "k_gap": 1,
+    "k_stab": 4,
+    "k_pass": 2,
+    "cand_summary": [
+      {
+        "k": 2,
+        "pass_ari": 0.963,
+        "min_dice": 0.99,
+        "min_int": 0.935,
+        "min_nb_rel": 0.956,
+        "areas": [
+          0.455,
+          0.545
+        ],
+        "max_sl_auc": 0.909,
+        "min_d": 4.0,
+        "max_row_r2": 0.0,
+        "max_valley": 0.23
+      },
+      {
+        "k": 3,
+        "pass_ari": 0.827,
+        "min_dice": 0.819,
+        "min_int": 0.766,
+        "min_nb_rel": 0.889,
+        "areas": [
+          0.317,
+          0.452,
+          0.231
+        ],
+        "max_sl_auc": 0.898,
+        "min_d": 2.58,
+        "max_row_r2": 0.17,
+        "max_valley": 0.49
+      },
+      {
+        "k": 4,
+        "pass_ari": 0.952,
+        "min_dice": 0.945,
+        "min_int": 0.672,
+        "min_nb_rel": 0.846,
+        "areas": [
+          0.227,
+          0.474,
+          0.123,
+          0.176
+        ],
+        "max_sl_auc": 0.837,
+        "min_d": 2.69,
+        "max_row_r2": 0.3,
+        "max_valley": 0.67
+      },
+      {
+        "k": 5,
+        "pass_ari": 0.898,
+        "min_dice": 0.817,
+        "min_int": 0.372,
+        "min_nb_rel": 0.74,
+        "areas": [
+          0.12,
+          0.413,
+          0.215,
+          0.069,
+          0.183
+        ],
+        "max_sl_auc": 0.834,
+        "min_d": 1.48,
+        "max_row_r2": 0.45,
+        "max_valley": 0.93
+      },
+      {
+        "k": 6,
+        "pass_ari": 0.926,
+        "min_dice": 0.735,
+        "min_int": 0.304,
+        "min_nb_rel": 0.648,
+        "areas": [
+          0.095,
+          0.386,
+          0.215,
+          0.115,
+          0.159,
+          0.031
+        ],
+        "max_sl_auc": 0.823,
+        "min_d": 1.29,
+        "max_row_r2": 0.47,
+        "max_valley": 0.93
+      }
+    ],
+    "wall_s": 8.54
+  },
+  {
+    "name": "PF_X1b",
+    "kind": "peakforce",
+    "pass_mode": "nb",
+    "grid": "128x128",
+    "expected_k": null,
+    "is_shuffled": false,
+    "shift": [
+      0,
+      0
+    ],
+    "align_corr": 0.991,
+    "r_pass_top3": 0.989,
+    "r_spatial_top3": 0.876,
+    "bad_frac": 0.0,
+    "nc_frac": 0.2443,
+    "slope_r2_max": 0.732,
+    "row_r2_max": 0.05,
+    "vpr_k": 2,
+    "vpr_low": 2,
+    "vpr_high": 2,
+    "vpr_status": "confident",
+    "vpr_cand_k": 2,
+    "vpr_reason": "verified",
+    "vpr_artifacts": {},
+    "vpr_pass_ari": 0.984,
+    "area_fracs": [
+      0.776,
+      0.224
+    ],
+    "k_otsu": 2,
+    "k_old4": 4,
+    "k_sil": 2,
+    "k_bic": 6,
+    "k_gap": 6,
+    "k_stab": 2,
+    "k_pass": 2,
+    "cand_summary": [
+      {
+        "k": 2,
+        "pass_ari": 0.984,
+        "min_dice": 0.992,
+        "min_int": 0.899,
+        "min_nb_rel": 0.977,
+        "areas": [
+          0.776,
+          0.224
+        ],
+        "max_sl_auc": 0.993,
+        "min_d": 4.39,
+        "max_row_r2": 0.0,
+        "max_valley": 0.15
+      },
+      {
+        "k": 3,
+        "pass_ari": 0.919,
+        "min_dice": 0.941,
+        "min_int": 0.579,
+        "min_nb_rel": 0.762,
+        "areas": [
+          0.554,
+          0.211,
+          0.236
+        ],
+        "max_sl_auc": 0.995,
+        "min_d": 1.72,
+        "max_row_r2": 0.05,
+        "max_valley": 0.99
+      },
+      {
+        "k": 4,
+        "pass_ari": 0.915,
+        "min_dice": 0.943,
+        "min_int": 0.554,
+        "min_nb_rel": 0.754,
+        "areas": [
+          0.534,
+          0.141,
+          0.241,
+          0.084
+        ],
+        "max_sl_auc": 0.999,
+        "min_d": 1.76,
+        "max_row_r2": 0.05,
+        "max_valley": 0.98
+      },
+      {
+        "k": 5,
+        "pass_ari": 0.867,
+        "min_dice": 0.399,
+        "min_int": 0.523,
+        "min_nb_rel": 0.742,
+        "areas": [
+          0.527,
+          0.106,
+          0.23,
+          0.077,
+          0.059
+        ],
+        "max_sl_auc": 0.999,
+        "min_d": 1.81,
+        "max_row_r2": 0.1,
+        "max_valley": 0.98
+      },
+      {
+        "k": 6,
+        "pass_ari": 0.504,
+        "min_dice": 0.209,
+        "min_int": 0.425,
+        "min_nb_rel": 0.665,
+        "areas": [
+          0.327,
+          0.319,
+          0.122,
+          0.078,
+          0.127,
+          0.028
+        ],
+        "max_sl_auc": 0.997,
+        "min_d": 1.73,
+        "max_row_r2": 0.21,
+        "max_valley": 0.96
+      }
+    ],
+    "wall_s": 5.7
+  },
+  {
+    "name": "SIM_FINAL_null_flat",
+    "kind": "wavemode",
+    "pass_mode": "fb",
+    "grid": "80x80",
+    "expected_k": 1,
+    "is_shuffled": false,
+    "shift": [
+      0,
+      -2
+    ],
+    "align_corr": 0.759,
+    "r_pass_top3": 0.895,
+    "r_spatial_top3": 0.034,
+    "bad_frac": 0.0059,
+    "nc_frac": 0.0,
+    "slope_r2_max": 0.025,
+    "row_r2_max": 0.012,
+    "vpr_k": 1,
+    "vpr_low": 1,
+    "vpr_high": 1,
+    "vpr_status": "spatially_incoherent",
+    "vpr_cand_k": 1,
+    "vpr_reason": "spatially_incoherent (r_spatial=0.034)",
+    "vpr_artifacts": {},
+    "vpr_pass_ari": null,
+    "area_fracs": [
+      1.0
+    ],
+    "k_otsu": 2,
+    "k_old4": 4,
+    "k_sil": 2,
+    "k_bic": 1,
+    "k_gap": 1,
+    "k_stab": 4,
+    "k_pass": 2,
+    "cand_summary": [],
+    "wall_s": 2.26,
+    "vpr_ari": 1.0,
+    "vpr_iou": 1.0
+  },
+  {
+    "name": "SIM_FINAL_null_slope_artifact",
+    "kind": "wavemode",
+    "pass_mode": "fb",
+    "grid": "80x80",
+    "expected_k": 1,
+    "is_shuffled": false,
+    "shift": [
+      0,
+      -2
+    ],
+    "align_corr": 0.852,
+    "r_pass_top3": 0.956,
+    "r_spatial_top3": 0.69,
+    "bad_frac": 0.0059,
+    "nc_frac": 0.0,
+    "slope_r2_max": 0.8,
+    "row_r2_max": 0.027,
+    "vpr_k": 1,
+    "vpr_low": 1,
+    "vpr_high": 1,
+    "vpr_status": "confident",
+    "vpr_cand_k": 1,
+    "vpr_reason": "pure_topography_slope (slope_r2=0.80, r_spatial_sc=0.014)",
+    "vpr_artifacts": {},
+    "vpr_pass_ari": null,
+    "area_fracs": [
+      1.0
+    ],
+    "k_otsu": 2,
+    "k_old4": 4,
+    "k_sil": 2,
+    "k_bic": 3,
+    "k_gap": 1,
+    "k_stab": 3,
+    "k_pass": 3,
+    "cand_summary": [
+      {
+        "k": 2,
+        "pass_ari": 0.741,
+        "min_dice": 0.867,
+        "min_int": 0.585,
+        "min_nb_rel": 0.75,
+        "areas": [
+          0.255,
+          0.745
+        ],
+        "max_sl_auc": 0.963,
+        "min_d": 2.26,
+        "max_row_r2": 0.03,
+        "max_valley": 0.99
+      },
+      {
+        "k": 3,
+        "pass_ari": 0.779,
+        "min_dice": 0.884,
+        "min_int": 0.581,
+        "min_nb_rel": 0.73,
+        "areas": [
+          0.464,
+          0.108,
+          0.427
+        ],
+        "max_sl_auc": 0.993,
+        "min_d": 2.19,
+        "max_row_r2": 0.04,
+        "max_valley": 0.93
+      },
+      {
+        "k": 4,
+        "pass_ari": 0.737,
+        "min_dice": 0.884,
+        "min_int": 0.345,
+        "min_nb_rel": 0.594,
+        "areas": [
+          0.35,
+          0.312,
+          0.256,
+          0.082
+        ],
+        "max_sl_auc": 0.997,
+        "min_d": 1.9,
+        "max_row_r2": 0.05,
+        "max_valley": 0.98
+      },
+      {
+        "k": 5,
+        "pass_ari": 0.722,
+        "min_dice": 0.868,
+        "min_int": 0.317,
+        "min_nb_rel": 0.598,
+        "areas": [
+          0.282,
+          0.069,
+          0.149,
+          0.293,
+          0.206
+        ],
+        "max_sl_auc": 0.996,
+        "min_d": 1.7,
+        "max_row_r2": 0.05,
+        "max_valley": 1.0
+      },
+      {
+        "k": 6,
+        "pass_ari": 0.594,
+        "min_dice": 0.716,
+        "min_int": 0.148,
+        "min_nb_rel": 0.478,
+        "areas": [
+          0.248,
+          0.103,
+          0.171,
+          0.058,
+          0.209,
+          0.21
+        ],
+        "max_sl_auc": 0.997,
+        "min_d": 1.39,
+        "max_row_r2": 0.07,
+        "max_valley": 0.99
+      }
+    ],
+    "wall_s": 2.5,
+    "vpr_ari": 1.0,
+    "vpr_iou": 1.0
+  },
+  {
+    "name": "SIM_FINAL_null_row_drift",
+    "kind": "wavemode",
+    "pass_mode": "fb",
+    "grid": "80x80",
+    "expected_k": 1,
+    "is_shuffled": false,
+    "shift": [
+      0,
+      -2
+    ],
+    "align_corr": 0.856,
+    "r_pass_top3": 0.961,
+    "r_spatial_top3": 0.717,
+    "bad_frac": 0.0059,
+    "nc_frac": 0.0,
+    "slope_r2_max": 0.005,
+    "row_r2_max": 0.806,
+    "vpr_k": 1,
+    "vpr_low": 1,
+    "vpr_high": 1,
+    "vpr_status": "confident",
+    "vpr_cand_k": 1,
+    "vpr_reason": "no_verified_multimaterial_split",
+    "vpr_artifacts": {},
+    "vpr_pass_ari": null,
+    "area_fracs": [
+      1.0
+    ],
+    "k_otsu": 2,
+    "k_old4": 4,
+    "k_sil": 2,
+    "k_bic": 3,
+    "k_gap": 4,
+    "k_stab": 2,
+    "k_pass": 2,
+    "cand_summary": [
+      {
+        "k": 2,
+        "pass_ari": 0.884,
+        "min_dice": 0.969,
+        "min_int": 0.91,
+        "min_nb_rel": 0.931,
+        "areas": [
+          0.519,
+          0.481
+        ],
+        "max_sl_auc": 0.53,
+        "min_d": 2.65,
+        "max_row_r2": 0.8,
+        "max_valley": 0.97
+      },
+      {
+        "k": 3,
+        "pass_ari": 0.8,
+        "min_dice": 0.899,
+        "min_int": 0.764,
+        "min_nb_rel": 0.851,
+        "areas": [
+          0.276,
+          0.364,
+          0.36
+        ],
+        "max_sl_auc": 0.6,
+        "min_d": 2.03,
+        "max_row_r2": 0.86,
+        "max_valley": 0.96
+      },
+      {
+        "k": 4,
+        "pass_ari": 0.798,
+        "min_dice": 0.869,
+        "min_int": 0.731,
+        "min_nb_rel": 0.855,
+        "areas": [
+          0.23,
+          0.228,
+          0.242,
+          0.301
+        ],
+        "max_sl_auc": 0.589,
+        "min_d": 1.72,
+        "max_row_r2": 0.89,
+        "max_valley": 0.97
+      },
+      {
+        "k": 5,
+        "pass_ari": 0.778,
+        "min_dice": 0.844,
+        "min_int": 0.598,
+        "min_nb_rel": 0.802,
+        "areas": [
+          0.206,
+          0.177,
+          0.215,
+          0.22,
+          0.182
+        ],
+        "max_sl_auc": 0.594,
+        "min_d": 1.5,
+        "max_row_r2": 0.9,
+        "max_valley": 1.0
+      },
+      {
+        "k": 6,
+        "pass_ari": 0.678,
+        "min_dice": 0.77,
+        "min_int": 0.596,
+        "min_nb_rel": 0.796,
+        "areas": [
+          0.169,
+          0.17,
+          0.134,
+          0.208,
+          0.177,
+          0.142
+        ],
+        "max_sl_auc": 0.605,
+        "min_d": 1.29,
+        "max_row_r2": 0.91,
+        "max_valley": 0.95
+      }
+    ],
+    "wall_s": 2.52,
+    "vpr_ari": 1.0,
+    "vpr_iou": 1.0
+  },
+  {
+    "name": "SIM_FINAL_k2_clean",
+    "kind": "wavemode",
+    "pass_mode": "fb",
+    "grid": "80x80",
+    "expected_k": 2,
+    "is_shuffled": false,
+    "shift": [
+      0,
+      -2
+    ],
+    "align_corr": 0.925,
+    "r_pass_top3": 0.991,
+    "r_spatial_top3": 0.909,
+    "bad_frac": 0.0059,
+    "nc_frac": 0.0,
+    "slope_r2_max": 0.361,
+    "row_r2_max": 0.137,
+    "vpr_k": 2,
+    "vpr_low": 2,
+    "vpr_high": 2,
+    "vpr_status": "confident",
+    "vpr_cand_k": 2,
+    "vpr_reason": "verified",
+    "vpr_artifacts": {},
+    "vpr_pass_ari": 0.999,
+    "area_fracs": [
+      0.572,
+      0.428
+    ],
+    "k_otsu": 2,
+    "k_old4": 4,
+    "k_sil": 2,
+    "k_bic": 4,
+    "k_gap": 3,
+    "k_stab": 2,
+    "k_pass": 2,
+    "cand_summary": [
+      {
+        "k": 2,
+        "pass_ari": 0.999,
+        "min_dice": 1.0,
+        "min_int": 0.909,
+        "min_nb_rel": 0.946,
+        "areas": [
+          0.572,
+          0.428
+        ],
+        "max_sl_auc": 0.636,
+        "min_d": 8.93,
+        "max_row_r2": 0.14,
+        "max_valley": 0.0
+      },
+      {
+        "k": 3,
+        "pass_ari": 0.977,
+        "min_dice": 0.957,
+        "min_int": 0.293,
+        "min_nb_rel": 0.728,
+        "areas": [
+          0.507,
+          0.382,
+          0.112
+        ],
+        "max_sl_auc": 0.986,
+        "min_d": 2.3,
+        "max_row_r2": 0.17,
+        "max_valley": 0.95
+      },
+      {
+        "k": 4,
+        "pass_ari": 0.975,
+        "min_dice": 0.948,
+        "min_int": 0.007,
+        "min_nb_rel": 0.585,
+        "areas": [
+          0.499,
+          0.36,
+          0.073,
+          0.067
+        ],
+        "max_sl_auc": 0.943,
+        "min_d": 1.78,
+        "max_row_r2": 0.18,
+        "max_valley": 0.96
+      },
+      {
+        "k": 5,
+        "pass_ari": 0.975,
+        "min_dice": 0.876,
+        "min_int": 0.0,
+        "min_nb_rel": 0.338,
+        "areas": [
+          0.042,
+          0.36,
+          0.067,
+          0.489,
+          0.042
+        ],
+        "max_sl_auc": 0.977,
+        "min_d": 0.89,
+        "max_row_r2": 0.19,
+        "max_valley": 0.9
+      },
+      {
+        "k": 6,
+        "pass_ari": 0.961,
+        "min_dice": 0.836,
+        "min_int": 0.0,
+        "min_nb_rel": 0.335,
+        "areas": [
+          0.489,
+          0.345,
+          0.041,
+          0.042,
+          0.042,
+          0.041
+        ],
+        "max_sl_auc": 0.978,
+        "min_d": 0.9,
+        "max_row_r2": 0.18,
+        "max_valley": 0.88
+      }
+    ],
+    "wall_s": 2.65,
+    "vpr_ari": 0.998,
+    "vpr_iou": 0.999,
+    "vpr_min_iou": 0.999,
+    "otsu_ari": 0.625,
+    "sil_ari": 0.995,
+    "bic_ari": 0.755,
+    "old4_ari": 0.509
+  },
+  {
+    "name": "SIM_FINAL_k2_low_snr",
+    "kind": "wavemode",
+    "pass_mode": "fb",
+    "grid": "80x80",
+    "expected_k": 2,
+    "is_shuffled": false,
+    "shift": [
+      0,
+      -2
+    ],
+    "align_corr": 0.527,
+    "r_pass_top3": 0.803,
+    "r_spatial_top3": 0.635,
+    "bad_frac": 0.0059,
+    "nc_frac": 0.0,
+    "slope_r2_max": 0.051,
+    "row_r2_max": 0.03,
+    "vpr_k": 2,
+    "vpr_low": 2,
+    "vpr_high": 2,
+    "vpr_status": "confident",
+    "vpr_cand_k": 2,
+    "vpr_reason": "verified",
+    "vpr_artifacts": {},
+    "vpr_pass_ari": 0.988,
+    "area_fracs": [
+      0.552,
+      0.448
+    ],
+    "k_otsu": 2,
+    "k_old4": 4,
+    "k_sil": 2,
+    "k_bic": 3,
+    "k_gap": 3,
+    "k_stab": 2,
+    "k_pass": 2,
+    "cand_summary": [
+      {
+        "k": 2,
+        "pass_ari": 0.988,
+        "min_dice": 0.997,
+        "min_int": 0.904,
+        "min_nb_rel": 0.939,
+        "areas": [
+          0.552,
+          0.448
+        ],
+        "max_sl_auc": 0.525,
+        "min_d": 3.84,
+        "max_row_r2": 0.03,
+        "max_valley": 0.3
+      },
+      {
+        "k": 3,
+        "pass_ari": 0.959,
+        "min_dice": 0.903,
+        "min_int": 0.109,
+        "min_nb_rel": 0.648,
+        "areas": [
+          0.397,
+          0.507,
+          0.096
+        ],
+        "max_sl_auc": 0.762,
+        "min_d": 1.48,
+        "max_row_r2": 0.04,
+        "max_valley": 0.87
+      },
+      {
+        "k": 4,
+        "pass_ari": 0.772,
+        "min_dice": 0.0,
+        "min_int": 0.011,
+        "min_nb_rel": 0.348,
+        "areas": [
+          0.065,
+          0.042,
+          0.504,
+          0.389
+        ],
+        "max_sl_auc": 0.781,
+        "min_d": 0.77,
+        "max_row_r2": 0.04,
+        "max_valley": 0.93
+      },
+      {
+        "k": 5,
+        "pass_ari": 0.632,
+        "min_dice": 0.0,
+        "min_int": 0.004,
+        "min_nb_rel": 0.287,
+        "areas": [
+          0.057,
+          0.017,
+          0.496,
+          0.04,
+          0.39
+        ],
+        "max_sl_auc": 0.83,
+        "min_d": 0.81,
+        "max_row_r2": 0.04,
+        "max_valley": 0.98
+      },
+      {
+        "k": 6,
+        "pass_ari": 0.695,
+        "min_dice": 0.086,
+        "min_int": 0.018,
+        "min_nb_rel": 0.34,
+        "areas": [
+          0.038,
+          0.328,
+          0.035,
+          0.178,
+          0.352,
+          0.069
+        ],
+        "max_sl_auc": 0.842,
+        "min_d": 0.98,
+        "max_row_r2": 0.06,
+        "max_valley": 0.98
+      }
+    ],
+    "wall_s": 2.87,
+    "vpr_ari": 0.994,
+    "vpr_iou": 0.997,
+    "vpr_min_iou": 0.997,
+    "otsu_ari": 0.055,
+    "sil_ari": 0.97,
+    "bic_ari": 0.811,
+    "old4_ari": 0.358
+  },
+  {
+    "name": "SIM_FINAL_k2_imbalanced_85_15",
+    "kind": "wavemode",
+    "pass_mode": "fb",
+    "grid": "80x80",
+    "expected_k": 2,
+    "is_shuffled": false,
+    "shift": [
+      0,
+      -2
+    ],
+    "align_corr": 0.885,
+    "r_pass_top3": 0.982,
+    "r_spatial_top3": 0.855,
+    "bad_frac": 0.0059,
+    "nc_frac": 0.0,
+    "slope_r2_max": 0.558,
+    "row_r2_max": 0.085,
+    "vpr_k": 2,
+    "vpr_low": 2,
+    "vpr_high": 2,
+    "vpr_status": "confident",
+    "vpr_cand_k": 2,
+    "vpr_reason": "verified",
+    "vpr_artifacts": {},
+    "vpr_pass_ari": 0.984,
+    "area_fracs": [
+      0.813,
+      0.187
+    ],
+    "k_otsu": 2,
+    "k_old4": 4,
+    "k_sil": 3,
+    "k_bic": 4,
+    "k_gap": 6,
+    "k_stab": 4,
+    "k_pass": 3,
+    "cand_summary": [
+      {
+        "k": 2,
+        "pass_ari": 0.984,
+        "min_dice": 0.991,
+        "min_int": 0.855,
+        "min_nb_rel": 0.934,
+        "areas": [
+          0.813,
+          0.187
+        ],
+        "max_sl_auc": 0.687,
+        "min_d": 3.79,
+        "max_row_r2": 0.08,
+        "max_valley": 0.13
+      },
+      {
+        "k": 3,
+        "pass_ari": 0.988,
+        "min_dice": 0.968,
+        "min_int": 0.291,
+        "min_nb_rel": 0.72,
+        "areas": [
+          0.809,
+          0.119,
+          0.071
+        ],
+        "max_sl_auc": 0.995,
+        "min_d": 2.64,
+        "max_row_r2": 0.1,
+        "max_valley": 0.62
+      },
+      {
+        "k": 4,
+        "pass_ari": 0.983,
+        "min_dice": 0.956,
+        "min_int": 0.0,
+        "min_nb_rel": 0.539,
+        "areas": [
+          0.805,
+          0.109,
+          0.041,
+          0.045
+        ],
+        "max_sl_auc": 0.97,
+        "min_d": 2.37,
+        "max_row_r2": 0.11,
+        "max_valley": 0.59
+      },
+      {
+        "k": 5,
+        "pass_ari": 0.726,
+        "min_dice": 0.691,
+        "min_int": 0.0,
+        "min_nb_rel": 0.471,
+        "areas": [
+          0.145,
+          0.109,
+          0.042,
+          0.662,
+          0.041
+        ],
+        "max_sl_auc": 0.97,
+        "min_d": 1.4,
+        "max_row_r2": 0.26,
+        "max_valley": 0.87
+      },
+      {
+        "k": 6,
+        "pass_ari": 0.454,
+        "min_dice": 0.712,
+        "min_int": 0.0,
+        "min_nb_rel": 0.218,
+        "areas": [
+          0.353,
+          0.109,
+          0.041,
+          0.022,
+          0.447,
+          0.028
+        ],
+        "max_sl_auc": 0.985,
+        "min_d": 1.23,
+        "max_row_r2": 0.16,
+        "max_valley": 0.89
+      }
+    ],
+    "wall_s": 2.73,
+    "vpr_ari": 0.825,
+    "vpr_iou": 0.88,
+    "vpr_min_iou": 0.803,
+    "otsu_ari": 0.617,
+    "sil_ari": 0.879,
+    "bic_ari": 0.805,
+    "old4_ari": 0.337
+  },
+  {
+    "name": "SIM_FINAL_k2_minority_1p5",
+    "kind": "wavemode",
+    "pass_mode": "fb",
+    "grid": "80x80",
+    "expected_k": 2,
+    "is_shuffled": false,
+    "shift": [
+      0,
+      -2
+    ],
+    "align_corr": 0.791,
+    "r_pass_top3": 0.946,
+    "r_spatial_top3": 0.74,
+    "bad_frac": 0.0059,
+    "nc_frac": 0.0,
+    "slope_r2_max": 0.475,
+    "row_r2_max": 0.098,
+    "vpr_k": 2,
+    "vpr_low": 2,
+    "vpr_high": 2,
+    "vpr_status": "confident",
+    "vpr_cand_k": 2,
+    "vpr_reason": "verified",
+    "vpr_artifacts": {},
+    "vpr_pass_ari": 1.0,
+    "area_fracs": [
+      0.985,
+      0.015
+    ],
+    "k_otsu": 2,
+    "k_old4": 4,
+    "k_sil": 2,
+    "k_bic": 4,
+    "k_gap": 3,
+    "k_stab": 2,
+    "k_pass": 2,
+    "cand_summary": [
+      {
+        "k": 2,
+        "pass_ari": 1.0,
+        "min_dice": 1.0,
+        "min_int": 0.583,
+        "min_nb_rel": 0.834,
+        "areas": [
+          0.985,
+          0.015
+        ],
+        "max_sl_auc": 0.856,
+        "min_d": 9.37,
+        "max_row_r2": 0.05,
+        "max_valley": 0.0
+      },
+      {
+        "k": 3,
+        "pass_ari": 0.873,
+        "min_dice": 0.774,
+        "min_int": 0.056,
+        "min_nb_rel": 0.452,
+        "areas": [
+          0.966,
+          0.015,
+          0.019
+        ],
+        "max_sl_auc": 0.956,
+        "min_d": 2.31,
+        "max_row_r2": 0.24,
+        "max_valley": 0.78
+      },
+      {
+        "k": 4,
+        "pass_ari": 0.399,
+        "min_dice": 0.785,
+        "min_int": 0.0,
+        "min_nb_rel": 0.379,
+        "areas": [
+          0.534,
+          0.015,
+          0.439,
+          0.012
+        ],
+        "max_sl_auc": 0.965,
+        "min_d": 1.4,
+        "max_row_r2": 0.09,
+        "max_valley": 0.93
+      },
+      {
+        "k": 5,
+        "pass_ari": 0.609,
+        "min_dice": 0.813,
+        "min_int": 0.0,
+        "min_nb_rel": 0.382,
+        "areas": [
+          0.478,
+          0.158,
+          0.015,
+          0.01,
+          0.338
+        ],
+        "max_sl_auc": 0.982,
+        "min_d": 1.22,
+        "max_row_r2": 0.19,
+        "max_valley": 0.9
+      },
+      {
+        "k": 6,
+        "pass_ari": 0.61,
+        "min_dice": 0.809,
+        "min_int": 0.0,
+        "min_nb_rel": 0.382,
+        "areas": [
+          0.338,
+          0.007,
+          0.158,
+          0.01,
+          0.008,
+          0.478
+        ],
+        "max_sl_auc": 0.997,
+        "min_d": 1.22,
+        "max_row_r2": 0.28,
+        "max_valley": 0.9
+      }
+    ],
+    "wall_s": 2.71,
+    "vpr_ari": 1.0,
+    "vpr_iou": 1.0,
+    "vpr_min_iou": 1.0,
+    "otsu_ari": 0.023,
+    "sil_ari": 1.0,
+    "bic_ari": 0.054,
+    "old4_ari": 0.056
+  },
+  {
+    "name": "SIM_FINAL_k2_minority_3p5",
+    "kind": "wavemode",
+    "pass_mode": "fb",
+    "grid": "80x80",
+    "expected_k": 2,
+    "is_shuffled": false,
+    "shift": [
+      0,
+      -2
+    ],
+    "align_corr": 0.818,
+    "r_pass_top3": 0.969,
+    "r_spatial_top3": 0.76,
+    "bad_frac": 0.0059,
+    "nc_frac": 0.0,
+    "slope_r2_max": 0.546,
+    "row_r2_max": 0.02,
+    "vpr_k": 2,
+    "vpr_low": 2,
+    "vpr_high": 2,
+    "vpr_status": "confident",
+    "vpr_cand_k": 2,
+    "vpr_reason": "verified",
+    "vpr_artifacts": {},
+    "vpr_pass_ari": 0.775,
+    "area_fracs": [
+      0.948,
+      0.052
+    ],
+    "k_otsu": 2,
+    "k_old4": 4,
+    "k_sil": 2,
+    "k_bic": 3,
+    "k_gap": 3,
+    "k_stab": 2,
+    "k_pass": 2,
+    "cand_summary": [
+      {
+        "k": 2,
+        "pass_ari": 0.775,
+        "min_dice": 0.799,
+        "min_int": 0.71,
+        "min_nb_rel": 0.874,
+        "areas": [
+          0.948,
+          0.052
+        ],
+        "max_sl_auc": 0.875,
+        "min_d": 2.95,
+        "max_row_r2": 0.02,
+        "max_valley": 0.15
+      },
+      {
+        "k": 3,
+        "pass_ari": 0.965,
+        "min_dice": 0.913,
+        "min_int": 0.0,
+        "min_nb_rel": 0.474,
+        "areas": [
+          0.022,
+          0.035,
+          0.944
+        ],
+        "max_sl_auc": 0.977,
+        "min_d": 2.81,
+        "max_row_r2": 0.02,
+        "max_valley": 0.63
+      },
+      {
+        "k": 4,
+        "pass_ari": 0.967,
+        "min_dice": 0.92,
+        "min_int": 0.0,
+        "min_nb_rel": 0.398,
+        "areas": [
+          0.944,
+          0.013,
+          0.021,
+          0.021
+        ],
+        "max_sl_auc": 0.994,
+        "min_d": 2.86,
+        "max_row_r2": 0.02,
+        "max_valley": 0.62
+      },
+      {
+        "k": 5,
+        "pass_ari": 0.722,
+        "min_dice": 0.881,
+        "min_int": 0.0,
+        "min_nb_rel": 0.405,
+        "areas": [
+          0.343,
+          0.013,
+          0.602,
+          0.021,
+          0.02
+        ],
+        "max_sl_auc": 0.994,
+        "min_d": 1.35,
+        "max_row_r2": 0.04,
+        "max_valley": 0.94
+      },
+      {
+        "k": 6,
+        "pass_ari": 0.608,
+        "min_dice": 0.788,
+        "min_int": 0.0,
+        "min_nb_rel": 0.405,
+        "areas": [
+          0.114,
+          0.021,
+          0.013,
+          0.019,
+          0.354,
+          0.478
+        ],
+        "max_sl_auc": 0.994,
+        "min_d": 1.18,
+        "max_row_r2": 0.14,
+        "max_valley": 0.96
+      }
+    ],
+    "wall_s": 2.45,
+    "vpr_ari": 0.775,
+    "vpr_iou": 0.824,
+    "vpr_min_iou": 0.666,
+    "otsu_ari": 0.663,
+    "sil_ari": 0.998,
+    "bic_ari": 0.745,
+    "old4_ari": 0.119
+  },
+  {
+    "name": "SIM_FINAL_k3_balanced",
+    "kind": "wavemode",
+    "pass_mode": "fb",
+    "grid": "80x80",
+    "expected_k": 3,
+    "is_shuffled": false,
+    "shift": [
+      0,
+      -2
+    ],
+    "align_corr": 0.936,
+    "r_pass_top3": 0.992,
+    "r_spatial_top3": 0.915,
+    "bad_frac": 0.0059,
+    "nc_frac": 0.0,
+    "slope_r2_max": 0.127,
+    "row_r2_max": 0.101,
+    "vpr_k": 3,
+    "vpr_low": 3,
+    "vpr_high": 3,
+    "vpr_status": "confident",
+    "vpr_cand_k": 3,
+    "vpr_reason": "verified",
+    "vpr_artifacts": {},
+    "vpr_pass_ari": 0.89,
+    "area_fracs": [
+      0.419,
+      0.304,
+      0.278
+    ],
+    "k_otsu": 2,
+    "k_old4": 4,
+    "k_sil": 3,
+    "k_bic": 6,
+    "k_gap": 6,
+    "k_stab": 2,
+    "k_pass": 2,
+    "cand_summary": [
+      {
+        "k": 2,
+        "pass_ari": 0.999,
+        "min_dice": 1.0,
+        "min_int": 0.922,
+        "min_nb_rel": 0.947,
+        "areas": [
+          0.534,
+          0.466
+        ],
+        "max_sl_auc": 0.547,
+        "min_d": 6.65,
+        "max_row_r2": 0.08,
+        "max_valley": 0.02
+      },
+      {
+        "k": 3,
+        "pass_ari": 0.89,
+        "min_dice": 0.913,
+        "min_int": 0.708,
+        "min_nb_rel": 0.857,
+        "areas": [
+          0.278,
+          0.419,
+          0.304
+        ],
+        "max_sl_auc": 0.639,
+        "min_d": 3.76,
+        "max_row_r2": 0.15,
+        "max_valley": 0.17
+      },
+      {
+        "k": 4,
+        "pass_ari": 0.978,
+        "min_dice": 0.961,
+        "min_int": 0.203,
+        "min_nb_rel": 0.682,
+        "areas": [
+          0.295,
+          0.413,
+          0.138,
+          0.154
+        ],
+        "max_sl_auc": 0.942,
+        "min_d": 2.04,
+        "max_row_r2": 0.15,
+        "max_valley": 0.76
+      },
+      {
+        "k": 5,
+        "pass_ari": 0.982,
+        "min_dice": 0.97,
+        "min_int": 0.071,
+        "min_nb_rel": 0.583,
+        "areas": [
+          0.152,
+          0.409,
+          0.285,
+          0.066,
+          0.089
+        ],
+        "max_sl_auc": 0.897,
+        "min_d": 1.52,
+        "max_row_r2": 0.16,
+        "max_valley": 0.92
+      },
+      {
+        "k": 6,
+        "pass_ari": 0.97,
+        "min_dice": 0.686,
+        "min_int": 0.007,
+        "min_nb_rel": 0.473,
+        "areas": [
+          0.281,
+          0.409,
+          0.145,
+          0.066,
+          0.035,
+          0.063
+        ],
+        "max_sl_auc": 0.884,
+        "min_d": 0.94,
+        "max_row_r2": 0.17,
+        "max_valley": 0.91
+      }
+    ],
+    "wall_s": 3.32,
+    "vpr_ari": 0.77,
+    "vpr_iou": 0.811,
+    "vpr_min_iou": 0.666,
+    "otsu_ari": 0.525,
+    "sil_ari": 0.983,
+    "bic_ari": 0.753,
+    "old4_ari": 0.904
+  },
+  {
+    "name": "SIM_FINAL_k3_minority_3pct",
+    "kind": "wavemode",
+    "pass_mode": "fb",
+    "grid": "80x80",
+    "expected_k": 3,
+    "is_shuffled": false,
+    "shift": [
+      0,
+      -2
+    ],
+    "align_corr": 0.939,
+    "r_pass_top3": 0.993,
+    "r_spatial_top3": 0.93,
+    "bad_frac": 0.0059,
+    "nc_frac": 0.0,
+    "slope_r2_max": 0.177,
+    "row_r2_max": 0.014,
+    "vpr_k": 3,
+    "vpr_low": 3,
+    "vpr_high": 3,
+    "vpr_status": "confident",
+    "vpr_cand_k": 3,
+    "vpr_reason": "verified",
+    "vpr_artifacts": {},
+    "vpr_pass_ari": 0.985,
+    "area_fracs": [
+      0.507,
+      0.369,
+      0.124
+    ],
+    "k_otsu": 2,
+    "k_old4": 4,
+    "k_sil": 2,
+    "k_bic": 5,
+    "k_gap": 6,
+    "k_stab": 4,
+    "k_pass": 2,
+    "cand_summary": [
+      {
+        "k": 2,
+        "pass_ari": 0.999,
+        "min_dice": 1.0,
+        "min_int": 0.921,
+        "min_nb_rel": 0.949,
+        "areas": [
+          0.554,
+          0.446
+        ],
+        "max_sl_auc": 0.569,
+        "min_d": 8.22,
+        "max_row_r2": 0.01,
+        "max_valley": 0.02
+      },
+      {
+        "k": 3,
+        "pass_ari": 0.985,
+        "min_dice": 0.974,
+        "min_int": 0.443,
+        "min_nb_rel": 0.77,
+        "areas": [
+          0.507,
+          0.369,
+          0.124
+        ],
+        "max_sl_auc": 0.854,
+        "min_d": 2.67,
+        "max_row_r2": 0.02,
+        "max_valley": 0.5
+      },
+      {
+        "k": 4,
+        "pass_ari": 0.975,
+        "min_dice": 0.948,
+        "min_int": 0.308,
+        "min_nb_rel": 0.689,
+        "areas": [
+          0.5,
+          0.367,
+          0.031,
+          0.102
+        ],
+        "max_sl_auc": 0.959,
+        "min_d": 2.09,
+        "max_row_r2": 0.03,
+        "max_valley": 0.84
+      },
+      {
+        "k": 5,
+        "pass_ari": 0.978,
+        "min_dice": 0.951,
+        "min_int": 0.01,
+        "min_nb_rel": 0.547,
+        "areas": [
+          0.494,
+          0.356,
+          0.031,
+          0.06,
+          0.059
+        ],
+        "max_sl_auc": 0.927,
+        "min_d": 1.43,
+        "max_row_r2": 0.06,
+        "max_valley": 0.91
+      },
+      {
+        "k": 6,
+        "pass_ari": 0.959,
+        "min_dice": 0.791,
+        "min_int": 0.0,
+        "min_nb_rel": 0.336,
+        "areas": [
+          0.059,
+          0.048,
+          0.031,
+          0.356,
+          0.466,
+          0.04
+        ],
+        "max_sl_auc": 0.934,
+        "min_d": 0.97,
+        "max_row_r2": 0.13,
+        "max_valley": 0.87
+      }
+    ],
+    "wall_s": 2.78,
+    "vpr_ari": 0.814,
+    "vpr_iou": 0.682,
+    "vpr_min_iou": 0.243,
+    "otsu_ari": 0.617,
+    "sil_ari": 0.945,
+    "bic_ari": 0.79,
+    "old4_ari": 0.508
+  },
+  {
+    "name": "SIM_FINAL_k4_distinct",
+    "kind": "wavemode",
+    "pass_mode": "fb",
+    "grid": "80x80",
+    "expected_k": 4,
+    "is_shuffled": false,
+    "shift": [
+      0,
+      -2
+    ],
+    "align_corr": 0.964,
+    "r_pass_top3": 0.994,
+    "r_spatial_top3": 0.923,
+    "bad_frac": 0.0059,
+    "nc_frac": 0.0,
+    "slope_r2_max": 0.04,
+    "row_r2_max": 0.119,
+    "vpr_k": 4,
+    "vpr_low": 4,
+    "vpr_high": 4,
+    "vpr_status": "confident",
+    "vpr_cand_k": 4,
+    "vpr_reason": "verified",
+    "vpr_artifacts": {},
+    "vpr_pass_ari": 0.999,
+    "area_fracs": [
+      0.356,
+      0.277,
+      0.248,
+      0.119
+    ],
+    "k_otsu": 2,
+    "k_old4": 4,
+    "k_sil": 4,
+    "k_bic": 6,
+    "k_gap": 6,
+    "k_stab": 4,
+    "k_pass": 3,
+    "cand_summary": [
+      {
+        "k": 2,
+        "pass_ari": 1.0,
+        "min_dice": 1.0,
+        "min_int": 0.919,
+        "min_nb_rel": 0.95,
+        "areas": [
+          0.525,
+          0.475
+        ],
+        "max_sl_auc": 0.558,
+        "min_d": 6.1,
+        "max_row_r2": 0.01,
+        "max_valley": 0.04
+      },
+      {
+        "k": 3,
+        "pass_ari": 1.0,
+        "min_dice": 1.0,
+        "min_int": 0.864,
+        "min_nb_rel": 0.938,
+        "areas": [
+          0.276,
+          0.475,
+          0.248
+        ],
+        "max_sl_auc": 0.558,
+        "min_d": 5.93,
+        "max_row_r2": 0.22,
+        "max_valley": 0.03
+      },
+      {
+        "k": 4,
+        "pass_ari": 0.999,
+        "min_dice": 0.997,
+        "min_int": 0.782,
+        "min_nb_rel": 0.911,
+        "areas": [
+          0.277,
+          0.356,
+          0.248,
+          0.119
+        ],
+        "max_sl_auc": 0.62,
+        "min_d": 6.94,
+        "max_row_r2": 0.24,
+        "max_valley": 0.01
+      },
+      {
+        "k": 5,
+        "pass_ari": 0.987,
+        "min_dice": 0.973,
+        "min_int": 0.136,
+        "min_nb_rel": 0.592,
+        "areas": [
+          0.236,
+          0.314,
+          0.218,
+          0.118,
+          0.114
+        ],
+        "max_sl_auc": 0.946,
+        "min_d": 2.07,
+        "max_row_r2": 0.26,
+        "max_valley": 0.3
+      },
+      {
+        "k": 6,
+        "pass_ari": 0.979,
+        "min_dice": 0.957,
+        "min_int": 0.01,
+        "min_nb_rel": 0.563,
+        "areas": [
+          0.228,
+          0.064,
+          0.216,
+          0.118,
+          0.293,
+          0.08
+        ],
+        "max_sl_auc": 0.903,
+        "min_d": 1.45,
+        "max_row_r2": 0.27,
+        "max_valley": 0.94
+      }
+    ],
+    "wall_s": 2.35,
+    "vpr_ari": 0.998,
+    "vpr_iou": 0.998,
+    "vpr_min_iou": 0.995,
+    "otsu_ari": 0.294,
+    "sil_ari": 0.995,
+    "bic_ari": 0.792,
+    "old4_ari": 0.96
+  },
+  {
+    "name": "SIM_FINAL_k2_shuffled",
+    "kind": "wavemode",
+    "pass_mode": "fb",
+    "grid": "80x80",
+    "expected_k": 1,
+    "is_shuffled": true,
+    "shift": [
+      0,
+      0
+    ],
+    "align_corr": 0.913,
+    "r_pass_top3": 0.98,
+    "r_spatial_top3": 0.011,
+    "bad_frac": 0.0059,
+    "nc_frac": 0.0,
+    "slope_r2_max": 0.001,
+    "row_r2_max": 0.001,
+    "vpr_k": 1,
+    "vpr_low": 1,
+    "vpr_high": 1,
+    "vpr_status": "spatially_incoherent",
+    "vpr_cand_k": 1,
+    "vpr_reason": "spatially_incoherent (r_spatial=0.011)",
+    "vpr_artifacts": {},
+    "vpr_pass_ari": null,
+    "area_fracs": [
+      1.0
+    ],
+    "k_otsu": 2,
+    "k_old4": 4,
+    "k_sil": 2,
+    "k_bic": 3,
+    "k_gap": 2,
+    "k_stab": 2,
+    "k_pass": 2,
+    "cand_summary": [],
+    "wall_s": 2.59
+  }
+]

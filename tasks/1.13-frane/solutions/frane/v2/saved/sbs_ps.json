@@ -1,0 +1,19 @@
+{
+ "map": "SBS-PS",
+ "grid": [
+  100,
+  100
+ ],
+ "k": 2,
+ "low": 2,
+ "high": 2,
+ "status": "confident",
+ "pass_ari": 0.865,
+ "area_fractions": [
+  0.551,
+  0.449
+ ],
+ "uncertain_fraction_gt_0p5": 0.01,
+ "mean_uncertainty": 0.052,
+ "note": "Region labels are mechanical regions, not chemical identity. No ground-truth label map exists for this file."
+}

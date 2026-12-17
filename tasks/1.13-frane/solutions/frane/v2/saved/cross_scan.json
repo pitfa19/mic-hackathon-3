@@ -1,0 +1,25 @@
+{
+ "pair": "FV_FigS5_m01 / FV_FigS5_p01",
+ "note": "development pair, same area, two scans; numbers only",
+ "k": [
+  2,
+  2
+ ],
+ "shapes": [
+  [
+   128,
+   128
+  ],
+  [
+   128,
+   128
+  ]
+ ],
+ "cross_scan_ari": 0.959,
+ "valid_fraction": 1.0,
+ "best_shift_ari": 0.959,
+ "best_shift": [
+  0,
+  0
+ ]
+}
