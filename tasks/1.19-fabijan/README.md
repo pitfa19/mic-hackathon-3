@@ -12,7 +12,7 @@ Locate apparent gaps in bacterial inner and outer membranes and quantify their c
 
 The M5 laptop ran YOLOv11 on 52 public 640-pixel test tiles. Outer-class overlap was 0.065 directly, 0.456 when comparing rings and 0.868 when comparing enclosed regions. The mask convention matters. Karla and mini checks of bytes and generated polygons produced no real gap result. The single-fetch rule, closed model loading and compute caps were internal historical choices.
 
-Last review [09](../../archive/swarm/karla-reports/reviews/09.md) · blocked or inconclusive.
+[Current restart brief](../../tasks/1.19-fabijan/RESTART.md) · Pre-restart review [09](../../archive/swarm/karla-reports/reviews/09.md) · blocked or inconclusive.
 
 ## Scoring
 
@@ -28,9 +28,11 @@ Use the archived tilebac_infer.py with the organizer 640-YOLOv11 weights and 640
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.19 /absolute/new/folder`. External inputs are separate.
 
-## Next decision
+## Next tests after restart
 
-1. Agree with Fabijan on the restart priorities, organizer input scope, handling of uncertain gaps, first review, host and model.
+1. Present the agreed brief for launch approval on Karla with personal Codex Astra 6.2 High Fast.
+2. On launch, stage organizer membrane inputs and show the real candidate-gap and likely-artifact review.
+3. Measure both membranes, report unresolved sites and deliver spatial summaries with independent replay evidence.
 
 ## Delivery requirements
 

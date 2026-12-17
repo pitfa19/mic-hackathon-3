@@ -6,12 +6,13 @@ Historical inner-region overlap 0.866 on 52 tiles. No discontinuity score.
 
 The M5 laptop ran YOLOv11 on 52 public 640-pixel test tiles. Outer-class overlap was 0.065 directly, 0.456 when comparing rings and 0.868 when comparing enclosed regions. The mask convention matters. Karla and mini checks of bytes and generated polygons produced no real gap result. The single-fetch rule, closed model loading and compute caps were internal historical choices.
 
-Last review [09](../../archive/swarm/karla-reports/reviews/09.md) · blocked or inconclusive.
+[Current restart brief](../../tasks/1.19-fabijan/RESTART.md) · Pre-restart review [09](../../archive/swarm/karla-reports/reviews/09.md) · blocked or inconclusive.
 
 ## Sources for this handover
 
 [Baseline](../../tasks/1.19-fabijan/baseline) · [Data](../../tasks/1.19-fabijan/data) · [Research](../../tasks/1.19-fabijan/research) · [bio-seg notes](../../shared/bio-seg/BASELINE.md)
 
+- [tasks/1.19-fabijan/RESTART.md](../../tasks/1.19-fabijan/RESTART.md)
 - [tasks/1.19-fabijan/research/input-audit-2026-12-17.md](../../tasks/1.19-fabijan/research/input-audit-2026-12-17.md)
 - [shared/bio-seg/BASELINE.md](../../shared/bio-seg/BASELINE.md)
 - [tasks/1.19-fabijan/research/experiments/1.19-r2.md](../../tasks/1.19-fabijan/research/experiments/1.19-r2.md)
