@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 KIT = HERE.parent / 'tv' / 'TEM-view-hackathon-2026' / 'challenges' / '03-analysis-ground-truth'
-PRED = HERE / 'predictions.csv'
+PRED = HERE / (sys.argv[1] if len(sys.argv) > 1 else 'predictions.csv')   # optional: another predictions file in this folder
 COLS = ['case', 'defocus_nm', 'astigmatism_nm', 'astigmatism_deg', 'specimen', 'a_A']
 A_REF = {'au': 4.0782, 'si': 5.4310, 'sto': 3.9050}        # Å, room temperature
 

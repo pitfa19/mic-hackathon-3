@@ -1,7 +1,7 @@
 # TEM-view physics audit (challenge 3.9 / TEM-view challenge 4)
 
 **TEM-view commit:** `54f8bba11a448ea0872020695580ede2923d27b8` (with the kit's patch applied)
-**Reproduce everything:** `python probe2.py`, `python f_dw.py`, `python fe_check.py`, `python figures.py` (each runs in under a minute; `env.py` points at the kit).
+**Reproduce everything:** `python probe2.py`, `python probe4.py`, `python probe5.py`, `python f_dw.py`, `python fe_check.py`, `python figures.py` (each runs in under a minute; `env.py` points at the kit).
 
 ![findings](findings.png)
 
@@ -10,50 +10,75 @@ should happen, how big the error is, and where in the code it lives.
 
 ---
 
-## Finding 1: the HAADF signal does not depend on specimen thickness or on camera length
+## Finding 1: HAADF scale, SrTiO₃ thickness and camera length (three separate claims)
 
-### Reproduce
+The original single claim, "HAADF does not depend on thickness or camera length", mixed three effects. It is split
+here, with the evidence for each. Raw numbers are in `f_split.json` (`probe4.py`) and `f_equal.json` (`probe5.py`).
+The evidence table is at the end of this report.
+
 ```python
 import temview_kit as tk
 tem = tk.connect()
-for t in (2, 10, 40, 80):
-    tem.set(mode="stem", specimen="sto", corrector=True, fov_nm=5, convergence_mrad=22, detector="haadf", thickness_nm=t)
-    I = tem.acquire().arrays["image"]; print(t, I.mean(), I.max())
-# -> 0.05979 0.33223 for every thickness (bit-identical images)
+for sp in ("sto", "si", "au"):
+    for t in (2, 10, 40, 80):
+        tem.set(mode="stem", specimen=sp, corrector=True, fov_nm=5, convergence_mrad=22, detector="haadf", thickness_nm=t)
+        I = tem.acquire().arrays["image"]; print(sp, t, I.mean(), I.max())
 for L in (300, 1000, 4000):
-    tem.set(camera_length_mm=L); print(L, tem.state()["detector_mrad"], tem.acquire().arrays["image"].mean())
-# -> detector stays at [66, 200] mrad and the image is unchanged
+    tem.set(specimen="sto", thickness_nm=10, camera_length_mm=L); print(L, tem.state()["detector_mrad"])
 ```
-| specimen | 2 nm | 10 nm | 40 nm | 80 nm |
-|---|---|---|---|---|
-| SrTiO3 (mean HAADF) | 0.05979 | 0.05979 | 0.05979 | 0.05979 |
-| Si | 0.0847 | 0.0801 | 0.0769 | (falls) |
-| Au on C | 0.0438 | 0.0589 | 0.1073 | (rises, sub-linear) |
 
-### What should happen
-For thin specimens HAADF is incoherent Rutherford-like scattering: the signal grows linearly with the number of atoms
-in the column, I ∝ t·Z^n (Pennycook & Jesson, *Ultramicroscopy* 37, 14 (1991)); with channelling it then grows
-sub-linearly and saturates over tens of nm (LeBeau et al., *PRL* 100, 206101 (2008), absolute-scale STEM). It
-**never** stays exactly constant, and for Si it does not fall. The detector's collection angles are its radii divided
-by the camera length: θ = r/L, so a 4× longer camera length divides the inner angle by 4 and moves the image from
-HAADF towards LAADF/ABF contrast. That is how operators choose between Z-contrast and strain contrast.
+### 1(a) The absolute HAADF scale is normalized away for uniform crystals
 
-### Why it happens
-`js/sim.js`, STEM image (≈ line 399–404): the high- and low-angle maps are each **divided by their own maximum**
-(`maps.zHi[i] / mh`, `maps.zLo[i] / ml`) before mixing. For a uniform crystal the thickness is a global factor of
-the map and cancels. The detector angles `S.detIn/S.detOut` are set directly in mrad and never derived from `S.camL`
-(only the profile's `camLCal` enters, `f = clamp((detIn/camLCal/alpha − 1)/2, 0, 1)`).
+* **Observed:** the frame maximum is fixed to 4 digits at every thickness (SrTiO₃ 0.332, Si 0.609). The Si mean
+  drifts only slightly (0.085 → 0.076 from 2 to 80 nm).
+* **Physics:** thin-specimen HAADF grows linearly with the atoms in a column, I ∝ t·Z^n (Pennycook & Jesson,
+  *Ultramicroscopy* 37, 14 (1991)). It then saturates sub-linearly through channelling (LeBeau et al., *PRL* 100,
+  206101 (2008), absolute-scale STEM). It never stays constant.
+* **Cause:** `js/sim.js`, STEM image (around lines 399–404). The high- and low-angle maps are each **divided by their
+  own maximum** (`maps.zHi[i] / mh`, `maps.zLo[i] / ml`) before mixing. For a uniform crystal, thickness is a global
+  factor of the map, so it cancels.
+* **Scope:**
+  * Absolute-scale quantification (atom counting against a dose-normalized cross-section) is impossible.
+  * Within-image contrast is **not** frozen by this mechanism: Si column/background contrast still rises from 29.5 to
+    48.5 between 2 and 80 nm.
+  * **Au on C is not affected.** The particle/support mix changes with thickness, so both its level and its contrast
+    move. The earlier claim for Au on C is withdrawn.
+* **Fix:** keep an absolute scale. Normalize by the incident dose and a per-element cross-section σ(Z, θ_in, θ_out),
+  not by the image maximum.
+
+### 1(b) SrTiO₃ HAADF ignores thickness completely, including within-image contrast
+
+* **Observed:** from 2 to 80 nm the SrTiO₃ images are **bit-identical**: mean 0.05979, max 0.33223, p95/p5 contrast
+  10.59 at every thickness.
+* Equal Sr columns agree to 0.8–0.9 % CV with integrated intensity, with no position dependence: the left/right
+  difference is 0.0 %, and gradients are ≤ 0.35 % over four fields of view.
+* The 10 nm and 40 nm statistics are identical to the last digit (`probe5.py`).
+* **Why this is separate from 1(a):** normalization by the maximum removes a global factor. It can't make
+  column/background contrast exactly constant, as Si shows. Real HAADF column/background contrast changes with
+  thickness through channelling and background (diffuse) scattering. So for SrTiO₃ the thickness has no effect at
+  all, which points to the thickness not entering the SrTiO₃ HAADF map.
+* **Scope:** wedge or thickness-series exercises on SrTiO₃ show no change at all.
+
+### 1(c) Camera length does not set the HAADF detector angles
+
+* **Observed:** at camera lengths of 300, 1000 and 4000 mm, `detector_mrad` stays at [66, 200] and the image is
+  unchanged (mean 0.060, max 0.332, contrast 10.59).
+* **Physics:** the collection angles are the detector radii divided by the camera length, θ = r/L. A 4× longer
+  camera length divides the inner angle by 4 and moves the image from HAADF towards LAADF/ABF contrast. That is how
+  operators choose between Z-contrast and strain contrast.
+* **Cause:** `S.detIn`/`S.detOut` are set directly in mrad and never derived from `S.camL`. Only the profile's
+  `camLCal` enters: `f = clamp((detIn/camLCal/alpha − 1)/2, 0, 1)`.
+* **Independence:** this holds whatever the image scaling, so it doesn't depend on 1(a).
+* **Fix:** let `detIn`/`detOut` follow `r_det / (camL·camLCal)` for a fixed physical annular detector, with presets
+  setting the camera length.
 
 ### How much it matters
-- Thickness mapping and quantitative (absolute-scale) HAADF are impossible in the twin; wedge specimens show no
-  thickness contrast in HAADF. Students learn that HAADF intensity is a pure Z-map, independent of t.
-- Any atom-counting or Z-quantification exercise on the twin is meaningless.
-- Changing camera length in STEM, the standard way to tune the detector, does nothing.
 
-### Suggested fix
-Keep an absolute scale: normalise by the incident dose and a per-element cross-section σ_HAADF(Z, θ_in, θ_out)
-(e.g. ∝ Z^n with n from 1.6 to 2 depending on θ_in), not by the image maximum. Let `detIn/detOut` follow
-`r_det / (camL·camLCal)` for a fixed physical annular detector, with presets setting the camera length.
+| claim | affects | severity |
+|---|---|---|
+| 1(a) | absolute-scale HAADF / atom counting, for every uniform crystal | medium: relative contrast survives |
+| 1(b) | any thickness study on SrTiO₃ | high for that specimen: no thickness signal at all |
+| 1(c) | detector-angle selection in STEM | high: a standard operator control does nothing |
 
 ---
 
@@ -200,7 +225,7 @@ What survives of Finding 1, claim by claim:
 4. **Camera length is a separate finding, not normalization.** Detector angles stay at 66–200 mrad whatever the
    camera length, so both the level and the contrast are unchanged. This holds whatever the image scaling.
 
-Recommended rewrite of Finding 1, as three separate claims:
+Finding 1 has been rewritten above as these three separate claims:
 * (a) the absolute HAADF scale is normalized away for uniform crystals;
 * (b) SrTiO₃ HAADF ignores thickness completely, including within-image contrast;
 * (c) camera length doesn't set the detector angles.

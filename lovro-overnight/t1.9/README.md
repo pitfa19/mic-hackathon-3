@@ -143,3 +143,39 @@ deviation is from the textbook value.
 * Every lattice value is well inside the 0.02 Å tolerance band around textbook.
 * If the organizer truth uses the textbook lattice parameters, each diffraction case would score ≥ 99; that is an
   assumption, not a score.
+
+## Targeting the alias failures (`rangefix.py`, board decision "target the near-focus and −155 nm alias failures")
+
+Of the failures left after `combine.py`:
+* **3 are one alias (−156 to −157 nm, about 0.5 nm astigmatism, low correlation 0.43–0.62).**
+  * Two have a near-focus truth (−37 nm); one has a truth at −150 nm.
+  * The arbitration keeps the candidate that fits *our* objective best, so it can't reject our own alias.
+  * In all three, the reference fitter is right.
+* **2 are astigmatism underestimates near −140 nm at 50 e/px.**
+
+**Rule A, from the challenge statement and not tuned:** defocus lies in −150…−20 nm. If the combined answer is
+more than 2 nm outside, take the bias-corrected reference when it lies inside the range, otherwise clamp.
+
+| set | before | Rule A | failures (< 50) before → after | cases changed |
+|---|---:|---:|---|---|
+| s0 | 94.94 | 95.52 | 2 → 1 | s0-101: 0 → 93 |
+| **s1, held out** | **94.19** | **95.42** | 4 → 2 | s1-047: 1 → 100, s1-139: 0 → 97 |
+
+* Rule A changes only the alias cases, and never lowers a score.
+* **Rule B was dropped.** It took the reference's astigmatism when the defocus agrees within 3 nm and ours is
+  ≥ 3 nm lower. It was set on s0 (95.52 → 96.03) but changes nothing on the held-out s1, so it isn't used.
+
+**On the real cases, Rule A changes exactly one row: `ctf-007`, −154.8 nm / 0.5 nm → −149.7 nm / 2.5 nm / 121°**
+(the reference's answer plus the +1.11 nm bias).
+* This is the row `validate_predictions.py` flagged.
+* The result is in **`predictions_fixed.csv`**, which passes `validate_predictions.py predictions_fixed.csv` with 0
+  problems and 0 notes.
+* `predictions.csv` is unchanged. Swapping the files is the team's call; the held-out evidence above supports it.
+
+The remaining failures are the 50 e/px astigmatism underestimates (s1-045, s0-025) and one borderline case
+(s1-147, 49).
+
+```bash
+python rangefix.py         # before/after on s0 and s1
+python rangefix.py real    # writes comb_real_fixed.json and predictions_fixed.csv
+```

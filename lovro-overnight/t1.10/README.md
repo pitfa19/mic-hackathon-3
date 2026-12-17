@@ -127,3 +127,36 @@ Two choices were made after looking at dev, and leave one out doesn't test them:
   dev.
 
 So 90.7 is an upper estimate of the out-of-sample score, still well above Guard's 65.9.
+
+## Held-out check of the two dev-placed choices on the unlabelled test series (17 Dec)
+
+There are no labelled held-out series: the 60 test cases have no labels. But both choices can be tested on them
+without labels, because each predicts something observable. The test set has 14 apoferritin series, seen only after
+the rules were fixed.
+
+**1. Excluding the apoferritin 1→2 step.**
+* *Prediction:* if the step is a property of how the series were made, it appears in every apoferritin series of
+  every class, test included.
+* *Test result:* the spectrum change at the 1→2 step is the **largest step in 13 of 14 test series**, at 2.9–102×
+  the next-largest step (median ≈ 40).
+* The 14th is case-035, where an unlogged drift dominates the first step (238). Even there, its 1→2 step (8.5)
+  exceeds both later steps (2.1, 4.3).
+* So the artefact is in **all 14 test series**, as in all 7 dev series (sample, instrument and beam). The exclusion
+  removes a series-making artefact, not a signal.
+
+**2. The 12 e/Å² ice dose limit.**
+
+| apoferritin series dose (10 s × rate) | dev | test |
+|---|---|---|
+| ≤ 9.1 e/Å² | 4 (sample 2, instrument 2) | 7 |
+| between 9.1 and 15.0 | none | **none** |
+| ≥ 15.0 e/Å² | 3 (all beam) | 7 (15.9–40.5) |
+
+* Every limit from 9.2 to 15.0 e/Å² gives **identical** test predictions. That whole range lies inside the 10–20
+  e/Å² critical-dose literature range.
+* So the placement of 12 can't have been fitted to dev in a way that changes the test.
+* The rule also splits the test apoferritin cases 7 / 7, consistent with the balanced design.
+
+**Conclusion:** neither choice is a hidden source of optimism for the test set. The remaining gap between in-sample
+100 and leave-one-out 90.7 comes from the image thresholds. On test, the 4 "not sure" cases are the risk (estimate
+91.8–93.5, unchanged).
