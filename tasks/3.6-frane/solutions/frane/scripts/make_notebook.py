@@ -27,7 +27,7 @@ w = R['without_S15_S24']; print(f"  without S15 and S24: agent {w['v1']:.3f} aga
 print(f"27 test recipes (training recipes not used for tuning), 60 s: agent {M['own']['mean']:.3f} against {M['rule']['mean']:.3f} nm")
 print("The 0.85 rule is what makes the log rule good; if it is 10 % off, see section 4.")
 """)
-md("## 2. How the agent works, on real simulated images (a development specimen, S12)")
+md("## 2. How the agent works, on simulated images (a development specimen, S12)")
 code("""
 fig, axs = plt.subplots(1, 4, figsize=(12, 3.2), gridspec_kw=dict(width_ratios=[1, 1, 1, 1.15])); figs.panels_how(axs); plt.tight_layout()
 """)

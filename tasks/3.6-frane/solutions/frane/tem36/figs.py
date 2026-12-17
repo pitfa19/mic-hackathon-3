@@ -1,6 +1,6 @@
 """The four figures, drawn from saved/ (no simulator). Panel functions take an axis so the paper can compose them.
 
-(a) how the agent works, on real simulated images: survey, found lines, close-up, fit
+(a) how the agent works, on simulated images: survey, found lines, close-up, fit
 (b) error against microscope time, with the log rule and the controls
 (c) public replay, per specimen: log rule against the agent
 (d) what happens when the 0.85 rule is wrong, versions 1 and 2

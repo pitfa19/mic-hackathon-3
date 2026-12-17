@@ -139,6 +139,25 @@ class Live(unittest.TestCase):
             f = s.acquire(.1); self.assertEqual(f.data.shape, (64, 64))
 
 
+class JudgeFixes(unittest.TestCase):
+    """Fixes after the strict judge: wording, what is automatic, version 2 beside version 1, images alone in the limits."""
+    def test_readme_statements(self):
+        r = (HERE / "README.md").read_text(); head = r.split("## Quickstart")[0]; limits = r.split("## Limits (all of them)")[1].split("## Is reading line 1")[0]
+        self.assertNotIn("real simulated", r.lower()); self.assertIn("Fixed by hand", head); self.assertIn("where to look", head)
+        for n in ("0.152", "0.169", "0.172", "0.193", "0.663", "0.428", "0.551"): self.assertIn(n, head, n)
+        self.assertIn("because it was fixed first", head); self.assertIn("0.551", limits); self.assertIn("0.502", limits)
+        M = tables.main_comparison(); self.assertAlmostEqual(M["raw"]["mean"], 0.551, delta=6e-4); self.assertAlmostEqual(M["rule"]["mean"], 0.502, delta=6e-4)
+
+    def test_paper_and_notes(self):
+        sub = HERE.parents[1] / "submission"
+        if not (sub / "paper/main.tex").exists(): self.skipTest("paper is not part of the public export")
+        tex = (sub / "paper/main.tex").read_text(); self.assertNotIn("@@BASELINE@@", tex); self.assertNotIn("Real simulated", tex)
+        self.assertIn("Images alone, no log", tex); self.assertIn("safer if 0.85", tex)
+        for p in ("OWNER_TODO.md", "REVIEW.md"): self.assertNotIn("real simulated", (sub / p).read_text().lower(), p)
+        sj = json.loads((sub / "submission.json").read_text())["headline"]
+        self.assertEqual(sj["images_alone_no_log_27_recipes"]["value"], 0.551); self.assertEqual(sj["version_2_beside_version_1"]["public_replay_25"]["version_2"], 0.169)
+
+
 class Size(unittest.TestCase):
     def test_no_big_or_raw_files(self):
         total = 0

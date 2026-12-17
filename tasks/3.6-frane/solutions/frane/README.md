@@ -1,16 +1,27 @@
-# Autonomous TEM agent for nanotube diameter distributions (task 3.6, simulation only)
+# Partly autonomous TEM agent for nanotube diameter distributions (task 3.6, simulation only)
 
 **Idea.** The first line of a specimen's recipe, the reactor log, already tells a lot: in the organiser's recipes the main tube diameter is 0.85 times the catalyst size. What the log cannot tell is a hidden second group of tubes and the spread. The agent images the specimen in the organiser's TEM simulator (low-magnification survey, matched-filter line finder, one 0.5 s close-up per line, wall-by-wall fit of each tube, a bundle test) and combines the measured diameters with the log into an estimate of the whole diameter distribution, in 60 s of simulated microscope time. Error is the 1-Wasserstein distance (in nm, the organiser's metric) between the estimated and the true distribution. Lower is better.
 
+**What is autonomous.** Automatic, decided by the agent's loop: where to look (it surveys a fixed list of stage positions and a line finder picks the objects), which close-ups to take (one per line found), measuring (wall-by-wall fit and bundle test of each close-up) and estimating (the mixture with the reactor log). **Fixed by hand, not chosen by the agent:** the imaging settings (magnification, focus, exposure, beam, survey layout, the list of stage positions) and the 60 s budget. The planned stop rule adds no gain over a fixed 60 s. So the agent adapts where it measures, not how the microscope is set.
+
 **Headline.** **On 25 public-replay specimens the agent reaches a mean error of 0.152 nm, against 0.430 nm for the rule that uses only the reactor log: better on 19, worse on 6.** On 27 other recipes it is 0.172 against 0.502 nm. Two conditions come with every number: **(1) simulator only**, nothing was tested on a microscope; **(2) the replay is public and not blind**: the 25 evaluation recipes contain the answers, and an earlier agent had opened S15 and S24 in full (without them: 0.158 against 0.391 nm). Everything that limits these numbers is listed in full in [Limits](#limits-all-of-them), right after the quickstart; the main one is that the result depends on the 0.85 rule.
 
-![How the agent works, on real simulated images](results/figures/fig_a_how_it_works.png)
+| Mean error (nm, lower is better) | Log rule only | **Version 1 (primary)** | Version 2 (safer if the 0.85 rule is in doubt) |
+|---|---:|---:|---:|
+| Public replay, 25 specimens (not blind) | 0.430 | **0.152** | 0.169 |
+| 27 recipes | 0.502 | **0.172** | 0.193 (1000-point scorer; version 1: 0.171) |
+| 27 recipes, the 0.85 constant 10 % too high | 0.896 | 0.663 | **0.428** |
+| Images alone, no log (27 recipes) | | 0.551 (worse than the log rule) | |
+
+**Version 1 stays the primary result because it was fixed first, before any score.** Version 2 was made after the test result was seen (its limit was doubled, see the limits), and it costs a little when the rule is right (0.022 ± 0.009 nm). If you doubt the 0.85 rule, version 2 is the safer choice.
+
+![How the agent works, on simulated images](results/figures/fig_a_how_it_works.png)
 
 ## Quickstart
 
 ```sh
 python3 reproduce.py                   # about 30 s. Rebuilds every table and figure from saved/. NO simulator.
-python3 -m unittest discover -s tests  # 25 tests (about 45 s; 23 run without data, two need the simulator and the organiser folder: set TEM_CNT_DATA)
+python3 -m unittest discover -s tests  # 27 tests (about 45 s; 25 run without data, two need the simulator and the organiser folder: set TEM_CNT_DATA)
 python3 run_live.py --data /path/to/tem_cnt_data --spec S12          # live agent on ONE training specimen (needs the simulator), about 2-3 minutes
 python3 organiser_run.py --specimens /path/to/test --out mine.npz   # for the ORGANISER: hidden folder in, score.py's format out
 python3 /path/to/tem_cnt_data/score.py mine.npz /path/to/test       # the organiser's own scorer
@@ -23,6 +34,7 @@ Needs Python 3.11 or newer with numpy, scipy and matplotlib (`requirements.txt`)
 **Read these with every number above.**
 
 - **Simulator only.** The close-up fit uses the same textbook optics as the simulator. A real microscope would do worse.
+- **Images alone are not enough.** Without line 1 of the recipe the agent's own images score **0.551 nm** on the 27 recipes, worse than the **0.502 nm** of the log rule alone. The gain exists only in the combination, so it rests on reading line 1 (next sections).
 - **The replay is not blind.** The 25 evaluation recipes are public and contain the answers. An earlier agent had opened S15 and S24 in full, and S15 gives the largest gain. Without S15 and S24: **0.158 against 0.391 nm** (17 better, 6 worse). The best three specimens (S15, S1, S9) make 49 % of the total gain.
 - **The 27 test recipes are 27 of the 33 training recipes** (six were used to set the constants). They are not a fresh sample: the log rule's form was chosen after looking at all 33 recipes (its constants are leave-one-out).
 - **Everything depends on the 0.85 rule.** The log rule says the main tube diameter is 0.85 times the catalyst size. It holds for all 33 training recipes, and the agent trusts it almost completely. If the constant is 10 % off, the agent's error rises from 0.17 to 0.66 nm on the 27 test recipes (the log rule: 0.50 to 0.90). Version 2 (below) tolerates this, at a small cost when the rule is right.
@@ -96,7 +108,7 @@ Only 312 of 1179 survey lines (26 %) have both ends inside the 2 × 2 µm field.
 `results/claims_vs_recomputed.txt` lists 20 stated numbers: 19 match. One differs slightly: the upper end of the 95 % range of the gain over the log rule on the 27 test recipes is 0.55 here (report: 0.56; bootstrap draws). The run-to-run figure "0.20 nm" of the second report is the standard deviation over three runs (0.202; median 0.12); two runs of one recipe differ by about 0.29 (root mean square). The earlier review of this work (reviewer's own recomputation) gave 0.170 and 0.505 on the 27 recipes with the organiser's 1000-point metric from the saved estimates, a difference of 0.002 to 0.003 from the 200-point figures used here; I use the 200-point figures (0.172 and 0.502, from `saved/step6.json.gz`).
 
 ## Figures (`results/figures/`)
-(a) `fig_a_how_it_works`: how the agent works, on real simulated images of a development specimen (S12): the survey, the lines found, one close-up, and its fit. (b) `fig_b_error_vs_time`: error against microscope time with the log rule and the controls, and each test recipe. (c) `fig_c_public_replay`: the public replay per specimen. (d) `fig_d_rule_wrong`: what happens when the 0.85 rule is wrong, versions 1 and 2.
+(a) `fig_a_how_it_works`: how the agent works, on simulated images of a development specimen (S12): the survey, the lines found, one close-up, and its fit. (b) `fig_b_error_vs_time`: error against microscope time with the log rule and the controls, and each test recipe. (c) `fig_c_public_replay`: the public replay per specimen. (d) `fig_d_rule_wrong`: what happens when the 0.85 rule is wrong, versions 1 and 2.
 
 ## What is in this folder
 - `tem36/frozen/`: the frozen agent, **byte for byte** (13 files, SHA-256 in `tem36/__init__.py`, checked by `reproduce.py` and the tests): `agent.py` (loop), `linefind.py`, `tubefit.py`, `bundlefit.py`, `measure_all.py`, `posterior.py`, `estimator.py`, `safe_scope.py`, `step6.py`, `score3.py` (truth side), and `v2/` (`post2.py` = version 2 and the 1000-quantile output, `estimate.py`, `measure_n.py`). `score3.py` and `step6.py` need the simulator or training truth and are kept for reference; their stored outputs are in `saved/`.
