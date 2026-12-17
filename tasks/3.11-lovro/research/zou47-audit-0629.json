@@ -1,0 +1,57 @@
+{
+  "task": "3.11",
+  "finding": "Swapping 36 ambiguous labels reversed the spot-center ranking. Equal weighting left mass worse than joint by just 0.00000063 mrad.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Synthetic TEM replay",
+      "review": "117",
+      "report_sha256": "174092971dacde412c62b89bf42a16931f18937810258d426f971e1bbb623b9c",
+      "charges": [
+        {
+          "id": 3827,
+          "rc": 0
+        },
+        {
+          "id": 3838,
+          "rc": 0
+        },
+        {
+          "id": 3857,
+          "rc": 0
+        },
+        {
+          "id": 3879,
+          "rc": 0
+        }
+      ],
+      "results": {
+        "passed_all": false,
+        "replay": "Mass averaged 7.671569 mrad versus joint at 7.654010. Swapping the 36 tie labels reversed that comparison to 7.637483 versus 7.655041. The symmetric means were 7.654526 and 7.654525. All 35 four-way assignment probabilities and predicted centres checked out.",
+        "checks_failed": [
+          "disjoint_majority",
+          "disjoint_majority_omit",
+          "disjoint_narrow-8",
+          "disjoint_narrow-8_omit",
+          "joint_majority",
+          "joint_majority_omit",
+          "joint_narrow-8",
+          "joint_narrow-8_omit",
+          "exact_majority",
+          "exact_majority_omit",
+          "exact_narrow-8",
+          "exact_narrow-8_omit"
+        ],
+        "mass_minus_joint_mrad": {
+          "original": 0.017558494146772033,
+          "all_swapped": -0.017557226601228222,
+          "equal_weight": 6.337727719057872e-07,
+          "independent_label_extrema": [
+            -0.017557226601228222,
+            0.017558494146772033
+          ]
+        }
+      }
+    }
+  ]
+}

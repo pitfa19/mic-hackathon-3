@@ -1,0 +1,52 @@
+{
+  "task": "2.4",
+  "finding": "Damping avoided all 55 repeat opportunities but raised mean error from 0.930688 to 0.939212 and large-case tail error from 3.383687 to 3.420229. Earlier control 3458 remains missing.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Synthetic TEM replay",
+      "review": "117",
+      "report_sha256": "174092971dacde412c62b89bf42a16931f18937810258d426f971e1bbb623b9c",
+      "charges": [
+        {
+          "id": 3823,
+          "rc": 0
+        },
+        {
+          "id": 3833,
+          "rc": 0
+        },
+        {
+          "id": 3844,
+          "rc": 0
+        },
+        {
+          "id": 3869,
+          "rc": 0
+        },
+        {
+          "id": 3884,
+          "rc": 0
+        }
+      ],
+      "results": {
+        "passed_all": false,
+        "replay": "Damp averaged 0.939212 against 0.930688 for scaled. Large-case 95th percentile error was 3.420229 against 3.383687. The paired tail gain interval was [-0.144125, -0.012978]. Damping avoided all 55 repeat opportunities and accepted 11 follow-ups at a cost of 1,265 extra solves.",
+        "checks_failed": [
+          "scaled_unit",
+          "scaled_tail",
+          "scaled_omit_max",
+          "stepcap_unit",
+          "stepcap_tail",
+          "stepcap_omit_max",
+          "halve_unit",
+          "halve_tail",
+          "halve_omit_max",
+          "trust_unit",
+          "trust_tail",
+          "trust_omit_max"
+        ]
+      }
+    }
+  ]
+}
