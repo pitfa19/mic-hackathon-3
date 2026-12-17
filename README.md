@@ -2,11 +2,11 @@
 
 [Team split](TEAM.md) · [Fabijan](team/FABIJAN.md) · [Frane](team/FRANE.md) · [Lovro](team/LOVRO.md) · [Source guide](SOURCES.md) · [Original brief](shared/brief/problems.md)
 
-![Team 10 done, 23 in progress, 9 reviewed, 11 open, 9 waiting. Fabijan 2 done, 8 in progress, 5 reviewed, 7 open, 0 waiting. Frane 0 done, 10 in progress, 2 reviewed, 4 open, 4 waiting. Lovro 8 done, 5 in progress, 2 reviewed, 0 open, 5 waiting](team/progress.svg)
+![Team 12 done, 21 in progress, 9 reviewed, 11 open, 9 waiting. Fabijan 2 done, 8 in progress, 5 reviewed, 7 open, 0 waiting. Frane 0 done, 10 in progress, 2 reviewed, 4 open, 4 waiting. Lovro 10 done, 3 in progress, 2 reviewed, 0 open, 5 waiting](team/progress.svg)
 
-**In progress** · Fabijan [2.3](tasks/2.3-fabijan/), [1.24](tasks/1.24-fabijan/), [2.6](tasks/2.6-fabijan/), [3.22](tasks/3.22-fabijan/), [1.12](tasks/1.12-fabijan/), [1.26](tasks/1.26-fabijan/), [2.11](tasks/2.11-fabijan/), [3.20](tasks/3.20-fabijan/) · Frane [1.14](tasks/1.14-frane/), [2.10](tasks/2.10-frane/), [3.6](tasks/3.6-frane/), [3.13](tasks/3.13-frane/), [3.19](tasks/3.19-frane/), [1.13](tasks/1.13-frane/), [1.15](tasks/1.15-frane/), [3.10](tasks/3.10-frane/), [3.12](tasks/3.12-frane/), [1.4](tasks/1.4-frane/) · Lovro [2.4](tasks/2.4-lovro/), [3.23](tasks/3.23-lovro/), [3.25](tasks/3.25-lovro/), [2.2](tasks/2.2-lovro/), [2.8](tasks/2.8-lovro/)
+**In progress** · Fabijan [2.3](tasks/2.3-fabijan/), [1.24](tasks/1.24-fabijan/), [2.6](tasks/2.6-fabijan/), [3.22](tasks/3.22-fabijan/), [1.12](tasks/1.12-fabijan/), [1.26](tasks/1.26-fabijan/), [2.11](tasks/2.11-fabijan/), [3.20](tasks/3.20-fabijan/) · Frane [1.14](tasks/1.14-frane/), [2.10](tasks/2.10-frane/), [3.6](tasks/3.6-frane/), [3.13](tasks/3.13-frane/), [3.19](tasks/3.19-frane/), [1.13](tasks/1.13-frane/), [1.15](tasks/1.15-frane/), [3.10](tasks/3.10-frane/), [3.12](tasks/3.12-frane/), [1.4](tasks/1.4-frane/) · Lovro [2.4](tasks/2.4-lovro/), [3.23](tasks/3.23-lovro/), [3.25](tasks/3.25-lovro/)
 
-**Done** · Fabijan [1.20](tasks/1.20-fabijan/), [1.25](tasks/1.25-fabijan/) · Lovro [1.10](tasks/1.10-lovro/), [3.8](tasks/3.8-lovro/), [3.18](tasks/3.18-lovro/), [3.21](tasks/3.21-lovro/), [3.24](tasks/3.24-lovro/), [1.9](tasks/1.9-lovro/), [3.9](tasks/3.9-lovro/), [3.7](tasks/3.7-lovro/)
+**Done** · Fabijan [1.20](tasks/1.20-fabijan/), [1.25](tasks/1.25-fabijan/) · Lovro [1.10](tasks/1.10-lovro/), [3.8](tasks/3.8-lovro/), [3.18](tasks/3.18-lovro/), [3.21](tasks/3.21-lovro/), [3.24](tasks/3.24-lovro/), [1.9](tasks/1.9-lovro/), [3.9](tasks/3.9-lovro/), [2.2](tasks/2.2-lovro/), [2.8](tasks/2.8-lovro/), [3.7](tasks/3.7-lovro/)
 
 **62 assigned** · [0 unassigned](team/UNASSIGNED.md) · [Update progress](TEAM.md#update-progress)
 
@@ -79,13 +79,13 @@ Archived local checks reached a gain or a reproducible negative on **30 distinct
 | Task | Owner | State | Evidence history | Priority / effort | Best local evidence or blocker |
 |---|---|---|---|---|---|
 | [2.1 Ferroelectric domain motion](tasks/2.1-fabijan/) | Fabijan | Paused | [Negative](tasks/2.1-fabijan/RESULTS.md) | P1 · medium | Copying the previous frame led at 5.334% error vs 5.503% for warping across three movies. |
-| [2.2 Graphene interaction model](tasks/2.2-lovro/) | Lovro | In progress | [Negative](tasks/2.2-lovro/RESULTS.md) | P2 · high | Species-aware prediction lost to no motion, 3.015 vs 2.853 pixels median frame error. |
+| [2.2 Graphene interaction model](tasks/2.2-lovro/) | Lovro | Done | [Negative](tasks/2.2-lovro/RESULTS.md) | P2 · high | Species-aware prediction lost to no motion, 3.015 vs 2.853 pixels median frame error. |
 | [2.3 Match graphene cascades](tasks/2.3-fabijan/) | Fabijan | In progress | [Replayed gain](tasks/2.3-fabijan/RESULTS.md) | P0 · medium | Original public development set. Full and fixed both achieved 120/120 weighted and 60/60 exact in independent replay. |
 | [2.4 Recover microscope column geometry](tasks/2.4-lovro/) | Lovro | In progress | [Replayed gain](tasks/2.4-lovro/RESULTS.md) | P1 · high | Retained four-shot ridge 0.40957 → 0.43117, winning on nine of ten public columns. |
 | [2.5 Fast TEM image simulation](tasks/2.5-fabijan/) | Fabijan | Paused | [Replayed gain](tasks/2.5-fabijan/RESULTS.md) | P0 · high | Full-frame control 0.33875 vs frozen taper 0.33862 and coarse 0 on 17 local specimens. Film only. |
 | [2.6 Learn symmetry-aware image features](tasks/2.6-fabijan/) | Fabijan | In progress | [Preliminary](tasks/2.6-fabijan/RESULTS.md) | P1 · medium | Independent synthetic group C. Learned linear made 466 transfer errors against 549 for radial. The original learned rule made 368. |
 | [2.7 Simulate AFM scanning](tasks/2.7-frane/) | Frane | Paused | [Negative](tasks/2.7-frane/RESULTS.md) | P1 · medium | 0/30 paired simulations passed both criteria. Correcting force worsened height error on 29 pairs. |
-| [2.8 Recover crystals from STEM](tasks/2.8-lovro/) | Lovro | In progress | [Baseline](tasks/2.8-lovro/RESULTS.md) | P2 · high | Formula-grouped training split, 620 held-out rows. Mean lattice length error fell from 0.438 to 0.373 Å. Tight matches fell from 190 to 94. |
+| [2.8 Recover crystals from STEM](tasks/2.8-lovro/) | Lovro | Done | [Baseline](tasks/2.8-lovro/RESULTS.md) | P2 · high | Formula-grouped training split, 620 held-out rows. Mean lattice length error fell from 0.438 to 0.373 Å. Tight matches fell from 190 to 94. |
 | [2.9 Laser pulse heating in TEM](tasks/2.9-frane/) | Frane | Paused | [Preliminary](tasks/2.9-frane/RESULTS.md) | P1 · medium | Frane’s model predicts MoSe₂ medians of 605 K at 10 ms and 536 K at 300 µs, both at 9.2 mW. |
 | [2.10 Simulate thermal drift in AFM](tasks/2.10-frane/) | Frane | In progress | [Replayed gain](tasks/2.10-frane/RESULTS.md) | P0 · medium | Two-lag estimator cut synthetic rescan error from 1.399 to 0.287 nm on power programme B. |
 | [2.11 Single-bond kinetics](tasks/2.11-fabijan/) | Fabijan | In progress | [Preliminary](tasks/2.11-fabijan/RESULTS.md) | P2 · low | 15 December report. Pooled exact match rose from 0.37375 to 0.46674 against the refitted rolling control, a gain of 9.30 percentage points. |
