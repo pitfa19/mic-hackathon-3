@@ -10,7 +10,7 @@ Generate a seamless atomic-resolution TEM image from a specimen description whil
 
 **Local evidence** · Full-frame control 0.33875 vs frozen taper 0.33862 and coarse 0 on 17 local specimens. Film only.
 
-No object-resolution improvement appeared. Reducing tile mismatch 283-fold changed no seam penalty. The whole-frame method took 32.10 ms vs 167.72 ms for the later tiled method in the same tracing setup. Independent local replay (exposed development only). The candidate raised loss from 43.972% to 44.128% with regressions in object and seam scores.
+No object-resolution improvement appeared. Reducing tile mismatch 283-fold changed no seam penalty. The whole-frame method took 32.10 ms vs 167.72 ms for the later tiled method in the same tracing setup. Independent local replay (exposed development only). The candidate raised loss from 43.972% to 44.128% with regressions in object and seam scores. Independent synthetic check. Detail correlation increased by 0.00119 overall. Under contrast reversal it decreased by 0.00485 against the thickness control, with losses on all three seeds.
 
 Last review [38](../../archive/swarm/karla-reports/reviews/38.md) · negative. Earlier gain [06](../../archive/swarm/karla-reports/reviews/06.md) still stands. Credit applies only to the replayed comparison.
 

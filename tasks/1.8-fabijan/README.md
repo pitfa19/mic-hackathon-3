@@ -10,7 +10,7 @@ Rank competing segmentation masks without labels at prediction time and flag sus
 
 **Local evidence** · 73/169 → 83/169 correct on public lamella images. Unseen set unscored.
 
-Ranking by clusters of differing pixels gained 49 hits and lost 39 against variance. The paired test gave p = 0.337. The selected pair excluded the answer 65 times and ranking missed another 21. In a separate review-window test on 75 public frames, the vote model captured 17,061 differing pixels versus 16,009 for disagreement alone. Both touched the same 39 frames. One of three batches contributed 827 of the 1,052 extra pixels. Actual corrections were not measured. Independent local replay (synthetic diagnostic). Batch selection reduced unreviewed pixel errors by 6.15% against C0 and passed the safeguards.
+Ranking by clusters of differing pixels gained 49 hits and lost 39 against variance. The paired test gave p = 0.337. The selected pair excluded the answer 65 times and ranking missed another 21. In a separate review-window test on 75 public frames, the vote model captured 17,061 differing pixels versus 16,009 for disagreement alone. Both touched the same 39 frames. One of three batches contributed 827 of the 1,052 extra pixels. Actual corrections were not measured. Independent local replay (synthetic diagnostic). Batch selection reduced unreviewed pixel errors by 6.15% against C0 and passed the safeguards. Independent synthetic check. Batch selection reached errors in 337 of 384 frames against 342 for the per-frame method. It missed more frames on all three panels.
 
 Last review [01](../../archive/swarm/karla-reports/reviews/01.md) · local gain. Credit applies only to the replayed comparison.
 
