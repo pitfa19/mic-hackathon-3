@@ -113,6 +113,7 @@ class DataSize(unittest.TestCase):
         self.assertIn("2.29 MB against 1.66 MB", self.readme); self.assertIn("14,678", self.readme); self.assertIn("is withdrawn", self.readme)
 
 
+@unittest.skipUnless((SUB / "submission.json").exists(), "paper and owner notes are not part of the public export")
 class Documents(unittest.TestCase):
     def test_same_map_and_failed_claim_next_to_every_headline(self):
         paper = (SUB / "paper/main.tex").read_text(); todo = (SUB / "OWNER_TODO.md").read_text(); readme = (ROOT / "README.md").read_text()
