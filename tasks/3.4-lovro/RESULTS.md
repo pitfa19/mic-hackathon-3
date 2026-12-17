@@ -16,5 +16,6 @@ No independent review in this snapshot.
 - [tasks/3.4-lovro/baseline/rainbot_smoke.py](../../tasks/3.4-lovro/baseline/rainbot_smoke.py)
 - [archive/swarm/DEFERRED.md](../../archive/swarm/DEFERRED.md)
 - [archive/swarm/karla-reports/Selection.md](../../archive/swarm/karla-reports/Selection.md)
+- [shared/OPENED_2026-12-17.md](../../shared/OPENED_2026-12-17.md)
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

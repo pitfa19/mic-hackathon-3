@@ -15,5 +15,6 @@ No independent review in this snapshot.
 - [shared/active-b/BASELINE.md](../../shared/active-b/BASELINE.md)
 - [tasks/3.1-lovro/baseline/scripts/afm_smoke.py](../../tasks/3.1-lovro/baseline/scripts/afm_smoke.py)
 - [archive/swarm/DEFERRED.md](../../archive/swarm/DEFERRED.md)
+- [shared/OPENED_2026-12-17.md](../../shared/OPENED_2026-12-17.md)
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

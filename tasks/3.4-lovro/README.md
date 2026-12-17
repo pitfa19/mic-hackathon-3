@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L659-L671) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Deferred** · [Lovro](../../team/LOVRO.md) · P2 · medium effort · Blocked
+**Deferred** · [Lovro](../../team/LOVRO.md) · P2 · medium effort · Baseline
 
 Correct lighting drift so plate readings match the supplied reference color.
 
@@ -20,7 +20,7 @@ Minimize mean CIEDE2000 color difference over 23 non-reference wells per plate. 
 
 ## Data and access
 
-Deferred. Missing timestamped recordings for three plates, reference wells and colors, sample filter and held-out evaluation rules.
+Open since 15 December: 435 real photos, recipes, starter filter and the official scoring code are public, with a portal and a leaderboard. No licence is stated for the photos.
 
 ## Reproduction
 
@@ -28,9 +28,11 @@ The synthetic example is `python3 rainbot_smoke.py` from active-a. It lacks orga
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.4 /absolute/new/folder`. External inputs are separate.
 
-## Next decision
+## Next tests after restart
 
-1. Keep deferred until the offline qualification package and protocol are available. Physical operation is excluded.
+1. Build the filter against the official scorer, with one whole color left out for testing. Frane's agent started on 17 December at 12:10.
+2. Register one team account on the portal, add the repository link and upload the filter.
+3. Do not map wells to known colors. The rules forbid it and the final test uses new colors on the robot.
 
 ## Delivery requirements
 

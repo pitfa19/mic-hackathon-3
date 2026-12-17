@@ -4,21 +4,24 @@
   "owner": "Fabijan",
   "priority": "P2",
   "effort": "unknown",
-  "evidence": "blocked",
+  "evidence": "baseline",
   "goal": "Reconstruct a patterned film from fewer microscope frames and outline its defects.",
   "scoring": "The hidden evaluation requires minimum similarity, then rewards reconstruction quality, low beam current and fewer frames. Defect shapes are checked separately.",
   "best": "Four synthetic frames reached 28.20 dB and 0.9095 Dice overlap. No experimental score.",
   "findings": "The synthetic example uses a known stripe period. Single-frame quality was 13.21 dB. The result gives no evidence of performance against the 64-frame experimental baseline.",
-  "data": "Deferred. The organizer repository returned HTTP 404. Raw film stacks, beam currents, frame counts and development rules are missing.",
+  "data": "Open since 15 December. The challenge card now links a portal with rules, frames, starter code and a live leaderboard. The frames appear after sign-in. The old GitHub link still returns 404.",
   "reproduce": "The recorded synthetic example is `python3 spare16.py` from data-access-a. Experimental replay requires the missing release.",
   "next": [
-    "Keep deferred until the organizer releases authorized stacks, current and frame metadata, and evaluation rules."
+    "Register one team account on the portal (team name, no invitation needed) and download the public frames.",
+    "Pattern 1: at least SSIM 0.88 and defect F1 0.8, as few frames as possible. Two scored uploads per UTC day. A score of 60 opens Pattern 2.",
+    "Test every upload at home first. Portal scoring closes on 18 December at 05:59 Zagreb."
   ],
   "submission": "A real reconstruction, defect outlines, current and frame count are still missing.",
   "sources": [
     "shared/data-access-a/BASELINE.md",
     "tasks/1.16-fabijan/baseline/spare16.py",
     "archive/swarm/DEFERRED.md",
-    "archive/swarm/karla-reports/Selection.md"
+    "archive/swarm/karla-reports/Selection.md",
+    "shared/OPENED_2026-12-17.md"
   ]
 }

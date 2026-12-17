@@ -20,7 +20,7 @@ The hosted simulator randomizes the sample. The local example measures tracking 
 
 ## Data and access
 
-Deferred. The hosted AFM simulator requires authorized access. Only the local synthetic example is available.
+Access is open to everyone who registers: create an account through the forum invitation on the challenge card. The organizers then send the simulator login as a private message. Until then only the local synthetic example is available.
 
 ## Reproduction
 
@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next decision
 
-1. Keep deferred until permitted practice access or an authorized offline simulator is available.
+1. Register on the forum now, because the login arrives by hand. Then read the simulator guide and API page before any run.
 
 ## Delivery requirements
 

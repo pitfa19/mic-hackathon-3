@@ -26,10 +26,10 @@
 
 | Task | Owner | State | Evidence history | Priority / effort | Next decision |
 |---|---|---|---|---|---|
-| [3.1 Tune AC-mode AFM imaging](../tasks/3.1-lovro/) | Lovro | Deferred | [Blocked](../tasks/3.1-lovro/RESULTS.md) | P2 · high | Keep deferred until permitted practice access or an authorized offline simulator is available. |
+| [3.1 Tune AC-mode AFM imaging](../tasks/3.1-lovro/) | Lovro | Deferred | [Blocked](../tasks/3.1-lovro/RESULTS.md) | P2 · high | Register on the forum now, because the login arrives by hand. Then read the simulator guide and API page before any run. |
 | [3.2 Find defects in a simulated SEM](../tasks/3.2-lovro/) | Lovro | Slack parked | [Blocked](../tasks/3.2-lovro/RESULTS.md) | P2 · high | Fabijan and Lovro: join team anpit and get your own keys, see shared/sem-agents/ACCESS.md. |
 | [3.3 Measure features in a simulated SEM](../tasks/3.3-lovro/) | Lovro | Slack parked | [Blocked](../tasks/3.3-lovro/RESULTS.md) | P2 · high | Fabijan and Lovro: join team anpit and get your own keys, see shared/sem-agents/ACCESS.md. |
-| [3.4 RAINBOT color calibration](../tasks/3.4-lovro/) | Lovro | Deferred | [Blocked](../tasks/3.4-lovro/RESULTS.md) | P2 · medium | Keep deferred until the offline qualification package and protocol are available. Physical operation is excluded. |
+| [3.4 RAINBOT color calibration](../tasks/3.4-lovro/) | Lovro | Deferred | [Baseline](../tasks/3.4-lovro/RESULTS.md) | P2 · medium | Build the filter against the official scorer, with one whole color left out for testing. Frane's agent started on 17 December at 12:10. |
 | [3.14 Novelty or imaging artifact](../tasks/3.14-lovro/) | Lovro | Deferred | [Blocked](../tasks/3.14-lovro/RESULTS.md) | P2 · high | Keep deferred until independently labeled real patches and an evaluation split are available. |
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

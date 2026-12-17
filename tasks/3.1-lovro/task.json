@@ -9,15 +9,16 @@
   "scoring": "The hosted simulator randomizes the sample. The local example measures tracking error under a simulated force cap for one of five objectives.",
   "best": "Synthetic tracking error fell from 0.1545 to 0.0344 on 16 lines. No hosted result.",
   "findings": "The tuned controller reached 1.01963 against a force proxy cap of 1.02. The units are arbitrary and the example omits the full simulator dynamics.",
-  "data": "Deferred. The hosted AFM simulator requires authorized access. Only the local synthetic example is available.",
+  "data": "Access is open to everyone who registers: create an account through the forum invitation on the challenge card. The organizers then send the simulator login as a private message. Until then only the local synthetic example is available.",
   "reproduce": "The recorded local check is `python3 scripts/afm_smoke.py` from active-b. It uses synthetic lines and cannot score the hosted tasks.",
   "next": [
-    "Keep deferred until permitted practice access or an authorized offline simulator is available."
+    "Register on the forum now, because the login arrives by hand. Then read the simulator guide and API page before any run."
   ],
   "submission": "A simulation controller and evidence for the five randomized challenges remain outstanding.",
   "sources": [
     "shared/active-b/BASELINE.md",
     "tasks/3.1-lovro/baseline/scripts/afm_smoke.py",
-    "archive/swarm/DEFERRED.md"
+    "archive/swarm/DEFERRED.md",
+    "shared/OPENED_2026-12-17.md"
   ]
 }
