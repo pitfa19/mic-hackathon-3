@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Automatic discovery recovered both earlier sites without preset positions. On 48 accepted pairs, repeat disagreement was 0.09434 nA versus 0.08463 nA for assignment.
+Assignment gave the lowest repeat error on 45 shared trace pairs at 0.09021 nA, versus 0.10058 for discovery and 0.10302 for tracking.
 
-Discovery retained 43 of 44 previously usable pairs and proposed five additional pairs that lack full validation. All 16 simulated replacements passed as continuations. Physical identity remains unresolved. Across all 82 pairs, assignment scored 0.04977 nA and discovery with raw fallback scored 0.05538 nA.
+In blind simulations, tracking retained all 11 moved sites and separated all 11 visibly different replacements. Both methods joined all three indistinguishable replacements. Tracking scored 0.9460 pair F1 against a 0.9810 target. Physical identity remains unresolved. The return scan favored tracking after refitting.
 
 Last review [29](../../archive/swarm/karla-reports/reviews/29.md) · blocked or inconclusive.
 
@@ -12,6 +12,18 @@ Last review [29](../../archive/swarm/karla-reports/reviews/29.md) · blocked or 
 
 [Baseline](../../tasks/1.24-fabijan/baseline) · [Solutions](../../tasks/1.24-fabijan/solutions) · [Data](../../tasks/1.24-fabijan/data) · [Research](../../tasks/1.24-fabijan/research) · [data-access-b notes](../../shared/data-access-b/BASELINE.md)
 
+- [tasks/1.24-fabijan/solutions/validation/README.md](../../tasks/1.24-fabijan/solutions/validation/README.md)
+- [tasks/1.24-fabijan/solutions/validation/aggregate.csv](../../tasks/1.24-fabijan/solutions/validation/aggregate.csv)
+- [tasks/1.24-fabijan/solutions/validation/protocol.md](../../tasks/1.24-fabijan/solutions/validation/protocol.md)
+- [tasks/1.24-fabijan/solutions/validation/differences.csv](../../tasks/1.24-fabijan/solutions/validation/differences.csv)
+- [tasks/1.24-fabijan/solutions/validation/limits.csv](../../tasks/1.24-fabijan/solutions/validation/limits.csv)
+- [tasks/1.24-fabijan/solutions/validation/sensitivity.csv](../../tasks/1.24-fabijan/solutions/validation/sensitivity.csv)
+- [tasks/1.24-fabijan/solutions/validation/check.py](../../tasks/1.24-fabijan/solutions/validation/check.py)
+- [tasks/1.24-fabijan/solutions/tracking/README.md](../../tasks/1.24-fabijan/solutions/tracking/README.md)
+- [tasks/1.24-fabijan/solutions/tracking/evidence.html](../../tasks/1.24-fabijan/solutions/tracking/evidence.html)
+- [tasks/1.24-fabijan/solutions/tracking/iv.csv](../../tasks/1.24-fabijan/solutions/tracking/iv.csv)
+- [tasks/1.24-fabijan/solutions/tracking/scores.csv](../../tasks/1.24-fabijan/solutions/tracking/scores.csv)
+- [tasks/1.24-fabijan/solutions/tracking/candidate.py](../../tasks/1.24-fabijan/solutions/tracking/candidate.py)
 - [tasks/1.24-fabijan/solutions/discovery/README.md](../../tasks/1.24-fabijan/solutions/discovery/README.md)
 - [tasks/1.24-fabijan/solutions/discovery/candidate.py](../../tasks/1.24-fabijan/solutions/discovery/candidate.py)
 - [tasks/1.24-fabijan/solutions/discovery/scores.csv](../../tasks/1.24-fabijan/solutions/discovery/scores.csv)

@@ -2,11 +2,9 @@
 
 [Team split](TEAM.md) · [Fabijan](team/FABIJAN.md) · [Frane](team/FRANE.md) · [Lovro](team/LOVRO.md) · [Source guide](SOURCES.md) · [Original brief](shared/brief/problems.md)
 
-![Team 2 done, 1 in progress, 29 reviewed, 7 open, 21 waiting. Fabijan 2 done, 1 in progress, 8 reviewed, 2 open, 7 waiting. Frane 0 done, 0 in progress, 10 reviewed, 3 open, 7 waiting. Lovro 0 done, 0 in progress, 11 reviewed, 2 open, 7 waiting](team/progress.svg)
+![Team 3 done, 0 in progress, 29 reviewed, 7 open, 21 waiting. Fabijan 3 done, 0 in progress, 8 reviewed, 2 open, 7 waiting. Frane 0 done, 0 in progress, 10 reviewed, 3 open, 7 waiting. Lovro 0 done, 0 in progress, 11 reviewed, 2 open, 7 waiting](team/progress.svg)
 
-**In progress** · Fabijan [1.24](tasks/1.24-fabijan/)
-
-**Done** · Fabijan [1.20](tasks/1.20-fabijan/), [1.25](tasks/1.25-fabijan/)
+**Done** · Fabijan [1.20](tasks/1.20-fabijan/), [1.24](tasks/1.24-fabijan/), [1.25](tasks/1.25-fabijan/)
 
 **60 assigned** · 2 on [safety hold](team/UNASSIGNED.md) · [Update progress](TEAM.md#update-progress)
 
@@ -68,7 +66,7 @@ Archived local checks reached a gain or a reproducible negative on **30 distinct
 | [1.21 Compare agent designs for steel segmentation](tasks/1.21-fabijan/) | Fabijan | Deferred | [Blocked](tasks/1.21-fabijan/RESULTS.md) | P2 · high | Proxy split, Otsu test overlap 0.700. Small U-Net validation overlap 0.812 at epoch 10. |
 | [1.22 Rank features across microscopy channels](tasks/1.22-frane/) | Frane | Paused | [Blocked](tasks/1.22-frane/RESULTS.md) | P2 · high | Brass only, top-40 enrichment 1.294× → 1.376×. All-sample evaluation blocked. |
 | [1.23 Estimate displacement and strain faster](tasks/1.23-frane/) | Frane | Paused | [Negative](tasks/1.23-frane/RESULTS.md) | P1 · high | TIFF, optical flow took 2.32 s vs 16.47 s for correlation, with higher image error of 19.17 vs 15.00. |
-| [1.24 Track MoS₂ defects across voltages](tasks/1.24-fabijan/) | Fabijan | In progress | [Preliminary](tasks/1.24-fabijan/RESULTS.md) | P1 · high | Automatic discovery recovered both earlier sites without preset positions. On 48 accepted pairs, repeat disagreement was 0.09434 nA versus 0.08463 nA for assignment. |
+| [1.24 Track MoS₂ defects across voltages](tasks/1.24-fabijan/) | Fabijan | Done | [Preliminary](tasks/1.24-fabijan/RESULTS.md) | P1 · high | Assignment gave the lowest repeat error on 45 shared trace pairs at 0.09021 nA, versus 0.10058 for discovery and 0.10302 for tracking. |
 | [1.25 Locate defects from sparse STEM samples](tasks/1.25-fabijan/) | Fabijan | Done | [Negative](tasks/1.25-fabijan/RESULTS.md) | P1 · high | At 25% sampling, direct detection scored 0.8710 F1 versus 0.8719 for mask-aware reconstruction. No clear accuracy or speed gain. |
 | [1.26 Viral attachment](tasks/1.26-held/) | Unassigned | Safety hold | [Held](tasks/1.26-held/RESULTS.md) | P2 · unknown | Safety hold. No score. |
 
