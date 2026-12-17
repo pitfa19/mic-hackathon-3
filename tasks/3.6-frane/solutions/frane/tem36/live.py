@@ -25,9 +25,9 @@ def record_from_dir(out, name):
     return dict(seed=J["seed"], tmax=J["tmax"], surveys=S, closeups=C, fits=F)
 
 
-def image_and_measure(recipe_dir, split, spec, outdir, seed, tmax=60., workers=2):
+def image_and_measure(recipe_dir, split, spec, outdir, seed, tmax=60., workers=2, recipe_files=None):
     """Steps 1-2 of the agent (microscope loop, then measuring the close-ups). Returns (name, wall seconds)."""
-    scope.use_recipes(recipe_dir)
+    scope.use_recipes(recipe_dir, recipe_files)
     name = f"{split}-{spec}"; outdir = pathlib.Path(outdir); w = time.time()
     if not (outdir / f"{name}.json").exists():
         agent.run(name, seed, tmax, outdir)

@@ -5,6 +5,7 @@ TEM36_RECIPE_DIR (set by `use_recipes`), and the rest of `_serve` is the frozen 
 process and still refuses every request that is not in `ALLOWED`. Whoever calls this loads the recipe INSIDE that process; the
 agent's side holds only a pipe.
 """
+import json
 import os
 import pathlib
 import tomllib
@@ -19,7 +20,8 @@ def _serve(pipe, name, seed, n):
     import temtwin
     split, stem = name.split("-")
     root = pathlib.Path(os.environ["TEM36_RECIPE_DIR"])
-    text = (root / f"{stem}.toml").read_text()
+    fname = json.loads(os.environ.get("TEM36_RECIPE_MAP", "{}")).get(stem, f"{stem}.toml")      # odd file names are given a safe alias, see tem36/hidden.py
+    text = (root / fname).read_text()
     scene = tomllib.loads(text).get("name", name)        # the simulator looks the scene up by the recipe's own `name` field
     scope, _ = temtwin.open(scene, samples=[text], seed=seed, n=n)
     pipe.send(("ok", None))
@@ -43,7 +45,8 @@ def _serve(pipe, name, seed, n):
             pipe.send(("err", (type(e).__name__, str(e))))
 
 
-def use_recipes(folder):
-    """Make every SafeScope opened from now on read `<folder>/<stem>.toml` (stem = S1, S2, ...)."""
+def use_recipes(folder, files=None):
+    """Make every SafeScope opened from now on read `<folder>/<stem>.toml` (stem = S1, S2, ...), or `<folder>/<files[stem]>` for aliased names."""
     os.environ["TEM36_RECIPE_DIR"] = str(pathlib.Path(folder).resolve())
+    os.environ["TEM36_RECIPE_MAP"] = json.dumps(files or {})
     S._serve = _serve
