@@ -1,0 +1,19 @@
+{
+  "version": "4874f7bd9d0f01ce17e8440d3d00b5f19d5b4369",
+  "source": "RESULTS.md:5-7",
+  "entry": "solutions/silicon/silicon.py",
+  "sha256": "1872903703eb553dea9f09e0d4f186fb0ff3384aed234b89dee28d98d38b29df",
+  "working_directory": "solutions/silicon",
+  "command": "python3 silicon.py replay \"$INPUT_DIR\" Clara \"$NEW_OUTPUT\"",
+  "expected": "Guarded ordering check. Confirm recorded item_name and scanner offsets.",
+  "limitations": "No tip-wear labels. Reject the score as an autonomous reward. Mild blur and inconsistent outer rows defeated the later candidate.",
+  "permissions": "Before any image request check with Frane for a reply and the original Nanosurf thread. No real images without permission. Use numbers or synthetic graphics.",
+  "prior_work_check": "shared/nanosurf/BASELINE.md",
+  "missing": [
+    "Confirm pre-event work and complete contributor and tool credits",
+    "Owner description and short paper",
+    "Owner narration and video",
+    "Permission review and public links",
+    "Owner approval and form"
+  ]
+}

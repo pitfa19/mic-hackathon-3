@@ -1,0 +1,38 @@
+{
+  "problem_number": "1.16",
+  "title": "SPARE low-exposure SEM recovery",
+  "description": "",
+  "modality_tags": [
+    "Student team",
+    "SEM/TEM/STEM"
+  ],
+  "keywords": [
+    "SPARE",
+    "film reconstruction",
+    "defect localization"
+  ],
+  "links": {
+    "repo": "",
+    "video": "",
+    "paper": ""
+  },
+  "results_commit": "4874f7bd9d0f01ce17e8440d3d00b5f19d5b4369",
+  "headline": {
+    "metric": "Team portal score out of 100",
+    "baseline": null,
+    "ours": 95.41,
+    "cases": "Pattern 1, submission 25, one 500 V frame",
+    "scorer": "SPARE portal as recorded by team, no matched portal baseline"
+  },
+  "prior_work": [
+    "Synthetic SPARE baseline and access check, 14 December, shared/data-access-a/BASELINE.md"
+  ],
+  "credits": [
+    "SPARE challenge organizers and team Pattern 1 implementation",
+    "NumPy"
+  ],
+  "ai_tools": [
+    "Codex (Astra 6.3), private evidence and package preparation"
+  ],
+  "status": "draft"
+}

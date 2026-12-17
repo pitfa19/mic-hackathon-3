@@ -1,0 +1,38 @@
+{
+  "problem_number": "2.3",
+  "title": "Match graphene cascades",
+  "description": "",
+  "modality_tags": [
+    "Student team",
+    "Other"
+  ],
+  "keywords": [
+    "graphene",
+    "spectroscopy",
+    "template matching"
+  ],
+  "links": {
+    "repo": "",
+    "video": "",
+    "paper": ""
+  },
+  "results_commit": "4874f7bd9d0f01ce17e8440d3d00b5f19d5b4369",
+  "headline": {
+    "metric": "Weighted public development points",
+    "baseline": 120,
+    "ours": 120,
+    "cases": "60 public cases, both fixed and full exact on all 60",
+    "scorer": "Organizer scoring on pinned public release"
+  },
+  "prior_work": [
+    "Public development baseline, 14 December, shared/llm-ml/BASELINE.md"
+  ],
+  "credits": [
+    "omniscale-ai/cascade-hunters, original public release and theory templates",
+    "NumPy, SciPy, Matplotlib, see solutions/cascade/requirements.txt"
+  ],
+  "ai_tools": [
+    "Codex (Astra 6.3), private evidence and package preparation"
+  ],
+  "status": "draft"
+}

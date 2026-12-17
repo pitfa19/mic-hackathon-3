@@ -1,0 +1,38 @@
+{
+  "problem_number": "1.12",
+  "title": "Grade silicon AFM scans",
+  "description": "",
+  "modality_tags": [
+    "Student team",
+    "SPM/AFM"
+  ],
+  "keywords": [
+    "silicon",
+    "scan quality",
+    "registration"
+  ],
+  "links": {
+    "repo": "",
+    "video": "",
+    "paper": ""
+  },
+  "results_commit": "4874f7bd9d0f01ce17e8440d3d00b5f19d5b4369",
+  "headline": {
+    "metric": "Ordered degradation misses, lower is better",
+    "baseline": 32,
+    "ours": 0,
+    "cases": "Clara, 96 injected steps per method",
+    "scorer": "Local ordering test, guarded vs both reference controls"
+  },
+  "prior_work": [
+    "Nanosurf access checks and preliminary baseline work, 14 December, shared/nanosurf/BASELINE.md"
+  ],
+  "credits": [
+    "Nanosurf silicon measurements, shared/nanosurf/NEW_DATA_2026-12-17.md",
+    "NumPy, SciPy, h5py"
+  ],
+  "ai_tools": [
+    "Codex (Astra 6.3), private evidence and package preparation"
+  ],
+  "status": "draft"
+}
