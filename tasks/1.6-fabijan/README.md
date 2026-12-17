@@ -8,9 +8,9 @@ Locate each high-magnification tomogram inside a shared medium-resolution volume
 
 [Solutions](../../tasks/1.6-fabijan/solutions) · [Data](../../tasks/1.6-fabijan/data) · [Research](../../tasks/1.6-fabijan/research) · [registration notes](../../shared/registration/BASELINE.md) · [Shared registration](../../shared/registration/scripts/rfi_match.py)
 
-**Local evidence** · Only 33/150 medium planes in the historical projection test. No verified 3D result.
+**Local evidence** · One real high volume was compared against 33 of 150 medium planes in a historical projection test. No verified real 3D placement or organizer score for the 14 volumes.
 
-On 12 held-out synthetic translations, refinement cut mean error from 0.06052 to 0.01154 medium voxels. The 5.24× pooled gain includes 46.02× on clean cases, 4.63× at 10% noise and 3.68× at 30%. One validation case regressed and no held-out case did. The noise calculation bounds root mean square error under model assumptions. It cannot prove a lower limit on mean distance. The best image correlation and structural similarity came from different depths in a truncated volume. None of the 14 high volumes provides independent evidence about a second medium specimen. Synthetic replay recovered all 48 poses. Each comparison with the two closest controls rested on two groups out of 24, with uncertainty reaching zero gain. Independent synthetic off-grid replay reduced mean corner error from 5.869 to 0.201 voxels across 72 volumes. The candidate searched more angles. Real registration remains unverified. Independent synthetic check. Angular refinement cut corner error by 28.6% against grid search. All three methods missed the same five corrupted translations. Independent synthetic check. Voting reduced translation misses from seven to six. Evidence for an improvement was inconclusive. Independent synthetic check. Forward ranking corrected seven of ten corrupted translation misses. One remaining error grew from 9.994 to 16.016. The paired interval still included zero. Independent synthetic check. Refinement recovered all five shifts missed by sweep. Every true shift was available on replay. Five of six earlier misses lacked the true proposal, and the first panel lost one correct shift. On synthetic replay, gradient proposals lost one corrupted translation. Six intensity proposals retained lower mean error. Plane voting changed 71 of 144 shortlists but never won. All three wrong translations had a correct alternative on the list.
+The strongest correlation and structural similarity favored different medium depths in the partial test. Later 5.24-fold translation gains came from synthetic data. The mini validator passed 674 of 674 fresh fixture checks. Metadata-only scope, synthetic targets and start limits were historical team choices. Earlier evidence remains in the linked audit records.
 
 Last review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or inconclusive.
 
@@ -20,7 +20,7 @@ The RFI notebook transforms the lower-resolution volume before projecting three 
 
 ## Data and access
 
-The medium and high archives passed earlier publisher MD5 checks. The new scan checked receipt sizes and timestamps and matched all 110,118 MRC file lengths to their headers. The medium grid is 1122×1122×150 at 40 Å and 14 high grids are 552×552×68 at 11 Å. Zero origins supply no placement link.
+The organizer lists one low, one medium and 14 high reconstructions in two families. Karla holds the IsoNet medium and high archives, 64.33 GB combined, previously verified against publisher checksums. The full IsoNet low and WARP archives were not located in the Karla project inventory. The medium grid is 1122 by 1122 by 150 at 40 angstroms. The 14 high grids are 552 by 552 by 68 at 11 angstroms.
 
 ## Reproduction
 
@@ -30,9 +30,9 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Confirm the scorer’s exact bands and exclude their full resampling footprint from fitting.
-2. Fit a physical-scale transform for ts_007 inside the complete ts_014 volume and compare it with a displaced control.
-3. Keep the synthetic translation measure separate from the historical truncated projection test and from real 3D accuracy.
+1. Confirm restart scope, compute and completion criterion with Fabijan.
+2. Organizer priority is the 14 high-to-medium placements. The verified IsoNet pair of archives covers that priority.
+3. Report per-volume transforms, similarity, reliability and aligned views if the experimental restart is approved.
 
 ## Delivery requirements
 
