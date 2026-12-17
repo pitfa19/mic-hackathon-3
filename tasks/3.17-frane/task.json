@@ -9,14 +9,15 @@
   "scoring": "The brief requires operator validation on real position-sensor data. No numeric acceptance threshold is specified.",
   "best": "Synthetic wall with 300 points and 583 triangles yielded 0.00125 model-unit wall error.",
   "findings": "The demonstration triangulates a simulated wall and selects a large gap. Its analytic wall error says nothing about actual instrument registration.",
-  "data": "Real irregular point clouds, the coordinate transform and archived operator checks are absent. A commanded scan grid cannot replace them.",
+  "data": "One real point cloud with a steep wall and two top-view photos arrived by mail on 17 December. They are not in the repo. The coordinate transform and operator checks are still missing.",
   "reproduce": "Compare the wall coordinates and chosen triangle in t315_317_smoke.py with the synthetic table in nanosurf/BASELINE.md.",
   "next": [
-    "Keep deferred until authorized sensor clouds, instrument registration and operator validation records are available."
+    "Test the planner on hidden patches of the real cloud and ask Nanosurf for permission to show the files."
   ],
   "submission": "Supply a 3D viewer, a proposed measurement region in instrument coordinates and evidence of operator validation.",
   "sources": [
     "shared/nanosurf/BASELINE.md",
-    "shared/nanosurf/t315_317_smoke.py"
+    "shared/nanosurf/t315_317_smoke.py",
+    "shared/nanosurf/NEW_DATA_2026-12-17.md"
   ]
 }

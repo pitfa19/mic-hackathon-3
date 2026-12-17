@@ -30,6 +30,6 @@
 | [1.11 Lung basement membrane segmentation](../tasks/1.11-frane/) | Frane | Reserved | [Held](../tasks/1.11-frane/RESULTS.md) | P2 · high | Reserved for Frane. Do not duplicate his runs or report the external morphology measurements as validated. |
 | [3.15 Faster WaveMode imaging](../tasks/3.15-frane/) | Frane | Deferred | [Blocked](../tasks/3.15-frane/RESULTS.md) | P2 · high | Keep deferred until permitted archived scan pairs include settings, timings and agreed quality limits. |
 | [3.16 Locate the AFM tip](../tasks/3.16-frane/) | Frane | Deferred | [Blocked](../tasks/3.16-frane/RESULTS.md) | P2 · high | Keep deferred until permitted paired optical and AFM records include reference locations, contacts and travel. |
-| [3.17 Navigate vertical AFM surfaces](../tasks/3.17-frane/) | Frane | Deferred | [Blocked](../tasks/3.17-frane/RESULTS.md) | P2 · high | Keep deferred until authorized sensor clouds, instrument registration and operator validation records are available. |
+| [3.17 Navigate vertical AFM surfaces](../tasks/3.17-frane/) | Frane | Deferred | [Blocked](../tasks/3.17-frane/RESULTS.md) | P2 · high | Test the planner on hidden patches of the real cloud and ask Nanosurf for permission to show the files. |
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

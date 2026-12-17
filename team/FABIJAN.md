@@ -29,7 +29,7 @@
 
 | Task | Owner | State | Evidence history | Priority / effort | Next decision |
 |---|---|---|---|---|---|
-| [1.12 Grade silicon AFM scans](../tasks/1.12-fabijan/) | Fabijan | Deferred | [Blocked](../tasks/1.12-fabijan/RESULTS.md) | P2 · high | Deferred until an authorized silicon stack, acquisition metadata and independent quality references are available. No instrument work. |
+| [1.12 Grade silicon AFM scans](../tasks/1.12-fabijan/) | Fabijan | Deferred | [Blocked](../tasks/1.12-fabijan/RESULTS.md) | P2 · high | Build and test the score on the 40 silicon scans. Keep one whole series closed until the end. |
 | [1.16 SPARE low-exposure SEM recovery](../tasks/1.16-fabijan/) | Fabijan | Deferred | [Blocked](../tasks/1.16-fabijan/RESULTS.md) | P2 · unknown | Keep deferred until the organizer releases authorized stacks, current and frame metadata, and evaluation rules. |
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

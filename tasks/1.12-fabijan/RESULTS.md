@@ -16,6 +16,7 @@ No independent review in this snapshot.
 - [tasks/1.12-fabijan/baseline/t112_quality.py](../../tasks/1.12-fabijan/baseline/t112_quality.py)
 - [archive/swarm/DEFERRED.md](../../archive/swarm/DEFERRED.md)
 - [archive/swarm/karla-reports/Selection.md](../../archive/swarm/karla-reports/Selection.md)
+- [shared/nanosurf/NEW_DATA_2026-12-17.md](../../shared/nanosurf/NEW_DATA_2026-12-17.md)
 
 ## Candidate methods, including untested ideas
 

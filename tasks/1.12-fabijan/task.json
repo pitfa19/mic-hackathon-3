@@ -9,16 +9,17 @@
   "scoring": "The brief asks for a quality score with examples. The offline proxy measures agreement of horizontal and vertical gradients between forward and reverse scans. No silicon reference score exists.",
   "best": "Polymer proxy only. Gradient agreement fell from 0.809 to 0.757 with added noise and row offsets.",
   "findings": "The test shows sensitivity to injected degradation in one polymer scan. The original noise level is unknown and no silicon or tip-wear examples were evaluated.",
-  "data": "The original silicon image stack requires authorized access. The Nanosurf 2.0.7 package includes an SBS-PS polymer example for an offline demonstration only.",
+  "data": "Open since 17 December: 40 silicon scans in four series on the organizer’s Google Drive. No labels for noise or tip wear and no stated licence. The earlier proxy used the SBS-PS polymer example.",
   "reproduce": "Inspect the recorded t112_quality.py output in nanosurf/BASELINE.md. The listed python3 t112_quality.py command from nanosurf uses only the package example and cannot reproduce the silicon task.",
   "next": [
-    "Deferred until an authorized silicon stack, acquisition metadata and independent quality references are available. No instrument work."
+    "Build and test the score on the 40 silicon scans. Keep one whole series closed until the end."
   ],
   "submission": "A silicon quality score and examples distinguishing signal, artifacts and tip degradation are still missing.",
   "sources": [
     "shared/nanosurf/BASELINE.md",
     "tasks/1.12-fabijan/baseline/t112_quality.py",
     "archive/swarm/DEFERRED.md",
-    "archive/swarm/karla-reports/Selection.md"
+    "archive/swarm/karla-reports/Selection.md",
+    "shared/nanosurf/NEW_DATA_2026-12-17.md"
   ]
 }

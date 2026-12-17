@@ -20,7 +20,7 @@ The brief asks for a quality score with examples. The offline proxy measures agr
 
 ## Data and access
 
-The original silicon image stack requires authorized access. The Nanosurf 2.0.7 package includes an SBS-PS polymer example for an offline demonstration only.
+Open since 17 December: 40 silicon scans in four series on the organizer’s Google Drive. No labels for noise or tip wear and no stated licence. The earlier proxy used the SBS-PS polymer example.
 
 ## Reproduction
 
@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next decision
 
-1. Deferred until an authorized silicon stack, acquisition metadata and independent quality references are available. No instrument work.
+1. Build and test the score on the 40 silicon scans. Keep one whole series closed until the end.
 
 ## Delivery requirements
 

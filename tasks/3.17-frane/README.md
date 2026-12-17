@@ -20,7 +20,7 @@ The brief requires operator validation on real position-sensor data. No numeric 
 
 ## Data and access
 
-Real irregular point clouds, the coordinate transform and archived operator checks are absent. A commanded scan grid cannot replace them.
+One real point cloud with a steep wall and two top-view photos arrived by mail on 17 December. They are not in the repo. The coordinate transform and operator checks are still missing.
 
 ## Reproduction
 
@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next decision
 
-1. Keep deferred until authorized sensor clouds, instrument registration and operator validation records are available.
+1. Test the planner on hidden patches of the real cloud and ask Nanosurf for permission to show the files.
 
 ## Delivery requirements
 

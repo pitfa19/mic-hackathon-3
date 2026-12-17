@@ -14,5 +14,6 @@ No independent review in this snapshot.
 
 - [shared/nanosurf/BASELINE.md](../../shared/nanosurf/BASELINE.md)
 - [shared/nanosurf/t315_317_smoke.py](../../shared/nanosurf/t315_317_smoke.py)
+- [shared/nanosurf/NEW_DATA_2026-12-17.md](../../shared/nanosurf/NEW_DATA_2026-12-17.md)
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->
