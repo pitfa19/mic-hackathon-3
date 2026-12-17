@@ -41,9 +41,9 @@ def fig_outcomes(path, size=(7.0, 3.6), fs=7):
             ax.text(101, y + off, "locked" if ver == "v1" else "v2, post-hoc", va="center", fontsize=fs - 1.5, color=PAL["muted"])
         ticks.append(y + 0.21); labels.append(name); y += 1.1
     ax.set_yticks(ticks, labels, fontsize=fs); ax.invert_yaxis(); ax.set_xlim(0, 118); ax.set_xlabel("% of maps")
-    ax.grid(axis="y", visible=False); ax.tick_params(axis="y", length=0)
+    ax.grid(False); ax.set_axisbelow(True); ax.tick_params(axis="y", length=0)
     handles = [plt.Rectangle((0, 0), 1, 1, color=PAL[c]) for _, _, c in ORDER]
-    ax.legend(handles, [l for _, l, _ in ORDER], ncol=2, frameon=False, fontsize=fs - 0.5, loc="upper center", bbox_to_anchor=(0.45, -0.16))
+    ax.legend(handles, [l for _, l, _ in ORDER], ncol=4, frameon=False, fontsize=fs - 0.5, loc="lower center", bbox_to_anchor=(0.45, 1.0), columnspacing=1.2, handlelength=1.2)
     f.savefig(path, bbox_inches="tight", dpi=200); plt.close(f)
 
 def fig_sbs(path, size=(7.0, 2.4), fs=8):
