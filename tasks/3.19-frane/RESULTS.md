@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-On 124 unused BSE pairs of the same 12 regions: frozen rule cuts error from 5.12 to 3.32 pp at 75% answered (cost 5.11 vs 12.26 M us for always slow; beats random p=0.037), but 18% wrong accepts (17/93) FAILS our 5% safety limit (12/17 at 5 kV). Earlier 12-region Helios NanoLab 10 kV check: 1.68 pp, 10/12 answered, 0 wrong of 10.
+On 124 unused BSE pairs of the same 12 regions: frozen rule cuts error from 5.12 to 3.32 pp at 75% answered (cost 5.11 vs 12.26 M us for always slow; beats random p=0.037), but 17 of 93 accepted answers (18%) are wrong, FAILING our 5% safety limit (12/17 at 5 kV). A post-hoc baseline, slow at 5 kV and quick otherwise, scores 3.18 pp at 100% answered for 4.90 M us (24/124 wrong): the rule's edge is only that it abstains.
 
-All 774 image/mask pairs in Zenodo 21931379 share 12 masks of the same 12 regions (3 states of one HCCI alloy), so this tests new microscopes, voltages and detectors, NOT new samples. Frozen rule passed coverage (75%, CI 54-94%) and beat equal-cost random (4.78 pp, diff -1.46 pp, CI -2.88 to -0.34, region-exchange p=0.037; within-state -1.24 pp), at under half the cost of always slow (5.11 vs 12.26 M us, always slow MAE 2.83 pp, 17% wrong). Safety FAILED: 17 of 93 accepted (18%, CI 9-29%) exceeded 5 pp error (16/17 accepted straight from quick image; 12/17 at 5 kV; 8/17 on VEGA3). Post-hoc, excluding 5 kV and VEGA3 left 2/44 wrong (5%, 1.82 pp). Familiarity (S7) barely hit AUC 0.71 for quick error above 3 pp (p=0.008), fell to 0.62 without the 3 regions that inspired it (disagreement 0.81), scored 0.60 for errors above 5 pp, missed 5 kV, and failed to help the rule (version F unchanged; version C cut coverage to 60%, raised cost 32% and wrong share to 20%). Reference masks were not systematically too wide (mean -2.82 pp, 2/12 positive). Exploratory SE (128 pairs): 1.58 pp, 69% answered, 3/88 wrong; InLens (105 pairs): 3.48 pp, 11/71 wrong. Earlier 12-region Helios NanoLab 10 kV check (next to this): 1.68 pp state-avg, 10/12 accepted, 0 wrong, cost 3.91 vs 10.91 M us (starter baselines 14.26-20.97 pp).
+All 774 image/mask pairs in Zenodo 21931379 share 12 masks of the same 12 regions (one HCCI alloy): this tests new microscopes, voltages and detectors, NOT new samples. The rule passed coverage (75%, CI 54-94%) and beat random with the same slow count (4.78 pp, expected cost 4.96 M us; difference -1.46 pp, CI -2.88 to -0.34, region-exchange p=0.037). Safety FAILED: 17 of 93 accepted (18%, CI 9-29%) exceeded 5 pp (16/17 straight from the quick image, 12/17 at 5 kV). Training mean 14.17 pp. Post-hoc baseline, slow at 5 kV and quick otherwise: 3.18 pp, 100% answered, 24/124 wrong, 4.90 M us; without refusals the rule scores 3.82 pp. Why it failed: (1) gate slopes differ 12.9x between held-out specimens, so 30 of 31 refusals fall on AsCast; (2) at 5 kV all four networks predicted 0.0-1.8% carbide on three overviews with 21.8-26.5% reference, so disagreement stayed low and 20-26 pp errors were accepted. Post-hoc idea only: BSE-vs-SE quick disagreement, AUC 0.82. Of 45 upgrades 20 helped, 21 were wasted, 4 hurt. Familiarity (S7) did not help. Earlier 12-region check (next to this only): 1.68 pp, 10/12 accepted, 0 wrong.
 
 Last review [02](../../archive/swarm/karla-reports/reviews/02.md) · blocked or inconclusive.
 
@@ -25,6 +25,11 @@ Last review [02](../../archive/swarm/karla-reports/reviews/02.md) · blocked or 
 - [shared/dl4em/BASELINE.md](../../shared/dl4em/BASELINE.md)
 - [archive/swarm/results.jsonl](../../archive/swarm/results.jsonl)
 - [tasks/3.19-frane/research/experiments/3.19-r2.md](../../tasks/3.19-frane/research/experiments/3.19-r2.md)
+- [tasks/3.19-frane/solutions/frane/audit.py](../../tasks/3.19-frane/solutions/frane/audit.py)
+- [tasks/3.19-frane/solutions/frane/notebooks/01_replay_and_audit.ipynb](../../tasks/3.19-frane/solutions/frane/notebooks/01_replay_and_audit.ipynb)
+- [tasks/3.19-frane/solutions/frane/full_test/results/decision_trace_124.csv](../../tasks/3.19-frane/solutions/frane/full_test/results/decision_trace_124.csv)
+- [tasks/3.19-frane/solutions/frane/full_test/results/per_specimen_macro.csv](../../tasks/3.19-frane/solutions/frane/full_test/results/per_specimen_macro.csv)
+- [tasks/3.19-frane/solutions/frane/full_test/results/failure_diagnostics.json](../../tasks/3.19-frane/solutions/frane/full_test/results/failure_diagnostics.json)
 
 ## Independent checks
 
