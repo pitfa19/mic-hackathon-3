@@ -20,7 +20,7 @@ Use root mean squared error on measured optical pixels after spatial separation.
 
 ## Data and access
 
-UW record 24968106 totals 15.28 GB. The timing array was recovered. The optional wrinkle705_00.h5 stopped at an unverified 1,051,256,056 bytes after a manifest error.
+UW record 24968106 totals 15.28 GB. The timing array was recovered. Karla verified wrinkle705_00.h5 at 13,968,325,110 bytes against the published MD5 and checked its HDF5 signature. No new optical score.
 
 ## Reproduction
 
@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Validate the manifest parser on unnamed legacy entries, duplicate targets and changed checksums before any authorized continuation.
+1. Check the channel definitions and axis order before deriving any additional predictors.
 2. Compare timing features against curvature with shifts fitted separately inside each training fold.
 3. Test the worst block against a timing-shuffled control and report interval coverage after optical blurring.
 

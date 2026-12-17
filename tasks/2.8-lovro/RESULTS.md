@@ -16,6 +16,8 @@ Last review [09](../../archive/swarm/karla-reports/reviews/09.md) · blocked or 
 - [shared/gyms-data/RESULTS.md](../../shared/gyms-data/RESULTS.md)
 - [tasks/2.8-lovro/research/experiments/2.8-r2.md](../../tasks/2.8-lovro/research/experiments/2.8-r2.md)
 - [archive/swarm/DEFERRED.md](../../archive/swarm/DEFERRED.md)
+- [tools/public_inputs.json](../../tools/public_inputs.json)
+- [tools/verify_input.py](../../tools/verify_input.py)
 
 ## Independent checks
 

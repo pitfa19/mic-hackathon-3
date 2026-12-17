@@ -17,6 +17,9 @@ No independent review in this snapshot.
 - [tasks/1.21-fabijan/baseline/t121/1.21_README.md](../../tasks/1.21-fabijan/baseline/t121/1.21_README.md)
 - [tasks/1.21-fabijan/baseline/t121/zip_listing.json](../../tasks/1.21-fabijan/baseline/t121/zip_listing.json)
 - [archive/swarm/DEFERRED.md](../../archive/swarm/DEFERRED.md)
+- [tasks/1.21-fabijan/baseline/t121/proxy-split.json](../../tasks/1.21-fabijan/baseline/t121/proxy-split.json)
+- [tools/public_inputs.json](../../tools/public_inputs.json)
+- [tools/verify_input.py](../../tools/verify_input.py)
 
 ## Candidate methods, including untested ideas
 

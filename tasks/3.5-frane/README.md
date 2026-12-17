@@ -20,7 +20,7 @@ Compare energy accuracy, uncertainty and acquisition time. Historical interpolat
 
 ## Data and access
 
-The 286 MB CoPc HDF5 file is on Fabijan’s laptop and passed integrity checks. Filter 32000 is the LZF codec bundled with h5py. One 40×40×64 chunk of each map read cleanly with stock h5py 3.16.0 and no plugin.
+The 286 MB CoPc HDF5 file is on Fabijan’s laptop and passed integrity checks. Filter 32000 is the LZF codec bundled with h5py. One 40×40×64 chunk of each map read cleanly with stock h5py 3.16.0 and no plugin. Karla also verified the 286,240,479-byte file against the pinned SHA256.
 
 ## Reproduction
 

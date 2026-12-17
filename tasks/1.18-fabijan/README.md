@@ -20,7 +20,7 @@ Use one fixed finder, match columns one-to-one within two pixels and report miss
 
 ## Data and access
 
-Both raw files are on Fabijan’s laptop and match the published sizes and MD5 values. The prepared ladder-30 set lists 108 validation images in nine groups and 252 test images in 21 groups, with no shared group. The ten experimental images are prepared separately.
+Both raw files are on Fabijan’s laptop and match the published sizes and MD5 values. The prepared ladder-30 set lists 108 validation images in nine groups and 252 test images in 21 groups, with no shared group. The ten experimental images are prepared separately. Karla verified the 41,089,350-byte experimental ZIP. A standalone numeric validation export is still needed there.
 
 ## Reproduction
 

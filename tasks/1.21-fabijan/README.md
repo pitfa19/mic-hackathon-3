@@ -20,7 +20,7 @@ Use identical DP800 splits and one starting model. Measure segmentation overlap,
 
 ## Data and access
 
-The public archive is on Fabijan’s laptop under llm-ml/t121 with 164 training and seven test pairs. The proxy split uses 144 training, 20 validation and seven test pairs. The archive’s own split file lists 131 training and 33 validation images. The organizer specifies 143, 20 and seven from 170 prepared pairs, and that membership is still missing.
+Karla verified the public archive against its published MD5. The 164 public training pairs form a frozen proxy split of 144 training and 20 validation pairs. The seven testing pairs stayed unopened during recovery. The archive split lists 131 training and 33 validation examples. The official 143/20/7 membership remains unavailable.
 
 ## Reproduction
 
@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Freeze the 144, 20 and seven proxy split and record its membership so all four strategies share it.
+1. Check that each comparison uses the same proxy training and validation names and ignore labels.
 2. Request the official 170-pair membership from the organizer and rerun on it if it arrives.
 3. Run B0 to B3 on the frozen split under a common budget and report overlap, phase fraction error, time and effort.
 

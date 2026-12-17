@@ -20,7 +20,7 @@ The recorded metric is region overlap. Independent discontinuity labels are miss
 
 ## Data and access
 
-Only the public annotated 640p subset was approved. All 52 images are on Fabijan’s laptop under bio-seg/dl_tilebac and total 8,076,598 bytes, matching the roster. The image missed on Karla is present with the expected SHA256. Discontinuity labels are still missing.
+All 52 approved public annotated 640p images are present on the laptop and Karla. The Karla files passed individual SHA256 checks and total 8,076,598 bytes. Weights remain unopened. Discontinuity labels are missing.
 
 ## Reproduction
 

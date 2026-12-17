@@ -17,6 +17,8 @@ Last review [27](../../archive/swarm/karla-reports/reviews/27.md) · blocked or 
 - [archive/swarm/karla-reports/reviews/27.md](../../archive/swarm/karla-reports/reviews/27.md)
 - [tasks/3.5-frane/research/experiments/3.5-r2.md](../../tasks/3.5-frane/research/experiments/3.5-r2.md)
 - [tasks/3.5-frane/research/experiments/3.5-r3.md](../../tasks/3.5-frane/research/experiments/3.5-r3.md)
+- [tools/public_inputs.json](../../tools/public_inputs.json)
+- [tools/verify_input.py](../../tools/verify_input.py)
 
 ## Independent checks
 

@@ -10,7 +10,7 @@ Estimate phase and gradients from electron holograms and decide when additional 
 
 **Local evidence** · Gradient policy accepted 0/6 synthetic scenes. Vacuum error rose from 0.00930 to 0.02293 rad.
 
-Gradient disagreement picked the same two weak fringes as the simpler rule. Rejecting everything gives no usable measurements. The separate vacuum diagnostic favored the zero predictor over spatial prediction.
+Gradient disagreement picked the same two weak fringes as the simpler rule. Rejecting everything gives no usable measurements. The separate vacuum diagnostic favored the zero predictor over spatial prediction. On 96 synthetic groups with bias bounded by 0.08 rad, interval loss fell from 0.25963 to 0.21889. Worst bounded coverage was 95.34%. With the stress condition included, loss rose from 0.41668 to 0.47854. Under stress alone, coverage fell from 24.43% to 3.50%. The bias bound needs independent support.
 
 Last review [24](../../archive/swarm/karla-reports/reviews/24.md) · negative.
 
@@ -20,7 +20,7 @@ Compare phase and gradient errors, interval coverage and width, false accepts an
 
 ## Data and access
 
-The holography starter generates repeat acquisitions for six scenes per split. Public experimental pairs are single observations. The starter needs a separate local checkout.
+The holography starter generates repeat acquisitions for six scenes per split. Public experimental pairs are single observations. The starter needs a separate local checkout. Karla verified the minus reference and object DM4 stacks against their published MD5 values. This verifies file integrity only.
 
 ## Reproduction
 
