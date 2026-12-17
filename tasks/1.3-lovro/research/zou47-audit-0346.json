@@ -1,0 +1,31 @@
+{
+  "task": "1.3",
+  "finding": "Independent synthetic check. Reversal respected the 0.695 cap and preserved all 3,840 reset picks. Squared loss increased from 0.202440 to 0.203235 and accepted misses rose from 1,893 to 1,900.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Synthetic replay",
+      "review": "62",
+      "report_sha256": "b681a2fd26dfc5be3d7a8edc11d8a31738db2c4f8c7de3c4f1711c6153be918d",
+      "charges": [
+        {
+          "id": 2073,
+          "rc": 0
+        },
+        {
+          "id": 2076,
+          "rc": 0
+        },
+        {
+          "id": 2084,
+          "rc": 0
+        },
+        {
+          "id": 2089,
+          "rc": 0
+        }
+      ],
+      "results": null
+    }
+  ]
+}

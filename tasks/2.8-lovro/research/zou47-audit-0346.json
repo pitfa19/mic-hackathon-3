@@ -1,0 +1,27 @@
+{
+  "task": "2.8",
+  "finding": "On 98 previously exposed training queries in 55 element sets, 50 template shortlists had no passing structure versus 52 for diversity and 54 for set12. The paired interval against diversity reached zero. All gains came on clean images.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Exposed training library",
+      "review": "61",
+      "report_sha256": "b229a3ac2e4cd31bfe527893f2bcc10a11f43271eda537558b4d5179e0c103f6",
+      "charges": [
+        {
+          "id": 2083,
+          "rc": 0
+        },
+        {
+          "id": 2087,
+          "rc": 0
+        },
+        {
+          "id": 2094,
+          "rc": 0
+        }
+      ],
+      "results": null
+    }
+  ]
+}
