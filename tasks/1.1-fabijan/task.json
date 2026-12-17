@@ -7,16 +7,16 @@
   "evidence": "preliminary",
   "goal": "Assign reflection indices consistently when two crystal axes differ by only 0.3%.",
   "scoring": "Use only the unit-cell dimensions and angles. The organizers try to solve the aspirin structure from the indexed reflections and intensities. No local reference score exists.",
-  "best": "Karla processed 664 experimental frames and exported 1,361 provisional reflections from 59 frames. Structure recovery remains open.",
+  "best": "Karla replay A indexed 507 of 664 real frames and used 275 for merging. The worker reports recovery of a 13-atom aspirin model in its charge-flipping runs. Independent replay and agreement with the reference remain to be verified.",
   "findings": "In the earlier run, 46 of the 59 provisional frames admitted an alternative axis assignment under a changed detector model. The team calibration rule excluded all 59 from the confidence-filtered table. Earlier peak counts, synthetic targets and confidence cutoffs document prior experiments only.",
   "data": "Karla contains all 666 entries in the saved OneDrive inventory: 664 TIFFs, datainfo.txt and the reference CIF. Follow RESTART.md for provenance, geometry and the Slack cross-check.",
   "reproduce": "Follow RESTART.md for the Karla raw-data and export paths. The original experimental result is in execution-20261217T1059Z/1.1/result.json on the mini.",
   "next": [
-    "Attempt structure recovery from the provisional real table and run an established workflow on the raw frames.",
-    "Resolve the near-equal axis assignments across usable experimental frames and export indices with measured intensities.",
-    "Replay the structure solution and compare the fixed model to the supplied reference. Keep the task open until recovered."
+    "Verify the recovered model and both axis settings against the final replay and reference.",
+    "Document which experimental frames contributed to the merge and any unresolved assignments.",
+    "Package the verified reflection table and runnable structure recovery workflow."
   ],
-  "submission": "Supply runnable software, instructions and a reflection table containing h, k, l and intensity. Structure recovery remains unchecked.",
+  "submission": "Supply runnable software, instructions and h, k, l and intensity. Record independent structure replay, the final axis assignment and comparison with the supplied reference.",
   "sources": [
     "tasks/1.1-fabijan/RESTART.md",
     "shared/data-access-a/BASELINE.md",

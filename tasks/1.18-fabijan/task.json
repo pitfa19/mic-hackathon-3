@@ -9,12 +9,12 @@
   "scoring": "Use the same finder on raw and enhanced images. The organizer scorer matches coordinates one-to-one within two pixels. Report missing and extra columns, matched position error, full coverage, and failure rate and reliable yield at 25%, 50%, 75% and 100% requested image coverage. Image success is F1 of at least 0.8. Group variants by scene and freeze on development data before experimental evaluation.",
   "best": "On ten labeled experimental images, smoothing increased misses from 25 to 51 and reduced mean position error among matched columns from 0.4103 to 0.2609 pixels. Raw and smoothed detection F1 were 0.9436 and 0.9274.",
   "findings": "The Apple M5 laptop ran the organizer baseline. On the 21-scene synthetic test subset smoothing increased F1 from 0.8429 to 0.9692. All ten real images passed the image-level F1 threshold with both settings. Karla later tested alternatives on private synthetic scenes. The separate-export requirement, closed real-data evaluation, fixed run allowances and tenfold recovery target were internal choices. These runs did not establish experimental transfer.",
-  "data": "The catalog includes ten labeled ParticleLocSeg experimental images, the 500-scene noise ladder with 12 variants per scene, optional 10,000-image synthetic training data and optional Wei raw transfer. The current organizer importer retains 94 of 104 Wei experimental records. The laptop prepared 30 ladder scenes. Karla has an additional 968-TIFF ZIP and two complete weight files. See the audit for file roles and cache status.",
+  "data": "Karla now has prepared organizer manifests for all 6,000 ladder images and 94 corrected Wei records. Its real-results directory contains the ten-image replay and an annotated crop. The historical laptop baseline used 30 ladder scenes. The separate supplemental TIFF ZIP and model weight inventory are covered by the worker brief.",
   "reproduce": "Use organizer revision cd3a2869 or a documented successor. Its downloader verifies source files, and its converter writes numeric arrays and grouped manifests. Replay the historical ten-image and 30-scene baseline with the official scorer. Record any newly evaluated data and preserve earlier split exposure.",
   "next": [
-    "Worker running on Karla with personal Codex Astra 6.2 High Fast. Verify the input inventory and replay the exposed baseline.",
-    "Show the paired experimental failure review and all-ten counts while organizer-data recovery proceeds.",
-    "Evaluate the frozen method on the full grouped ladder and corrected Wei transfer set and deliver the reproducible organizer package."
+    "Review the paired ten-image results and annotated crop on Karla.",
+    "Verify the remaining source inventory and grouped ladder comparisons.",
+    "Evaluate the frozen method on corrected Wei transfer and independently replay its results."
   ],
   "submission": "The organizer asks for a runnable method and environment instructions, coordinate and confidence CSV, full and selective scores, a raw/enhanced overlay showing at least one failure, and a short scientific interpretation.",
   "sources": [

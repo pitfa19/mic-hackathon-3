@@ -8,7 +8,7 @@ Register organizer optical and AFM measurements and predict photoluminescence br
 
 [Baseline](../../tasks/1.5-fabijan/baseline) · [Solutions](../../tasks/1.5-fabijan/solutions) · [Data](../../tasks/1.5-fabijan/data) · [Research](../../tasks/1.5-fabijan/research) · [registration notes](../../shared/registration/BASELINE.md)
 
-**Local evidence** · Historical row-block replay on 880 optical pixels of one field: surface shape gave 70.57 counts RMS error, amplitude 70.51, timing 79.67 and shuffled timing 71.13.
+**Local evidence** · The Karla run produced registered brightness maps on the 128 by 64 AFM grid, uncertainty and coverage arrays and six-spot decay analysis. Pooled holdout RMSE was 80.264 counts for registered linear height and 76.383 for the height_auto arm.
 
 Electrical timing gains depended on the spatial split. The Zenodo and helper coordinates for the six spots differ by three to four optical rows. The display fit put 100 optical centers outside the AFM footprint. Earlier error targets and timing gates are historical. The fine brightness map requires optical-scale validation and sensitivity analysis.
 
@@ -30,9 +30,9 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Register brightness with AFM height, mark overlap and extrapolated edges, and overlay both six-spot coordinate sets.
-2. Compare the height baseline with additional AFM channels on matched optical holdouts. Show projected brightness, residuals, uncertainty and all six measured decays.
-3. Replay the registered measurements, predicted map, held-out errors and six-curve analysis from organizer inputs. A height-only result qualifies.
+1. Review the frozen brightness and height-only predictions, coverage and held-out comparisons.
+2. Inspect the six measured decays and their coordinate registration.
+3. Reconcile replay outputs and state what can be resolved beyond the measured optical grid.
 
 ## Delivery requirements
 

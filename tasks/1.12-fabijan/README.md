@@ -30,9 +30,9 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Score all 40 silicon scans offline on Karla using the recorded channels in both directions. Compare against the frozen topography-only baseline.
-2. Attempt all 35 repeat pairs and show private coverage, a convincing repeat, an ambiguous pair and the blur-plus-noise counterexample.
-3. Deliver per-scan quality scores and confidence, repeat evidence and replay commands. Document possible wear separately.
+1. Review all 35 repeat-pair records in the Karla silicon-scan-quality output and their quality flags.
+2. Compare all-channel quality scoring against the frozen topography-only baseline and inspect counterexamples.
+3. Deliver offline scan scores, confidence and replay. Keep possible wear and public-figure permission separate.
 
 ## Delivery requirements
 

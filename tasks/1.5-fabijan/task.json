@@ -7,14 +7,14 @@
   "evidence": "negative",
   "goal": "Register organizer optical and AFM measurements and predict photoluminescence brightness on the AFM grid. Analyze the six measured optical decays as secondary evidence.",
   "scoring": "Use root mean squared error on measured optical pixels after spatial separation. Register on training regions only. There is no independent nanoscale truth or official scalar score.",
-  "best": "Historical row-block replay on 880 optical pixels of one field: surface shape gave 70.57 counts RMS error, amplitude 70.51, timing 79.67 and shuffled timing 71.13.",
+  "best": "The Karla run produced registered brightness maps on the 128 by 64 AFM grid, uncertainty and coverage arrays and six-spot decay analysis. Pooled holdout RMSE was 80.264 counts for registered linear height and 76.383 for the height_auto arm.",
   "findings": "Electrical timing gains depended on the spatial split. The Zenodo and helper coordinates for the six spots differ by three to four optical rows. The display fit put 100 optical centers outside the AFM footprint. Earlier error targets and timing gates are historical. The fine brightness map requires optical-scale validation and sensitivity analysis.",
   "data": "Karla holds all 15 organizer files from UW Zenodo 24968106. Use the UW helpers and account for each input. RESTART.md identifies the 13 smaller files, the cached processed frequency traces and the raw HDF5.",
   "reproduce": "For the historical comparison, inspect metrics in review-1.5/audit.json in the mini execution-20261217T1059Z run. Under the approved brief, fit alignment using training regions, blur and sample the predicted map on the native optical grid and score held-out horizontal and vertical regions.",
   "next": [
-    "Register brightness with AFM height, mark overlap and extrapolated edges, and overlay both six-spot coordinate sets.",
-    "Compare the height baseline with additional AFM channels on matched optical holdouts. Show projected brightness, residuals, uncertainty and all six measured decays.",
-    "Replay the registered measurements, predicted map, held-out errors and six-curve analysis from organizer inputs. A height-only result qualifies."
+    "Review the frozen brightness and height-only predictions, coverage and held-out comparisons.",
+    "Inspect the six measured decays and their coordinate registration.",
+    "Reconcile replay outputs and state what can be resolved beyond the measured optical grid."
   ],
   "submission": "Deliver registered data, the predicted brightness map, uncertainty and support, held-out optical errors, six decay curves and runnable replay instructions.",
   "sources": [

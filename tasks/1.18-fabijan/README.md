@@ -20,7 +20,7 @@ Use the same finder on raw and enhanced images. The organizer scorer matches coo
 
 ## Data and access
 
-The catalog includes ten labeled ParticleLocSeg experimental images, the 500-scene noise ladder with 12 variants per scene, optional 10,000-image synthetic training data and optional Wei raw transfer. The current organizer importer retains 94 of 104 Wei experimental records. The laptop prepared 30 ladder scenes. Karla has an additional 968-TIFF ZIP and two complete weight files. See the audit for file roles and cache status.
+Karla now has prepared organizer manifests for all 6,000 ladder images and 94 corrected Wei records. Its real-results directory contains the ten-image replay and an annotated crop. The historical laptop baseline used 30 ladder scenes. The separate supplemental TIFF ZIP and model weight inventory are covered by the worker brief.
 
 ## Reproduction
 
@@ -30,9 +30,9 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Worker running on Karla with personal Codex Astra 6.2 High Fast. Verify the input inventory and replay the exposed baseline.
-2. Show the paired experimental failure review and all-ten counts while organizer-data recovery proceeds.
-3. Evaluate the frozen method on the full grouped ladder and corrected Wei transfer set and deliver the reproducible organizer package.
+1. Review the paired ten-image results and annotated crop on Karla.
+2. Verify the remaining source inventory and grouped ladder comparisons.
+3. Evaluate the frozen method on corrected Wei transfer and independently replay its results.
 
 ## Delivery requirements
 

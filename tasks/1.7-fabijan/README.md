@@ -8,7 +8,7 @@ Find corresponding regions in cryogenic X-ray and electron tomograms and align t
 
 [Baseline](../../tasks/1.7-fabijan/baseline) · [Solutions](../../tasks/1.7-fabijan/solutions) · [Data](../../tasks/1.7-fabijan/data) · [Research](../../tasks/1.7-fabijan/research) · [registration notes](../../shared/registration/BASELINE.md) · [Shared registration](../../shared/registration/scripts/rfi_match.py)
 
-**Local evidence** · No verified 3D placement on organizer data. On three real 2D slab pairs the original matched 0/3. Both magnitude matching and a deliberately displaced control matched 2/3.
+**Local evidence** · All 50 distinct electron volumes across 51 entries were attempted on Karla. The reviewed entry table marks all 51 entries unresolved. A provisional transform is available for each distinct volume.
 
 The first planar baseline ran on the M5 laptop, followed by planar comparisons on Karla and archive and fixture checks coordinated on the mini. The synthetic translation experiment reduced mean error from 0.795 to 0.066 voxels on 56 cases. Historical team plans restricted workers to headers, prohibited image decoding or downloads, capped starts and compute time, and used synthetic improvement targets and a 400 ms limit. Those restrictions belonged to individual runs. The organizers ask for real cross-modal 3D correspondence and quantified confidence.
 
@@ -24,15 +24,15 @@ All six organizer ZIPs from Zenodo 25072419, 25104872 and 25104929 are present o
 
 ## Reproduction
 
-Use data/karla-inventory.json to locate the six archives. To replay only the archived planar baseline, run python3 scripts/rfi_match.py 1.7 from the registration folder with the six organizer TIFFs restored. The previous synthetic and inventory results remain linked under research.
+Use the Karla cross-modal-registration project, REPLAY.md and reports/final for entry-level transforms, controls, scores and uncertainty.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.7 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 
-1. Run real 3D placement on Karla for all distinct electron volumes and retain both archive paths for Position 023.
-2. Show coverage across all three slabs and compare the strongest and most ambiguous placements with wrong-depth controls in three perpendicular views.
-3. Deliver the entry-level results, confidence evidence, transforms and replay commands, including unresolved cases.
+1. Finish evaluating the provisional transforms against the native-grid controls.
+2. Retain the two archive paths for Position 023 and its unresolved physical slab.
+3. Report supported and unresolved outcomes with entry-level transforms and reproducible evidence.
 
 ## Delivery requirements
 

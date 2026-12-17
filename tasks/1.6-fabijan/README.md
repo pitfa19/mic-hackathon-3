@@ -8,7 +8,7 @@ Locate each high-magnification tomogram inside a shared medium-resolution volume
 
 [Solutions](../../tasks/1.6-fabijan/solutions) · [Data](../../tasks/1.6-fabijan/data) · [Research](../../tasks/1.6-fabijan/research) · [registration notes](../../shared/registration/BASELINE.md) · [Shared registration](../../shared/registration/scripts/rfi_match.py)
 
-**Local evidence** · One real high volume was compared against 33 of 150 medium planes in a historical projection test. No verified real 3D placement or organizer score for the 14 volumes.
+**Local evidence** · Karla searched and independently replayed all 14 high-to-medium proposals. Its results table labels 12 supported, one partial and one unresolved under the worker’s tests.
 
 The strongest correlation and structural similarity favored different medium depths in the partial test. Later 5.24-fold translation gains came from synthetic data. The mini validator passed 674 of 674 fresh fixture checks. Metadata-only scope, synthetic targets and start limits were historical team choices. Earlier evidence remains in the linked audit records.
 
@@ -20,19 +20,19 @@ The RFI notebook transforms the lower-resolution volume before projecting three 
 
 ## Data and access
 
-The organizer lists one low, one medium and 14 high reconstructions in two families. Karla holds the IsoNet medium and high archives, 64.33 GB combined, previously verified against publisher checksums. The full IsoNet low and WARP archives were not located in the Karla project inventory. The medium grid is 1122 by 1122 by 150 at 40 angstroms. The 14 high grids are 552 by 552 by 68 at 11 angstroms.
+All four organizer archives on Karla passed the publisher MD5 checks, including the low and WARP releases. The high-to-medium results and cross-reconstruction checks cover all 14 high volumes.
 
 ## Reproduction
 
-The historical projection test uses python3 scripts/rfi_match.py 1.6 from registration with local MRC files. It cannot reproduce the full 3D scorer. The complete medium volume is under data/et_med_full and a truncated 33-plane copy under data/et_med. Average each error series in research/public-1217/evidence.json separately for validation and holdout.
+Use the Karla multiscale-registration project, PROGRESS.md, METHODS.md, results.csv, saved transforms and replay directory. The old 33-plane projection and synthetic tests are historical.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.6 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 
-1. Fetch the two remaining organizer archives and verify their checksums on Karla.
-2. Attempt all 14 high-to-medium registrations, replay transforms and show the strongest and weakest candidates with displaced controls.
-3. Check WARP and the medium-to-low link. Deliver a status and evidence for each case, including unresolved placements.
+1. Review the 12 supported, one partial and one unresolved high-to-medium placements.
+2. Reconcile the WARP checks and medium-to-low evidence, with controls and coordinate conventions.
+3. Deliver transforms, replay and per-case limitations for both scales.
 
 ## Delivery requirements
 

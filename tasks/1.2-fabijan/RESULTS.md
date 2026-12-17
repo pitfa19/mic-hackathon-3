@@ -2,7 +2,7 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Full-archive baseline: linear interpolation averaged 37.88 dB over 590 SICM images at 25% random missing rows.
+Karla reproduced the full-archive linear baseline of 37.88 dB on 590 images at 25% random missing rows. The first review reports development results separately on 144 images and reserves 123 images by acquisition.
 
 On 31 frames in eight historically exposed sequences at 75% measured rows, adaptive scheduling raised error by 2.65% with local reconstruction and lowered it by 14.14% with temporal reconstruction. The earlier smoothing gain on 24 images came with worse texture. The 250 ms cutoff, synthetic targets and run caps applied to earlier experiments.
 

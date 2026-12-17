@@ -8,7 +8,7 @@ Assign reflection indices consistently when two crystal axes differ by only 0.3%
 
 [Baseline](../../tasks/1.1-fabijan/baseline) · [Data](../../tasks/1.1-fabijan/data) · [Research](../../tasks/1.1-fabijan/research) · [data-access-a notes](../../shared/data-access-a/BASELINE.md)
 
-**Local evidence** · Karla processed 664 experimental frames and exported 1,361 provisional reflections from 59 frames. Structure recovery remains open.
+**Local evidence** · Karla replay A indexed 507 of 664 real frames and used 275 for merging. The worker reports recovery of a 13-atom aspirin model in its charge-flipping runs. Independent replay and agreement with the reference remain to be verified.
 
 In the earlier run, 46 of the 59 provisional frames admitted an alternative axis assignment under a changed detector model. The team calibration rule excluded all 59 from the confidence-filtered table. Earlier peak counts, synthetic targets and confidence cutoffs document prior experiments only.
 
@@ -30,13 +30,13 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Attempt structure recovery from the provisional real table and run an established workflow on the raw frames.
-2. Resolve the near-equal axis assignments across usable experimental frames and export indices with measured intensities.
-3. Replay the structure solution and compare the fixed model to the supplied reference. Keep the task open until recovered.
+1. Verify the recovered model and both axis settings against the final replay and reference.
+2. Document which experimental frames contributed to the merge and any unresolved assignments.
+3. Package the verified reflection table and runnable structure recovery workflow.
 
 ## Delivery requirements
 
-Supply runnable software, instructions and a reflection table containing h, k, l and intensity. Structure recovery remains unchecked.
+Supply runnable software, instructions and h, k, l and intensity. Record independent structure replay, the final axis assignment and comparison with the supplied reference.
 
 [Open result history](RESULTS.md) · [Edit task record](task.json)
 

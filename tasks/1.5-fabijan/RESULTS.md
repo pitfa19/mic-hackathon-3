@@ -2,7 +2,7 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Historical row-block replay on 880 optical pixels of one field: surface shape gave 70.57 counts RMS error, amplitude 70.51, timing 79.67 and shuffled timing 71.13.
+The Karla run produced registered brightness maps on the 128 by 64 AFM grid, uncertainty and coverage arrays and six-spot decay analysis. Pooled holdout RMSE was 80.264 counts for registered linear height and 76.383 for the height_auto arm.
 
 Electrical timing gains depended on the spatial split. The Zenodo and helper coordinates for the six spots differ by three to four optical rows. The display fit put 100 optical centers outside the AFM footprint. Earlier error targets and timing gates are historical. The fine brightness map requires optical-scale validation and sensitivity analysis.
 

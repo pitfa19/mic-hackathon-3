@@ -12,9 +12,9 @@
   "data": "The official Google Drive listing and the two Karla raw directories matched on all 40 filenames and byte lengths, totaling 902,502,480 bytes. Albert, Clara and Diana have eight scans each and Bob has 16. The 500 × 500 WaveMode scans cover 1 µm square in both directions. Use item_name and scanner offsets within session to identify repeats. The meanings of the series names and probe history are unconfirmed. Fabijan sent the separate public-figure permission request on 17 December at 13:22 CET. No reply was located in the checked FER Outlook thread.",
   "reproduce": "From solutions/silicon run python3 -B check_review.py for the saved comparison. The README documents replay from the original silicon files.",
   "next": [
-    "Score all 40 silicon scans offline on Karla using the recorded channels in both directions. Compare against the frozen topography-only baseline.",
-    "Attempt all 35 repeat pairs and show private coverage, a convincing repeat, an ambiguous pair and the blur-plus-noise counterexample.",
-    "Deliver per-scan quality scores and confidence, repeat evidence and replay commands. Document possible wear separately."
+    "Review all 35 repeat-pair records in the Karla silicon-scan-quality output and their quality flags.",
+    "Compare all-channel quality scoring against the frozen topography-only baseline and inspect counterexamples.",
+    "Deliver offline scan scores, confidence and replay. Keep possible wear and public-figure permission separate."
   ],
   "submission": "Provide an image-quality score with examples showing how it distinguishes reproducible surface detail from noise and artifacts. Report when the reward fails and what the evidence can support about tip degradation.",
   "sources": [

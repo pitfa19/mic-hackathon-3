@@ -2,7 +2,7 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-One real high volume was compared against 33 of 150 medium planes in a historical projection test. No verified real 3D placement or organizer score for the 14 volumes.
+Karla searched and independently replayed all 14 high-to-medium proposals. Its results table labels 12 supported, one partial and one unresolved under the worker’s tests.
 
 The strongest correlation and structural similarity favored different medium depths in the partial test. Later 5.24-fold translation gains came from synthetic data. The mini validator passed 674 of 674 fresh fixture checks. Metadata-only scope, synthetic targets and start limits were historical team choices. Earlier evidence remains in the linked audit records.
 

@@ -2,7 +2,7 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Public 2D SEM only: 73/169 baseline, 83/169 independently replayed and 86/169 in a later development run. No verified real 3D rankings or hidden-set score.
+Karla ranked 1,252 masks across 236 cases. On the reserved subset the learned ranker reduced mean Dice loss from 0.0958 to 0.0047 across two cryoET volumes, increased loss from 0 to 0.0493 on one placenta volume, and selected 42 of 44 proofread SEM masks versus 7 of 44 for the baseline.
 
 The mini produced four-way rankings and an inspection viewer. A risk queue surfaced 23 mistaken choices in 34 reviews versus 17.30 expected at random on the same exposed 2D cases. Actual corrections and time savings remain unmeasured. Two-box and 34-case review settings, evaluation caps, synthetic targets and the later aggregate-only scope were historical run choices. See the input audit for hosts, evidence and organizer clarifications.
 

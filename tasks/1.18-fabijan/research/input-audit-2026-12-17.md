@@ -20,4 +20,6 @@ The laptop measured raw versus Gaussian smoothing. Synthetic test F1 increased f
 
 Karla’s earlier execution job restricted runs to standalone numeric validation exports or generated scenes, prohibited access to the mixed source and test inputs, and set 16 lead starts, 55 compute-minutes and a review reserve of six. Round 9 pursued tenfold missed-site recovery on private synthetic scenes. It recovered 270 of 4,823 misses against its prior method. These are historical internal targets and synthetic results. The organizer’s protocol instead preserves scene groups and freezes choices before experimental evaluation. The M5 historical results and the 21 original test scenes are already exposed. [Karla run history](experiments/1.18.md)
 
-Restart decisions are pending. No new task worker was launched for this audit.
+The restart decisions were pending at the time of this audit.
+
+The subsequent Karla run prepared the 6,000-image ladder and 94-image corrected Wei manifests and replayed the ten experimental images. See the [current task](../README.md) for progress and the [approved brief](../RESTART.md) for scope.

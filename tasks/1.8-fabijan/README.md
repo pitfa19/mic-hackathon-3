@@ -2,13 +2,13 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L139-L158) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**In progress** · [Fabijan](../../team/FABIJAN.md) · P0 · medium effort · Replayed gain
+**Done** · [Fabijan](../../team/FABIJAN.md) · P0 · medium effort · Replayed gain
 
 Score and rank all candidate segmentations within each image or volume using information available at prediction time. Flag probable errors and prioritize expert review.
 
 [Baseline](../../tasks/1.8-fabijan/baseline) · [Solutions](../../tasks/1.8-fabijan/solutions) · [Data](../../tasks/1.8-fabijan/data) · [Research](../../tasks/1.8-fabijan/research) · [bio-seg notes](../../shared/bio-seg/BASELINE.md)
 
-**Local evidence** · Public 2D SEM only: 73/169 baseline, 83/169 independently replayed and 86/169 in a later development run. No verified real 3D rankings or hidden-set score.
+**Local evidence** · Karla ranked 1,252 masks across 236 cases. On the reserved subset the learned ranker reduced mean Dice loss from 0.0958 to 0.0047 across two cryoET volumes, increased loss from 0 to 0.0493 on one placenta volume, and selected 42 of 44 proofread SEM masks versus 7 of 44 for the baseline.
 
 The mini produced four-way rankings and an inspection viewer. A risk queue surfaced 23 mistaken choices in 34 reviews versus 17.30 expected at random on the same exposed 2D cases. Actual corrections and time savings remain unmeasured. Two-box and 34-case review settings, evaluation caps, synthetic targets and the later aggregate-only scope were historical run choices. See the input audit for hosts, evidence and organizer clarifications.
 
@@ -24,15 +24,13 @@ Karla holds the extracted 169-image SEM dataset with four masks per image, index
 
 ## Reproduction
 
-From bio-seg with local data, run python3 -I scripts/lamella_baseline.py dl_lamella for the 73-hit control. Review 01 documents the 83-hit rule and 4,056 candidate permutations.
+Use REPLAY.md in the segmentation-quality-ranking project on Karla. results/FINAL_REPORT.md records the checks and review/FIRST_REVIEW.md contains the example panels. Reversing candidate order preserved all ranks.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.8 /absolute/new/folder`. External inputs are separate.
 
-## Next tests after restart
+## Next decision
 
-1. Rank the supplied masks on Karla for both 3D collections first, then the 2D SEM images.
-2. Show first-review coverage, a sample ranked CSV, and convincing and ambiguous cases with image and mask evidence for each dataset.
-3. Deliver all per-case rankings, scores, error maps, expert-review priorities and runnable replay commands.
+1. Worker complete. Preserve the three ranking exports, the WL019 placenta regression and the frozen replay. Organizer-held outcomes remain unscored.
 
 ## Delivery requirements
 

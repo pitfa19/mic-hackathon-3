@@ -2,7 +2,7 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-No verified 3D placement on organizer data. On three real 2D slab pairs the original matched 0/3. Both magnitude matching and a deliberately displaced control matched 2/3.
+All 50 distinct electron volumes across 51 entries were attempted on Karla. The reviewed entry table marks all 51 entries unresolved. A provisional transform is available for each distinct volume.
 
 The first planar baseline ran on the M5 laptop, followed by planar comparisons on Karla and archive and fixture checks coordinated on the mini. The synthetic translation experiment reduced mean error from 0.795 to 0.066 voxels on 56 cases. Historical team plans restricted workers to headers, prohibited image decoding or downloads, capped starts and compute time, and used synthetic improvement targets and a 400 ms limit. Those restrictions belonged to individual runs. The organizers ask for real cross-modal 3D correspondence and quantified confidence.
 

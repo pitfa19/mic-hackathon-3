@@ -8,7 +8,7 @@ Reconstruct missing SICM measurements, quantify uncertainty and compare fixed an
 
 [Baseline](../../tasks/1.2-fabijan/baseline) · [Solutions](../../tasks/1.2-fabijan/solutions) · [Results](../../tasks/1.2-fabijan/results) · [Data](../../tasks/1.2-fabijan/data) · [Research](../../tasks/1.2-fabijan/research) · [recon-a notes](../../shared/recon-a/BASELINE.md)
 
-**Local evidence** · Full-archive baseline: linear interpolation averaged 37.88 dB over 590 SICM images at 25% random missing rows.
+**Local evidence** · Karla reproduced the full-archive linear baseline of 37.88 dB on 590 images at 25% random missing rows. The first review reports development results separately on 144 images and reserves 123 images by acquisition.
 
 On 31 frames in eight historically exposed sequences at 75% measured rows, adaptive scheduling raised error by 2.65% with local reconstruction and lowered it by 14.14% with temporal reconstruction. The earlier smoothing gain on 24 images came with worse texture. The 250 ms cutoff, synthetic targets and run caps applied to earlier experiments.
 
@@ -30,9 +30,9 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Compare fixed and adaptive schedules at equal scan cost on real sequences, including reconstruction using previous frames.
-2. Review a missing band, a damaged patch and a moving sequence alongside uncertainty, actual error and quality versus measured rows.
-3. Independently replay the package on acquisitions held out from the restart. A reproducible negative adaptive result qualifies.
+1. Use the first development review and compare fixed and adaptive schedules at equal scan cost.
+2. Evaluate uncertainty and previous-frame reconstruction on grouped acquisitions.
+3. Replay the frozen package on held-out acquisitions.
 
 ## Delivery requirements
 

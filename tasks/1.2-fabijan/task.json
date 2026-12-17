@@ -7,14 +7,14 @@
   "evidence": "verified",
   "goal": "Reconstruct missing SICM measurements, quantify uncertainty and compare fixed and adaptive line selection on real sequences.",
   "scoring": "Measure error, peak signal-to-noise ratio (PSNR), structural similarity and correlation on missing pixels. Preserve measured pixels and check calibration, texture and scan cost.",
-  "best": "Full-archive baseline: linear interpolation averaged 37.88 dB over 590 SICM images at 25% random missing rows.",
+  "best": "Karla reproduced the full-archive linear baseline of 37.88 dB on 590 images at 25% random missing rows. The first review reports development results separately on 144 images and reserves 123 images by acquisition.",
   "findings": "On 31 frames in eight historically exposed sequences at 75% measured rows, adaptive scheduling raised error by 2.65% with local reconstruction and lowered it by 14.14% with temporal reconstruction. The earlier smoothing gain on 24 images came with worse texture. The 250 ms cutoff, synthetic targets and run caps applied to earlier experiments.",
   "data": "Karla holds the complete organizer release, 590 image entries in Zenodo 24306933. Use the organizer starter kit and its masks. Group related acquisitions across splits and identify duplicates. RESTART.md records the archive path and checksum.",
   "reproduce": "For the full-archive baseline, average the 590 per-image scores in results/fill12/psnr_lin25_all.json. For the historical schedule comparisons, inspect review-1.2/audit.json in the mini execution-20261217T1059Z run. Use the organizer evaluator for the restart.",
   "next": [
-    "Compare fixed and adaptive schedules at equal scan cost on real sequences, including reconstruction using previous frames.",
-    "Review a missing band, a damaged patch and a moving sequence alongside uncertainty, actual error and quality versus measured rows.",
-    "Independently replay the package on acquisitions held out from the restart. A reproducible negative adaptive result qualifies."
+    "Use the first development review and compare fixed and adaptive schedules at equal scan cost.",
+    "Evaluate uncertainty and previous-frame reconstruction on grouped acquisitions.",
+    "Replay the frozen package on held-out acquisitions."
   ],
   "submission": "Provide runnable software, reconstructed images, uncertainty maps, a next-frame policy, held-out acquisition results and scan-cost curves from the organizer SICM release.",
   "sources": [
