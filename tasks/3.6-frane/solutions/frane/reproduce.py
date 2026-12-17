@@ -1,7 +1,7 @@
 """One entry command: rebuild every table and figure of task 3.6 from the small saved files in saved/. No simulator, no organiser data.
 
     python3 reproduce.py                    # about 30 s: tables, length, dose, figures, hash check, two re-estimates from saved measurements
-    python3 reproduce.py --recompute-all    # also re-estimates all 25 public-replay specimens (both versions) from the saved measurements, about 3 minutes
+    python3 reproduce.py --recompute-all    # also re-estimates all 25 public-replay specimens (both versions) from the saved measurements, about 1.5 minutes
     python3 reproduce.py --out results      # where to write (default: results/)
 
 Needs numpy, scipy, matplotlib (see requirements.txt). SIMULATION ONLY. What is rebuilt and what is only stored:

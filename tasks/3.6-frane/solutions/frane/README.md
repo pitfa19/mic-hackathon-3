@@ -29,7 +29,7 @@ python3 organiser_run.py --specimens /path/to/test --out mine.npz   # for the OR
 python3 /path/to/tem_cnt_data/score.py mine.npz /path/to/test       # the organiser's own scorer
 ```
 
-Needs Python 3.11 or newer with numpy, scipy and matplotlib (`requirements.txt`). Live imaging also needs the simulator's Python wheel `temtwin`, built from the organiser's [tem_sim](https://github.com/cab-ucf/tem_sim) repository (Rust; GPL-3.0-or-later, not included here) and the organiser's [tem_cnt_data](https://github.com/cab-ucf/tem_cnt_data) folder. `reproduce.py --recompute-all` also re-estimates all 25 replay specimens from the saved measurements (about 3 minutes; identical to the stored estimates, largest difference 0).
+Needs Python 3.11 or newer with numpy, scipy and matplotlib (`requirements.txt`). Live imaging also needs the simulator's Python wheel `temtwin`, built from the organiser's [tem_sim](https://github.com/cab-ucf/tem_sim) repository (Rust; GPL-3.0-or-later, not included here) and the organiser's [tem_cnt_data](https://github.com/cab-ucf/tem_cnt_data) folder. `reproduce.py --recompute-all` also re-estimates all 25 replay specimens from the saved measurements (about 1.5 minutes; identical to the stored estimates, largest difference 0).
 
 ### What the commands do
 
