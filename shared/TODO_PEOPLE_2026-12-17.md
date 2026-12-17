@@ -19,11 +19,11 @@ Why: each person gets one scored try per task and the best one counts. With thre
 5. Do the same for 3.3 with its own code. You get a second key.
 6. Tell Frane "keys ready". **Do not start a scored run yet.** The program is still practicing. You will get it with exact steps, and each scored run starts only after your yes.
 
-## 2. One mail to Nanosurf (Fabijan)
+## 2. Nanosurf publication request sent (Fabijan)
 
 Why: we used their real scans in six tasks. Without permission we cannot show a single picture of them in a paper, a video or public code.
 
-Before sending, ask Frane two things: whether a reply has already gone out, and to forward you the mail thread with Héctor Corte-León. Reply in that thread. Change the text as you like:
+Fabijan requested permission and a preferred credit line in the existing email thread on 17 December at 13:22 CET. A reply is pending in the checked FER Outlook thread. The text below is the earlier draft. Its technical questions about file letters and tip history were absent from the sent message.
 
 > Dear Héctor,
 >

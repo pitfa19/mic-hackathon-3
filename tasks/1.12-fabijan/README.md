@@ -8,19 +8,19 @@ Score silicon image quality so that real surface detail can be distinguished fro
 
 [Baseline](../../tasks/1.12-fabijan/baseline) · [Solutions](../../tasks/1.12-fabijan/solutions) · [nanosurf notes](../../shared/nanosurf/BASELINE.md)
 
-**Local evidence** · Silicon Clara series. Zero misses on 96 ordered degradation steps versus 32 for each control. No noise or spike warnings fired.
+**Local evidence** · All 40 silicon scans were used. On eight Clara scans the score ordered 96/96 injected degradation steps correctly. It also rewarded a synthetic blurred-and-noisy image above its original. Physical tip wear is unverified.
 
-15 of 21 adjacent pairs at the same recorded location passed registration. The synthetic noisy blur scored 0.751 versus 0.636 for the original. A high score cannot certify tip condition or drive optimization by itself.
+The original laptop baseline used a polymer example. Karla ran the real silicon scorer on forward/backward topography, with 32 lead scans and eight Clara review scans. The mini coordinated replay. Header locations and sessions identify 35 candidate same-location pairs. Of 21 adjacent same-location pairs checked, 15 exceeded the held-patch correlation threshold. The other 14 nonadjacent pairs lack a frozen registration result. No warning fired for any of the 16 Clara noise or 16 spike injections. Later mini/Karla rounds tested generated cases. Historical team constraints included 18 lead starts, six review starts, 65 compute minutes, a 1.1 GiB acquisition cap and fixed thresholds on this grid. In Albert_A_1, both directions also contain deflection, scanner position, controller signals and WaveMode baseline. The packaged scorer reads only Topography.
 
 No independent review in this snapshot.
 
 ## Scoring
 
-Count incorrect orderings on controlled degradation steps. Check individual warning triggers separately. No official score or wear labels.
+Assess whether a quality score rewards reproducible silicon surface detail and penalizes noise or artifacts. Use aligned repeat measurements as real evidence and describe their limitations. Scores on injected defects and on synthetic fixtures are separate diagnostics. No organizer quality or tip-wear labels or numeric scorer are documented.
 
 ## Data and access
 
-Open since 17 December: 40 silicon scans in four series on the organizer’s Google Drive. No labels for noise or tip wear and no stated licence. The earlier proxy used the SBS-PS polymer example.
+The official Google Drive listing and the two Karla raw directories matched on all 40 filenames and byte lengths, totaling 902,502,480 bytes. Albert, Clara and Diana have eight scans each and Bob has 16. The 500 × 500 WaveMode scans cover 1 µm square in both directions. Use item_name and scanner offsets within session to identify repeats. The meanings of the series names and probe history are unconfirmed. Fabijan sent the separate public-figure permission request on 17 December at 13:22 CET. No reply was located in the checked FER Outlook thread.
 
 ## Reproduction
 
@@ -30,11 +30,11 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next decision
 
-1. Test a noise-resistant blur check and independently verify warning thresholds.
+1. Agree with Fabijan on the offline reward, the role of tip-wear evidence, the first review and worker placement for the restart. Earlier in-progress work has its own saved results.
 
 ## Delivery requirements
 
-Include matched-scan evidence and the noisy blur failure. Tip wear remains unvalidated.
+Provide an image-quality score with examples showing how it distinguishes reproducible surface detail from noise and artifacts. Report when the reward fails and what the evidence can support about tip degradation.
 
 [Open result history](RESULTS.md) · [Edit task record](task.json)
 

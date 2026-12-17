@@ -2,6 +2,8 @@
 
 Run date: 2026-12-14. Machine: laptop (macOS), venv `.venv` (Python 3.12, uv). Nothing outbound was sent.
 
+**1.12 update, 17 December.** The original SharePoint and polymer findings below describe the laptop feasibility run. All 40 organizer silicon scans are now available on Karla. See the [current silicon task](../../tasks/1.12-fabijan/README.md).
+
 ## Data access (applies to 1.12-1.15)
 
 - Organisers' repo folders 1.12, 1.13, 1.14, 1.15, 3.15, 3.16, 3.17 each hold exactly one README (981-1198 bytes). No data, no example files, no notebooks. Text is the same as `_brief/problems.md`.

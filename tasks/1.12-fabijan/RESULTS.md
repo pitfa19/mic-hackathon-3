@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Silicon Clara series. Zero misses on 96 ordered degradation steps versus 32 for each control. No noise or spike warnings fired.
+All 40 silicon scans were used. On eight Clara scans the score ordered 96/96 injected degradation steps correctly. It also rewarded a synthetic blurred-and-noisy image above its original. Physical tip wear is unverified.
 
-15 of 21 adjacent pairs at the same recorded location passed registration. The synthetic noisy blur scored 0.751 versus 0.636 for the original. A high score cannot certify tip condition or drive optimization by itself.
+The original laptop baseline used a polymer example. Karla ran the real silicon scorer on forward/backward topography, with 32 lead scans and eight Clara review scans. The mini coordinated replay. Header locations and sessions identify 35 candidate same-location pairs. Of 21 adjacent same-location pairs checked, 15 exceeded the held-patch correlation threshold. The other 14 nonadjacent pairs lack a frozen registration result. No warning fired for any of the 16 Clara noise or 16 spike injections. Later mini/Karla rounds tested generated cases. Historical team constraints included 18 lead starts, six review starts, 65 compute minutes, a 1.1 GiB acquisition cap and fixed thresholds on this grid. In Albert_A_1, both directions also contain deflection, scanner position, controller signals and WaveMode baseline. The packaged scorer reads only Topography.
 
 No independent review in this snapshot.
 
