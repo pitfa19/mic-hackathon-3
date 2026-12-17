@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-All 14 high-to-medium placements were attempted on Karla and their published RFI evaluator scores reproduced exactly. The worker classified 12 as supported, TS008 as partial and TS006 as unresolved.
+Regional correlations on the same valid image regions support 12 frozen high-to-medium placements and the measured 28.4% of TS008. TS006 remains unresolved. The point-landmark test verified no absolute placements.
 
-Mean native SSIM was 0.07908 for the proposals, 0.06987 for the fixed baseline and 0.09924 for competing locations. Competitors won on SSIM in 11 of 14 cases while WARP correlation favored the proposal over both controls in 13 of 14. The four difficult cases averaged 0.06090 versus 0.06108 for the baseline. TS008 had 28.4% overlap and TS006 had 35.4%. Medium-to-low refinements disagreed by 275 nm in depth. Earlier metadata-only scope, synthetic targets and start limits were internal.
+In TS006, WARP correlation favored site 03, held-back IsoNet correlation favored site 05 and native SSIM favored site 07. None of the ten candidates yielded an accepted match for any of the 25 preselected landmarks. Across all 14 scans, including calibration case TS001, the reader never confirmed three distinctive points within 8 nm. WARP and IsoNet use the same acquisition. All 64 candidate and control SSIM scores reproduced exactly. Earlier comparison: Mean native SSIM was 0.07908 for the proposals, 0.06987 for the fixed baseline and 0.09924 for competing locations. Competitors won on SSIM in 11 of 14 cases while WARP correlation favored the proposal over both controls in 13 of 14. The four difficult cases averaged 0.06090 versus 0.06108 for the baseline. TS008 had 28.4% overlap and TS006 had 35.4%. Medium-to-low refinements disagreed by 275 nm in depth. Earlier metadata-only scope, synthetic targets and start limits were internal.
 
 [Current restart brief](../../tasks/1.6-fabijan/RESTART.md) · Pre-restart review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or inconclusive.
 
