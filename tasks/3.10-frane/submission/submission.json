@@ -22,7 +22,7 @@
     "video": "",
     "paper": ""
   },
-  "results_commit": "249f07a",
+  "results_commit": "a2fbc79",
   "headline": {
     "metric": "damaged validation scans caught of 40 when at most 2 of the 40 public clean scans may alarm (higher is better); damage is simulated",
     "baseline": 16,
