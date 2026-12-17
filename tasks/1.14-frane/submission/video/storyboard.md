@@ -16,5 +16,5 @@ R = `solutions/frane/results/`
 | 8 | 1:07-1:21 | Result | `clips/result.mp4`: bars grow | 7.21 and **1.07** %, 4.94 and 0.53 %, 0.12 and 0.13 % (a tie), 2,500 curves | R final_rows.json, Forward 15 | (about 35 words) |
 | 9 | 1:21-1:34 | Limits | `clips/loss.mp4`: the learned curve goes wrong | 4.02, 10.79, 3.17 % | R new_material.json, cluster 0->1, simple_even | (about 33 words) |
 | 10 | 1:34-1:44 | Result | `clips/second.mp4`: 12 maps, points move left | 12 of 12, 50 full curves, 26 of 255 points | R second_dataset.json | (about 25 words) |
-| 11 | 1:44-1:53 | Limits | `clips/limits.mp4` | four limits | solutions/frane/README.md | (about 23 words) |
+| 11 | 1:44-1:53 | Limits | `clips/limits.mp4` | four limits, small line on the third dataset (pass and failed claim) | solutions/frane/README.md, R third_dataset.json | (about 23 words) |
 | 12 | 1:53-2:01 | End | `end` card | repo URL | submission.json `links.repo` | (about 8 words) |

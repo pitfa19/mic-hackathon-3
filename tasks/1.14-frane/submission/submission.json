@@ -20,7 +20,7 @@
     "video": "",
     "paper": ""
   },
-  "results_commit": "56ba082",
+  "results_commit": "1f7dc14",
   "headline": {
     "metric": "median curve error, RMSE in % of each curve's range, 15 of 150 points (lower is better)",
     "baseline": 7.21,
@@ -42,6 +42,17 @@
       "baseline": 4.02,
       "learned_simple_version": 10.79,
       "verdict": "loss. Measured with a simpler learned version on development rows"
+    },
+    "constant_force_offset_25_percent": {
+      "baseline": 5.70,
+      "ours": 11.94,
+      "offset_safe_version": 1.08,
+      "verdict": "our final method loses. The offset-safe version fixes this at 15 points but fails its own rule at 8 points. Development rows only, never scored on the final rows"
+    },
+    "third_dataset_polymer_blends": {
+      "points_13_and_26": "passed on 4 of 4 independent areas with the simpler version",
+      "points_5_10_25_percent": "FAILED, the main claim of the plan. Mostly on adhesion",
+      "verdict": "mixed. Scored once, 50 full curves of each map first"
     }
   },
   "prior_work": [
@@ -52,6 +63,7 @@
   "credits": [
     "Example map SBS-PS_example_data.nhf and file reader from the nanosurf 2.0.7 Python package, Nanosurf AG, MIT licence, https://pypi.org/project/nanosurf/",
     "Second dataset: Haartsen, Wille, Jasper, Zandvliet, Aprojanz and Bampoulis, 4TU.ResearchData 2025, https://doi.org/10.4121/9d5817d4-b63f-42e9-a97b-678285d6f56d, CC BY-NC-SA 4.0 (non-commercial, share alike). Not redistributed",
+    "Third dataset: Wagner, Hu, Hu, Phillips, Wang, Pittenger, Fali, Li, Mathurin, Dazzi, Su and De Wolf, Zenodo 2025, https://doi.org/10.5281/zenodo.15326266, CC BY-NC-ND 4.0 (non-commercial, no derivatives). Numbers only, no data and no pictures of it. Related paper: https://doi.org/10.1021/acsnano.5c04015",
     "Ideas we build on: data-driven sensor placement (Manohar et al. 2018) and Gaussian mixture reconstruction (Yu, Sapiro and Mallat 2012)",
     "Software: NumPy, SciPy, h5py, Matplotlib, FFmpeg. No pretrained model was used"
   ],

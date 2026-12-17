@@ -119,7 +119,7 @@ def second(T):
 
 
 def limits(T):
-    f, s = page("What it does not do", "", "Sources: solutions/frane/README.md"); L = ["It saves data. It does not make the scan faster.", "It needs full curves from the same material first.", "15 points are too few for stiffness.", "Not yet tested on the instrument itself."]
+    f, s = page("What it does not do", "Third dataset: passed with 13 and 26 points, failed its main claim at 5 to 25 %", "Sources: solutions/frane/README.md. Third dataset: Wagner et al., Zenodo, CC BY-NC-ND 4.0, simpler version"); L = ["It saves data. It does not make the scan faster.", "It needs full curves from the same material first.", "15 points are too few for stiffness.", "Not yet tested on the instrument itself."]
     t_ = [(f.text(.1, .7 - .14 * k, "–", fontsize=38, color=C["negative"], alpha=0, va="center"), f.text(.13, .7 - .14 * k, x, fontsize=38, alpha=0, va="center")) for k, x in enumerate(L)]
     def up(t):
         for k, p in enumerate(t_):

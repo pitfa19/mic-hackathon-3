@@ -59,10 +59,15 @@
     Backward & 15 & 6.18  & \textbf{1.07} & 6.15 & \textbf{0.45} & 0.10 & 0.11 \\
     \midrule
     \multicolumn{2}{@{}l}{New material, 15\textsuperscript{*}} & \textbf{4.02} & \textcolor{negative}{10.79} & \textbf{1.86} & \textcolor{negative}{16.94} & 0.29 & 0.24 \\
+    \multicolumn{2}{@{}l}{Force offset, 15\textsuperscript{\dag}} & \textbf{5.70} & \textcolor{negative}{11.94} & 4.97 & \textbf{3.09} & \textbf{0.15} & 0.24 \\
+    \multicolumn{2}{@{}l}{\quad offset-safe version} & 5.70 & \textbf{1.08} & 4.97 & \textbf{0.17} & 0.15 & 0.16 \\
+    \midrule
+    \multicolumn{8}{@{}l}{Third dataset\textsuperscript{\ddag}, areas passed: 4 of 4 with 13 and with 26 points,} \\
+    \multicolumn{8}{@{}l}{\textcolor{negative}{but only 2, 1 and 1 of 4 with 5, 10 and 25\,\% (main claim failed)}} \\
     \bottomrule
   \end{tabular}
-  \caption{Median error in \% of each curve's range, straight lines through even points against ours (lower is better). Rows 75--99, 2,500 curves per scan, scored once with our own scorer, trained on 7,000 Forward curves. 0.00 means the extreme point itself was measured on more than half of the curves. \textsuperscript{*}Development rows, a simpler learned version trained without the tested material.}
-  % To add a result later (constant offset, third dataset): one more row above \bottomrule.
+  \caption{Median error in \% of each curve's range, straight lines through even points against ours (lower is better). Rows 75--99, 2,500 curves per scan, scored once with our own scorer, trained on 7,000 Forward curves. 0.00 means the extreme point itself was measured on more than half of the curves. \textsuperscript{*}Development rows, a simpler learned version trained without the tested material. \textsuperscript{\dag}Development rows, +25\,\% of the range added to the test curves only. The offset-safe version was never scored on rows 75--99. \textsuperscript{\ddag}Polymer blends~\cite{wagner2025}, simpler version, 50 full curves of each map first, scored once. Passed: lower curve and adhesion error than straight lines.}
+  % Sources: solutions/frane/results/offset.json and third_dataset.json. If you mention the third dataset, give both the pass and the failed claim.
 \end{table}
 % facts:
 %  - 15 of 150 points: curve error about 6.7 times smaller, adhesion error about 9 times smaller. Better in all 5 row blocks, both scan directions.
@@ -71,6 +76,9 @@
 %  - Good enough for what (simpler learned version, even points, rows 0-69): at 15 points the sticky/non-sticky map agrees 0.99 with the full map (straight lines 0.97). Stiff/soft agrees only 0.77, and 0.90 at 38 points. So 15 points are enough for adhesion and peak, not for stiffness.
 %  - THE LOSS (Fig. 2b): trained on one material and used on another, 10.79 % against 4.02 % for straight lines. Full curves of the new material repair it: 50 give 3.17 %, 200 give 2.55 %.
 %  - Second dataset (Fig. 2c): 12 Bruker maps of another polymer. With 50 full curves of the new map, curve error was smaller on 12 of 12 maps: about 7 times on 9 development maps, about 5.5 times on 3 final maps. With older maps only it was worse than straight lines on 3 of 12. These runs also use the simpler version.
+%  - Constant force offset (rows 0-69, 15 points): +25 % takes our final method from 1.06 to 11.94 %, worse than straight lines (5.70 %). An offset-safe version stays at 1.08 %, with or without an offset. It costs about 0.01 points on normal data. With 8 points it fails its own rule (1.51 -> 1.63 %).
+%  - Third dataset, 4 independent areas of polymer blends (wagner2025), scored once, 50 full curves of each map first. The simpler version beat straight lines on all 4 areas with 13 and 26 points (curve error 0.14 to 0.52 of theirs). The main claim of the plan (5, 10, 25 % of the points) FAILED, mostly on adhesion. On PS-LDPE at 25 % straight lines have 2.4 times lower curve error.
+%  - Exploratory only (no pass rule, one draw): the final method gave 0.1 to 0.5 % on the block copolymers and 1.5 to 1.9 % on PS-LDPE (Fig4 of that dataset) with 13 and 26 points.
 %  - Data size (simpler version): 32 bytes instead of 302 per curve, 9.4 times less. For a 10,000-curve map with 500 full curves and the model: 444 kB instead of 3,000 kB, 6.8 times less.
 \owner{what the numbers mean, including where the method loses}
 
@@ -87,14 +95,16 @@
 %  - If everything is measured anyway, ordinary compression of full curves is smaller at the same error.
 %  - A warning signal catches 94 % of the failures but raises a false alarm in 60 % of the good cases (development maps), 70 % on the final maps.
 %  - The final rows come from the same sample, probe and scan, and older simpler methods had already been scored on them.
-%  - A constant force offset and a time shift of several samples also break the simpler version.
+%  - A constant force offset breaks the final method. Our example file has the offset already removed, the 12 Bruker maps do not. The offset-safe version repairs it at 15 and 38 points, not cleanly at 8. It was never scored on the final rows.
+%  - A time shift is not repaired: one sample nearly doubles the error (about 2 %).
+%  - Third dataset: passed with 13 and 26 points, main claim at 5, 10 and 25 % failed. With many points straight lines can be better. One research group, 3 probes.
 %  - The final version was not tested on a new material. The one test that would settle it: a new sample with 0, 50 and 200 full curves, recorded with fewer points on the real instrument.
 \owner{the honest limits and the one test that would settle them}
 
 \section{Disclosure and attribution}
 \begin{itemize}
-  \item \textbf{Before the official start (15 Dec, 16:30 CET):} straight-line and cubic baselines, and a first learned version (one Gaussian, data-chosen points) that already reached about 1.5\,\% curve error at 15 points on this map, with a worse peak than straight lines. Those tests included the final rows, so they are not completely fresh. New since then: the mixture model, points chosen for peak and adhesion, the even-point model, the stress tests and the second dataset.
-  \item \textbf{External code, data and models:} example map and file reader from the nanosurf 2.0.7 package, MIT~\cite{nanosurf}; second dataset by Haartsen et al., CC BY-NC-SA 4.0, not redistributed~\cite{haartsen2025}; ideas from sensor placement~\cite{manohar2018} and Gaussian mixture reconstruction~\cite{yu2012}. Related: compressing full PeakForce curves~\cite{chang2023}, rebuilding sparse AFM images~\cite{harris2025}. NumPy, SciPy, h5py, Matplotlib. No pretrained models.
+  \item \textbf{Before the official start (15 Dec, 16:30 CET):} straight-line and cubic baselines, and a first learned version (one Gaussian, data-chosen points) that already reached about 1.5\,\% curve error at 15 points on this map, with a worse peak than straight lines. Those tests included the final rows, so they are not completely fresh. New since then: the mixture model, points chosen for peak and adhesion, the even-point model, the stress tests, the offset-safe version and both extra datasets.
+  \item \textbf{External code, data and models:} example map and file reader from the nanosurf 2.0.7 package, MIT~\cite{nanosurf}; second dataset by Haartsen et al., CC BY-NC-SA 4.0, not redistributed~\cite{haartsen2025}; third dataset by Wagner et al., CC BY-NC-ND 4.0, numbers only~\cite{wagner2025}; ideas from sensor placement~\cite{manohar2018} and Gaussian mixture reconstruction~\cite{yu2012}. Related: compressing full PeakForce curves~\cite{chang2023}, rebuilding sparse AFM images~\cite{harris2025}. NumPy, SciPy, h5py, Matplotlib. No pretrained models.
   \item \textbf{AI tools:} Claude Code (Anthropic Claude models) wrote the code, ran the experiments and prepared the figures and tables.
 \end{itemize}
 
