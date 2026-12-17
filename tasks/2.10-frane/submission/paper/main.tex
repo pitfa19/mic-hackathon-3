@@ -1,8 +1,8 @@
 % Two pages maximum. Numbers come from ../submission.json and the task RESULTS.md only.
-% Agents fill figures, tables, lists, links and references. \owner{} slots are prose the task owner writes.
+% Agents fill figures, tables, lists, links and references. The red slots are prose the task owner writes.
 \documentclass[10pt]{article}
 \usepackage{mic3}
-\title{Simulate thermal drift in AFM}
+\title{Simulate thermal drift in AFM (simulation only)}
 \author{Fabijan Pitlović, Frane TODO, Lovro TODO}
 \micTask{2.10}
 \micTeam{TODO team name}
@@ -11,45 +11,93 @@
 \begin{document}
 \maketitle
 
-\noindent\textbf{Summary.} \owner{problem, approach and headline result in 2--3 sentences; reuse as the form's 500-character description}
+% facts (Summary, 2-3 sentences, also the form description of at most 500 characters):
+%  - EVERYTHING IS SIMULATION; nothing was tested on a real instrument. Say so explicitly.
+%  - A 6-part AFM thermal twin (heater, stage, holder, sample, head, frame) shows that even when the stage holds a steady temperature (within 0.02 K), hidden slower parts keep warming so drift continues 87 / 50 / 182 nm (X / Y / Z) in the first 10 min of a hold.
+%  - Across 40 random simulated instruments (160 early temperature holds, scored once), a slow-lag bank on 4 temperature sensors cuts 3D drift error from 108 to 6.3 nm (old two-lag: 24.2 nm; sensors + 64 s feature re-visits live: 1.9 nm).
+%  - Key limits: needs three ~1 h calibration runs on the same instrument; an uncalibrated twin is worse than nothing (207 nm); 15 min into a hold, 10 of 160 cases get worse than no correction.
+%  - Source: solutions/frane/results/final_summary.json, run_all.py
+\noindent\textbf{Summary.} \owner{problem, approach and headline result in 2--3 sentences (state simulation only); reuse as the form's 500-character description}
 
 \section{Problem}
-\owner{what the microscope gives, what the organizers score, why it is hard}
+% facts:
+%  - Challenge 2.10 asks for a digital twin showing how temperature changes drive 3-axis AFM drift and distort a timed raster scan, separating constant heater power from a true temperature hold.
+%  - In real heated-stage AFMs, thermal stabilisation can take hours (us8869310) and drift targets are ~1-2 nm/min (us11940461); bimetal cantilever bending adds tens of nm/K in Z (ramos2007, mordue2022).
+%  - Why constant-temperature holds are tricky: the stage PI controller pins the stage within 0.02 K after 2 min, yet the holder, head and steel frame (slowest time constant 73 min) are still warming. In Run 1 (5 K/min to +15 K, 40 min hold), sample-vs-tip drift continues +87 / +50 / +182 nm (X / Y / Z) in the first 10 min of the hold, shifting middle-column pillars 55, 78 and 86 nm in X and raising raw tops to 140--200 nm (true height 20 nm).
+%  - Earlier two-lag failure and its fix (old simulator, diagnose.py): trained on one constant-power run, the old two-lag estimator achieved 0.287 nm on power hold B but worsened true temperature holds C1 (2.421 -> 3.664 nm) and C2 (2.705 -> 4.270 nm). Adding a second power run did not help (3.986 / 4.657 nm), because constant-power runs let the fit learn a shortcut between heating rate and hidden temperature. Adding one temperature-controlled run fixed it (0.286 / 0.378 nm).
+\owner{what the microscope gives, why holds still drift, and why the old two-lag method failed on holds}
 
 \section{Approach}
-\owner{the method in plain steps, matching Fig.~1}
+% facts (twin.py, estimators.py, worlds.py, PLAN.md):
+%  - Digital twin (simulation only): 6 linked thermal masses (heater 3 J/K, copper stage 15, Macor holder 45, silicon sample 4, aluminium head 150, steel 304 frame 2500 J/K) with heat links and room leaks, plus a 25 W heating-only PI controller. Drift = sum(alpha_i * L_i * T_i) plus -15 nm/K cantilever bending in Z. Expansion coefficients from engtoolbox and misumi; all capacities, links, lengths, sensor weights, noise (0.02 K) and bending are assumed round numbers.
+%  - 7 physics checks all pass (checks.txt): energy balance 4.3e-10, uniform-T drift 0, 24 h hold rate 2.2e-9 nm/min, dt 1 s vs 0.05 s < 5e-11 nm, Z sign right, stage spread 0.017 K after 2 min, agrees with scipy LSODA within 0.019 nm.
+%  - Estimator (slow-lag bank, estimators.py): drift(t) is a ridge-fitted linear map of 4 smoothed (2 s) holder sensors plus 6 causal first-order lags (10 s to 7000 s) of their mean reading. Because the echoes track measured temperature rather than heater power, heater mode matters little. Weights come from 3 ~1 h calibration runs (V3: 1 power + 2 temperature) with 20 s drift tracking.
+%  - Live/offline fusion: Gaussian update combining the sensor bank with feature re-visits every 64 s (0.5/0.5/0.3 nm noise) to adjust weights and a smooth misfit.
+%  - Frozen evaluation (PLAN.md, FREEZE.txt): 40 random instruments (+/-30% parameters, random sensor positions/offsets/noise, room swings, extra unknown slow part in 24/40, sample re-mounted after calibration), 4 temp + 4 power programmes each, seed from SHA-256 of frozen code, run once.
+\owner{the 6-part twin, physics checks, slow-lag sensor bank, and frozen 40-world protocol, matching Fig.~1}
 
-\begin{figure}[!htb]
+\begin{figure*}[t]
   \centering
-  % \includegraphics[width=\columnwidth]{figures/fig1.pdf}
-  \fbox{\parbox[c][3.5cm][c]{0.9\columnwidth}{\centering\color{muted}Fig.~1: method or data, from figures/}}
-  \caption{\owner{one-sentence caption}}
-\end{figure}
+  \includegraphics[width=\textwidth]{figures/fig1.pdf}
+  % facts: simulation only. (a) Default twin Run 1 (5 K/min to +15 K, hold 40 min): stage flat in grey hold while holder/head/frame warm, giving +87/+50/+182 nm drift in first 10 min. (b) Timed 512 s scan at hold start (lines levelled); dotted circles = true 20 nm pillar positions, bottom middle pillar shifted 86 nm in X. (c) One simulated test world (seed 3000, world 1), unwarped with sensors-only slow-lag bank.
+  \caption{\owner{one-sentence caption (state simulation only)} Simulation only. Dotted circles mark true pillar positions; white areas in (c) were never scanned.}
+\end{figure*}
 
 \section{Results}
-% Same scorer, same split, same seeds for every row. Name the conditions under the table.
 \begin{table}[h]
-  \centering\small
-  \begin{tabular}{@{}lrr@{}}
+  \centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lrrr@{}}
     \toprule
-    Method & Metric $\downarrow$ & Cases \\
+    Method (simulation only) & Early & +15\,m & Power \\
     \midrule
-    Baseline (@@BASELINE@@) & -- & -- \\
-    \textcolor{ours}{\textbf{Ours}} & -- & -- \\
+    No correction & 108 & 15.1 & 376 \\
+    Uncalibrated twin (Kalman) & \textcolor{negative}{207} & \textcolor{negative}{16.5} & 237 \\
+    Constant rate before scan & \textcolor{negative}{825} & 5.4 & 198 \\
+    Instant sensor map (V3) & 48 & 14.6 & 32 \\
+    Old two-lag (1 power run) & 24.2 & 7.7 & 29.8 \\
+    \textcolor{ours}{\textbf{Ours: sensors only (bank)}} & \textbf{6.3} & 1.7\textsuperscript{*} & 13.8 \\
+    Re-visits only, live (64\,s) & 29.5 & 1.39 & \textbf{8.2} \\
+    \textcolor{ours}{\textbf{Ours: sensors + re-visits, live}} & \textbf{1.9} & \textbf{1.18} & \textbf{2.0} \\
+    End-to-end line (2 re-visits) & 37.9 & \textbf{0.88} & 68.2 \\
+    Re-visits / + sensors, after & 1.8 / \textbf{1.25} & 1.02 / 0.98 & \textbf{1.03} / \textcolor{negative}{1.14} \\
     \bottomrule
   \end{tabular}
-  \caption{Conditions: scorer, split, seeds, hardware.}
+  \caption{Simulation only. Mean 3D drift RMSE (nm, lower is better) over a 512\,s scan across 40 random simulated instruments $\times$ 4 programmes/mode (160 cases), scored once with our scorer (\texttt{final.py}, \texttt{FREEZE.txt}). Columns: temperature hold from start (Early), 15\,min later (+15\,m), constant power hold (Power). \textsuperscript{*}At +15\,m, 10/160 cases got worse than no correction (14.7\,\% median left); end-to-end line beat sensors only in 144/160 cases.}
 \end{table}
-\owner{what the numbers mean, including where the method loses}
+% facts (final_summary.json, programme_effect.json, explore.json):
+%  - Simulation only. Early temperature holds (160 cases): sensors-only slow-lag bank cuts 3D error 108 [96, 122] -> 6.3 [5.3, 7.5] nm (diff -102 [-116, -90] nm, better 160/160 vs none; 152/160 vs old two-lag 24.2 nm; 154/160 vs instant map 48 nm). By axis: X 47.7 -> 2.1, Y 27.9 -> 1.6, Z 87.0 -> 5.1 nm. Median 5.9% drift left, 0/160 worse than none.
+%  - Live fusion with 64 s re-visits: 29.5 -> 1.9 [1.7, 2.2] nm (better 160/160 vs re-visits only).
+%  - Hidden slow part (24/40 worlds, H5): bank still cuts error by -102 nm (6.8 nm left vs 5.6 nm without it).
+%  - Programme sweeps (default twin, 15 K step): heating at 20 vs 1 K/min cuts scan drift from 135/79/297 to 25/15/42 nm; waiting 10 min after 20 K/min cuts it to 4/3/7 nm; hold duration (5 vs 90 min) barely changes post-cooling drift (30/2/83 vs 33/3/78 nm).
+%  - LOSSES (state plainly):
+%    1. Uncalibrated nominal twin Kalman filter = 207 nm (worse than 108 nm uncorrected); calibrated Kalman = 18 nm. A twin with guessed parameters cannot correct a real microscope.
+%    2. 15 min into a hold: little drift remains (15.1 nm), so sensors-only leaves 14.7% median and worsens 10 of 160 cases; a 2-point end-to-end line (0.88 nm) beats sensors-only (1.68 nm) in 144/160 cases.
+%    3. Failed pre-registered claims: H2 (mixed V3 vs 3 power runs P3 for the slow-lag bank: -0.11 [-0.43, +0.21] nm, 79/81); H6 (pre-scan tracking + bank: +3.05 [-0.23, +7.75] nm, 100/60, hurts some cases badly).
+%    4. Power holds: re-visits alone beat sensors alone live (8.2 vs 13.8 nm) and beat fusion after the scan (1.03 vs 1.14 nm).
+%  - Exploratory (24 new worlds, early temp hold): sensor position beats sensor count -- S1 near stage alone gets 6.5 nm vs S2/S3/S4 = 20/22/42 nm, all four = 5.2 nm, three without S1 = 14.9 nm. Without re-mounting: 2.0 nm; another instrument's calibration: 66 nm (130 uncorrected).
+\owner{what the simulated numbers show, including every loss and failed pre-registered claim}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2.pdf}
+  \caption{Simulation only. (a) Early temperature hold (40 random instruments, mean and 95\,\% CI, log scale): sensors cut error from 108 to 6.3\,nm; uncalibrated twin worsens to 207\,nm. (b) 15\,min into the hold: end-to-end line (0.88\,nm) beats sensors only (1.7\,nm), and 10/160 cases worsen vs no correction. (c) Exploratory (24 worlds): one sensor near the stage (S1, 6.5\,nm) beats three farther sensors (14.9\,nm).}
+\end{figure*}
 
 \section{Limits and next steps}
-\owner{the honest limits and the one test that would settle them}
+% facts (REPORT.md):
+%  - Everything is simulation: no real AFM data was used. Test worlds share the same linear RC + linear expansion model family as the twin; real AFMs also have piezo creep, slipping contacts, humidity, tip wear and scan feedback errors.
+%  - Parameters are assumed round numbers (except handbook thermal expansion coefficients from engtoolbox, misumi). Cantilever bending is fixed at -15 nm/K (literature spans ~4 to 166 nm/K: ramos2007, mordue2022).
+%  - Calibration needs three ~1 h runs with a trackable feature on the same instrument; another instrument's calibration gives 66 nm error.
+%  - All runs start at room equilibrium; a warm start needs a longer sensor history.
+%  - Re-visits assume 0.3--0.5 nm noise and zero time cost; live estimates linearly interpolate 1 s sensor readings (up to 1 s look-ahead). Errors measure drift relative to scan start, not absolute position.
+%  - Next step that settles it: record real temperatures and feature drift over 3 calibration runs plus a true temperature hold on one heated-stage AFM, and test whether the slow-lag bank holds under real piezo creep and contact slip.
+\owner{the honest limits of a simulation-only twin and the real-instrument test that would settle them}
 
 \section{Disclosure and attribution}
 \begin{itemize}
-  \item \textbf{Before the official start (15 Dec, 16:30 CET):} @@PRIOR@@
-  \item \textbf{External code, data and models:} @@CREDITS@@
-  \item \textbf{AI tools:} @@AITOOLS@@
+  \item \textbf{Before the official start (15 Dec, 16:30 CET):} 3-node thermal RC baseline (\texttt{t210\_thermal\_drift.py}, 15 Dec 15:53 CET) cutting power-hold B rescan RMSE from 186.2 to 1.399\,nm, plus swarm reviews 15 and 37 showing a two-lag fit reached 0.287\,nm on B but worsened true temperature holds C1 (3.664\,nm) and C2 (4.270\,nm). New since then: the two-lag failure diagnosis, the 6-part heated-stage twin with 7 physics checks, slow-lag bank and re-visit fusion, frozen 40-world evaluation, and sensor-placement study.
+  \item \textbf{External code, data and models:} linear expansion tables~\cite{engtoolbox,misumi}; plausibility references for cantilever bending and heated AFMs~\cite{ramos2007,mordue2022,us8869310,us11940461}. NumPy, SciPy, Matplotlib, FFmpeg. Simulation only; no experimental dataset and no pretrained model.
+  \item \textbf{AI tools:} Claude Code (Anthropic Claude models) designed and ran the thermal twin, diagnosis, and frozen 40-world test; Google Antigravity (Gemini) built the submission package, paper figures, tables, and video draft.
 \end{itemize}
 
 \micLinks

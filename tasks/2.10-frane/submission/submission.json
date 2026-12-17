@@ -3,24 +3,79 @@
   "title": "Simulate thermal drift in AFM",
   "description": "",
   "modality_tags": [
+    "SPM/AFM",
+    "Digital Twin",
     "Student team"
   ],
-  "keywords": [],
+  "keywords": [
+    "atomic force microscopy",
+    "thermal drift",
+    "digital twin",
+    "heated stage",
+    "drift compensation",
+    "temperature hold",
+    "simulation"
+  ],
   "links": {
     "repo": "",
     "video": "",
     "paper": ""
   },
-  "results_commit": "",
+  "results_commit": "bd1ced2",
   "headline": {
-    "metric": "",
-    "baseline": null,
-    "ours": null,
-    "cases": "",
-    "scorer": ""
+    "metric": "mean 3D drift RMSE over a 512 s scan during early temperature holds, nm (lower is better; simulation only)",
+    "baseline": 108.0,
+    "ours": 6.3,
+    "cases": "Simulation only: 40 random simulated instruments x 4 new temperature-controlled programmes = 160 early-hold scans, scored once after freezing code (FREEZE.txt SHA-256 12e27b09...)",
+    "scorer": "our own scorer, solutions/frane/evaluate.py and final.py, used for every method. Simulation only; not an organizer score",
+    "old_two_lag_baseline": {
+      "value": 24.2,
+      "unit": "nm",
+      "paired_diff": "-17.9 [-26.1, -11.4] nm (152/160 better)"
+    },
+    "sensors_plus_revisits_live": {
+      "value": 1.9,
+      "unit": "nm",
+      "revisits_only_live": 29.5,
+      "paired_diff": "-27.6 [-31.7, -23.6] nm (160/160 better)"
+    },
+    "default_twin_run1_first_10min": {
+      "X_nm": 87.1,
+      "Y_nm": 50.1,
+      "Z_nm": 182.0,
+      "note": "stage steady within 0.02 K after 2 min, yet sample still moves against the tip"
+    },
+    "uncalibrated_nominal_twin": {
+      "value": 206.8,
+      "calibrated_kalman": 18.0,
+      "verdict": "loss. Worse than no correction (108.0 nm); an uncalibrated twin cannot correct a real microscope"
+    },
+    "late_hold_15min": {
+      "no_correction": 15.1,
+      "ours_sensors_only": 1.7,
+      "end_to_end_line": 0.9,
+      "median_remaining_pct": 14.7,
+      "worse_than_none": "10 of 160 cases",
+      "verdict": "loss/limit. Fails the solved rule; end-to-end straight line beats sensors only in 144 of 160 cases"
+    },
+    "failed_preregistered_claims": [
+      "H2 (mixed V3 vs power-only P3 calibration for slow-lag bank): -0.11 [-0.43, +0.21] nm, 79/81, FAIL",
+      "H6 (pre-scan feature tracking + bank): +3.05 [-0.23, +7.75] nm, 100/60, FAIL"
+    ]
   },
-  "prior_work": [],
-  "credits": [],
-  "ai_tools": [],
+  "prior_work": [
+    "3-node thermal RC baseline simulator and linear drift estimator in physics-b/BASELINE.md and physics-b/src/t210_thermal_drift.py (committed 15 Dec 15:53 CET, before the 16:30 start): cut Programme B rescan RMSE from 186.192 to 1.399 nm on a constant-power hold",
+    "Earlier swarm experiments and reviews (archive/swarm/karla-reports/reviews/15.md and 37.md, 15 Dec before 16:30 CET): two-lag estimator cut power-hold B to 0.287 nm, but worsened true temperature holds C1 (2.419 to 3.664 nm) and C2 (2.703 to 4.270 nm); shared bias removal also failed",
+    "New after 15 Dec 16:30 CET: diagnosis of why the old two-lag method failed on holds (diagnose.py), the new 6-part heated-stage digital twin with PI controller and 7 physics checks, the slow-lag sensor bank and re-visit fusion estimators, the frozen 40-world evaluation (final.py), and the exploratory sensor-placement study"
+  ],
+  "credits": [
+    "Material linear thermal expansion coefficients: Engineering Toolbox (copper, Macor, aluminium, 304 steel; https://www.engineeringtoolbox.com/linear-expansion-coefficients-d_95.html) and MISUMI Technical Blog (silicon 2.6e-6/K; https://us.misumi-ec.com/blog/thermal-expansion-coefficients/)",
+    "Plausibility references for AFM cantilever thermal bending and heated stages: Ramos et al., Sensors 7(9), 1757-1765 (2007, PMC3841845); Mordue, PhD thesis, Univ. of Glasgow (2022, doi:10.5525/gla.thesis.83293); US Patent 8,869,310 B2 (2014); US Patent 11,940,461 B2 (2024)",
+    "Software: NumPy, SciPy, Matplotlib, FFmpeg. Simulation only: no external experimental dataset and no pretrained model was used"
+  ],
+  "ai_tools": [
+    "Claude Code (Anthropic Claude models): designed and coded the 6-part thermal twin, diagnosis, frozen 40-world evaluation, and exploratory analysis",
+    "Google Antigravity (Gemini): submission packaging, paper figures, tables, video draft, and local export checks"
+  ],
   "status": "draft"
 }
