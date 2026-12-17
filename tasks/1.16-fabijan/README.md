@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L262-L276) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**In progress** · [Fabijan](../../team/FABIJAN.md) · P2 · unknown effort · Preliminary
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · unknown effort · Preliminary
 
 Reconstruct a patterned film from fewer microscope frames and outline its defects.
 
@@ -20,17 +20,17 @@ Pattern 1 requires structural similarity of at least 0.88 and pooled defect F1 o
 
 ## Data and access
 
-The authenticated portal releases six 500 V and five 1 kV frames per Pattern 1 field, and seventeen 1 kV frames per Pattern 2 field. The team account on Frane’s computer has unlocked Pattern 2. Organizer starter code and the synthetic sample package are public. No real Frame Library export was verified in the inspected Karla task directories. Preserve the private real input manifest, frame slots and practice data provenance.
+The authenticated portal releases six 500 V and five 1 kV frames per Pattern 1 field, and seventeen 1 kV frames per Pattern 2 field. The team account on Frane’s computer has unlocked Pattern 2. Organizer starter code and the synthetic sample package are public. No real Frame Library export was verified in the inspected Karla task directories. Preserve the private real input manifest, frame slots and practice data provenance. The Karla worker finished intake with zero real frames. Both frame libraries and Frane’s latest solver remain outstanding.
 
 ## Reproduction
 
-Run `python3 spare_pattern1_v1.py --inputs inputs.json --output prediction.zip` on the Pattern 1 frames from the portal. It needs only NumPy. The older synthetic example is spare16.py.
+Run `python3 spare_pattern1_v1.py --inputs inputs.json --output prediction.zip` on the Pattern 1 frames from the portal. It needs only NumPy. The older synthetic example is spare16.py. The archived comparator at local packaging commit 26d8e44 reproduced the organizer synthetic center [120, 76] using slot 1 and separately slot 3. Its relationship to submission 25 is unverified.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.16 /absolute/new/folder`. External inputs are separate.
 
 ## Next tests after restart
 
-1. Locate Frane’s latest solver and the authorized organizer frame exports and manifests on Karla. Pin the source revision and reproduce it.
+1. Recover Frane’s latest solver with dependencies and run command, both Frame Libraries with original inputs.json and slot-ordered stacks, the textured practice archive with manifest, and submission 25 source revision and exact 500 V slot.
 2. Extend Pattern 2 first and show the private matched-crop review with frame declarations and disjoint-subset checks.
 3. Replay Pattern 1 second and prepare the pinned source and frame declaration for Frane’s portal handoff.
 
