@@ -4,7 +4,7 @@
 
 Four clusters, silhouette 0.577 and direction ARI 0.397. Rank scaling reduced both to 0.214 and 0.164.
 
-One-sided clipping also lost on both criteria. A separate two-cluster smoothing experiment reached ARI 0.540 but sacrificed separation. Different cluster counts prevent a direct comparison. Edge weighting improved direction agreement in all six replay blocks. Agreement between directions does not establish material identity. Independent local replay (synthetic diagnostic). Plain spatial clustering beat boundary adaptation on all 12 maps. Independent synthetic check. Alignment increased shifted agreement from 0.364 to 0.783 but failed the cluster separation requirement. Independent synthetic check. Registration raised direction agreement on shifted maps from 0.183 to 0.399. Aligned Potts reached 0.745 and won on all 12 shifted maps. Two spurious line shifts also reduced agreement at zero lag. Independent synthetic check. Direction agreement on shifted maps was 0.6350 versus 0.6852 for aligned Potts. Conservative shifts lost on every shifted map and reduced agreement on one zero-lag map. Independent synthetic replay. Shift confirmation reduced agreement from 0.751269 to 0.744605. Five shifted maps lost and seven tied. Every map with zero shift tied alignment.
+One-sided clipping also lost on both criteria. A separate two-cluster smoothing experiment reached ARI 0.540 but sacrificed separation. Different cluster counts prevent a direct comparison. Edge weighting improved direction agreement in all six replay blocks. Agreement between directions does not establish material identity. Independent local replay (synthetic diagnostic). Plain spatial clustering beat boundary adaptation on all 12 maps. Independent synthetic check. Alignment increased shifted agreement from 0.364 to 0.783 but failed the cluster separation requirement. Independent synthetic check. Registration raised direction agreement on shifted maps from 0.183 to 0.399. Aligned Potts reached 0.745 and won on all 12 shifted maps. Two spurious line shifts also reduced agreement at zero lag. Independent synthetic check. Direction agreement on shifted maps was 0.6350 versus 0.6852 for aligned Potts. Conservative shifts lost on every shifted map and reduced agreement on one zero-lag map. Independent synthetic replay. Shift confirmation reduced agreement from 0.751269 to 0.744605. Five shifted maps lost and seven tied. Every map with zero shift tied alignment. Synthetic replay. The shift veto tied alignment at 0.720293 agreement but lost separation on all 12 maps.
 
 Last review [04](../../archive/swarm/karla-reports/reviews/04.md) · negative.
 
@@ -24,6 +24,7 @@ Last review [04](../../archive/swarm/karla-reports/reviews/04.md) · negative.
 - [tasks/1.13-frane/research/zou47-audit-0336.json](../../tasks/1.13-frane/research/zou47-audit-0336.json)
 - [tasks/1.13-frane/research/zou47-audit-0411.json](../../tasks/1.13-frane/research/zou47-audit-0411.json)
 - [tasks/1.13-frane/research/zou47-audit-0449.json](../../tasks/1.13-frane/research/zou47-audit-0449.json)
+- [tasks/1.13-frane/research/zou47-audit-0539.json](../../tasks/1.13-frane/research/zou47-audit-0539.json)
 
 ## Independent checks
 

@@ -4,7 +4,7 @@
 
 Verified timing agreement within two samples rose from 55.50% to 59.82% on one scan.
 
-The linear change-point fit reduced the mean gap from 3.25 to 2.74 samples. With the same shuffle seed its advantage above chance grew only 0.14 percentage points. A constant detector could agree perfectly. A later fit dropped to 55.51%. Synthetic onset error improved in four additional strata. Both measured consistency checks failed. The paired gap grew in every block. Independent local replay (synthetic diagnostic). The onset rule responded to 97.08% of shifts, below the required 98%. Independent synthetic check. The shape fit reduced onset error from 0.7625 to 0.5225 samples against fixed onset. Paired agreement deteriorated. Independent synthetic check. The blend reduced labelled onset error to 0.490 samples versus 0.554 for shoulder and 0.724 for fixed. It passed replay, but both pairing checks against fixed failed on the first panel. Independent synthetic check. Onset error fell from 0.491 to 0.465 samples versus blend. The paired gap increased from 0.629 to 0.669 samples and agreement above shuffle fell from 884 to 858 of 1,200. Independent synthetic replay. Onset error improved against averaging but lost to blend by 0.015 samples. The paired gap grew from 0.66667 to 0.70000 samples.
+The linear change-point fit reduced the mean gap from 3.25 to 2.74 samples. With the same shuffle seed its advantage above chance grew only 0.14 percentage points. A constant detector could agree perfectly. A later fit dropped to 55.51%. Synthetic onset error improved in four additional strata. Both measured consistency checks failed. The paired gap grew in every block. Independent local replay (synthetic diagnostic). The onset rule responded to 97.08% of shifts, below the required 98%. Independent synthetic check. The shape fit reduced onset error from 0.7625 to 0.5225 samples against fixed onset. Paired agreement deteriorated. Independent synthetic check. The blend reduced labelled onset error to 0.490 samples versus 0.554 for shoulder and 0.724 for fixed. It passed replay, but both pairing checks against fixed failed on the first panel. Independent synthetic check. Onset error fell from 0.491 to 0.465 samples versus blend. The paired gap increased from 0.629 to 0.669 samples and agreement above shuffle fell from 884 to 858 of 1,200. Independent synthetic replay. Onset error improved against averaging but lost to blend by 0.015 samples. The paired gap grew from 0.66667 to 0.70000 samples. Synthetic replay. Paired rounding reduced labelled error from 0.83167 to 0.82750 samples. The paired gap still failed.
 
 Last review [08](../../archive/swarm/karla-reports/reviews/08.md) · local gain. Credit applies only to the replayed comparison.
 
@@ -23,6 +23,7 @@ Last review [08](../../archive/swarm/karla-reports/reviews/08.md) · local gain.
 - [tasks/1.15-frane/research/zou47-audit-0336.json](../../tasks/1.15-frane/research/zou47-audit-0336.json)
 - [tasks/1.15-frane/research/zou47-audit-0411.json](../../tasks/1.15-frane/research/zou47-audit-0411.json)
 - [tasks/1.15-frane/research/zou47-audit-0449.json](../../tasks/1.15-frane/research/zou47-audit-0449.json)
+- [tasks/1.15-frane/research/zou47-audit-0539.json](../../tasks/1.15-frane/research/zou47-audit-0539.json)
 
 ## Independent checks
 
