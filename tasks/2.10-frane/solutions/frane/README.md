@@ -11,7 +11,7 @@ uv run --with numpy --with scipy python3 diagnose.py   # why the old two-lag met
 ```
 
 Without `uv`: `pip install -r requirements.txt`, then `python3 reproduce.py`.
-The frozen final estimator test (`final.py`, 40 random simulated instruments) was run once after hashing `PLAN.md`, `twin.py`, `worlds.py`, `estimators.py`, `evaluate.py`, and `final.py` into `FREEZE.txt`. It is **not** rerun by `reproduce.py`; its stored cases live in `results/final_cases.csv.gz` and its summary in `results/final_summary.json`.
+The frozen final estimator test (`final.py`, 40 random simulated instruments) was run once after hashing `PLAN.md`, `twin.py`, `worlds.py`, `estimators.py`, `evaluate.py`, and `final.py` into `FREEZE.txt`. It is **not** rerun by `reproduce.py`; its stored summary and verdicts live in `results/final_summary.json` and `results/final_verdicts.json`.
 
 ## Headline results (simulation only)
 

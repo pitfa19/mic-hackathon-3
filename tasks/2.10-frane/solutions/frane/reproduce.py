@@ -8,8 +8,7 @@
     uv run reproduce.py --movie   # also renders figs/scan_bending.mp4 (needs ffmpeg)
 
 The frozen 40-world final test (final.py) was run once and is NOT rerun here; its stored
-results (results/final_cases.csv.gz, results/final_summary.json) are verified against FREEZE.txt
-and tabulated."""
+summary (results/final_summary.json) is verified against FREEZE.txt and tabulated."""
 import argparse, json, os, subprocess, sys
 from pathlib import Path
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):

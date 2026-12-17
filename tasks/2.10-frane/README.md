@@ -20,7 +20,7 @@ No official scalar. Simulation only: 3D drift RMSE (nm) over a timed 512 s scan 
 
 ## Data and access
 
-Simulation only (no experimental data). Material linear expansion coefficients come from Engineering Toolbox and MISUMI tables; all other instrument parameters are assumed round numbers for a small heated AFM stage. Frozen 40-world final test cases are stored in solutions/frane/results/final_cases.csv.gz (1.30 MB).
+Simulation only (no experimental data). Material linear expansion coefficients come from Engineering Toolbox and MISUMI tables; all other instrument parameters are assumed round numbers for a small heated AFM stage. Frozen 40-world summary and verdicts are stored in solutions/frane/results/final_summary.json.
 
 ## Reproduction
 

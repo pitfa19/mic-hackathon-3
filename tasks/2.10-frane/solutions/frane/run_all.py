@@ -3,9 +3,9 @@
 # dependencies = ["numpy", "scipy", "matplotlib"]
 # ///
 """One command: checks, tables and all figures (SIMULATION ONLY).
-    uv run run_all.py          (about 30 s; add --fast to skip the movie, which needs ffmpeg)
-The final estimator test is NOT repeated here: its stored cases (results/final_cases.csv.gz) are only plotted."""
-import csv, gzip, json, os, sys
+    uv run run_all.py          (about 15 s with --fast; omit --fast for scan_bending.mp4)
+The final estimator test is NOT repeated here: its stored summary (results/final_summary.json) is plotted."""
+import json, os, sys
 from pathlib import Path
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
     os.environ.setdefault(v, "2")
@@ -40,16 +40,9 @@ def show(ax, z, t, lim=None, unit=True):
     return im
 def rms(z): return np.sqrt(np.mean(z ** 2))
 
-def load_final_cases():
-    if os.path.exists("results/final_cases.csv"):
-        return final.load("results/final_cases.csv")
-    if os.path.exists("results/final_cases.csv.gz"):
-        with gzip.open("results/final_cases.csv.gz", "rt", encoding="utf-8") as f:
-            rows = list(csv.DictReader(f))
-        for r in rows:
-            for k in final.KEYS: r[k] = float(r[k])
-            r["world"], r["extra"], r["prog"] = int(r["world"]), int(r["extra"]), int(r["prog"])
-        return rows
+def load_final_levels():
+    if os.path.exists("results/final_summary.json"):
+        return json.load(open("results/final_summary.json"))["levels_D3_nm"]
     return None
 
 # ------------------------------------------------------------ checks
@@ -89,10 +82,15 @@ Lv0 = level_lines
 def pillar(z, cx, cy):
     _, x, y = raster(); m = np.hypot(x - cx, y - cy) < 135
     lv = np.where(m, Lv0(z), -99); k = np.unravel_index(lv.argmax(), lv.shape); return x[k] - cx, y[k] - cy, z[k]
+pillars_out = []
 with open("results/pillars_run1.csv", "w") as f:
     f.write("pillar,shift_x_nm,shift_y_nm,raw_top_nm,reference_top_nm\n")
     for cy in (220, 500, 780):
-        q0, q1 = pillar(raw, 500, cy), pillar(REF, 500, cy); f.write("x500_y%d,%.0f,%.0f,%.1f,%.1f\n" % (cy, *q0, q1[2]))
+        q0, q1 = pillar(raw, 500, cy), pillar(REF, 500, cy)
+        f.write("x500_y%d,%.0f,%.0f,%.1f,%.1f\n" % (cy, *q0, q1[2]))
+        pillars_out.append({"pillar": f"x500_y{cy}", "shift_x_nm": round(float(q0[0])), "shift_y_nm": round(float(q0[1])),
+                            "raw_top_nm": round(float(q0[2]), 1), "reference_top_nm": round(float(q1[2]), 1)})
+json.dump(pillars_out, open("results/pillars_run1.json", "w"), indent=2)
 print(open("results/pillars_run1.csv").read())
 fig, ax = plt.subplots(1, 4, figsize=(15, 4.1), layout="constrained")
 L0 = (-3, 24); Lv = lambda z: level_lines(z)
@@ -124,22 +122,29 @@ for a, r in zip(ax.ravel(), rows): a.set_xlabel("drift in scan X %.0f  Y %.0f  Z
 for a, t in zip(ax[:, 0], ["heating rate\n(scan starts with the plateau)", "waiting time\n(heated at 20 K/min)", "hold duration\n(scan 10 min after cooling)"]): a.set_ylabel(t, fontweight="bold")
 fig.suptitle("Only the temperature programme changes between panels (instrument and surface fixed, lines levelled, simulation)", x=.125, ha="left", fontweight="bold", y=.93)
 fig.savefig("figs/fig3_programme_effect.png", bbox_inches="tight"); plt.close(fig)
+prog_out = []
 with open("results/programme_effect.csv", "w") as f:
     f.write("case,X_range_nm,Y_range_nm,Z_range_nm,levelled_image_error_nm,raw_image_error_nm\n")
-    for r in rows: f.write('"%s",%.1f,%.1f,%.1f,%.2f,%.1f\n' % r); print(r[0], np.round(r[1:], 1))
+    for r in rows:
+        f.write('"%s",%.1f,%.1f,%.1f,%.2f,%.1f\n' % r); print(r[0], np.round(r[1:], 1))
+        prog_out.append({"case": r[0], "X_range_nm": round(float(r[1]), 1), "Y_range_nm": round(float(r[2]), 1),
+                         "Z_range_nm": round(float(r[3]), 1), "levelled_image_error_nm": round(float(r[4]), 2),
+                         "raw_image_error_nm": round(float(r[5]), 1)})
+json.dump(prog_out, open("results/programme_effect.json", "w"), indent=2)
 
 # ------------------------------------------------------------ fig 4: final estimator test (stored, run once)
-R = load_final_cases()
-if R is not None:
+L = load_final_levels()
+if L is not None:
     arms = [("none", "no correction", GREY), ("rate before", "constant rate, measured before the scan", GREY), ("instant V3", "instant sensor map", SKY),
             ("old two-lag P1", "old two-lag (one power run)", ORANGE), ("bank V3", "this work: sensors only (slow-lag bank)", BLUE),
             ("revisits live", "re-visits only, live", PINK), ("fused bank V3 live", "this work: sensors + re-visits, live", BLUE),
             ("revisits after", "re-visits only, after the scan", PINK), ("fused bank V3 after", "this work: sensors + re-visits, after the scan", BLUE)]
     fig, ax = plt.subplots(1, 3, figsize=(13, 4), sharey=True, gridspec_kw=dict(wspace=.08))
     for a, (m, p, t) in zip(ax, [("temperature", "hold early", "Temperature hold, from plateau start"), ("temperature", "hold late", "Temperature hold, 15 min later"), ("power", "hold early", "Constant power, from its start")]):
+        block = L[f"{m}|{p}"]
         for i, (k, l, c) in enumerate(arms):
-            v = final.level(R, k, m, p); a.plot(v[2:], [i, i], color=c, lw=3, solid_capstyle="round"); a.plot(v[0], i, "o", color=c, ms=7)
-            a.text(v[3] * 1.25, i, "%.1f" % v[0] if v[0] < 100 else "%.0f" % v[0], va="center", fontsize=8.5)
+            v = block[k]; a.plot([v["lo"], v["hi"]], [i, i], color=c, lw=3, solid_capstyle="round"); a.plot(v["mean"], i, "o", color=c, ms=7)
+            a.text(v["hi"] * 1.25, i, "%.1f" % v["mean"] if v["mean"] < 100 else "%.0f" % v["mean"], va="center", fontsize=8.5)
         a.set_xscale("log"); a.set_xlim(.5, 3000); a.set_title(t); a.set_xlabel("3D drift error during the scan (nm, log scale)"); a.grid(axis="x", color="#e6e6e6", lw=.6); a.set_axisbelow(True)
     ax[0].set_yticks(range(len(arms)), [x[1] for x in arms]); ax[0].invert_yaxis()
     fig.suptitle("40 random simulated instruments, 4 new programmes each: mean error and 95% interval (simulation)", x=.125, ha="left", fontweight="bold", y=1.0)
