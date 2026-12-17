@@ -12,7 +12,7 @@ Score and rank all candidate segmentations within each image or volume using inf
 
 The mini produced four-way rankings and an inspection viewer. A risk queue surfaced 23 mistaken choices in 34 reviews versus 17.30 expected at random on the same exposed 2D cases. Actual corrections and time savings remain unmeasured. Two-box and 34-case review settings, evaluation caps, synthetic targets and the later aggregate-only scope were historical run choices. See the input audit for hosts, evidence and organizer clarifications.
 
-Last review [01](../../archive/swarm/karla-reports/reviews/01.md) · local gain. Credit applies only to the replayed comparison.
+[Current restart brief](../../tasks/1.8-fabijan/RESTART.md) · Pre-restart review [01](../../archive/swarm/karla-reports/reviews/01.md) · local gain. Credit applies only to the replayed comparison.
 
 ## Scoring
 
@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next decision
 
-1. Agree with Fabijan on dataset scope, supervised training, first review, compute host and worker model before restarting.
+1. Review the draft brief before launching on Karla with Astra 6.2 High Fast. Cover both 3D releases first, then the 2D release, using organizer data only.
 
 ## Delivery requirements
 

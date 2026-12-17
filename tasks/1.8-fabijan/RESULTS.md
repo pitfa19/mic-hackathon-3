@@ -6,12 +6,13 @@ Public 2D SEM only: 73/169 baseline, 83/169 independently replayed and 86/169 in
 
 The mini produced four-way rankings and an inspection viewer. A risk queue surfaced 23 mistaken choices in 34 reviews versus 17.30 expected at random on the same exposed 2D cases. Actual corrections and time savings remain unmeasured. Two-box and 34-case review settings, evaluation caps, synthetic targets and the later aggregate-only scope were historical run choices. See the input audit for hosts, evidence and organizer clarifications.
 
-Last review [01](../../archive/swarm/karla-reports/reviews/01.md) · local gain. Credit applies only to the replayed comparison.
+[Current restart brief](../../tasks/1.8-fabijan/RESTART.md) · Pre-restart review [01](../../archive/swarm/karla-reports/reviews/01.md) · local gain. Credit applies only to the replayed comparison.
 
 ## Sources for this handover
 
 [Baseline](../../tasks/1.8-fabijan/baseline) · [Solutions](../../tasks/1.8-fabijan/solutions) · [Data](../../tasks/1.8-fabijan/data) · [Research](../../tasks/1.8-fabijan/research) · [bio-seg notes](../../shared/bio-seg/BASELINE.md)
 
+- [tasks/1.8-fabijan/RESTART.md](../../tasks/1.8-fabijan/RESTART.md)
 - [tasks/1.8-fabijan/research/input-audit-2026-12-17.md](../../tasks/1.8-fabijan/research/input-audit-2026-12-17.md)
 - [shared/bio-seg/BASELINE.md](../../shared/bio-seg/BASELINE.md)
 - [tasks/1.8-fabijan/baseline/scripts/lamella_baseline.py](../../tasks/1.8-fabijan/baseline/scripts/lamella_baseline.py)
