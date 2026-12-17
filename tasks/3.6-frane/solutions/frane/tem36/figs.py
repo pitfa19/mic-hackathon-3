@@ -52,14 +52,14 @@ def panels_how(axs, ex=None, fit=None):
     sv = ndimage.gaussian_filter(ex["survey"].astype(float), 2.5); lo, hi = np.quantile(sv, [.005, .995]); sv = np.clip((sv - lo) / (hi - lo), 0, 1)    # smoothed for display only
     for x in (a, b):
         x.imshow(sv, cmap="gray", extent=[-h, h, h, -h], interpolation="bilinear"); x.grid(False); x.set_xticks([-1000, 0, 1000]); x.set_yticks([-1000, 0, 1000]); x.tick_params(labelsize=6.5)
-    a.set_xlabel("nm"); _tag(a, "1. survey 2 × 2 µm, 1 s")
+    a.set_xlabel("nm"); a.set_ylabel("nm"); _tag(a, "1. survey 2 × 2 µm, 1 s")
     for i, L in enumerate(ex["lines"]):
         pick = i == ex["line"]; b.plot(L[:, 0], L[:, 1], "-", color=PAL["highlight"] if pick else PAL["good"], lw=1.6 if pick else 0.9)
-    b.plot(*ex["at"], "o", mfc="none", mec=PAL["negative"], ms=7, mew=1.3); b.set_xlabel("nm"); _tag(b, "2. lines found, 3. target")
+    b.plot(*ex["at"], "o", mfc="none", mec=PAL["negative"], ms=7, mew=1.3); b.set_xlabel("nm"); b.set_ylabel("nm"); _tag(b, "2. lines (orange: target)")
     k = ex["close"].astype(float); k = k / np.median(k); lo, hi = np.quantile(k, [.01, .99]); r = k.shape[0] * ex["cpx"] / 2
-    c.imshow(np.clip((k - lo) / (hi - lo), 0, 1), cmap="gray", extent=[-r, r, r, -r]); c.grid(False); c.set_xticks([-40, 0, 40]); c.set_yticks([-40, 0, 40]); c.tick_params(labelsize=6.5); c.set_xlabel("nm"); _tag(c, "3. close-up, 0.5 s")
+    c.imshow(np.clip((k - lo) / (hi - lo), 0, 1), cmap="gray", extent=[-r, r, r, -r]); c.grid(False); c.set_xticks([-40, 0, 40]); c.set_yticks([-40, 0, 40]); c.tick_params(labelsize=6.5); c.set_xlabel("nm"); c.set_ylabel("nm"); _tag(c, "3. close-up, 0.5 s")
     u, p, m = fit["u"], fit["prof"], fit["model"]; d.plot(u, p, color=PAL["baseline"], lw=1.0, label="straightened image"); d.plot(u, m, color=PAL["ours"], lw=1.4, label="fitted walls")
-    d.set_xlabel("across the tube (nm)"); d.set_yticks([]); d.legend(frameon=False, fontsize=6.5, loc="lower right"); _tag(d, f"4. fit: {fit['d']:.2f} nm, {fit['walls']} walls")
+    d.set_xlabel("across the tube (nm)"); d.set_ylabel("intensity (grey: image, blue: fit)", fontsize=6.5); d.set_yticks([]); _tag(d, f"4. fit: {fit['d']:.2f} nm, {fit['walls']} walls")
     d.grid(False)
 
 
@@ -73,13 +73,13 @@ def fig_how(path, ex=None, fit=None):
 def panel_time(ax, labels=True, title=None):
     T = tables.time_curve(); t = T["times"]; own = np.array(T["own"]); se = np.array(T["own_se"])
     ax.fill_between(t, own - se, own + se, color=PAL["ours"], alpha=.15, lw=0)
-    ax.plot(t, T["nearest"], "-o", color=PAL["highlight"], ms=3, label="images of another specimen (nearest catalyst) + log")
-    ax.plot(t, T["shared"], "-o", color=PAL["negative"], ms=3, label="shared images pooled from other specimens + log")
-    ax.axhline(T["rule"], color=PAL["baseline"], lw=1.4, label=f"reactor log only: {T['rule']:.2f} nm")
-    ax.plot(t, own, "-o", color=PAL["ours"], ms=3.5, lw=1.7, label="images of the right specimen + log")
+    ax.plot(t, T["nearest"], "-o", color=PAL["highlight"], ms=3, label="images of another specimen")
+    ax.plot(t, T["shared"], "-o", color=PAL["negative"], ms=3, label="pooled shared images")
+    ax.axhline(T["rule"], color=PAL["baseline"], lw=1.4, label=f"reactor log only ({T['rule']:.2f})")
+    ax.plot(t, own, "-o", color=PAL["ours"], ms=3.5, lw=1.7, label="images of this specimen")
     ax.annotate(f"{own[5]:.2f} nm at 60 s", (60, own[5]), (66, .02 + own[5] + .5), color=PAL["ink"], fontsize=7.5, arrowprops=dict(arrowstyle="-", color=PAL["muted"], lw=.6))
     ax.set(ylim=(0, 3.2), xlim=(-2, 122), xlabel="simulated microscope time per specimen (s)", ylabel="mean error (nm, 1-Wasserstein)")
-    ax.legend(frameon=False, fontsize=6.3, loc="upper left", bbox_to_anchor=(0, 1.0)) if labels else None
+    ax.legend(frameon=False, fontsize=6.0, loc="center right", bbox_to_anchor=(1.0, .50), title="all + the reactor log", title_fontsize=6.0) if labels else None
     _tag(ax, title or "(a) error against microscope time, 27 test recipes (band ±1 s.e.)")
 
 
@@ -102,11 +102,12 @@ def fig_time(path):
 def panel_replay(ax, row_font=6, title=None, legend_fs=6.3):
     R = tables.replay(); names = np.array(R["names"]); log = np.array(R["log"]); v1 = np.array(R["v1"]); order = np.argsort(log - v1)         # biggest gain at the top
     y = np.arange(len(names)); lo, hi = log[order], v1[order]; worse = hi > lo
-    ax.hlines(y, np.minimum(lo, hi), np.maximum(lo, hi), color=np.where(worse, PAL["negative"], PAL["grid"]), lw=1.8, zorder=1)
-    ax.plot(lo, y, "o", color=PAL["baseline"], ms=3.8, label=f"log rule (mean {R['mean']['log']:.2f})"); ax.plot(hi, y, "o", color=PAL["ours"], ms=3.8, label=f"agent (mean {R['mean']['v1']:.2f})")
+    ax.hlines(y, np.minimum(lo, hi), np.maximum(lo, hi), color=np.where(worse, PAL["negative"], PAL["grid"]), lw=2.2, zorder=3 if False else 1)
+    ax.plot(lo, y, "o", color=PAL["baseline"], ms=3.4, label=f"log rule (mean {R['mean']['log']:.2f})"); ax.plot(hi[~worse], y[~worse], "o", color=PAL["ours"], ms=3.4, label=f"agent (mean {R['mean']['v1']:.2f})")
+    ax.plot(hi[worse], y[worse], "o", color=PAL["negative"], ms=4.2, mec="white", mew=.4, zorder=4, label="agent, worse than log")
     lab = [n + (" *" if n in ("S15", "S24") else "") for n in names[order]]; ax.set_yticks(y); ax.set_yticklabels(lab, fontsize=row_font); ax.grid(axis="y", visible=False)
     ax.set(xlabel="error (nm, 1-Wasserstein)", ylim=(-.8, len(y) - .2)); ax.legend(frameon=False, fontsize=legend_fs, loc="lower right", bbox_to_anchor=(1.0, .09))
-    ax.text(.99, .40, f"{R['v1_over_log']['better']} better, {R['v1_over_log']['worse']} worse (red)\n* opened by an earlier agent", transform=ax.transAxes, ha="right", fontsize=6.3, color=PAL["muted"])
+    ax.text(.99, .47, f"{R['v1_over_log']['better']} better, {R['v1_over_log']['worse']} worse (red)\n* opened by an earlier agent", transform=ax.transAxes, ha="right", fontsize=6.3, color=PAL["muted"])
     _tag(ax, title or "(c) public replay, 25 specimens (not blind)")
 
 
@@ -121,7 +122,7 @@ def panel_rule(ax, tag="test", title=None):
     ax.plot(f[o], np.array(X["rule"])[o], "-o", color=PAL["baseline"], ms=3, label="log rule")
     ax.plot(f[o], np.array(X["v1"])[o], "-o", color=PAL["ours"], ms=3, label="version 1 (trusts the rule)")
     ax.plot(f[o], np.array(X["v2"])[o], "-s", color=PAL["highlight"], ms=3, label="version 2 (rule may be wrong)")
-    ax.axvline(1, color=PAL["muted"], lw=.6, ls=(0, (3, 3))); ax.set(xlabel="the 0.85 constant multiplied by", ylabel="mean error (nm)", ylim=(0, 2.05)); ax.legend(frameon=False, fontsize=6.3, loc="upper left")
+    ax.axvline(1, ymax=.6, color=PAL["muted"], lw=.6, ls=(0, (3, 3))); ax.set(xlabel="the 0.85 constant multiplied by", ylabel="mean error (nm)", ylim=(0, 2.05)); ax.legend(frameon=False, fontsize=6.3, loc="upper left")
     _tag(ax, title or f"(d) 0.85 rule made wrong, {X['n']} {'test' if tag == 'test' else 'development'} recipes")
 
 

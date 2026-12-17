@@ -1,12 +1,26 @@
 # Autonomous TEM agent for nanotube diameter distributions (task 3.6, simulation only)
 
-**Everything here is simulated, in the organiser's TEM simulator. Nothing was tested on a microscope.**
+**Idea.** The first line of a specimen's recipe, the reactor log, already tells a lot: in the organiser's recipes the main tube diameter is 0.85 times the catalyst size. What the log cannot tell is a hidden second group of tubes and the spread. The agent images the specimen in the organiser's TEM simulator (low-magnification survey, matched-filter line finder, one 0.5 s close-up per line, wall-by-wall fit of each tube, a bundle test) and combines the measured diameters with the log into an estimate of the whole diameter distribution, in 60 s of simulated microscope time. Error is the 1-Wasserstein distance (in nm, the organiser's metric) between the estimated and the true distribution. Lower is better.
 
-The agent images a specimen in the simulator, finds nanotubes in survey images, takes close-ups, fits their walls, and combines the measured diameters with the specimen's reactor log (the first line of its recipe) into an estimate of the whole diameter distribution. Error is the 1-Wasserstein distance (in nm, the organiser's metric) between the estimated and the true distribution. Lower is better.
+**Headline.** **On 25 public-replay specimens the agent reaches a mean error of 0.152 nm, against 0.430 nm for the rule that uses only the reactor log: better on 19, worse on 6.** On 27 other recipes it is 0.172 against 0.502 nm. Two conditions come with every number: **(1) simulator only**, nothing was tested on a microscope; **(2) the replay is public and not blind**: the 25 evaluation recipes contain the answers, and an earlier agent had opened S15 and S24 in full (without them: 0.158 against 0.391 nm). Everything that limits these numbers is listed in full in [Limits](#limits-all-of-them), right after the quickstart; the main one is that the result depends on the 0.85 rule.
 
-## Headline, with its conditions
+![How the agent works, on real simulated images](results/figures/fig_a_how_it_works.png)
 
-**On 25 public-replay specimens the agent reaches a mean error of 0.152 nm, against 0.430 nm for the rule that uses only the reactor log: better on 19, worse on 6.** On 27 other recipes it is 0.172 against 0.502 nm. Read with all of this:
+## Quickstart
+
+```sh
+python3 reproduce.py                   # about 30 s. Rebuilds every table and figure from saved/. NO simulator.
+python3 -m unittest discover -s tests  # 25 tests (about 45 s; 23 run without data, two need the simulator and the organiser folder: set TEM_CNT_DATA)
+python3 run_live.py --data /path/to/tem_cnt_data --spec S12          # live agent on ONE training specimen (needs the simulator), about 2-3 minutes
+python3 organiser_run.py --specimens /path/to/test --out mine.npz   # for the ORGANISER: hidden folder in, score.py's format out
+python3 /path/to/tem_cnt_data/score.py mine.npz /path/to/test       # the organiser's own scorer
+```
+
+Needs Python 3.11 or newer with numpy, scipy and matplotlib (`requirements.txt`). Live imaging also needs the simulator's Python wheel `temtwin`, built from the organiser's [tem_sim](https://github.com/cab-ucf/tem_sim) repository (Rust; GPL-3.0-or-later, not included here) and the organiser's [tem_cnt_data](https://github.com/cab-ucf/tem_cnt_data) folder. `reproduce.py --recompute-all` also re-estimates all 25 replay specimens from the saved measurements (about 1.5 minutes; identical to the stored estimates, largest difference 0).
+
+## Limits (all of them)
+
+**Read these with every number above.**
 
 - **Simulator only.** The close-up fit uses the same textbook optics as the simulator. A real microscope would do worse.
 - **The replay is not blind.** The 25 evaluation recipes are public and contain the answers. An earlier agent had opened S15 and S24 in full, and S15 gives the largest gain. Without S15 and S24: **0.158 against 0.391 nm** (17 better, 6 worse). The best three specimens (S15, S1, S9) make 49 % of the total gain.
@@ -18,24 +32,17 @@ The agent images a specimen in the simulator, finds nanotubes in survey images, 
 - **Imaging settings were fixed by hand** on development specimens (magnification, focus, exposure, the beam, the survey layout). Only the close-up targets and the (not useful) stop rule adapt.
 - **Version 2 was made after the test result was seen.** Its first choice rule failed (no setting kept the loss under 0.02 nm when the rule is right; the smallest was 0.024), and **the limit was doubled to 0.04 nm** after seeing that table (`plans/PLAN2.md`).
 - **Time is simulated microscope time** (60 s per specimen, including stage moves); computing time (about 2 minutes per specimen here) is not counted.
+- **More limits:** one simulator, one imaging run per specimen for the headline, no real microscope, the fit sees the same optics as the simulator, the bundle fit is rough, analysis was done after imaging (it costs no microscope time but a live system needs computing time), and the simulator repeats the same camera noise in every image after a change of settings, which makes false detections repeat in the same spot (close-ups reject most).
+- **Using line 1 of the recipe rests on the organiser's README wording; the organisers were not asked.** See the next section.
 
-## Commands
+## Is reading line 1 of a recipe allowed?
+The organiser's `tem_cnt_data/README.md` says, about the recipe files: "Its first line is the reactor log, which is what a lab would know. The rest is the truth: for the microscope to read, not the agent." Their own example loads the whole file into the simulator and nothing else: `temtwin.open("train-S1", samples=[open("train/S1.toml").read()])`. This package does the same split: the agent code never reads a recipe; the estimate reads **line 1 only** (`readline()`, checked by a test); the simulator, in its own process, reads the whole file to draw images. I read "what a lab would know" as permission to use line 1, but it is my reading: the organisers were not asked, and nothing was sent to them. The task text in the brief itself does not mention the reactor log. Without line 1 the agent's images alone score 0.551 nm on the 27 recipes against 0.502 for the log rule alone, so the question matters.
 
-```sh
-python3 reproduce.py                   # about 30 s. Rebuilds every table and figure from saved/. NO simulator.
-python3 -m unittest discover -s tests  # 15 tests (about 10 s; 13 run without data, two need the simulator and the organiser folder: set TEM_CNT_DATA)
-python3 run_live.py --data /path/to/tem_cnt_data --spec S12          # live agent on ONE training specimen (needs the simulator), about 2-3 minutes
-python3 organiser_run.py --specimens /path/to/test --out mine.npz   # for the ORGANISER: hidden folder in, score.py's format out
-python3 /path/to/tem_cnt_data/score.py mine.npz /path/to/test       # the organiser's own scorer
-```
-
-Needs Python 3.11 or newer with numpy, scipy and matplotlib (`requirements.txt`). Live imaging also needs the simulator's Python wheel `temtwin`, built from the organiser's [tem_sim](https://github.com/cab-ucf/tem_sim) repository (Rust; GPL-3.0-or-later, not included here) and the organiser's [tem_cnt_data](https://github.com/cab-ucf/tem_cnt_data) folder. `reproduce.py --recompute-all` also re-estimates all 25 replay specimens from the saved measurements (about 1.5 minutes; identical to the stored estimates, largest difference 0).
-
-### What the commands do
+## What the commands do
 
 - **`reproduce.py`** checks that the 13 frozen files match the hashes written before the scores were computed, rebuilds tables 1 to 8 and four figures into `results/`, compares 20 numbers stated in the reports and the task brief with the recomputed ones (`results/claims_vs_recomputed.txt`), and re-runs the estimate on two replay specimens from their saved measurements. It writes `results/tables.md`, `tables.json`, `dose_per_specimen.csv`, `figures/` and a hash of all numbers.
 - **`run_live.py`** runs the frozen agent (`tem36/frozen/agent.py`) on one training specimen for 60 s of simulated time, measures the close-ups, estimates from the reactor log and the images with the habits of the other 32 training recipes, and scores against that specimen's truth. Example, S12 with seed 2012: log rule 0.437, version 1 **0.078**, version 2 0.091 nm (the same as the frozen run).
-- **`organiser_run.py`** is for the hidden test folder. **It reads only the images and line 1 (the reactor log) of each recipe from its own process**; the simulator, which has to load the whole recipe to draw images, runs in a separate process that answers only requests for images and stage moves (no truth, no faults, no specimen exchange, image shift capped at 1 µm, `frozen/safe_scope.py`). It writes `S<n>` keys with 1000 diameters each, which is what `score.py` reads. A unit test checks that only `readline()` touches the recipe. I tried it on two training specimens only (S12 and S22, with `--leave-out-same-name` so that a specimen does not see its own recipe): 0.113 and 0.149 nm by my exact scorer, 0.111 and 0.145 by the organiser's `score.py` (which samples 200,000 draws, so it differs by up to 0.004 nm). Version 1 by default; `--version 2` for the post-hoc variant. It is not a sandbox: code that opened the recipe itself could cheat.
+- **`organiser_run.py`** is for the hidden test folder. **It reads only the images and line 1 (the reactor log) of each recipe from its own process**; the simulator, which has to load the whole recipe to draw images, runs in a separate process that answers only requests for images and stage moves (no truth, no faults, no specimen exchange, image shift capped at 1 µm, `frozen/safe_scope.py`). It writes `S<n>` keys with 1000 diameters each, which is what `score.py` reads. A unit test checks that only `readline()` touches the recipe. I tried it on two training specimens only (S12 and S22, with `--leave-out-same-name` so that a specimen does not see its own recipe): 0.113 and 0.149 nm by my exact scorer, 0.111 and 0.145 by the organiser's `score.py` (which samples 200,000 draws, so it differs by up to 0.004 nm). Version 1 by default; `--version 2` for the post-hoc variant. It is not a sandbox: code that opened the recipe itself could cheat. **Unfamiliar folders** (`tem36/hidden.py`, wrappers outside the frozen files; `tests/test_hidden.py`): any `*.toml` name works and the output key is the file stem, which is what `score.py` reads (a name that is not `S<n>` gets a note, a safe alias for the simulator and its own seed; `score.py` itself sorts by `int(stem[1:])` and may stop on such names); scientific notation and spacing in the log line are parsed; a missing or unusable `catalyst_nm` or `feed` makes that specimen fall back to the images with a broad prior (no 0.85 rule) and prints a warning; a `feed` that would make the double-walled share exceed 1 is capped with a warning (no NaN); no tube found gives the prior with a warning; a non-finite estimate is an error for that specimen. If no specimen can be estimated, **no file is written** and the exit status is 1; if some are missing, the file is written, the missing ones are listed and the exit status is 3. Work from other settings is never reused. For normal input the estimates are bit-identical to before (checked on S12 and S22). Tried with the simulator on renamed training data (30 s each, `sample_A` = S12, `test-1` = S22, `broken_log` = S12 without catalyst and feed, `feed5` = S22 with feed 5): all four written under their stems; errors 0.052, 0.292, 0.311 (broad prior: much worse than with the rule, 0.052 for the same specimen) and 0.057 nm (single runs, different seeds, so only a robustness check, not a score).
 
 ## Results (rebuilt by `reproduce.py`; full tables in `results/tables.md`)
 
@@ -104,6 +111,3 @@ Only 312 of 1179 survey lines (26 %) have both ends inside the 2 × 2 µm field.
 - NumPy, SciPy, Matplotlib. Method: matched filters and a wall-by-wall projected-phase model of a tube under the published microscope constants, combined by Bayesian weighting of candidate mixtures.
 - Written with Claude Code.
 - An earlier agent opened two complete public-replay recipes (S15 and S24) before the replay; nothing was tuned or scored on them. `test.tar.age` (the hidden test set) was never touched.
-
-## Limits not yet named
-One simulator, one imaging run per specimen for the headline, no real microscope, the fit sees the same optics as the simulator, the bundle fit is rough, analysis was done after imaging (it costs no microscope time but a live system needs computing time), and the simulator repeats the same camera noise in every image after a change of settings, which makes false detections repeat in the same spot (close-ups reject most).

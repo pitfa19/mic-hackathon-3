@@ -8,7 +8,7 @@ An agent that chooses TEM imaging conditions and measurements to estimate the di
 ## What we did
 1. An agent (survey at low magnification, line finder, one 0.5 s close-up per line, wall-by-wall fit, bundle fit) that sees only images, plus an estimate that combines the measured diameters with the reactor log (Bayesian weighting of candidate mixtures learned from the other 32 training recipes).
 2. Criteria written before each result (`solutions/frane/plans/`); code frozen by hash before the test (13 files, byte-identical in the package, tested).
-3. One entry command that rebuilds every table and figure without the simulator (`python3 reproduce.py`, about 30 s), a live command for one training specimen, a command the organizer can run on the hidden folder (`organiser_run.py`; reads images and line 1 only), 15 tests, an executed notebook.
+3. One entry command that rebuilds every table and figure without the simulator (`python3 reproduce.py`, about 30 s), a live command for one training specimen, a command the organizer can run on the hidden folder (`organiser_run.py`; reads images and line 1 only), 25 tests, an executed notebook.
 4. Electron dose, never reported before: computed from the simulator's recorded dose rate (model checked on two live runs).
 
 ## Results (simulation only; `solutions/frane/results/tables.md`)
@@ -27,6 +27,7 @@ An agent that chooses TEM imaging conditions and measurements to estimate the di
 - Time is simulated microscope time; computing (about 2 minutes per specimen) is not counted.
 
 ## Where to look for weak spots (check)
+- **Reading line 1 of a recipe (check):** the organiser's `tem_cnt_data/README.md` says: "Its first line is the reactor log, which is what a lab would know. The rest is the truth: for the microscope to read, not the agent." Their example loads the whole file into the simulator only: `temtwin.open("train-S1", samples=[open("train/S1.toml").read()])`. We read this as permission to use line 1 (agent code never reads a recipe; the estimate reads line 1 only, tested; the simulator, in its own process, reads the whole file). It is our reading: the organisers were not asked, and the task brief does not mention the reactor log. Without line 1 the images alone give 0.551 nm against 0.502 for the log alone.
 - **Baseline fairness:** the log-only baseline is our own zero-image rule (constants leave-one-out on the 33 training recipes; its form was chosen after seeing all 33). The 14 Dec catalyst-size-only baseline (1.535 nm on training) was not scored on the replay. An independent review tried six stronger log-only rules on the 27 recipes; none beat the frozen rule (0.503 vs 0.503 to 0.547).
 - **Twin against twin:** the fit uses the same textbook optics as the simulator; a real microscope would do worse.
 - **Leak check:** the agent code imports only the safe wrapper; the simulator runs in another process and refuses requests for truth, faults and specimen exchange. It is not a sandbox. The public replay used the frozen code with only the output grid changed (1000 instead of 200 quantiles), and one run with no repair.

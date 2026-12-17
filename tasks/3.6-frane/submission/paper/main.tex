@@ -13,7 +13,7 @@
 \maketitle
 
 % facts (Summary, 2-3 sentences, also the form description of at most 500 characters):
-%  - EVERYTHING IS SIMULATION (the organizers' TEM simulator); nothing was tested on a microscope. Say so.
+%  - EVERYTHING IS SIMULATION (the organisers' TEM simulator); nothing was tested on a microscope. Say so.
 %  - We built an autonomous agent: survey at low magnification, find tube lines, one 0.5 s close-up per line, fit the walls, combine the measured diameters with the specimen's reactor log (line 1 of its recipe) into a diameter distribution, 60 s of simulated microscope time per specimen.
 %  - Headline: public replay on the 25 public evaluation specimens, mean 1-Wasserstein error 0.152 nm against 0.430 nm for the rule that uses the reactor log only; 19 better, 6 worse. NOT BLIND (public recipes; S15 and S24 were opened earlier; without them 0.158 against 0.391). On 27 other training recipes 0.172 against 0.502 nm.
 %  - Say plainly: it depends on the 0.85 rule (main diameter = 0.85 x catalyst size); if that is 10 % off, 0.17 becomes 0.66 nm. Thin lone tubes under 1 nm are mostly missed. One specimen varies by about 0.2 nm between runs. Length does not work well enough. Settings were fixed by hand.
@@ -24,8 +24,9 @@
 % facts:
 %  - Challenge 3.6 (Chase Brown, UCF): an agent that chooses TEM imaging conditions and measurements to estimate the diameter distribution (and length) of a carbon-nanotube sample in the shortest time; scored by Wasserstein distance to the truth. The simulator (tem_sim) and 33 training + 25 public evaluation recipes (28 sealed tests) are given; the first line of a recipe is the reactor log (catalyst size, temperature, feed, time), which is what a lab would know.
 %  - Why hard: thin single-walled tubes are faint and most sit in bundles; the log alone already gives the main diameter if you know the rule (0.85 x catalyst, true for all 33 training recipes), so the question is what images add: a hidden second group of tubes (7 of 27 test recipes, 8 of 25 replay specimens) that the log cannot show.
+%  - Permission to read line 1: the organiser's tem_cnt_data README, about the recipe files: "Its first line is the reactor log, which is what a lab would know. The rest is the truth: for the microscope to read, not the agent." Their example loads the whole file into the simulator only: temtwin.open("train-S1", samples=[open("train/S1.toml").read()]). We read this as permission to use line 1 (the agent never reads a recipe; the estimate reads line 1 only; the simulator, in its own process, reads the whole file). The organisers were NOT asked, and the task brief does not mention the reactor log; say so.
 %  - The scorer has no time term; our "over time" curve (error against simulated microscope seconds) is our own.
-\owner{what the microscope gives, what the organizers score, why it is hard}
+\owner{what the microscope gives, what the organisers score, why it is hard}
 
 \section{Approach}
 % facts (solutions/frane/README.md; tem36/frozen/):
@@ -45,20 +46,21 @@
 
 \section{Results}
 \begin{table}[h]
-  \centering\footnotesize\setlength{\tabcolsep}{2.6pt}
-  \begin{tabular}{@{}p{2.55cm}rrr@{}}
+  \centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{@{}lccc@{}}
     \toprule
-    Mean error (nm) $\downarrow$ & Public replay (25) & Without S15, S24 (23) & 27 test recipes \\
+    Mean error (nm) $\downarrow$ & Replay (25) & w/o S15, S24 (23) & 27 recipes \\
     \midrule
-    Reactor-log rule only (no images) & 0.430 & 0.391 & 0.502 \\
-    \textcolor{ours}{\textbf{Agent, version 1}} & \textcolor{ours}{\textbf{0.152}} & \textcolor{ours}{\textbf{0.158}} & \textcolor{ours}{\textbf{0.172}} \\
-    Agent, version 2 (post hoc) & 0.169 & -- & -- \\
-    \textcolor{negative}{Version 1, rule 10\,\% off} & -- & -- & \textcolor{negative}{0.663} \\
-    Version 2, rule 10\,\% off & -- & -- & 0.428 \\
-    Better / worse than log rule & 19 / 6 & 17 / 6 & 22 / 5 \\
+    Log rule only (no images) & 0.430 & 0.391 & 0.502 \\
+    \textcolor{ours}{\textbf{Agent v1}} & \textcolor{ours}{\textbf{0.152}} & \textcolor{ours}{\textbf{0.158}} & \textcolor{ours}{\textbf{0.172}} \\
+    Agent v2 (post hoc) & 0.169 & 0.175 & 0.193$^\dagger$ \\
+    v1 better / worse & 19 / 6 & 17 / 6 & 22 / 5 \\
+    \midrule
+    \textcolor{negative}{v1, rule 10\,\% off} & -- & -- & \textcolor{negative}{0.663} \\
+    v2, rule 10\,\% off & -- & -- & 0.428 \\
     \bottomrule
   \end{tabular}
-  \caption{Simulation only; 1-Wasserstein distance, 60 s of simulated microscope time per specimen, one run. Public replay: organizer's \texttt{score.py}, \textbf{not blind} (public recipes; S15 and S24 opened earlier by an agent). The 27 recipes are training recipes not used for tuning, scored with our 200-point scorer. Baseline: the rule that uses only the reactor log (our zero-image rule, \texttt{estimator.py}). Run-to-run standard deviation of one specimen: 0.20\,nm. Not shown: length (does not work).}
+  \caption{Simulation only; 1-Wasserstein error, 60 s of simulated microscope time per specimen. Replay: organiser's \texttt{score.py}, \textbf{not blind} (S15, S24 opened earlier). 27 recipes: training recipes not used for tuning, our 200-point scorer; $^\dagger$1000-point scorer (v1: 0.171). ``--'': not run. Baseline: @@BASELINE@@. One specimen varies by 0.20\,nm between runs.}
 \end{table}
 % facts (solutions/frane/results/tables.md; README.md):
 %  - Wins: public replay 0.152 vs 0.430 (median 0.089 vs 0.290), gain 0.277 +- 0.083 (95 % 0.12 to 0.44); without S15 and S24 0.158 vs 0.391, gain 0.233 +- 0.078, 17 better 6 worse; without the best three specimens (S15, S1, S9: 49 % of the gain) the gain is 0.162. 27 test recipes: 0.172 vs 0.502, gain 0.330 +- 0.107, 22 better 5 worse. Controls at equal time: nearest-catalyst images 0.958, shared images 2.925, own images without the log 0.551 (images alone no better than the log; the gain is the combination).
@@ -79,7 +81,7 @@
 \section{Limits and next steps}
 % facts:
 %  - Simulation only: the close-up fit uses the same textbook optics as the simulator; a real microscope would do worse. Imaging settings (magnification, focus, exposure, beam, survey layout) were fixed by hand on development specimens; only close-up targets adapt. Time is simulated microscope time; computing (about 2 minutes per specimen) is not counted.
-%  - The log rule describes the organizers' recipe generator, not nature; its form was chosen after seeing all 33 training recipes. The replay is not blind. One run per specimen.
+%  - The log rule describes the organisers' recipe generator, not nature; its form was chosen after seeing all 33 training recipes. The replay is not blind. One run per specimen.
 %  - The one test that would settle the dependence: specimens whose main diameter does not follow 0.85 x catalyst (another generator or experimental data), scored once; or learn the main diameter from the images (version 2 starts on this and costs a little when the rule holds).
 %  - Open: thin lone tubes under 1 nm (a higher-dose survey may reveal them), length from close-ups instead of survey lines.
 \owner{the honest limits and the one test that would settle them}
@@ -87,7 +89,7 @@
 \section{Disclosure and attribution}
 \begin{itemize}
   \item \textbf{Before the official start (15 Dec, 16:30 CET):} the catalyst-size baseline script and earlier zero-image diameter-prior replays and audits (\texttt{tem36\_example.py}, swarm reviews; they used no specimen images; dates of the individual audits not confirmed). Everything else here is new: the imaging agent, tube model, estimate, simulator wrapper, version 2, tests, the public replay and the dose computation.
-  \item \textbf{External code, data and models:} the organizers' simulator \texttt{tem\_sim} and data \texttt{tem\_cnt\_data} \cite{temsim,temdata} (GPL-3.0-or-later; used through their interface; none of their code is copied; their scorer \texttt{score.py} is run, not included; a table of training-recipe parameters derived from their files is in our repository); NumPy, SciPy, Matplotlib.
+  \item \textbf{External code, data and models:} the organisers' simulator \texttt{tem\_sim} and data \texttt{tem\_cnt\_data} \cite{temsim,temdata} (GPL-3.0-or-later; used through their interface; none of their code is copied; their scorer \texttt{score.py} is run, not included; a table of training-recipe parameters derived from their files is in our repository); NumPy, SciPy, Matplotlib.
   \item \textbf{AI tools:} Claude Code (Anthropic Claude models) designed and wrote the agent, estimates, tests, package and the facts for this paper.
 \end{itemize}
 
