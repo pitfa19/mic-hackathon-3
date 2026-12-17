@@ -45,6 +45,8 @@ res = scan(Sample.particles(seed=1), Tip(radius_nm=10), Material(E_star=1.0), Co
 | Low level | `afm_twin.tapping.steady / sweep_zc / Cantilever` (approach curves, resonance), `afm_twin.contact.scan` |
 | Rules | `ny <= nx` (ny lines are sampled from an nx-line frame, line time = nx/ny x 2L/v; else ValueError); tapping that cannot engage raises RuntimeError |
 
+**Energy conservation.** The default `dt_per_period=256` does **not** pass the tapping energy check (0.0126 against the limit 0.001 nN nm). The default was not changed. For energy-conserving tapping use `Tapping(dt_per_period=1024)` (0.0009 at 1024, 0.0002 at 2048, post hoc, `results/checks_energy_posthoc.json`); it takes four times as many time steps per period as the default, so a tapping scan is slower.
+
 Units: nm, nN, N/m, GPa, seconds. `Kp = gain_per_s x kp_ratio` (dimensionless) in both modes. See `notebooks/01_afm_twin_cause_and_effect.ipynb` (executed, five examples) and `afm_twin/core.py`.
 
 ## Page
@@ -64,9 +66,9 @@ Criteria and predictions were written before each run (`diagnosis/PLAN2.md`). Nu
 | Drift | z ramp = rate x time | contact 2e-14, tapping 3e-6 |
 | Cantilever ring-up | 2Q/omega0 | within 4e-5 |
 | Tapping free resonance, phase far from surface, mean force = k mean(x), time step | formulas | pass |
-| **Energy balance (tapping)** | no loss: dissipated energy < 0.001 nN nm | **FAIL** at 256 steps per period (0.0126). Post hoc, finer steps: 0.0037 at 512, 0.0009 at 1024, 0.0002 at 2048 (`results/checks_energy_posthoc.json`). The phase relation itself held to 0.0011 throughout |
+| **Energy balance (tapping)** | no loss: dissipated energy < 0.001 nN nm | **FAIL** at the default 256 steps per period (0.0126; use `Tapping(dt_per_period=1024)`, see below). Post hoc, finer steps: 0.0037 at 512, 0.0009 at 1024, 0.0002 at 2048 (`results/checks_energy_posthoc.json`). The phase relation itself held to 0.0011 throughout |
 | **Two branches (tapping)** | 95 % of points agree attractive/repulsive | **FAIL** 94.3 %. The 6 misses touch the surface with a net attractive force; post hoc a force-based rule agrees on 106 of 106. Hysteresis at A0 = 5 nm predicted above 0.2 A0: **FAIL** (0.145) |
-| **Gain on a real image** | log-log slope -1.3 to -0.7 | **FAIL** (-0.42; tip-shape floor) |
+| **Gain on a synthetic particle surface** (`Sample.particles(seed=5)`, simulated) | log-log slope -1.3 to -0.7 | **FAIL** (-0.42; tip-shape floor) |
 | **Tapping peak force vs setpoint** | rises monotonically | **FAIL** (rises, then plateaus at 3.71 nN) |
 | **Tapping phase vs stiffness** | phase falls | **FAIL**, wrong prediction: with no loss the energy balance fixes sin(phase) = A/A0 |
 | **Tapping peak force vs adhesion** | rises | **FAIL**: above 0.15 nN nm the 0.8 setpoint is held on the attractive branch without touching |

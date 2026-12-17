@@ -21,7 +21,7 @@ Fixed after the first run, before any trend: a 1.1 deg phase error of the 2nd-or
 | setpoint, adhesion | loop limit from contact stiffness at load F + adhesion | within 1.5 % (5 cases): pass |
 | tip radius 10-100 nm | edge width from the sphere profile | contact 2.6 %, tapping 27 % (limit 30 %, worst at 10 nm = 3 pixels): pass |
 | drift, Q, speed | z ramp = rate x time; tau = 2Q/omega0; blur rises with speed and Q | 1e-14; 3e-5; both rise: pass |
-| gain on a real surface | slope -1.3 to -0.7 at 1-10 % of the limit | -0.42 (tip-shape floor; -0.63 against the tip envelope): **FAIL** |
+| gain on a synthetic particle surface | slope -1.3 to -0.7 at 1-10 % of the limit | -0.42 (tip-shape floor; -0.63 against the tip envelope): **FAIL** |
 | tapping setpoint | peak force rises monotonically as A/A0 falls | 2.5 to 3.71 nN, then 3.69 at 0.5: **FAIL** (plateau) |
 | tapping stiffness | peak force rises, phase falls | force 2.1 to 4.4 nN; phase stays 53.1 deg: **FAIL** (my prediction was wrong: with no loss, energy balance fixes sin(phase) = A/A0, as T3 says) |
 | tapping adhesion | peak force rises with Hamaker constant | 2.9, 3.4, then about 0: **FAIL** (above 0.15 the 0.8 setpoint sits on the attractive branch and the tip never touches) |
