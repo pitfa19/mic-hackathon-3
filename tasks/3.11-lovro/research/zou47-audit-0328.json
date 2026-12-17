@@ -1,0 +1,27 @@
+{
+  "task": "3.11",
+  "finding": "Independent synthetic check. Weighted fitting had 7.05123 mrad realized spot-centre error against 7.01674 for disjoint. Averaging the two possible tie labels reverses that order. No zone-axis inference.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Synthetic replay",
+      "review": "55",
+      "report_sha256": "527803c4f476b6812b88a1ab0f9e3a6c8430f96e64e96e48a8cf5f7420c75a53",
+      "charges": [
+        {
+          "id": 1833,
+          "rc": 0
+        },
+        {
+          "id": 1839,
+          "rc": 0
+        },
+        {
+          "id": 1841,
+          "rc": 0
+        }
+      ],
+      "results": null
+    }
+  ]
+}

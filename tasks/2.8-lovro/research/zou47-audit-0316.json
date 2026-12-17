@@ -1,0 +1,27 @@
+{
+  "task": "2.8",
+  "finding": "Training-library diagnostic. On 204 previously exposed training queries, geometry diversity left 85 failures versus 89 for set12. The paired interval reached zero. Each method had 71 species nonmatches among 2,371 options. No independent test-set claim.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Exposed training library",
+      "review": "47",
+      "report_sha256": "4246fca3847f36cd133b51f8af52aa8649d8c9c1a9f02a2cf6b923ef1b7b2660",
+      "charges": [
+        {
+          "id": 1611,
+          "rc": 0
+        },
+        {
+          "id": 1620,
+          "rc": 0
+        },
+        {
+          "id": 1632,
+          "rc": 0
+        }
+      ],
+      "results": null
+    }
+  ]
+}

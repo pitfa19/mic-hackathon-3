@@ -1,0 +1,27 @@
+{
+  "task": "2.4",
+  "finding": "Independent synthetic check. The update veto lost to pooling on both mean error (0.94272 versus 0.93318 prior units) and the large-scale 95th percentile.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Synthetic replay",
+      "review": "46",
+      "report_sha256": "ad52102b2217b233f4e2c375aa1e9de8b27fc8201ce52e202a568d2cc0258132",
+      "charges": [
+        {
+          "id": 1594,
+          "rc": 0
+        },
+        {
+          "id": 1595,
+          "rc": 0
+        },
+        {
+          "id": 1596,
+          "rc": 0
+        }
+      ],
+      "results": null
+    }
+  ]
+}

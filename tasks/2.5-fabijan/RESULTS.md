@@ -4,7 +4,7 @@
 
 Full-frame control 0.33875 vs frozen taper 0.33862 and coarse 0 on 17 local specimens. Film only.
 
-No object-resolution improvement appeared. Reducing tile mismatch 283-fold changed no seam penalty. The whole-frame method took 32.10 ms vs 167.72 ms for the later tiled method in the same tracing setup. Independent local replay (exposed development only). The candidate raised loss from 43.972% to 44.128% with regressions in object and seam scores. Independent synthetic check. Detail correlation increased by 0.00119 overall. Under contrast reversal it decreased by 0.00485 against the thickness control, with losses on all three seeds.
+No object-resolution improvement appeared. Reducing tile mismatch 283-fold changed no seam penalty. The whole-frame method took 32.10 ms vs 167.72 ms for the later tiled method in the same tracing setup. Independent local replay (exposed development only). The candidate raised loss from 43.972% to 44.128% with regressions in object and seam scores. Independent synthetic check. Detail correlation increased by 0.00119 overall. Under contrast reversal it decreased by 0.00485 against the thickness control, with losses on all three seeds. Independent synthetic check. Local fitting raised high-frequency correlation from 0.09995 to 0.17764 in reversed contrast. All three methods had zero mean object-resolution gain.
 
 Last review [38](../../archive/swarm/karla-reports/reviews/38.md) · negative. Earlier gain [06](../../archive/swarm/karla-reports/reviews/06.md) still stands. Credit applies only to the replayed comparison.
 
@@ -20,6 +20,7 @@ Last review [38](../../archive/swarm/karla-reports/reviews/38.md) · negative. E
 - [archive/swarm/karla-reports/Selection.md](../../archive/swarm/karla-reports/Selection.md)
 - [tasks/2.5-fabijan/research/zou47-audit-0235.json](../../tasks/2.5-fabijan/research/zou47-audit-0235.json)
 - [tasks/2.5-fabijan/research/zou47-audit-0257.json](../../tasks/2.5-fabijan/research/zou47-audit-0257.json)
+- [tasks/2.5-fabijan/research/zou47-audit-0328.json](../../tasks/2.5-fabijan/research/zou47-audit-0328.json)
 
 ## Independent checks
 

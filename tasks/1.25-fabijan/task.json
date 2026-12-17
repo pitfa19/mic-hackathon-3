@@ -8,7 +8,7 @@
   "goal": "Find defects directly from sampled pixels and compare with reconstructing the image first.",
   "scoring": "Match detections within four pixels. Compare precision, recall, F1, localization error and runtime on identical sampling masks, grouping related images.",
   "best": "At 25% sampling, direct detection scored 0.8710 F1 versus 0.8719 for mask-aware reconstruction. No clear accuracy or speed gain.",
-  "findings": "Direct detection used measured values and their locations without filling gaps. Across 20 frames with three masks each, it produced 114 fewer false alarms but missed 103 more defects. Median time was 16.50 vs 15.79 ms on an RTX A6000. The paired 95% interval for the F1 difference was −0.0040 to +0.0019. This was a follow-up on previously scored frames with one training seed. Synthetic selective second-pass loss was 0.13158 versus 0.11567 for always running the second pass. Keep the always-on control for this comparison. Independent synthetic check. The trigger saved 20.96 ms but missed 471 defects against 436 with reconstruction always on. In a separate acquisition test, staggered lines increased loss at all six angles with both detectors. Independent synthetic check. The width rule reduced precision, recall and F1. Separately, adaptive peak counts reduced recall to 78.60% against 80.84% and 83.54% for fixed counts. Earlier latency checks failed.",
+  "findings": "Direct detection used measured values and their locations without filling gaps. Across 20 frames with three masks each, it produced 114 fewer false alarms but missed 103 more defects. Median time was 16.50 vs 15.79 ms on an RTX A6000. The paired 95% interval for the F1 difference was −0.0040 to +0.0019. This was a follow-up on previously scored frames with one training seed. Synthetic selective second-pass loss was 0.13158 versus 0.11567 for always running the second pass. Keep the always-on control for this comparison. Independent synthetic check. The trigger saved 20.96 ms but missed 471 defects against 436 with reconstruction always on. In a separate acquisition test, staggered lines increased loss at all six angles with both detectors. Independent synthetic check. The width rule reduced precision, recall and F1. Separately, adaptive peak counts reduced recall to 78.60% against 80.84% and 83.54% for fixed counts. Earlier latency checks failed. Independent synthetic check. The worst orientation was 45 degrees for every method. At that angle the loss rose from 0.20110 with 150 fixed candidates to 0.20299 with negative extrema. Independent synthetic check. Centroid matching found 3,108 targets versus 3,105 for always-on reconstruction. Replay passed, but the earlier timing failure still blocks promotion.",
   "data": "107 WSe₂ images and bounding-box labels. Train on frames 1–63, validate on 69–82 and evaluate on 88–107. Gaps separate the groups. No specimen IDs were available.",
   "reproduce": "Open solutions/direct/comparison.ipynb to recompute scores from frame counts and inspect failure cases. The README documents the frozen checkpoints and coordinate replay. All 720 cases were checked independently.",
   "next": [
@@ -35,7 +35,9 @@
     "tasks/1.25-fabijan/research/experiments/1.25-r3.md",
     "tasks/1.25-fabijan/research/zou47-audit-0224.json",
     "tasks/1.25-fabijan/research/zou47-audit-0244.json",
-    "tasks/1.25-fabijan/research/zou47-audit-0304.json"
+    "tasks/1.25-fabijan/research/zou47-audit-0304.json",
+    "tasks/1.25-fabijan/research/zou47-audit-0328.json",
+    "tasks/1.25-fabijan/research/zou47-audit-0333.json"
   ],
   "progress": "done"
 }

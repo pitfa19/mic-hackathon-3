@@ -34,6 +34,7 @@ Last review [02](../../archive/swarm/karla-reports/reviews/02.md) · blocked or 
 - [tasks/3.19-frane/research/zou47-audit-0224.json](../../tasks/3.19-frane/research/zou47-audit-0224.json)
 - [tasks/3.19-frane/research/zou47-audit-0244.json](../../tasks/3.19-frane/research/zou47-audit-0244.json)
 - [tasks/3.19-frane/research/zou47-audit-0304.json](../../tasks/3.19-frane/research/zou47-audit-0304.json)
+- [tasks/3.19-frane/research/zou47-audit-0322.json](../../tasks/3.19-frane/research/zou47-audit-0322.json)
 
 ## Independent checks
 

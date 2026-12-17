@@ -4,7 +4,7 @@
 
 Copying the previous frame led at 5.334% error vs 5.503% for warping across three movies.
 
-Persistence won on each movie. Series DD accounts for the largest error at 11.10%. A global area change can conceal simultaneous motion in opposite directions. The 191 forecasting windows overlap. Independent local replay (synthetic diagnostic). Hysteresis raised disagreement from 14.938% to 16.429% and lost on all three pulse movies. Independent synthetic check. Each method missed half the pixels. Equal weighting of identical histories with complementary futures fixes that mean error. Predictions still differed sharply between endings and continuations.
+Persistence won on each movie. Series DD accounts for the largest error at 11.10%. A global area change can conceal simultaneous motion in opposite directions. The 191 forecasting windows overlap. Independent local replay (synthetic diagnostic). Hysteresis raised disagreement from 14.938% to 16.429% and lost on all three pulse movies. Independent synthetic check. Each method missed half the pixels. Equal weighting of identical histories with complementary futures fixes that mean error. Predictions still differed sharply between endings and continuations. Independent synthetic check. Clean error fell from 3.661% for edge to 2.779% for transport. Inverted indicators cancelled the gain. All methods had 50% balanced error.
 
 Last review [23](../../archive/swarm/karla-reports/reviews/23.md) · negative.
 
@@ -18,6 +18,7 @@ Last review [23](../../archive/swarm/karla-reports/reviews/23.md) · negative.
 - [tasks/2.1-fabijan/research/experiments/2.1-r3.md](../../tasks/2.1-fabijan/research/experiments/2.1-r3.md)
 - [tasks/2.1-fabijan/research/zou47-audit-0235.json](../../tasks/2.1-fabijan/research/zou47-audit-0235.json)
 - [tasks/2.1-fabijan/research/zou47-audit-0257.json](../../tasks/2.1-fabijan/research/zou47-audit-0257.json)
+- [tasks/2.1-fabijan/research/zou47-audit-0328.json](../../tasks/2.1-fabijan/research/zou47-audit-0328.json)
 
 ## Independent checks
 
