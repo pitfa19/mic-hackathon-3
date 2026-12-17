@@ -11,6 +11,7 @@ The full 4.3 GB HCCI SEM dataset (Zenodo 21931379, CC BY 4.0) is NOT downloaded 
 neural-network inference was run once on Kaggle GPUs (full_test/test/run.py) and its per-image
 predictions live in full_test/results/per_image.json and full_test/results/summary.json."""
 import argparse, collections, hashlib, json, os, sys
+import csv
 from pathlib import Path
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
     os.environ.setdefault(v, "2")
@@ -90,6 +91,38 @@ def replay_set(U):
     return out, e, r0, s7, con
 
 
+def write_audit(rows, U, prim, e, r0, con):
+    """Export organizer-facing row trace and per-specimen metrics from frozen predictions."""
+    outdir = HERE / "full_test/results"
+    rule = prim["rule"]
+    # Metadata comparator: post-hoc slow BSE at 5 kV, quick otherwise.
+    meta_slow = np.array([kv == 5 for _, kv in con])
+    meta_e = np.where(meta_slow, e[:, 1], e[:, 0])
+    # A decision is helped/hurt/wasted relative to the quick image by whether upgrade
+    # moves absolute error in the right direction and whether the rule upgrades.
+    with (outdir / "decision_trace_124.csv").open("w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["region", "specimen", "sem", "kv", "quick_error_pp", "slow_error_pp", "S0_pp", "risk0_pp", "action", "accepted", "chosen_error_pp", "wrong_stop_of_all", "wrong_stop_of_accepted", "cost_M_us", "upgrade_effect"])
+        for i, ((key, pair), (sem, kv)) in enumerate(zip(U, con)):
+            low, high = pair["low"], pair["high"]
+            upgrade, accepted = bool(rule["u"][i]), bool(rule["a"][i])
+            chosen = float(rule["fe"][i])
+            effect = "wasted" if not upgrade else ("helped" if abs(e[i,1]) < abs(e[i,0]) else "hurt")
+            w.writerow([key[0], low["specimen"], sem, kv, e[i,0], e[i,1], low["S0"], low["risk0"], "slow" if upgrade else "quick", int(accepted), chosen, int(accepted and chosen>5), int(accepted and chosen>5), (low["dwell"] + (high["dwell"] if upgrade else 0)), effect])
+    # Per-specimen organizer-style breakdown; both wrong-stop denominators and IoU.
+    with (outdir / "per_specimen_macro.csv").open("w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["specimen", "policy", "n", "coverage_pct", "mae_pp", "wrong_of_all_pct", "wrong_of_accepted_pct", "iou", "cost_M_us"])
+        for s in SPEC:
+            idx = np.array([x["low"]["specimen"] == s for _,x in U])
+            for name, slow, accept in [("quick", np.zeros(len(U),bool), np.ones(len(U),bool)), ("rule", rule["u"], rule["a"]), ("slow", np.ones(len(U),bool), np.ones(len(U),bool))]:
+                chosen = np.where(slow,e[:,1],e[:,0]); n=int(idx.sum()); na=int((idx&accept).sum()); wrong=int((idx&accept&(chosen>5)).sum())
+                costs=np.array([(x["low"]["dwell"]+(x["high"]["dwell"] if slow[i] else 0)) for i,(_,x) in enumerate(U)])
+                ious=np.array([x["low"].get("iou", float("nan")) if not slow[i] else x["high"].get("iou",float("nan")) for i,(_,x) in enumerate(U)])
+                w.writerow([s,name,n,100*na/n,float(np.mean(chosen[idx&accept])) if na else "",100*wrong/n,100*wrong/na if na else "",float(np.nanmean(ious[idx&accept])),float(np.mean(costs[idx]))])
+    return meta_slow, meta_e
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--plot", action="store_true", help="also save result319full.png in current folder")
@@ -105,6 +138,7 @@ def main():
     prim_u = build_units(rows, "BSE", new=True)
     known_u = build_units(rows, "BSE", new=False)
     prim, e_p, r0_p, s7_p, con_p = replay_set(prim_u)
+    meta_slow, meta_e = write_audit(rows, prim_u, prim, e_p, r0_p, con_p)
     known, _, _, _, _ = replay_set(known_u)
 
     # Assert exact match against frozen summary.json
@@ -120,6 +154,7 @@ def main():
     print(f"{'Policy':30s} {'MAE (pp)':>9s} {'Answered':>10s} {'Wrong (>5 pp)':>16s} {'Cost (M us)':>12s}")
     rnd = summary["primary"]["rule"]["random_all"]
     table_rows = [
+        ("Post-hoc: slow at 5 kV", float(meta_e.mean()), 1.0, "24/124 (19%)", float(np.mean([x["low"]["dwell"] + (x["high"]["dwell"] if meta_slow[i] else 0) for i,(_,x) in enumerate(prim_u)]) * (1024**2))),
         ("Always quick", prim["low"]["mae"], prim["low"]["cov"], f"{prim['low']['wrong']}/{prim['low']['n_acc']} ({100*prim['low']['wshare']:.0f}%)", prim["low"]["cost"]),
         ("Random, same cost & refusals", rnd["rand_mae"], prim["rule"]["cov"], f"{rnd['rand_wrong']:.1f}/{prim['rule']['n_acc']} ({100*rnd['rand_wrong']/prim['rule']['n_acc']:.0f}%)", prim["rule"]["cost"]),
         ("Current rule", prim["rule"]["mae"], prim["rule"]["cov"], f"{prim['rule']['wrong']}/{prim['rule']['n_acc']} ({100*prim['rule']['wshare']:.0f}%)", prim["rule"]["cost"]),
