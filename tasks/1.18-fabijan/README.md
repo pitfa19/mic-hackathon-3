@@ -4,39 +4,37 @@
 
 **Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · medium effort · Baseline
 
-Flag enhanced images where atom detection or position measurements become unreliable.
+Measure which atomic columns enhancement loses, adds or shifts in scanning transmission electron microscopy images, and flag unreliable measurements.
 
 [Solutions](../../tasks/1.18-fabijan/solutions) · [Research](../../tasks/1.18-fabijan/research) · [dl4em notes](../../shared/dl4em/BASELINE.md)
 
-**Local evidence** · Historical experimental F1 fell from 0.9436 to 0.9274 after smoothing across ten images.
+**Local evidence** · On ten labeled experimental images, smoothing increased misses from 25 to 51 and reduced mean position error among matched columns from 0.4103 to 0.2609 pixels. Raw and smoothed detection F1 were 0.9436 and 0.9274.
 
-Smoothing improved matched position error from 0.4103 to 0.2609 pixels but doubled misses from 25 to 51. The synthetic test improved from 0.8429 to 0.9692 F1. The experimental reversal makes transfer the main issue. The synthetic ranking gain failed to replicate. At matched retention, loss rose from 0.02283 to 0.02313 on 24 fresh groups. Keep the confidence baseline. Independent synthetic replay measured loss of 0.020053 for change ranking and 0.020042 for excess. Keep the confidence baseline under the selection rule. Independent synthetic check. Stability added 18 and 17 misses against change at 50% and 75% coverage respectively. Independent synthetic check. Penalizing unmatched peaks improved recall at both coverage levels but reduced precision. Independent synthetic check. Precision improved at both coverage levels but misses rose by eight and eleven respectively. Retain the control. Independent synthetic check. At four retained variants, suppression added 24 false detections and 27 misses versus prominence. At six it added 28 and 20. Full coverage was unchanged. Persistence missed two more points at each coverage on the same synthetic scene. False calls stayed unchanged. Adaptive detection removed 683 false calls at full coverage but missed 17 additional points. Precision rose from 94.61% to 97.61%.
+The Apple M5 laptop ran the organizer baseline. On the 21-scene synthetic test subset smoothing increased F1 from 0.8429 to 0.9692. All ten real images passed the image-level F1 threshold with both settings. Karla later tested alternatives on private synthetic scenes. The separate-export requirement, closed real-data evaluation, fixed run allowances and tenfold recovery target were internal choices. These runs did not establish experimental transfer.
 
 Last review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or inconclusive.
 
 ## Scoring
 
-Use one fixed finder, match columns one-to-one within two pixels and report missing and extra columns, position error and error at retained coverage. Keep scene variants grouped.
+Use the same finder on raw and enhanced images. The organizer scorer matches coordinates one-to-one within two pixels. Report missing and extra columns, matched position error, full coverage, and failure rate and reliable yield at 25%, 50%, 75% and 100% requested image coverage. Image success is F1 of at least 0.8. Group variants by scene and freeze on development data before experimental evaluation.
 
 ## Data and access
 
-Both raw files are on Fabijan’s laptop and match the published sizes and MD5 values. The prepared ladder-30 set lists 108 validation images in nine groups and 252 test images in 21 groups, with no shared group. The ten experimental images are prepared separately. Karla verified the 41,089,350-byte experimental ZIP. A standalone numeric validation export is still needed there.
+The catalog includes ten labeled ParticleLocSeg experimental images, the 500-scene noise ladder with 12 variants per scene, optional 10,000-image synthetic training data and optional Wei raw transfer. The current organizer importer retains 94 of 104 Wei experimental records. The laptop prepared 30 ladder scenes. Karla has an additional 968-TIFF ZIP and two complete weight files. See the audit for file roles and cache status.
 
 ## Reproduction
 
-From dl4em/michack3-trustworthy-atoms, the ladder-30 manifest separates validation from test by group. Use the nine validation groups only. The historical laptop numbers have no replay yet.
+Use organizer revision cd3a2869 or a documented successor. Its downloader verifies source files, and its converter writes numeric arrays and grouped manifests. Replay the historical ten-image and 30-scene baseline with the official scorer. Record any newly evaluated data and preserve earlier split exposure.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.18 /absolute/new/folder`. External inputs are separate.
 
-## Next tests after restart
+## Next decision
 
-1. Replay raw and smoothed detection on the nine validation groups with the fixed finder and two-pixel matching.
-2. Build the reliability flag and coverage curves on validation groups only.
-3. Run the experimental transfer check once, after the flag is frozen.
+1. Agree with Fabijan on data scope, primary comparison, first review, host and worker model.
 
 ## Delivery requirements
 
-The notebook still needs grouped validation, failure overlays, coverage curves and a separate authorized transfer check.
+The organizer asks for a runnable method and environment instructions, coordinate and confidence CSV, full and selective scores, a raw/enhanced overlay showing at least one failure, and a short scientific interpretation. The restart scope, host and model await Fabijan’s decision.
 
 [Open result history](RESULTS.md) · [Edit task record](task.json)
 

@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Historical experimental F1 fell from 0.9436 to 0.9274 after smoothing across ten images.
+On ten labeled experimental images, smoothing increased misses from 25 to 51 and reduced mean position error among matched columns from 0.4103 to 0.2609 pixels. Raw and smoothed detection F1 were 0.9436 and 0.9274.
 
-Smoothing improved matched position error from 0.4103 to 0.2609 pixels but doubled misses from 25 to 51. The synthetic test improved from 0.8429 to 0.9692 F1. The experimental reversal makes transfer the main issue. The synthetic ranking gain failed to replicate. At matched retention, loss rose from 0.02283 to 0.02313 on 24 fresh groups. Keep the confidence baseline. Independent synthetic replay measured loss of 0.020053 for change ranking and 0.020042 for excess. Keep the confidence baseline under the selection rule. Independent synthetic check. Stability added 18 and 17 misses against change at 50% and 75% coverage respectively. Independent synthetic check. Penalizing unmatched peaks improved recall at both coverage levels but reduced precision. Independent synthetic check. Precision improved at both coverage levels but misses rose by eight and eleven respectively. Retain the control. Independent synthetic check. At four retained variants, suppression added 24 false detections and 27 misses versus prominence. At six it added 28 and 20. Full coverage was unchanged. Persistence missed two more points at each coverage on the same synthetic scene. False calls stayed unchanged. Adaptive detection removed 683 false calls at full coverage but missed 17 additional points. Precision rose from 94.61% to 97.61%.
+The Apple M5 laptop ran the organizer baseline. On the 21-scene synthetic test subset smoothing increased F1 from 0.8429 to 0.9692. All ten real images passed the image-level F1 threshold with both settings. Karla later tested alternatives on private synthetic scenes. The separate-export requirement, closed real-data evaluation, fixed run allowances and tenfold recovery target were internal choices. These runs did not establish experimental transfer.
 
 Last review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or inconclusive.
 
@@ -12,6 +12,7 @@ Last review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or 
 
 [Solutions](../../tasks/1.18-fabijan/solutions) · [Research](../../tasks/1.18-fabijan/research) · [dl4em notes](../../shared/dl4em/BASELINE.md)
 
+- [tasks/1.18-fabijan/research/input-audit-2026-12-17.md](../../tasks/1.18-fabijan/research/input-audit-2026-12-17.md)
 - [shared/dl4em/BASELINE.md](../../shared/dl4em/BASELINE.md)
 - [tasks/1.18-fabijan/research/experiments/1.18.md](../../tasks/1.18-fabijan/research/experiments/1.18.md)
 - [archive/swarm/karla-reports/reviews/05.md](../../archive/swarm/karla-reports/reviews/05.md)
