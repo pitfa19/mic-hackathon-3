@@ -4,7 +4,7 @@
 
 On 2,500 final curves scored once, 15 of 150 points: curve error 7.21% with straight lines and 1.07% with ours, adhesion error 4.94% and 0.53%. Peak is a tie.
 
-Backward scan 6.18% to 1.07%. With 8 points 15.94% to 1.52%, with 38 points 3.80% to 0.63%. A simpler learned version loses on a new material without new full curves (4.02% for straight lines, 10.79% learned). With 50 full curves from the new map it beat straight lines on curve and adhesion error on 12 of 12 Bruker maps, about 7 times smaller curve error on development maps and 5.5 times on three final maps. 15 points are too few for stiffness. No independent review of these results yet. The archived review covers only an older interpolation blend.
+Backward scan 6.18% to 1.07%. With 8 points 15.94% to 1.52%, with 38 points 3.80% to 0.63%. A simpler learned version loses on a new material without new full curves (4.02% for straight lines, 10.79% learned). With 50 full curves from the new map it beat straight lines on curve and adhesion error on 12 of 12 Bruker maps, about 7 times smaller curve error on development maps and 5.5 times on three final maps. A third set of polymer blends gave a mixed result. With 13 and 26 points the simpler version beat straight lines on all 4 independent areas, but the main claim of the plan (5, 10 and 25% of the points) failed, mostly on adhesion. On PS-LDPE at 25% straight lines had 2.4 times lower curve error. A constant force offset of 25% raises our error from 1.06% to about 12% (development rows, 15 points). An offset-safe version stays at 1.08% but fails its own rule at 8 points, and it was never scored on the final rows. 15 points are too few for stiffness. No independent review of these results yet. The archived review covers only an older interpolation blend.
 
 Last review [04](../../archive/swarm/karla-reports/reviews/04.md) · local gain. Credit applies only to the replayed comparison.
 
@@ -19,6 +19,9 @@ Last review [04](../../archive/swarm/karla-reports/reviews/04.md) · local gain.
 - [tasks/1.14-frane/solutions/frane/results/new_material.json](../../tasks/1.14-frane/solutions/frane/results/new_material.json)
 - [tasks/1.14-frane/solutions/frane/results/measurements.json](../../tasks/1.14-frane/solutions/frane/results/measurements.json)
 - [tasks/1.14-frane/solutions/frane/results/second_dataset.json](../../tasks/1.14-frane/solutions/frane/results/second_dataset.json)
+- [tasks/1.14-frane/solutions/frane/results/offset.json](../../tasks/1.14-frane/solutions/frane/results/offset.json)
+- [tasks/1.14-frane/solutions/frane/results/third_dataset.json](../../tasks/1.14-frane/solutions/frane/results/third_dataset.json)
+- [tasks/1.14-frane/solutions/frane/third_dataset/final3.txt](../../tasks/1.14-frane/solutions/frane/third_dataset/final3.txt)
 - [shared/nanosurf/BASELINE.md](../../shared/nanosurf/BASELINE.md)
 - [tasks/1.14-frane/baseline/t114_reconstruct.py](../../tasks/1.14-frane/baseline/t114_reconstruct.py)
 - [tasks/1.14-frane/solutions/p13_t114_pod.py](../../tasks/1.14-frane/solutions/p13_t114_pod.py)

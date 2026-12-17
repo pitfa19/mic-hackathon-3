@@ -51,7 +51,34 @@ These four rows use a **simpler learned version** (one Gaussian, even points) on
 - It saves data, not scan time. The file gives no sign that fewer stored points make the scan faster.
 - It needs full calibration curves first: about 500 for the simpler version. For the final version, 200 gave 1.25 %, 1,000 gave 1.12 % and 5,000 gave 1.06 % at 15 points (development rows).
 - If all samples are already measured, ordinary compression of full curves is smaller at the same error ([measurements/cost.txt](measurements/cost.txt)).
-- A constant force offset or a time shift of several samples also breaks it ([new_material/summary.txt](new_material/summary.txt)).
+- A constant force offset breaks both the simpler and the final version. At 15 points this can be repaired, see the next section.
+- A time shift also hurts. One sample nearly doubles the error of the final version (1.06 to about 2 %, development rows). The offset repair does not help here ([offset/shift_15.txt](offset/shift_15.txt)).
+
+## Constant force offset (development rows only)
+
+We added a constant force to the test curves and not to the learning curves. W2 is our final method with two changes: the points are chosen again assuming that any constant offset is possible, and the model ignores the offset. **W2 was never scored on the final rows.** The headline belongs to the final method without this change.
+
+Median curve error in %, rows 0-69, 7-fold test:
+
+| Points | Offset | Straight lines | Final method | W2 |
+|---:|---|---:|---:|---:|
+| 15 | none | 5.70 | **1.06** | 1.08 |
+| 15 | +25 % of the range | 5.70 | 11.94 | **1.08** |
+| 15 | -25 % | 5.70 | 12.38 | **1.08** |
+| 8 | none | 13.94 | **1.51** | 1.63 |
+| 8 | +25 % | 13.94 | 17.10 | **1.63** |
+| 38 | none | 2.61 | 0.62 | 0.62 |
+| 38 | +25 % | 2.61 | 1.58 | **0.62** |
+
+- That W2 gives the same error at every offset is built in. What we measured is the price: about 0.01 points at 15 points.
+- With 8 points W2 **fails its own rule**, which was written down first ([offset/PLAN.md](offset/PLAN.md)). Curve error goes from 1.51 to 1.63 % and adhesion error from 0.71 to 0.90 %.
+- Our example file is safe: its saved force already has the offset removed ([offset/audit_sbs.txt](offset/audit_sbs.txt)). The 12 Bruker maps still contain it ([offset/audit_bruker.txt](offset/audit_bruker.txt)).
+- Six versions were compared on the same rows, so the W2 numbers are slightly optimistic. They are in [results/offset.json](results/offset.json).
+
+```sh
+uv run --python 3.12 --with-requirements requirements.txt offset/run_offset.py 15    # about 90 seconds
+uv run --python 3.12 --with-requirements requirements.txt offset/ana_offset.py 15
+```
 
 ## Second dataset
 
@@ -70,6 +97,47 @@ This fetches 880 MB from 4TU and tests one development map. Straight lines again
 
 Without new curves, adhesion is worse than straight lines on 6 of 12 maps. A warning signal caught 94 % of the failures but also raised a false alarm in 60 % of the good cases (93 % and 70 % on the final maps).
 
+## Third dataset
+
+Force volume maps of polymer blends. Data: Wagner et al., [Zenodo 15326266](https://zenodo.org/records/15326266), CC BY-NC-ND 4.0. We publish numbers only. The data and pictures of it are not included.
+
+The plan ([third_dataset/PLAN2.md](third_dataset/PLAN2.md)) was fixed before any error was computed, and the files were scored once. Seven files were scored. They show 4 independent areas plus one area that we had already used for development (FigS5). The method learned from 50 full curves of each map first. The planned main method is the **simpler version** (one Gaussian, even points).
+
+**The result is mixed:**
+
+| Points | Planned rule: better than straight lines on curve and adhesion error, on all 4 areas |
+|---|---|
+| 13 and 26 points (a separate, second test in the plan) | **passed** |
+| 5, 10 and 25 % of the points (the main claim of the plan) | **failed**, mostly on adhesion |
+
+At 13 and 26 points the curve error was 0.14 to 0.52 of the straight-line error. On PS-LDPE (Fig4) with 25 % of the points, straight lines were better: 2.4 times lower curve error.
+
+Median curve error in %:
+
+| Area | Points | Straight lines | Simpler version | Final method (exploratory) | W2 (exploratory) |
+|---|---:|---:|---:|---:|---:|
+| Fig4, PS-LDPE, two files | 13 of 1024 | 15.7 / 15.6 | 2.24 / 2.23 | 1.79 / 1.90 | 1.85 / 1.93 |
+| | 26 | 9.5 / 9.5 | 1.82 / 1.80 | 1.51 / 1.59 | 1.56 / 1.55 |
+| | 256 (25 %) | **0.36 / 0.37** | 0.89 / 0.90 | not run | not run |
+| Fig2, PS-b-PMMA, two files | 13 of 128 | 8.2 / 8.7 | 2.15 / 2.01 | 0.22 / 0.18 | 0.22 / 0.17 |
+| | 26 | 5.1 / 5.0 | 1.02 / 1.04 | 0.14 / 0.11 | 0.14 / 0.10 |
+| Fig1, dPS-b-PMMA | 13 of 1024 | 4.9 | 2.27 | 0.35 | 0.32 |
+| | 26 | 4.0 | 1.76 | 0.17 | 0.17 |
+| Fig5, dPS-b-PMMA | 13 of 512 | 6.5 | 2.81 | 0.52 | 0.49 |
+| | 26 | 4.6 | 2.11 | 0.18 | 0.16 |
+| FigS5, PS-LDPE, **not independent** | 13 of 512 | 15.4 | 2.60 | 1.46 | 1.43 |
+| | 26 | 5.4 | 2.52 | 0.86 | 0.81 |
+
+- The last two columns are **exploratory**: no pass rule was set for them, and they use one draw of the 50 curves instead of five. On Fig4 with 51 points both have a worse adhesion error than straight lines.
+- The 4 areas come from one research group and 3 probes. Points were removed in software.
+- All numbers: [results/third_dataset.json](results/third_dataset.json) and [third_dataset/final3.txt](third_dataset/final3.txt) (GW is the simpler version, A1 the final method, T2 a fitted mean curve).
+
+To try it, download the `.spm` files from Zenodo into `third_dataset/data/` (or set `AFM114_THIRD`), then score the development file:
+
+```sh
+uv run --python 3.12 --with-requirements requirements.txt third_dataset/score3.py 00031
+```
+
 ## Files
 
 | Path | What it is |
@@ -82,4 +150,6 @@ Without new curves, adhesion is worse than straight lines on 6 of 12 maps. A war
 | `new_material/` | stress tests of the simpler version: new material, shifts, offsets, noise |
 | `measurements/` | peak, adhesion, stiffness and data size |
 | `second_dataset/` | reader and tests for the Bruker maps. Only the folder paths were changed after the final run |
+| `offset/` | constant offset and time shift tests, with plan and saved output |
+| `third_dataset/` | reader, scorer, plan and saved output for the Zenodo maps. `frozen3.txt` has the checksums from before scoring. Only folder paths were changed after that |
 | `results/` | every number used in the paper and video. `collect.py` and `examples.py` show how they were made |

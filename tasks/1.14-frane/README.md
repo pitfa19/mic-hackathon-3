@@ -10,7 +10,7 @@ Recover full force curves from fewer samples while preserving peak force and adh
 
 **Local evidence** · On 2,500 final curves scored once, 15 of 150 points: curve error 7.21% with straight lines and 1.07% with ours, adhesion error 4.94% and 0.53%. Peak is a tie.
 
-Backward scan 6.18% to 1.07%. With 8 points 15.94% to 1.52%, with 38 points 3.80% to 0.63%. A simpler learned version loses on a new material without new full curves (4.02% for straight lines, 10.79% learned). With 50 full curves from the new map it beat straight lines on curve and adhesion error on 12 of 12 Bruker maps, about 7 times smaller curve error on development maps and 5.5 times on three final maps. 15 points are too few for stiffness. No independent review of these results yet. The archived review covers only an older interpolation blend.
+Backward scan 6.18% to 1.07%. With 8 points 15.94% to 1.52%, with 38 points 3.80% to 0.63%. A simpler learned version loses on a new material without new full curves (4.02% for straight lines, 10.79% learned). With 50 full curves from the new map it beat straight lines on curve and adhesion error on 12 of 12 Bruker maps, about 7 times smaller curve error on development maps and 5.5 times on three final maps. A third set of polymer blends gave a mixed result. With 13 and 26 points the simpler version beat straight lines on all 4 independent areas, but the main claim of the plan (5, 10 and 25% of the points) failed, mostly on adhesion. On PS-LDPE at 25% straight lines had 2.4 times lower curve error. A constant force offset of 25% raises our error from 1.06% to about 12% (development rows, 15 points). An offset-safe version stays at 1.08% but fails its own rule at 8 points, and it was never scored on the final rows. 15 points are too few for stiffness. No independent review of these results yet. The archived review covers only an older interpolation blend.
 
 Last review [04](../../archive/swarm/karla-reports/reviews/04.md) · local gain. Credit applies only to the replayed comparison.
 
@@ -20,11 +20,11 @@ Compute root mean squared error over all 150 samples divided by each curve’s r
 
 ## Data and access
 
-The nanosurf 2.0.7 package includes one 14.8 MB SBS-PS polymer map (MIT licence). The second set is 12 Bruker PeakForce maps from 4TU.ResearchData (CC BY-NC-SA 4.0, 880 MB, not stored here). The original multi-probe collection requires access.
+The nanosurf 2.0.7 package includes one 14.8 MB SBS-PS polymer map (MIT licence). The second set is 12 Bruker PeakForce maps from 4TU.ResearchData (CC BY-NC-SA 4.0, 880 MB, not stored here). The third set is force volume maps of polymer blends from Zenodo record 15326266 (CC BY-NC-ND 4.0, numbers only, not stored here). The original multi-probe collection requires access.
 
 ## Reproduction
 
-In tasks/1.14-frane/solutions/frane run `uv run reproduce.py`. It scores development rows 0-69 and prints the saved final numbers. The final numbers come from rows 75-99, scored once on 16 Dec. `uv run second_dataset/reproduce.py --download` repeats one Bruker map. Do not use solutions/p13_t114_pod.py for new tests, it scores rows 50-99.
+In tasks/1.14-frane/solutions/frane run `uv run reproduce.py`. It scores development rows 0-69 and prints the saved final numbers. The final numbers come from rows 75-99, scored once on 16 Dec. `uv run second_dataset/reproduce.py --download` repeats one Bruker map. The offset and third dataset commands are in the solution README. Do not use solutions/p13_t114_pod.py for new tests, it scores rows 50-99.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.14 /absolute/new/folder`. External inputs are separate.
 
