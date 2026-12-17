@@ -2,8 +2,8 @@
 # requires-python = ">=3.10"
 # dependencies = ["numpy", "scipy", "matplotlib"]
 # ///
-"""One command: checks, tables and all figures (SIMULATION ONLY).
-    uv run run_all.py          (about 15 s with --fast; omit --fast for scan_bending.mp4)
+"""Checks, tables and all figures (SIMULATION ONLY). Called by reproduce.py, which is the one entry command: uv run reproduce.py
+    (run_all.py --fast is what it calls; without --fast the step also makes scan_bending.mp4)
 The final estimator test is NOT repeated here: its stored summary (results/final_summary.json) is plotted."""
 import json, os, sys
 from pathlib import Path

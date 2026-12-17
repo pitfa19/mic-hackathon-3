@@ -4,11 +4,15 @@
 # ///
 """Reproduce task 2.10 checks, programme tables, figures and stored final summary (SIMULATION ONLY).
 
-    uv run reproduce.py           # checks, tables, figures, frozen final summary (~15 s)
+    uv run reproduce.py           # checks, tables, figures, frozen final summary, stress-test tables (~30 s)
     uv run reproduce.py --movie   # also renders figs/scan_bending.mp4 (needs ffmpeg)
 
+Writes: figs/*.png, results/checks.txt, programme_effect.*, pillars_run1.* (same values as the saved ones),
+stress/results/tables.md, stress/fig_stress.png, stress/out/repro_rerun.json.
 The frozen 40-world final test (final.py) was run once and is NOT rerun here; its stored
-summary (results/final_summary.json) is verified against FREEZE.txt and tabulated."""
+summary (results/final_summary.json) is verified against FREEZE.txt and tabulated.
+The extra stress test (stress/) was also run once after the final result and is NOT rerun: its tables and figure are rebuilt from the
+saved summary, the original setting is replayed (4 s, 108 -> 6.3 nm) and the simulator checks are repeated (1 s)."""
 import argparse, json, os, subprocess, sys
 from pathlib import Path
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
@@ -66,6 +70,11 @@ def main():
     for k in ("H1 vs none", "H1 vs old two-lag P1", "H2 V3 vs P3", "H4a live, vs re-visits only", "H6 tracked before, vs sensors only"):
         v = summary["verdicts"][k]
         print(f"  {k:34s}: {v['mean']:+7.2f} [{v['lo']:+.2f}, {v['hi']:+.2f}] nm  ({v['better']}/{v['n']} better)  {'PASS' if v['pass'] else 'FAIL'}")
+
+    print("\n=== Extra stress test after the final result (simulation only; saved summary, final run NOT repeated) ===")
+    for step in ("rebuild.py", "repro.py", "verify.py"):
+        print(f"--- stress/{step}")
+        subprocess.run([sys.executable, str(HERE / "stress" / step)], check=True, cwd=HERE / "stress")
 
 
 if __name__ == "__main__":
