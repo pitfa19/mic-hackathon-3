@@ -7,12 +7,12 @@
   "evidence": "preliminary",
   "goal": "Complete a virtual TEM task through visible browser controls and verify progress after each action.",
   "scoring": "Verify the live scenario through visible controls, the goal panel and a separate readout. Preserve setup failures and report fixture results separately.",
-  "best": "From a matched −20 nm start on the UCF virtual gold scenario, the feedback agent recovered from a wrong turn and reached −60.0 nm with both goals checked. The fixed baseline ended at +230 nm with zero of two goals.",
-  "findings": "One of four feedback attempts completed the full sequence. Ten simulator starts comprised four exploratory, two baseline and four feedback runs. The gold scenario had prior exposure. Both boxes stayed checked at −30 nm despite the −60 ± 20 nm focus requirement. Independent replay rejected the stale frame and verified restored focus in the screenshot and recording. Historical evidence: The M5 was used for browser probes and the mini kept recordings. Karla previously had no recording cache. Nine of ten recorded attempts passed. A patched reader passed 23/29 exposed screen tests with zero false completions on that panel. Separate synthetic stress cases still produced false successes. The offline-only rule and 16-start, 45-minute allocation belonged to the old run.",
+  "best": "On Karla CPU the frozen v4 and revised virtual TEM controllers each completed all five matched gold-scenario starts unassisted. All ten final screenshots and video endpoints confirmed −60 nm and both goals. No completion advantage was observed.",
+  "findings": "The automatic recording checker certified all five v4 sequences and four revised sequences. Direct frame review confirmed the fifth revised wrong turn at +65 nm, then recovery. Across all 14 simulator starts ten completed, three host interruptions were repeated and one developmental pilot timed out. Earlier run: One of four feedback attempts completed the full sequence. Ten simulator starts comprised four exploratory, two baseline and four feedback runs. The gold scenario had prior exposure. Both boxes stayed checked at −30 nm despite the −60 ± 20 nm focus requirement. Independent replay rejected the stale frame and verified restored focus in the screenshot and recording. Historical evidence: The M5 was used for browser probes and the mini kept recordings. Karla previously had no recording cache. Nine of ten recorded attempts passed. A patched reader passed 23/29 exposed screen tests with zero false completions on that panel. Separate synthetic stress cases still produced false successes. The offline-only rule and 16-start, 45-minute allocation belonged to the old run.",
   "data": "The public UCF TEM twin and its normal operator controls are the input. The organizer directs participants to Chase Brown in Slack. The task-specific scenario question had no verified answer. The organizer requests a runnable agent and a short demonstration with visible goal verification.",
-  "reproduce": "In the Karla virtual-tem-operation project open runs/karla-20261217/REPORT.md for replay.sh and launch.sh commands. gold-demo.mp4 is the continuous 47-second demonstration. attempts.tsv lists assisted, failed and interrupted attempts.",
+  "reproduce": "In the private Karla followup-297bee64-virtual-tem-repeatability directory use RUN.md. REPORT.md, matched.tsv, attempts.tsv and gold-demo.mp4 record the paired outcomes. FIRST_REVIEW.md documents the old panel-reading error, the revised reader and the developmental timeout.",
   "next": [
-    "Follow-up acknowledged on Karla CPU with personal Codex Astra 6.2 High Fast. Repeat virtual TEM recovery from paired fresh starts and verify the physical endpoint. Return the first review to Fabijan."
+    "The matched runs, continuous demonstration and attempt ledger are ready for owner review."
   ],
   "submission": "Deliver a runnable agent, recorded demonstration and trace with visible goal verification.",
   "sources": [
@@ -44,5 +44,5 @@
     "tasks/3.22-fabijan/solutions/offline/README.md",
     "tasks/3.22-fabijan/solutions/offline/review.json"
   ],
-  "progress": "working"
+  "progress": "done"
 }
