@@ -12,7 +12,7 @@
   "data": "The public UCF TEM twin and its normal operator controls are the input. The organizer directs participants to Chase Brown in Slack. The task-specific scenario question had no verified answer. The organizer requests a runnable agent and a short demonstration with visible goal verification.",
   "reproduce": "See solutions/offline/README.md for the local recording replay. Compare independent and post-fix totals in review.json.",
   "next": [
-    "Authorized for wave 4 on Karla with personal Codex Astra 6.2 High Fast. Await the prior wave and an idle host.",
+    "Worker acknowledged on Karla with personal Codex Astra 6.2 High Fast. Return the first review in the approved brief.",
     "Read the visible goal of the live UCF gold scenario on Karla.",
     "Demonstrate closed-loop control and recovery after a reversible wrong turn from a fresh reset."
   ],
@@ -45,5 +45,6 @@
     "tasks/3.22-fabijan/research/zou47-audit-0652.json",
     "tasks/3.22-fabijan/solutions/offline/README.md",
     "tasks/3.22-fabijan/solutions/offline/review.json"
-  ]
+  ],
+  "progress": "working"
 }

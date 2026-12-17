@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Copying the previous frame led at 5.334% error vs 5.503% for warping across three movies.
+Signed displacement measured on 125 of 197 adjacent pairs across all 200 native frames. Prediction error was 30.58 nm versus 31.98 nm for persistence and 32.91 nm for simple warp.
 
-The historical Karla analysis used rendered movies. Copying the previous frame yielded 5.334% error across 191 correlated windows, versus 5.503% for warping. An imposed reference shift could generate 272 of 274 apparent turns in a control. The 20-start, 70-minute allocation and optimizing frame prediction were team choices.
+In DD, surviving matched boundaries retracted by a median 164 nm in one interval and advanced 52 nm in another, with height-reference residuals of 2 and 22 nm. CC and DD showed partly recurring mobility patterns in the same field (spatial rank correlation 0.38). Pinning, strain and PFM contrast remain unresolved. HH gained just 0.21 nm over persistence. All rendered movies had prior exposure.
 
 [Current restart brief](../../tasks/2.1-fabijan/RESTART.md) · Pre-restart review [23](../../archive/swarm/karla-reports/reviews/23.md) · negative.
 

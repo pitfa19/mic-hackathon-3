@@ -12,7 +12,7 @@
   "data": "The organizer advertises 54,400 NeXus patches over 17 specimen types, with object descriptions, mesoscale exit wave, thickness, class maps, optics and multislice targets. The NOMAD anonymous raw directory listed 17 specimen folders, 800 NeXus files per folder (13,600 listed files), totaling about 38.1 GB with the root README. A direct FeOx patch returned HTTP 200 and HDF5 signature bytes. That establishes access to one file header. Full file coverage and contents remain to be verified on Slavica. The task Slack channel supplied no additional release.",
   "reproduce": "Compare aggregate scores in review 06 and timings in review 38. The 17 individual scores are missing from review 06. Only the sample data description is tracked here. Full replay needs the matching kit and frozen full-frame implementation.",
   "next": [
-    "Authorized for wave 3 on Slavica with personal Codex Astra 6.2 High Fast. Await the prior wave and an idle host.",
+    "Worker acknowledged on Slavica with personal Codex Astra 6.2 High Fast. Return the first review in the approved brief.",
     "Reconcile the 13,600 publicly listed NeXus files with the 54,400 advertised patches.",
     "Run the description interface on held-out realizations across all 17 specimens with seam and resource measurements."
   ],
@@ -33,5 +33,6 @@
     "tasks/2.5-fabijan/research/zou47-audit-0517.json",
     "tasks/2.5-fabijan/research/zou47-audit-0604.json",
     "tasks/2.5-fabijan/research/zou47-audit-0652.json"
-  ]
+  ],
+  "progress": "working"
 }

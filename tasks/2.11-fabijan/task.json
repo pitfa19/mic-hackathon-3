@@ -12,7 +12,7 @@
   "data": "The organizer’s scientific task concerns single-bond kinetics from particle diffusion. Its Zenodo record lists Phage_tracking_kinetics_hackaton.zip (636,623,776 bytes), a separate archive from task 1.26. The numbered Slack channel added no files. The prepared reporting task uses release metadata and the printed table of three example movies.",
   "reproduce": "From the repository root run `python3 -B tasks/2.11-fabijan/results/score-check/check.py`. Run `test_check.py` in the same folder for regression checks. Both use the printed table only.",
   "next": [
-    "Authorized for wave 3 on Karla with personal Codex Astra 6.2 High Fast. Await the prior wave and an idle host.",
+    "Worker acknowledged on Karla with personal Codex Astra 6.2 High Fast. Return the first review in the approved brief.",
     "Replay the printed movie table and pooled exact-match arithmetic.",
     "Show the role of missing denominators and compatible weights in the published comparison."
   ],
@@ -23,5 +23,6 @@
     "tasks/2.11-fabijan/results/score-check/reported.md",
     "tasks/2.11-fabijan/results/score-check/check.py",
     "tasks/2.11-fabijan/results/score-check/test_check.py"
-  ]
+  ],
+  "progress": "working"
 }

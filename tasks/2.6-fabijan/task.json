@@ -12,7 +12,7 @@
   "data": "The original problem supplies Ising simulations and a reference notebook. Rama’s task-channel update announces a revised notebook with a spatiotemporal extension. The numbered thread did not supply its exact file link. Recover that revision and identify its input layout before making claims about time.",
   "reproduce": "See solutions/transfer/README.md for the synthetic replay and review.json for independent errors per seed.",
   "next": [
-    "Authorized for wave 3 on Karla with personal Codex Astra 6.2 High Fast. Await the prior wave and an idle host.",
+    "Worker acknowledged on Karla with personal Codex Astra 6.2 High Fast. Return the first review in the approved brief.",
     "Recover the organizer notebook revision and the spatiotemporal extension inputs.",
     "Compare learned and physical descriptors on regime distinguishability, transfer, symmetry and runtime."
   ],
@@ -34,5 +34,6 @@
     "tasks/2.6-fabijan/research/zou47-audit-0652.json",
     "tasks/2.6-fabijan/solutions/transfer/README.md",
     "tasks/2.6-fabijan/solutions/transfer/review.json"
-  ]
+  ],
+  "progress": "working"
 }

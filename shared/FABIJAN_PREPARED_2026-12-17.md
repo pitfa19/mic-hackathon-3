@@ -1,8 +1,6 @@
 # Fabijan’s remaining 11 hackathon briefs
 
-Fabijan authorized the always-on mini to dispatch the remaining tasks on Karla on 17 December 2026. Fabijan subsequently requested immediate dispatch of wave 1. Its three Karla workers started while 1.2 continued. Fabijan subsequently moved 1.21 and 1.25 to Slavica and assigned 2.5 there for wave 3. Each later wave waits for all work in the previous wave to finish and for Karla to be idle. The mini checks every five minutes. Task records show which workers have actually started.
-
-Fabijan authorized two CPU tasks from wave 2 to start early. The 1.26 aggregate reporting audit and 2.1 domain-motion analysis are running on Karla. Task 2.3 stays queued for the normal release.
+Fabijan released all six remaining tasks concurrently on 17 December. T3 acknowledged 2.3, 2.6, 2.11, 3.20 and 3.22 on Karla CPU and 2.5 on Slavica GPU. The controller now tracks the acknowledged workers and their results. The table records the original wave assignments.
 
 | Wave | Task IDs |
 |---|---|

@@ -2,15 +2,15 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L447-L460) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
-**In progress** · [Fabijan](../../team/FABIJAN.md) · P1 · medium effort · Negative
+**Done** · [Fabijan](../../team/FABIJAN.md) · P1 · medium effort · Negative
 
 Explain when domain walls move or stop in time-resolved piezoresponse microscopy movies.
 
 [Baseline](../../tasks/2.1-fabijan/baseline) · [Solutions](../../tasks/2.1-fabijan/solutions) · [Results](../../tasks/2.1-fabijan/results) · [Research](../../tasks/2.1-fabijan/research) · [physics-a notes](../../shared/physics-a/BASELINE.md)
 
-**Local evidence** · Copying the previous frame led at 5.334% error vs 5.503% for warping across three movies.
+**Local evidence** · Signed displacement measured on 125 of 197 adjacent pairs across all 200 native frames. Prediction error was 30.58 nm versus 31.98 nm for persistence and 32.91 nm for simple warp.
 
-The historical Karla analysis used rendered movies. Copying the previous frame yielded 5.334% error across 191 correlated windows, versus 5.503% for warping. An imposed reference shift could generate 272 of 274 apparent turns in a control. The 20-start, 70-minute allocation and optimizing frame prediction were team choices.
+In DD, surviving matched boundaries retracted by a median 164 nm in one interval and advanced 52 nm in another, with height-reference residuals of 2 and 22 nm. CC and DD showed partly recurring mobility patterns in the same field (spatial rank correlation 0.38). Pinning, strain and PFM contrast remain unresolved. HH gained just 0.21 nm over persistence. All rendered movies had prior exposure.
 
 [Current restart brief](../../tasks/2.1-fabijan/RESTART.md) · Pre-restart review [23](../../archive/swarm/karla-reports/reviews/23.md) · negative.
 
@@ -24,15 +24,13 @@ The organizer supplies PZT time series CC, DD and HH, a PFM analysis notebook, r
 
 ## Reproduction
 
-From physics-a with data21 and the matching metadata restored, run python3 scripts/task21_pfm.py data21 repo21/pfm_series_metadata.csv. Review 23 documents the separate forecasting test.
+In the Karla ferroelectric-domain-motion project, follow native-run/README.md. A clean CPU rebuild reproduced the scientific tables and figures. The first review and spatial comparison are under native-run/outputs.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 2.1 /absolute/new/folder`. External inputs are separate.
 
-## Next tests after restart
+## Next decision
 
-1. CPU worker running on Karla with personal Codex Astra 6.2 High Fast. Return the first review in the approved brief.
-2. Recover CC, DD and HH native IBW series and calibrate displacement and time.
-3. Measure wall motion against reference drift and compare physical explanations across series.
+1. The native report and per-series tracks are ready for owner review.
 
 ## Delivery requirements
 

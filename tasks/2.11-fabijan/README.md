@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L581-L591) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
-**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · low effort · Preliminary
+**In progress** · [Fabijan](../../team/FABIJAN.md) · P2 · low effort · Preliminary
 
 Check the reported exact-match comparisons across three example movies.
 
@@ -28,7 +28,7 @@ From the repository root run `python3 -B tasks/2.11-fabijan/results/score-check/
 
 ## Next tests after restart
 
-1. Authorized for wave 3 on Karla with personal Codex Astra 6.2 High Fast. Await the prior wave and an idle host.
+1. Worker acknowledged on Karla with personal Codex Astra 6.2 High Fast. Return the first review in the approved brief.
 2. Replay the printed movie table and pooled exact-match arithmetic.
 3. Show the role of missing denominators and compatible weights in the published comparison.
 

@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L897-L911) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
-**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Preliminary
+**In progress** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Preliminary
 
 Estimate phase and gradients from electron holograms and decide when additional observations help.
 
@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Authorized for wave 4 on Karla with personal Codex Astra 6.2 High Fast. Await the prior wave and an idle host.
+1. Worker acknowledged on Karla with personal Codex Astra 6.2 High Fast. Return the first review in the approved brief.
 2. Inventory the three organizer releases, including reference frames and genuine repeats.
 3. Compare phase and gradient reliability with fixed averaging at matched resolution and total exposure.
 
