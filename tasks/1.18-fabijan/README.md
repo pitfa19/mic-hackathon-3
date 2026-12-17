@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L293-L307) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · medium effort · Baseline
+**In progress** · [Fabijan](../../team/FABIJAN.md) · P2 · medium effort · Baseline
 
 Measure which atomic columns enhancement loses, adds or shifts in scanning transmission electron microscopy images, and flag unreliable measurements.
 
@@ -30,8 +30,8 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Present the agreed worker brief for launch approval. Karla, personal Codex Astra 6.2 High Fast.
-2. On launch, fetch the complete organizer-linked release and show the paired experimental failure review.
+1. Worker running on Karla with personal Codex Astra 6.2 High Fast. Verify the input inventory and replay the exposed baseline.
+2. Show the paired experimental failure review and all-ten counts while organizer-data recovery proceeds.
 3. Evaluate the frozen method on the full grouped ladder and corrected Wei transfer set and deliver the reproducible organizer package.
 
 ## Delivery requirements

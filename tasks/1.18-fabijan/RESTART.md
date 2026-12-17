@@ -1,6 +1,6 @@
 # 1.18 · Can we trust the atoms?
 
-Worker brief for launch approval. Run on Karla through T3 with personal Codex, Astra 6.2, high reasoning, Fast. Use the Agent SDK setup used for prior Karla workers. Record the effective host, account profile, model, effort and service tier at launch.
+Approved worker brief. T3 launched the worker on Karla on 17 December 2026. Run on Karla through T3 with personal Codex, Astra 6.2, high reasoning, Fast. Use the Agent SDK setup used for prior Karla workers. Record the effective host, account profile, model, effort and service tier at launch.
 
 ## Question and baseline
 

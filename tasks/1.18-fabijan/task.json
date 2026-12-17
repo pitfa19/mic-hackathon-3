@@ -12,8 +12,8 @@
   "data": "The catalog includes ten labeled ParticleLocSeg experimental images, the 500-scene noise ladder with 12 variants per scene, optional 10,000-image synthetic training data and optional Wei raw transfer. The current organizer importer retains 94 of 104 Wei experimental records. The laptop prepared 30 ladder scenes. Karla has an additional 968-TIFF ZIP and two complete weight files. See the audit for file roles and cache status.",
   "reproduce": "Use organizer revision cd3a2869 or a documented successor. Its downloader verifies source files, and its converter writes numeric arrays and grouped manifests. Replay the historical ten-image and 30-scene baseline with the official scorer. Record any newly evaluated data and preserve earlier split exposure.",
   "next": [
-    "Present the agreed worker brief for launch approval. Karla, personal Codex Astra 6.2 High Fast.",
-    "On launch, fetch the complete organizer-linked release and show the paired experimental failure review.",
+    "Worker running on Karla with personal Codex Astra 6.2 High Fast. Verify the input inventory and replay the exposed baseline.",
+    "Show the paired experimental failure review and all-ten counts while organizer-data recovery proceeds.",
     "Evaluate the frozen method on the full grouped ladder and corrected Wei transfer set and deliver the reproducible organizer package."
   ],
   "submission": "The organizer asks for a runnable method and environment instructions, coordinate and confidence CSV, full and selective scores, a raw/enhanced overlay showing at least one failure, and a short scientific interpretation.",
@@ -34,5 +34,6 @@
     "tasks/1.18-fabijan/research/zou47-audit-0413.json",
     "tasks/1.18-fabijan/research/zou47-audit-0517.json",
     "tasks/1.18-fabijan/research/zou47-audit-0620.json"
-  ]
+  ],
+  "progress": "working"
 }
