@@ -20,7 +20,7 @@
     "video": "",
     "paper": ""
   },
-  "results_commit": "c5b518e",
+  "results_commit": "8e0991f",
   "headline": {
     "metric": "median curve error, RMSE in % of each curve's range, 15 of 150 points (lower is better)",
     "baseline": 7.21,
@@ -90,7 +90,12 @@
         "rows": "final",
         "verdict": "larger than ordinary lossless compression for one map of 10,000 curves; smaller only above 14,678 curves"
       },
-      "withdrawn": "the claim of 9.4 times fewer bytes per curve counted only the 15 stored values"
+      "withdrawn": "the claim of 9.4 times fewer bytes per curve counted only the 15 stored values",
+      "straight_lines_curve_error_pct": {
+        "development_rows": 5.7,
+        "final_rows": 7.21,
+        "note": "compare a learned value only with the straight-lines value of its own rows: development 5.70 against 1.25, 1.12, 1.06; final 7.21 against 1.07"
+      }
     }
   },
   "prior_work": [

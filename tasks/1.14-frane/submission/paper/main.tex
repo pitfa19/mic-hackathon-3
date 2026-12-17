@@ -17,7 +17,7 @@
 %  - 2,500 final curves, scored once: curve error 7.21 % (straight lines) -> 1.07 % (ours); adhesion error 4.94 % -> 0.53 %; peak force is a tie (0.12 and 0.13 %).
 %  - It loses on a new material without new full curves: 4.02 % straight lines, 10.79 % a simpler learned version.
 %  - THE SAME MAP: the 2,500 final curves are 25 neighbouring rows of ONE 100 x 100 map, same sample, probe and scan as the 7,000 learning curves, and older versions had already scored part of them (rows 50-99 and the whole map). They are not 2,500 independent cases. The honest unit is 5 blocks of 5 rows: better in 5 of 5, paired difference 15 points straight lines minus ours -5.67 [-10.72, -4.31] points. Not a test on another sample, probe or instrument.
-%  - Data: the old claim of 9.4 times fewer bytes per curve is withdrawn, it counted only the 15 stored values. With the full curves the method must learn from, 10,000 curves cost 2,287 kB for the final method with 7,000 calibration curves, MORE than ordinary lossless compression (1,660 kB). With 1,000 calibration curves 667 kB (1.12 %), with 200 curves 451 kB (1.25 %), development rows. Straight lines need 320 kB and have 7.21 %.
+%  - Data: the old claim of 9.4 times fewer bytes per curve is withdrawn, it counted only the 15 stored values. With the full curves the method must learn from, 10,000 curves cost 2,287 kB for the final method with 7,000 calibration curves, MORE than ordinary lossless compression (1,660 kB). With 1,000 calibration curves 667 kB (1.12 %), with 200 curves 451 kB (1.25 %), development rows. Straight lines need 320 kB and have 5.70 % on the development rows and 7.21 % on the final rows.
 %  - Third dataset (do not leave out): planned main claim (5, 10, 25 % of the points) FAILED; 13 and 26 points passed on 4 of 4 areas.
 %  - Source: solutions/frane/final/locked.txt, results/new_material.json, results/datasize.json, results/ladder.json
 \noindent\textbf{Summary.} \owner{problem, approach and headline result in 2--3 sentences; reuse as the form's 500-character description}
@@ -98,13 +98,13 @@
     \midrule
     Raw, one channel & -- & 0 & 3,020 kB & 0.55$\times$ \\
     Ordinary lossless & -- & 0 & 1,660 kB & 1.00$\times$ \\
-    Straight lines & 0 & 7.21 & 320 kB & 5.2$\times$ \\
+    Straight lines & 0 & 5.70\textsuperscript{a} / 7.21 & 320 kB & 5.2$\times$ \\
     \textcolor{ours}{Ours} & 200 & 1.25\textsuperscript{a} & 451 kB & 3.7$\times$ \\
     \textcolor{ours}{Ours} & 1,000 & 1.12\textsuperscript{a} & 667 kB & 2.5$\times$ \\
     \textcolor{ours}{Ours} & 7,000 & 1.07 & \textcolor{negative}{2,287 kB} & \textcolor{negative}{0.73$\times$} \\
     \bottomrule
   \end{tabular}
-  \caption{All bytes counted: calibration curves (302 B each), other curves as 15 int16 (32 B), model (76.9 kB). Error: median curve error, \% of range, rows 75--99; \textsuperscript{a}development rows.}
+  \caption{All bytes counted: calibration curves (302 B each), other curves as 15 int16 (32 B), model (76.9 kB). Error: median curve error, \% of range. \textsuperscript{a}Development rows 0--69 (straight lines 5.70); no mark: final rows 75--99 (straight lines 7.21). Compare each learned value with the straight-lines value of its own rows.}
 \end{table}
 
 \begin{figure*}[t]

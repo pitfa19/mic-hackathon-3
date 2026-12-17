@@ -78,8 +78,9 @@ class DataSize(unittest.TestCase):
         self.assertEqual((round(dev["accuracy_curve_error_pct"], 2), round(fin["accuracy_curve_error_pct"], 2)), (5.70, 7.21))
         self.assertEqual(dev["total_bytes"], fin["total_bytes"], 320_000)
         self.assertIn("5.70", (ROOT / "README.md").read_text().split("## Data size")[1].split("## Where it loses")[0])
-        tex = (SUB / "paper/main.tex").read_text(); self.assertRegex(tex, r"Straight lines & 0 & 5\.70\\textsuperscript\{a\} / 7\.21")
-        self.assertIn("5.70", (SUB / "OWNER_TODO.md").read_text().split("Data size, one map")[1][:400])
+        if (SUB / "submission.json").exists():                      # paper and owner notes are not part of the public export
+            tex = (SUB / "paper/main.tex").read_text(); self.assertRegex(tex, r"Straight lines & 0 & 5\.70\\textsuperscript\{a\} / 7\.21")
+            self.assertIn("5.70", (SUB / "OWNER_TODO.md").read_text().split("Data size, one map")[1][:400])
 
     def test_bytes_per_curve_and_models(self):
         self.assertEqual(self.d["bytes_per_curve"], {"raw": 302.0, "lossless": 166.0, "short": 32.0})
