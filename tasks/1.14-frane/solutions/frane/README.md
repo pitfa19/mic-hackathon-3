@@ -137,7 +137,7 @@ Median curve error in %, rows 0-69, 7-fold test:
 | 15 | -25 % | 5.70 | 12.38 | **1.08** |
 | 8 | none | 13.94 | **1.51** | 1.63 |
 | 8 | +25 % | 13.94 | 17.10 | **1.63** |
-| 38 | none | 2.61 | 0.62 | 0.62 |
+| 38 | none | 2.62 | 0.62 | 0.62 |
 | 38 | +25 % | 2.61 | 1.58 | **0.62** |
 
 - That W2 gives the same error at every offset is built in. What we measured is the price: about 0.01 points at 15 points.

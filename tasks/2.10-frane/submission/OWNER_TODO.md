@@ -57,13 +57,13 @@ An agent can do the steps in between: put in the links, rebuild the paper (`tect
 - Frozen test (`PLAN.md`, `FREEZE.txt`): 40 random worlds, re-mounted after calibration, 24 of 40 with an extra hidden slow part, 4 temperature + 4 power programmes each, seed from SHA-256 of frozen code, run once.
 
 **4. Fig. 1 caption (one sentence)**
-- State simulation only. (a) Run 1 temperatures: stage flat in grey hold while holder/head/frame keep warming (+87/+50/+182 nm in first 10 min). (b) Distorted 512 s scan at hold start (pillar shifted up to 86 nm). (c) Sensors-only unwarped scan on one simulated test world (RMSE 3.9 to 1.7 nm).
+- State simulation only. (a) Run 1 temperatures: stage flat in grey hold while holder/head/frame keep warming (+87/+50/+182 nm in first 10 min). (b) Raw height of the 512 s scan at hold start, no levelling (0 to about 200 nm for 20 nm pillars). (c) The same scan with each line levelled (one pillar shifted 86 nm). (d) Sensors-only unwarped scan on one simulated test world (RMSE 3.9 to 1.7 nm).
 
 **5. Results, including every loss**
 - Early temperature holds (160 cases, simulation): sensors-only bank cuts 3D error 108 [96, 122] to 6.3 [5.3, 7.5] nm (diff -102 [-116, -90] nm; better 160/160 vs none, 152/160 vs old two-lag 24.2 nm, 154/160 vs instant map 48 nm). By axis: X 47.7 to 2.1, Y 27.9 to 1.6, Z 87.0 to 5.1 nm. Median 5.9% left, 0/160 worse.
 - Live fusion with 64 s re-visits: 29.5 to 1.9 [1.7, 2.2] nm (160/160 better vs re-visits only). Assumes zero time cost per re-visit and up to 1 s look-ahead; state both wherever this number appears, never in the summary.
 - Hidden slow part (24/40 worlds, H5): bank still cuts error by -102 nm (6.8 nm left vs 5.6 nm without).
-- Programme sweeps (default twin, 15 K step): heating at 1 vs 20 K/min cuts scan drift from 135/79/297 to 25/15/42 nm; waiting 10 min after 20 K/min cuts it to 4/3/7 nm; hold duration (5 vs 90 min) barely changes post-cooling drift (30/2/83 vs 33/3/78 nm).
+- Programme sweeps (default twin, 15 K step): heating at 1 instead of 20 K/min cuts scan drift from 135/79/297 to 25/15/42 nm; waiting 10 min after 20 K/min cuts it to 4/3/7 nm; hold duration (5 vs 90 min) barely changes post-cooling drift (30/2/83 vs 33/3/78 nm).
 - **Losses:**
   - Uncalibrated nominal twin Kalman filter = 207 nm (worse than 108 nm uncorrected); calibrated Kalman = 18 nm.
   - 15 min into a hold: little drift left (15.1 nm); sensors-only leaves 14.7% median and worsens 10 of 160 cases; end-to-end straight line (0.88 nm) beats sensors-only (1.68 nm) in 144 of 160 cases.

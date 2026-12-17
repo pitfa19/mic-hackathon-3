@@ -69,7 +69,7 @@
 %  - Simulation only. Early temperature holds (160 cases): sensors-only slow-lag bank cuts 3D error 108 [96, 122] -> 6.3 [5.3, 7.5] nm (diff -102 [-116, -90] nm, better 160/160 vs none; 152/160 vs old two-lag 24.2 nm; 154/160 vs instant map 48 nm). By axis: X 47.7 -> 2.1, Y 27.9 -> 1.6, Z 87.0 -> 5.1 nm. Median 5.9% drift left, 0/160 worse than none.
 %  - Live fusion with 64 s re-visits: 29.5 -> 1.9 [1.7, 2.2] nm (better 160/160 vs re-visits only). ASSUMPTIONS to state wherever it appears (table footnote does): a re-visit costs no scan time; the live estimate may look up to 1 s ahead. Not a headline.
 %  - Hidden slow part (24/40 worlds, H5): bank still cuts error by -102 nm (6.8 nm left vs 5.6 nm without it).
-%  - Programme sweeps (default twin, 15 K step): heating at 20 vs 1 K/min cuts scan drift from 135/79/297 to 25/15/42 nm; waiting 10 min after 20 K/min cuts it to 4/3/7 nm; hold duration (5 vs 90 min) barely changes post-cooling drift (30/2/83 vs 33/3/78 nm).
+%  - Programme sweeps (default twin, 15 K step): heating at 1 instead of 20 K/min cuts scan drift from 135/79/297 to 25/15/42 nm; waiting 10 min after 20 K/min cuts it to 4/3/7 nm; hold duration (5 vs 90 min) barely changes post-cooling drift (30/2/83 vs 33/3/78 nm).
 %  - LOSSES (state plainly):
 %    1. Uncalibrated nominal twin Kalman filter = 207 nm (worse than 108 nm uncorrected); calibrated Kalman = 18 nm. A twin with guessed parameters cannot correct a real microscope.
 %    2. 15 min into a hold: little drift remains (15.1 nm), so sensors-only leaves 14.7% median and worsens 10 of 160 cases; a 2-point end-to-end line (0.88 nm) beats sensors-only (1.68 nm) in 144/160 cases.
@@ -107,7 +107,7 @@
     No calibration: wait 10 min, then 2 re-visits, line & \textcolor{negative}{1.22} & 640 s & \textcolor{negative}{ours worse} \\
     \bottomrule
   \end{tabular}
-  \caption{Extra stress test run once after the headline (108 to 6.3\,nm, unchanged), correction not retuned. Mean of 40 instruments $\times$ 4 temperature programmes, scan at the start of the hold; 22 planned cases: 17 hold, 4 degrade, 1 breaks. Calibration: 3.15\,h once. Re-visit time (20\,s) and part sizes are assumed.}
+  \caption{Extra stress test run once after the headline (108 to 6.3\,nm, unchanged), correction not retuned. Mean of 40 instruments $\times$ 4 temperature programmes, scan at the start of the hold; 22 planned cases: 17 hold, 4 degrade, 1 breaks (all four sensors); the 5, 10 and 40\,s lags are extra sizes, not counted. Calibration: 3.15\,h once. Re-visit time (20\,s) and part sizes are assumed.}
 \end{table*}
 
 \section{Limits and next steps}

@@ -14,7 +14,7 @@ Already done: the twin (`solutions/frane/afm_twin/`, contact and tapping mode), 
 4. **Write the description** in `submission.json`, field `description`, 500 characters at most (the paper summary can be the same text). Do not present the diagnosis as a result.
 5. **Video:** none built, as agreed. If you want one later, the honest story is "a twin with written checks, and where it failed", not diagnosis.
 6. **Check two things only you can confirm:** the AI tools line in `submission.json` (it lists Claude Code only; add others you used, and the tag "Claude API credits" if applicable), and the `prior_work` list (what existed before 15 Dec 16:30).
-7. **Say yes or no to publishing.** A ready copy of the public code is in `~/mic-agents/export27` (no compiled files; the C kernels build themselves). It goes online only after your yes. Pick a licence, there is none yet. Then fill `links.repo` and `links.paper` and replace `@@REPO@@`, `@@VIDEO@@`, `@@BASELINE@@` in `paper/main.tex` (baseline: the 14 Dec contact-only twin, `physics-b/src/t27_afm_twin.py`).
+7. **Say yes or no to publishing.** A ready copy of the public code is in `~/mic-agents/export27` (no compiled files; the C kernels build themselves). It goes online only after your yes. Pick a licence, there is none yet. Then fill `links.repo` and `links.paper` and replace `@@REPO@@` and `@@VIDEO@@` in `paper/main.tex` (the baseline text is already filled in: not tested).
 8. **Send the form** (`python3 tools/submission.py form 2.7`). You tick the agreement boxes.
 
 **Reproduce:** `cd tasks/2.7-frane/solutions/frane && uv run reproduce.py` (about 2 min; needs a C compiler for tapping, contact mode has a slow fallback). It does not rerun the two diagnosis tests (stored, 45 and 25 minutes to regenerate).
