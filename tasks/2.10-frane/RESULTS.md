@@ -2,16 +2,27 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Two-lag estimator cut synthetic rescan error from 1.399 to 0.287 nm on power programme B.
+Simulation only: in Run 1 the stage is steady yet drift continues 87 / 50 / 182 nm (X / Y / Z) in the first 10 min of the hold. Across 40 random simulated instruments (160 early temperature holds), our slow-lag sensor bank cuts 3D drift error from 108 to 6.3 nm (old two-lag: 24.2 nm; sensors + 64 s re-visits live: 1.9 nm).
 
-The stage warmed another 8.71 K during the power hold. With temperature fixed, the same method worsened error from 2.419 to 3.664 nm on C1 and 2.703 to 4.270 nm on C2. Shared bias removal also failed.
+Simulation only, nothing tested on a real instrument. On the old simulator, the old two-lag method failed on holds (3.664 and 4.270 nm on C1 and C2) because it was fitted on one constant-power run; adding one temperature run cut that to 0.286 and 0.378 nm. On the new 6-part thermal twin (40 random instruments, re-mounted after calibration, 24 of 40 with a hidden slow part): sensors-only slow-lag bank passed H1 (108 to 6.3 nm, better in 160 of 160 vs none, 152 of 160 vs old two-lag 24.2 nm), H3 (power holds 29.8 to 13.8 nm), H4a/b (sensors + re-visits 29.5 to 1.9 nm live, 1.8 to 1.25 nm after) and H5 (6.8 nm with hidden part vs 5.6 nm without). Losses: an uncalibrated nominal twin Kalman filter is worse than no correction (207 vs 108 nm; calibrated 18 nm), and calibration needs three 1 h runs on the same instrument. 15 min into a hold, 10 of 160 cases got worse than no correction (14.7% left) and an end-to-end line (0.88 nm) beat sensors only (1.68 nm) in 144 of 160 cases. Claims H2 (mixed vs power-only calibration for the bank: -0.11 [-0.43, +0.21] nm) and H6 (pre-scan tracking: +3.05 [-0.23, +7.75] nm) failed. On power holds, re-visits alone beat sensors alone live (8.2 vs 13.8 nm) and beat the combination after (1.03 vs 1.14 nm). Heat capacities, links, lengths, sensor positions, noise (0.02 K) and cantilever bending (-15 nm/K) are assumed; no piezo creep, slipping contacts, humidity or tip wear.
 
 Last review [37](../../archive/swarm/karla-reports/reviews/37.md) · negative. Earlier gain [15](../../archive/swarm/karla-reports/reviews/15.md) still stands. Credit applies only to the replayed comparison.
 
 ## Sources for this handover
 
-[Baseline](../../tasks/2.10-frane/baseline) · [Research](../../tasks/2.10-frane/research) · [physics-b notes](../../shared/physics-b/BASELINE.md)
+[Baseline](../../tasks/2.10-frane/baseline) · [Solutions](../../tasks/2.10-frane/solutions) · [Research](../../tasks/2.10-frane/research) · [physics-b notes](../../shared/physics-b/BASELINE.md)
 
+- [tasks/2.10-frane/solutions/frane/README.md](../../tasks/2.10-frane/solutions/frane/README.md)
+- [tasks/2.10-frane/solutions/frane/reproduce.py](../../tasks/2.10-frane/solutions/frane/reproduce.py)
+- [tasks/2.10-frane/solutions/frane/PLAN.md](../../tasks/2.10-frane/solutions/frane/PLAN.md)
+- [tasks/2.10-frane/solutions/frane/FREEZE.txt](../../tasks/2.10-frane/solutions/frane/FREEZE.txt)
+- [tasks/2.10-frane/solutions/frane/results/checks.txt](../../tasks/2.10-frane/solutions/frane/results/checks.txt)
+- [tasks/2.10-frane/solutions/frane/results/final_summary.json](../../tasks/2.10-frane/solutions/frane/results/final_summary.json)
+- [tasks/2.10-frane/solutions/frane/results/final_verdicts.json](../../tasks/2.10-frane/solutions/frane/results/final_verdicts.json)
+- [tasks/2.10-frane/solutions/frane/results/diagnose.json](../../tasks/2.10-frane/solutions/frane/results/diagnose.json)
+- [tasks/2.10-frane/solutions/frane/results/explore.json](../../tasks/2.10-frane/solutions/frane/results/explore.json)
+- [tasks/2.10-frane/solutions/frane/results/programme_effect.csv](../../tasks/2.10-frane/solutions/frane/results/programme_effect.csv)
+- [tasks/2.10-frane/solutions/frane/results/pillars_run1.csv](../../tasks/2.10-frane/solutions/frane/results/pillars_run1.csv)
 - [shared/physics-b/BASELINE.md](../../shared/physics-b/BASELINE.md)
 - [tasks/2.10-frane/baseline/src/t210_thermal_drift.py](../../tasks/2.10-frane/baseline/src/t210_thermal_drift.py)
 - [archive/swarm/karla-reports/reviews/15.md](../../archive/swarm/karla-reports/reviews/15.md)

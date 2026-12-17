@@ -2,9 +2,9 @@
 
 [Team split](TEAM.md) · [Fabijan](team/FABIJAN.md) · [Frane](team/FRANE.md) · [Lovro](team/LOVRO.md) · [Source guide](SOURCES.md) · [Original brief](shared/brief/problems.md)
 
-![Team 3 done, 1 in progress, 28 reviewed, 7 open, 21 waiting. Fabijan 3 done, 0 in progress, 8 reviewed, 2 open, 7 waiting. Frane 0 done, 1 in progress, 9 reviewed, 3 open, 7 waiting. Lovro 0 done, 0 in progress, 11 reviewed, 2 open, 7 waiting](team/progress.svg)
+![Team 3 done, 2 in progress, 27 reviewed, 7 open, 21 waiting. Fabijan 3 done, 0 in progress, 8 reviewed, 2 open, 7 waiting. Frane 0 done, 2 in progress, 8 reviewed, 3 open, 7 waiting. Lovro 0 done, 0 in progress, 11 reviewed, 2 open, 7 waiting](team/progress.svg)
 
-**In progress** · Frane [1.14](tasks/1.14-frane/)
+**In progress** · Frane [1.14](tasks/1.14-frane/), [2.10](tasks/2.10-frane/)
 
 **Done** · Fabijan [1.20](tasks/1.20-fabijan/), [1.24](tasks/1.24-fabijan/), [1.25](tasks/1.25-fabijan/)
 
@@ -87,7 +87,7 @@ Archived local checks reached a gain or a reproducible negative on **30 distinct
 | [2.7 Simulate AFM scanning](tasks/2.7-frane/) | Frane | Paused | [Negative](tasks/2.7-frane/RESULTS.md) | P1 · medium | 0/30 paired simulations passed both criteria. Correcting force worsened height error on 29 pairs. |
 | [2.8 Recover crystals from STEM](tasks/2.8-lovro/) | Lovro | Paused | [Blocked](tasks/2.8-lovro/RESULTS.md) | P2 · high | Historical lattice error 0.165 → 0.094 Å. Only 104/352 structures passed the 0.1 Å position check. |
 | [2.9 Laser pulse heating in TEM](tasks/2.9-frane/) | Frane | Paused | [Preliminary](tasks/2.9-frane/RESULTS.md) | P1 · medium | Frane’s model predicts MoSe₂ medians of 605 K at 10 ms and 536 K at 300 µs, both at 9.2 mW. |
-| [2.10 Simulate thermal drift in AFM](tasks/2.10-frane/) | Frane | Paused | [Replayed gain](tasks/2.10-frane/RESULTS.md) | P0 · medium | Two-lag estimator cut synthetic rescan error from 1.399 to 0.287 nm on power programme B. |
+| [2.10 Simulate thermal drift in AFM](tasks/2.10-frane/) | Frane | In progress | [Replayed gain](tasks/2.10-frane/RESULTS.md) | P0 · medium | Simulation only: in Run 1 the stage is steady yet drift continues 87 / 50 / 182 nm (X / Y / Z) in the first 10 min of the hold. Across 40 random simulated instruments (160 early temperature holds), our slow-lag sensor bank cuts 3D drift error from 108 to 6.3 nm (old two-lag: 24.2 nm; sensors + 64 s re-visits live: 1.9 nm). |
 | [2.11 Single-bond kinetics](tasks/2.11-held/) | Unassigned | Safety hold | [Held](tasks/2.11-held/RESULTS.md) | P2 · unknown | Safety hold. No active work or eligible result. |
 
 <a id="track-3"></a>
