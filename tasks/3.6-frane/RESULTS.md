@@ -4,7 +4,7 @@
 
 Verified public diameter error 1.141 → 0.867 nm using zero images. Improved 21 of 25 cases.
 
-A lognormal distribution centered on the catalyst diameter reduced mean error 24%. Image-based methods did poorly on specificity checks. One shared training image matched 24 of 25 outcomes of a stronger image control, so the apparent gain may be unrelated to the specimen. Synthetic diameter distribution error fell from 0.213 to 0.110 nm. Paired edges won four of 12 fields. Overlap drove the average gain and isolated rods were tied. Multiscale edges lost to both controls on synthetic replay. Mean diameter error was 1.240 nm against 1.166 for paired edges. Two synthetic targets repeated across panels. Independent synthetic check. The touching-rod test reduced diameter distribution error from 0.671602 to 0.442586 nm with one repeated target. A separate acquisition test reduced error from 0.719550 to 0.633768 nm against the prior. Exchanging measurements across matched recipes gave 0.738238 nm. Keep the two experiments separate.
+A lognormal distribution centered on the catalyst diameter reduced mean error 24%. Image-based methods did poorly on specificity checks. One shared training image matched 24 of 25 outcomes of a stronger image control, so the apparent gain may be unrelated to the specimen. Synthetic diameter distribution error fell from 0.213 to 0.110 nm. Paired edges won four of 12 fields. Overlap drove the average gain and isolated rods were tied. Multiscale edges lost to both controls on synthetic replay. Mean diameter error was 1.240 nm against 1.166 for paired edges. Two synthetic targets repeated across panels. Independent synthetic check. The touching-rod test reduced diameter distribution error from 0.671602 to 0.442586 nm with one repeated target. A separate acquisition test reduced error from 0.719550 to 0.633768 nm against the prior. Exchanging measurements across matched recipes gave 0.738238 nm. Keep the two experiments separate. Independent synthetic check. On unequal touching rods, fitted ends gave 0.683 nm error against 0.519 nm for the prior. In a separate test, reliability fallback worsened isolated profiles at all three checkpoints.
 
 Last review [11](../../archive/swarm/karla-reports/reviews/11.md) · local gain. Credit applies only to the replayed comparison.
 
@@ -20,6 +20,7 @@ Last review [11](../../archive/swarm/karla-reports/reviews/11.md) · local gain.
 - [tasks/3.6-frane/research/zou47-audit-0158.json](../../tasks/3.6-frane/research/zou47-audit-0158.json)
 - [tasks/3.6-frane/research/zou47-audit-0224.json](../../tasks/3.6-frane/research/zou47-audit-0224.json)
 - [tasks/3.6-frane/research/zou47-audit-0244.json](../../tasks/3.6-frane/research/zou47-audit-0244.json)
+- [tasks/3.6-frane/research/zou47-audit-0304.json](../../tasks/3.6-frane/research/zou47-audit-0304.json)
 
 ## Independent checks
 

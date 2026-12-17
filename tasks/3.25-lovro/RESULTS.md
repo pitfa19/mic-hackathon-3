@@ -4,7 +4,7 @@
 
 Whole-frame selection 144/512 vs 138 matched stops, with worse distance. Pretrained 503/512 in sample.
 
-Whole-frame ranking found every optimum already visited, yet lost on terminal distance. Central ranking scored 113 against the historical hill baseline of 129. The pretrained controller saw all 40 volumes during training. Synthetic autofocus score rose from 0.601 to 0.724 but seven of 28 volumes regressed. Removing the gain adjustment scored 0.780. Keep the control under the frozen rule. Independent local replay (synthetic diagnostic). Cautious focusing gained 28 stops overall but lost eight on one volume. Keep the control.
+Whole-frame ranking found every optimum already visited, yet lost on terminal distance. Central ranking scored 113 against the historical hill baseline of 129. The pretrained controller saw all 40 volumes during training. Synthetic autofocus score rose from 0.601 to 0.724 but seven of 28 volumes regressed. Removing the gain adjustment scored 0.780. Keep the control under the frozen rule. Independent local replay (synthetic diagnostic). Cautious focusing gained 28 stops overall but lost eight on one volume. Keep the control. Independent synthetic check. Texture selection reduced hits from 640 to 513 of 756 and introduced two volume exits. Retain the cautious method.
 
 Last review [12](../../archive/swarm/karla-reports/reviews/12.md) · blocked or inconclusive.
 
@@ -20,6 +20,7 @@ Last review [12](../../archive/swarm/karla-reports/reviews/12.md) · blocked or 
 - [archive/swarm/karla-reports/Selection.md](../../archive/swarm/karla-reports/Selection.md)
 - [tasks/3.25-lovro/research/zou47-audit-0158.json](../../tasks/3.25-lovro/research/zou47-audit-0158.json)
 - [tasks/3.25-lovro/research/zou47-audit-0235.json](../../tasks/3.25-lovro/research/zou47-audit-0235.json)
+- [tasks/3.25-lovro/research/zou47-audit-0304.json](../../tasks/3.25-lovro/research/zou47-audit-0304.json)
 
 ## Independent checks
 

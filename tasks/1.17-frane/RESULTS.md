@@ -4,7 +4,7 @@
 
 No stability wins across nine fields. Grain accuracy remains unknown.
 
-Height-only segmentation counted about 205 to 223 grains per field. Similar counts on randomized images undermine that interpretation. Independent replay reproduced the masks but found no reliable benefit from adding dielectric contrast. Synthetic partition error fell from 0.183 to 0.121 against unaligned fusion. The alignment undid the generator shift. An exploratory grain-size distribution check worsened against height alone. On 24 synthetic fields, guarded fusion lowered partition error from 0.2335 to 0.1928. It lost on all eight weak-streak fields. Independent synthetic check. Partition loss fell from 0.191726 to 0.170552 but weak streaks regressed. Retain the control.
+Height-only segmentation counted about 205 to 223 grains per field. Similar counts on randomized images undermine that interpretation. Independent replay reproduced the masks but found no reliable benefit from adding dielectric contrast. Synthetic partition error fell from 0.183 to 0.121 against unaligned fusion. The alignment undid the generator shift. An exploratory grain-size distribution check worsened against height alone. On 24 synthetic fields, guarded fusion lowered partition error from 0.2335 to 0.1928. It lost on all eight weak-streak fields. Independent synthetic check. Partition loss fell from 0.191726 to 0.170552 but weak streaks regressed. Retain the control. Independent synthetic check. Expansion changed nine pixels. Partitioning worsened on all eight high-noise fields.
 
 Last review [28](../../archive/swarm/karla-reports/reviews/28.md) · blocked or inconclusive.
 
@@ -20,6 +20,7 @@ Last review [28](../../archive/swarm/karla-reports/reviews/28.md) · blocked or 
 - [tasks/1.17-frane/research/zou47-audit-0158.json](../../tasks/1.17-frane/research/zou47-audit-0158.json)
 - [tasks/1.17-frane/research/zou47-audit-0224.json](../../tasks/1.17-frane/research/zou47-audit-0224.json)
 - [tasks/1.17-frane/research/zou47-audit-0244.json](../../tasks/1.17-frane/research/zou47-audit-0244.json)
+- [tasks/1.17-frane/research/zou47-audit-0304.json](../../tasks/1.17-frane/research/zou47-audit-0304.json)
 
 ## Independent checks
 

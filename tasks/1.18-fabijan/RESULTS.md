@@ -4,7 +4,7 @@
 
 Historical experimental F1 fell from 0.9436 to 0.9274 after smoothing across ten images.
 
-Smoothing improved matched position error from 0.4103 to 0.2609 pixels but doubled misses from 25 to 51. The synthetic test improved from 0.8429 to 0.9692 F1. The experimental reversal makes transfer the main issue. The synthetic ranking gain failed to replicate. At matched retention, loss rose from 0.02283 to 0.02313 on 24 fresh groups. Keep the confidence baseline. Independent synthetic replay measured loss of 0.020053 for change ranking and 0.020042 for excess. Keep the confidence baseline under the selection rule. Independent synthetic check. Stability added 18 and 17 misses against change at 50% and 75% coverage respectively.
+Smoothing improved matched position error from 0.4103 to 0.2609 pixels but doubled misses from 25 to 51. The synthetic test improved from 0.8429 to 0.9692 F1. The experimental reversal makes transfer the main issue. The synthetic ranking gain failed to replicate. At matched retention, loss rose from 0.02283 to 0.02313 on 24 fresh groups. Keep the confidence baseline. Independent synthetic replay measured loss of 0.020053 for change ranking and 0.020042 for excess. Keep the confidence baseline under the selection rule. Independent synthetic check. Stability added 18 and 17 misses against change at 50% and 75% coverage respectively. Independent synthetic check. Penalizing unmatched peaks improved recall at both coverage levels but reduced precision.
 
 Last review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or inconclusive.
 
@@ -21,6 +21,7 @@ Last review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or 
 - [tasks/1.18-fabijan/research/zou47-audit-0158.json](../../tasks/1.18-fabijan/research/zou47-audit-0158.json)
 - [tasks/1.18-fabijan/research/zou47-audit-0224.json](../../tasks/1.18-fabijan/research/zou47-audit-0224.json)
 - [tasks/1.18-fabijan/research/zou47-audit-0244.json](../../tasks/1.18-fabijan/research/zou47-audit-0244.json)
+- [tasks/1.18-fabijan/research/zou47-audit-0304.json](../../tasks/1.18-fabijan/research/zou47-audit-0304.json)
 
 ## Independent checks
 

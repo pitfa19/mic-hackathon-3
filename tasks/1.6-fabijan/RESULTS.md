@@ -4,7 +4,7 @@
 
 Only 33/150 medium planes in the historical projection test. No verified 3D result.
 
-The best image correlation and structural similarity came from different depths in a truncated volume. None of the 14 high volumes provides independent evidence about a second medium specimen. Synthetic replay recovered all 48 poses. Each comparison with the two closest controls rested on two groups out of 24, with uncertainty reaching zero gain. Independent synthetic off-grid replay reduced mean corner error from 5.869 to 0.201 voxels across 72 volumes. The candidate searched more angles. Real registration remains unverified. Independent synthetic check. Angular refinement cut corner error by 28.6% against grid search. All three methods missed the same five corrupted translations.
+The best image correlation and structural similarity came from different depths in a truncated volume. None of the 14 high volumes provides independent evidence about a second medium specimen. Synthetic replay recovered all 48 poses. Each comparison with the two closest controls rested on two groups out of 24, with uncertainty reaching zero gain. Independent synthetic off-grid replay reduced mean corner error from 5.869 to 0.201 voxels across 72 volumes. The candidate searched more angles. Real registration remains unverified. Independent synthetic check. Angular refinement cut corner error by 28.6% against grid search. All three methods missed the same five corrupted translations. Independent synthetic check. Voting reduced translation misses from seven to six. Evidence for an improvement was inconclusive.
 
 Last review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or inconclusive.
 
@@ -20,6 +20,7 @@ Last review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or 
 - [tasks/1.6-fabijan/research/zou47-audit-0158.json](../../tasks/1.6-fabijan/research/zou47-audit-0158.json)
 - [tasks/1.6-fabijan/research/zou47-audit-0224.json](../../tasks/1.6-fabijan/research/zou47-audit-0224.json)
 - [tasks/1.6-fabijan/research/zou47-audit-0244.json](../../tasks/1.6-fabijan/research/zou47-audit-0244.json)
+- [tasks/1.6-fabijan/research/zou47-audit-0304.json](../../tasks/1.6-fabijan/research/zou47-audit-0304.json)
 
 ## Independent checks
 

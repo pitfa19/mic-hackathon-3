@@ -4,7 +4,7 @@
 
 TIFF, optical flow took 2.32 s vs 16.47 s for correlation, with higher image error of 19.17 vs 15.00.
 
-Smoothing improved the BMP alignment error by 0.0034 gray levels but worsened TIFF by 0.0248 and ran slower than the original flow. A reversible warp can still imply incorrect strain. Absolute displacement and strain remain unvalidated. On synthetic replay, displacement error was 0.0300 px for learned correction, 0.0265 for smoothing and 0.0204 without learning. Keep the simpler correction. Synthetic cycle consistency reduced displacement error by 0.000151 px against spatial weighting. Paired standard error was 0.000489 px. The incremental benefit remains uncertain. Independent synthetic check. Recovery lowered severe loss on the third panel but the earlier two panels still failed visible accuracy checks.
+Smoothing improved the BMP alignment error by 0.0034 gray levels but worsened TIFF by 0.0248 and ran slower than the original flow. A reversible warp can still imply incorrect strain. Absolute displacement and strain remain unvalidated. On synthetic replay, displacement error was 0.0300 px for learned correction, 0.0265 for smoothing and 0.0204 without learning. Keep the simpler correction. Synthetic cycle consistency reduced displacement error by 0.000151 px against spatial weighting. Paired standard error was 0.000489 px. The incremental benefit remains uncertain. Independent synthetic check. Recovery lowered severe loss on the third panel but the earlier two panels still failed visible accuracy checks. Independent synthetic check. Preserving reliable tracks raised severe-case loss from 0.05786 to 0.06020 pixels. Six of eight severe cases regressed.
 
 Last review [39](../../archive/swarm/karla-reports/reviews/39.md) · negative.
 
@@ -19,6 +19,7 @@ Last review [39](../../archive/swarm/karla-reports/reviews/39.md) · negative.
 - [tasks/1.23-frane/research/zou47-audit-0158.json](../../tasks/1.23-frane/research/zou47-audit-0158.json)
 - [tasks/1.23-frane/research/zou47-audit-0224.json](../../tasks/1.23-frane/research/zou47-audit-0224.json)
 - [tasks/1.23-frane/research/zou47-audit-0244.json](../../tasks/1.23-frane/research/zou47-audit-0244.json)
+- [tasks/1.23-frane/research/zou47-audit-0304.json](../../tasks/1.23-frane/research/zou47-audit-0304.json)
 
 ## Independent checks
 

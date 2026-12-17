@@ -1,0 +1,27 @@
+{
+  "task": "1.3",
+  "finding": "Independent synthetic check. Calibration preserved all 3,840 top choices but raised confident errors from 32 to 60.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Synthetic replay",
+      "review": "41",
+      "report_sha256": "337e5eff524fd7bc55bb1af02de3709f28eebed2c7d871277ea3af6073b64855",
+      "charges": [
+        {
+          "id": 1467,
+          "rc": 0
+        },
+        {
+          "id": 1471,
+          "rc": 0
+        },
+        {
+          "id": 1476,
+          "rc": 0
+        }
+      ],
+      "results": null
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 
 Lovro reports 36/36 passes at 0.933. Independent replay of an earlier policy scored 0.777 on 30/30.
 
-The earlier single estimate beat the example on all ten additional seed groups. Repeating uncertain estimates added time. Lovro’s three-condition score uses different practice seeds. A matched comparison must charge both preliminary images and the final scan. Synthetic replay improved 0.694 to 0.777. The earlier interval included no gain. Retain the control until the effect replicates consistently. S1 uses a fresh twin with drift and stage errors, scores the last frame and stops timing at solver return. The wall limit is 1,800 seconds. The time factor uses 60 seconds. TwinProbe is excluded. Independent local replay (synthetic diagnostic). Split acquisition passed 331 of 360 cases against 343 for the parabola control.
+The earlier single estimate beat the example on all ten additional seed groups. Repeating uncertain estimates added time. Lovro’s three-condition score uses different practice seeds. A matched comparison must charge both preliminary images and the final scan. Synthetic replay improved 0.694 to 0.777. The earlier interval included no gain. Retain the control until the effect replicates consistently. S1 uses a fresh twin with drift and stage errors, scores the last frame and stops timing at solver return. The wall limit is 1,800 seconds. The time factor uses 60 seconds. TwinProbe is excluded. Independent local replay (synthetic diagnostic). Split acquisition passed 331 of 360 cases against 343 for the parabola control. Independent synthetic check. With identical costs and 18 probes, split readings passed 488 of 540 cases against 493 for averaged readings.
 
 Last review [07](../../archive/swarm/karla-reports/reviews/07.md) · local gain. Credit applies only to the replayed comparison.
 
@@ -19,6 +19,7 @@ Last review [07](../../archive/swarm/karla-reports/reviews/07.md) · local gain.
 - [tasks/3.24-lovro/research/zou47-audit-0158.json](../../tasks/3.24-lovro/research/zou47-audit-0158.json)
 - [tasks/3.24-lovro/research/zou47-audit-0224.json](../../tasks/3.24-lovro/research/zou47-audit-0224.json)
 - [tasks/3.24-lovro/research/zou47-audit-0235.json](../../tasks/3.24-lovro/research/zou47-audit-0235.json)
+- [tasks/3.24-lovro/research/zou47-audit-0304.json](../../tasks/3.24-lovro/research/zou47-audit-0304.json)
 
 ## Independent checks
 
