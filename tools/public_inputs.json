@@ -23,6 +23,14 @@
     "source": "https://zenodo.org/records/10887716"
   },
   {
+    "task": "1.21",
+    "name": "Microstructure_Segmetation.zip",
+    "size": 3653890466,
+    "md5": "md5:e57cbacd4398826ff991ff84e34ac429",
+    "sha256": "135581a009cf724a6e2d5b0794ff207b12b2e39475b664fc8dffdd586772d17c",
+    "source": "https://zenodo.org/records/11224127/files/Microstructure_Segmetation.zip"
+  },
+  {
     "task": "2.8",
     "name": "train-00000-of-00001.parquet",
     "size": 112712527,
