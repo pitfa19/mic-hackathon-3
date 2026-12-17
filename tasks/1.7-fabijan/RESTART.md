@@ -1,6 +1,6 @@
 # Task 1.7 · Place the electron tomograms inside the X-ray volumes
 
-Draft for Fabijan’s approval. Selected compute and worker: Karla, Codex Astra 6.2 High, Fast. Launch is pending.
+Approved worker brief. Run on Karla with Codex Astra 6.2 High, Fast.
 
 ## Objective and inputs
 

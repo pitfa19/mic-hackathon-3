@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L118-L137) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · [Fabijan](../../team/FABIJAN.md) · P1 · high effort · Preliminary
+**In progress** · [Fabijan](../../team/FABIJAN.md) · P1 · high effort · Preliminary
 
 Find corresponding regions in cryogenic X-ray and electron tomograms and align them in three dimensions.
 
@@ -28,9 +28,11 @@ Use data/karla-inventory.json to locate the six archives. To replay only the arc
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.7 /absolute/new/folder`. External inputs are separate.
 
-## Next decision
+## Next tests after restart
 
-1. Fabijan to review the draft 1.7 brief before launch on Karla with Astra 6.2 High Fast. Scope covers every distinct organizer electron volume, with unresolved placements reported.
+1. Run real 3D placement on Karla for all distinct electron volumes and retain both archive paths for Position 023.
+2. Show coverage across all three slabs and compare the strongest and most ambiguous placements with wrong-depth controls in three perpendicular views.
+3. Deliver the entry-level results, confidence evidence, transforms and replay commands, including unresolved cases.
 
 ## Delivery requirements
 
