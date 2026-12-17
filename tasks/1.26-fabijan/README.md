@@ -2,15 +2,15 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L435-L443) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
-**In progress** · [Fabijan](../../team/FABIJAN.md) · P2 · low effort · Preliminary
+**Done** · [Fabijan](../../team/FABIJAN.md) · P2 · low effort · Preliminary
 
 Check the reported simulation scores and label agreement separately.
 
 [Results](../../tasks/1.26-fabijan/results) · [Archived comparison](../../archive/held/gyms-data/RESULTS-211-126.md)
 
-**Local evidence** · 15 December report. Simulated macro F1 rose from 0.85475 to 0.93849. Agreement across wells rose from 0.66941 to 0.77671.
+**Local evidence** · All three published score changes retain their sign at printed precision. Two independent implementations passed Hillclimb verification on all three rows in both runs.
 
-The dated comparison used printed aggregates. Simulated macro F1 went from 0.85475 to 0.93849 and agreement with existing labels across wells from 0.66941 to 0.77671. A transfer comparison fell from 0.64158 to 0.63365. The original host that produced the printed scores is unverified. Those software labels are an agreement reference.
+Subtracting the displayed scores gives +0.08374 on simulation labels, −0.00793 on transfer to software labels, and +0.10730 across blinded wells on software labels. The published transfer change of −0.00794 is compatible with rounding. Class denominators and independent replicate counts are unavailable, so sampling uncertainty remains unknown. Catalogue provenance used a cached revision after a live metadata timeout.
 
 No independent review in this snapshot.
 
@@ -24,13 +24,11 @@ The organizer asks about differences in attachment behavior from tracking data. 
 
 ## Reproduction
 
-From the repository root run `python3 -B tasks/1.26-fabijan/results/score-check/check.py`. Run `test_check.py` in the same folder for regression checks. Both use the printed table only.
+On Karla, open reporting/REPORT.md in the aggregate-score-audit project for frozen inputs, rounding bounds, fixtures, checker output and replay commands. The earlier repository arithmetic check remains in results/score-check/.
 
-## Next tests after restart
+## Next decision
 
-1. CPU worker running on Karla with personal Codex Astra 6.2 High Fast. Return the first review in the approved brief.
-2. Verify aggregate score arithmetic and record the provenance of each printed row.
-3. Report rounding, absent denominators and unresolved units under blinded group labels.
+1. The aggregate audit is ready for owner review. The organizer’s mechanistic question remains open.
 
 ## Delivery requirements
 
