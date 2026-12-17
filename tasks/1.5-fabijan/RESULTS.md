@@ -4,15 +4,16 @@
 
 On one organizer field the pooled held-out brightness RMSE was 99.79 optical counts for fixed height, 76.38 for registered height alone and 70.85 for the channel-selected procedure. On 264 additional pixels outside the crop, height alone scored 78.1 counts versus 121.2 for a constant.
 
-Optical data constrain periods above about 2 µm. Finer predictions depend on blur attribution. The six measured decays span 12.5 to 15.0 ns on the file time axis and show no resolved peak-versus-valley difference. The two coordinate sets differ by 1.5 to 2.1 µm. Uncertainty intervals estimated on training data were too narrow. The single exposed field limits transfer claims. Earlier timing gates and synthetic targets were historical.
+One exposed field. An independent reviewer reproduced all reported scores and products. Larger spatial blocks preserved the direction of the height-only gain with wider uncertainty. The six decays reproduced numerically, but two documented peak/valley label conventions give differences of 0.25 and 1.4 ns. The physical basis of the registration and fine structure below about 2 µm remain unresolved. The model freeze followed evaluation. The published Hillclimb inputs expose the held-out key, although the frozen solutions did not use it.
 
 [Current restart brief](../../tasks/1.5-fabijan/RESTART.md) · Pre-restart review [26](../../archive/swarm/karla-reports/reviews/26.md) · negative.
 
 ## Sources for this handover
 
-[Baseline](../../tasks/1.5-fabijan/baseline) · [Solutions](../../tasks/1.5-fabijan/solutions) · [Data](../../tasks/1.5-fabijan/data) · [Research](../../tasks/1.5-fabijan/research) · [registration notes](../../shared/registration/BASELINE.md)
+[Baseline](../../tasks/1.5-fabijan/baseline) · [Solutions](../../tasks/1.5-fabijan/solutions) · [Results](../../tasks/1.5-fabijan/results) · [Data](../../tasks/1.5-fabijan/data) · [Research](../../tasks/1.5-fabijan/research) · [registration notes](../../shared/registration/BASELINE.md)
 
 - [tasks/1.5-fabijan/RESTART.md](../../tasks/1.5-fabijan/RESTART.md)
+- [tasks/1.5-fabijan/results/INDEPENDENT_REVIEW.md](../../tasks/1.5-fabijan/results/INDEPENDENT_REVIEW.md)
 - [shared/registration/BASELINE.md](../../shared/registration/BASELINE.md)
 - [tasks/1.5-fabijan/baseline/scripts/uw_baseline.py](../../tasks/1.5-fabijan/baseline/scripts/uw_baseline.py)
 - [archive/swarm/karla-reports/reviews/26.md](../../archive/swarm/karla-reports/reviews/26.md)
