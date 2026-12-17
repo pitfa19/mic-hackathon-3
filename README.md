@@ -97,8 +97,8 @@ Archived local checks reached a gain or a reproducible negative on **30 distinct
 | Task | Owner | State | Evidence history | Priority / effort | Best local evidence or blocker |
 |---|---|---|---|---|---|
 | [3.1 Tune AC-mode AFM imaging](tasks/3.1-lovro/) | Lovro | Deferred | [Blocked](tasks/3.1-lovro/RESULTS.md) | P2 · high | Synthetic tracking error fell from 0.1545 to 0.0344 on 16 lines. No hosted result. |
-| [3.2 Find defects in a simulated SEM](tasks/3.2-lovro/) | Lovro | Slack parked | [Blocked](tasks/3.2-lovro/RESULTS.md) | P2 · high | No practice or scored result. Simulator access is pending. |
-| [3.3 Measure features in a simulated SEM](tasks/3.3-lovro/) | Lovro | Slack parked | [Blocked](tasks/3.3-lovro/RESULTS.md) | P2 · high | 16 measurement prompts documented. No simulator result. |
+| [3.2 Find defects in a simulated SEM](tasks/3.2-lovro/) | Lovro | Slack parked | [Blocked](tasks/3.2-lovro/RESULTS.md) | P2 · high | No practice or scored result yet. Access works since 17 Dec, 10:50. |
+| [3.3 Measure features in a simulated SEM](tasks/3.3-lovro/) | Lovro | Slack parked | [Blocked](tasks/3.3-lovro/RESULTS.md) | P2 · high | 16 measurement prompts documented. No simulator result yet. Access works since 17 Dec, 10:50. |
 | [3.4 RAINBOT color calibration](tasks/3.4-lovro/) | Lovro | Deferred | [Blocked](tasks/3.4-lovro/RESULTS.md) | P2 · medium | Synthetic color error fell from 5.362 to 0.645. No qualification result. |
 | [3.5 Map tip and surface interaction energy](tasks/3.5-frane/) | Frane | Paused | [Baseline](tasks/3.5-frane/RESULTS.md) | P2 · high | Cleaned CoPc scan. Near-surface spacing reduced interpolation error from 0.03365 to 0.01284 Hz. On three shifted grids it reduced error by factors of 2.67 to 3.43. |
 | [3.6 Estimate nanotube diameter distributions](tasks/3.6-frane/) | Frane | In progress | [Replayed gain](tasks/3.6-frane/RESULTS.md) | P0 · medium | Public evaluation, zero images. Mean diameter error fell from 0.867207 to 0.566006 nm over all 25 syntheses. |

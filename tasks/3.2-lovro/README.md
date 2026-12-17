@@ -8,9 +8,9 @@ Use a single agent to find or measure nine kinds of defects from an unknown star
 
 [Baseline](../../tasks/3.2-lovro/baseline) · [Research](../../tasks/3.2-lovro/research) · [sem-agents notes](../../shared/sem-agents/BASELINE.md)
 
-**Local evidence** · No practice or scored result. Simulator access is pending.
+**Local evidence** · No practice or scored result yet. Access works since 17 Dec, 10:50.
 
-The public client only communicates with the hosted simulator. The recorded access check returned HTTP 401. A standalone demonstration cannot establish task performance.
+The public client only communicates with the hosted simulator. An earlier access check returned HTTP 401; with a key registered on 17 Dec it returns 200. A standalone demonstration cannot establish task performance.
 
 No independent review in this snapshot.
 
@@ -20,7 +20,7 @@ The starter allows 150 actions and 600 simulated seconds per task. Accuracy, tim
 
 ## Data and access
 
-Deferred. The starter covers four specimens. Authorized operator access is missing and the Slack handoff is parked.
+The starter covers four specimens. Our team is registered; joining is described in shared/sem-agents/ACCESS.md.
 
 ## Reproduction
 
@@ -28,9 +28,11 @@ The baseline and dossier list the nine practice tasks. The repository has no off
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.2 /absolute/new/folder`. External inputs are separate.
 
-## Next decision
+## Next tests after restart
 
-1. Keep parked until Fabijan resumes the Slack handoff and practice access is confirmed.
+1. Fabijan and Lovro: join team anpit and get your own keys, see shared/sem-agents/ACCESS.md.
+2. Frane's agents build the program and practise (started 17 Dec, 10:50). Code follows on branch frane.
+3. No scored run without the key owner's yes.
 
 ## Delivery requirements
 
