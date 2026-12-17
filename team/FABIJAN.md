@@ -27,6 +27,6 @@
 | [1.21 Compare agent designs for steel segmentation](../tasks/1.21-fabijan/) | Fabijan | Done | [Preliminary](../tasks/1.21-fabijan/RESULTS.md) | P2 · high | Retain official split membership, a genuine researcher-led B1 history and a task-dependent second-model B3 history as outstanding. |
 | [1.26 Viral attachment](../tasks/1.26-fabijan/) | Fabijan | Done | [Preliminary](../tasks/1.26-fabijan/RESULTS.md) | P2 · low | The aggregate audit is ready for owner review. The organizer’s mechanistic question remains open. |
 | [2.11 Single-bond kinetics](../tasks/2.11-fabijan/) | Fabijan | Done | [Preliminary](../tasks/2.11-fabijan/RESULTS.md) | P2 · low | The private aggregate audit is ready for owner review. The organizer’s mechanistic question remains open. |
-| [3.20 Reliable holographic phase measurements](../tasks/3.20-fabijan/) | Fabijan | In progress | [Preliminary](../tasks/3.20-fabijan/RESULTS.md) | P2 · high | Worker acknowledged on Karla with personal Codex Astra 6.2 High Fast. Return the first review in the approved brief. |
+| [3.20 Reliable holographic phase measurements](../tasks/3.20-fabijan/) | Fabijan | Done | [Preliminary](../tasks/3.20-fabijan/RESULTS.md) | P2 · high | The private notebook, first-review overlays and per-case traces are ready for owner review. The target of preserving correct accepts was missed. |
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Two independent simulated panels at half acceptance. Reference produced 39 wrong accepts versus 44 for noise and 52 for time, with identical exposure totals.
+On 96 fresh simulator scenes the frozen rule accepted 16 correctly and zero incorrectly. Fixed averaging on the same 2,048 object and reference frames accepted 39 correctly and 57 incorrectly. The rule gave up 23 correct measurements.
 
-Mini and Karla replayed experimental magnetite minus stacks of 30 two-second frames. Their 15/15 split shares the same acquisition. On a synthetic panel with matched exposure and half accepted, the reference-aware policy accepted 39 wrong phase results versus 44 for noise, while a gradient comparison worsened by 53.6%. All 22 accepted invisible-bias cases failed. The internal 5% balance rule and 24-start, 90-minute allocation come from earlier experiments.
+With constructed stable reference bias, all 16 accepted cases failed both scalar tolerances. The first review showed identical decisions and intervals for phase errors of 0.0059 and 0.3300 rad. Experimental magnetite phase disagreement was 0.537 rad between chronological halves and 0.054 rad between odd and even frames of the same acquisition. The organizer supplied the phase tolerance and the study specified the gradient tolerances. Historical evidence: Mini and Karla replayed experimental magnetite minus stacks of 30 two-second frames. Their 15/15 split shares the same acquisition. On a synthetic panel with matched exposure and half accepted, the reference-aware policy accepted 39 wrong phase results versus 44 for noise, while a gradient comparison worsened by 53.6%. All 22 accepted invisible-bias cases failed. The internal 5% balance rule and 24-start, 90-minute allocation come from earlier experiments.
 
 [Current restart brief](../../tasks/3.20-fabijan/RESTART.md) · Pre-restart review [24](../../archive/swarm/karla-reports/reviews/24.md) · negative.
 

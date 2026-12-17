@@ -2,15 +2,15 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L897-L911) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
-**In progress** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Preliminary
+**Done** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Preliminary
 
 Estimate phase and gradients from electron holograms and decide when additional observations help.
 
 [Solutions](../../tasks/3.20-fabijan/solutions) · [Research](../../tasks/3.20-fabijan/research) · [dl4em notes](../../shared/dl4em/BASELINE.md)
 
-**Local evidence** · Two independent simulated panels at half acceptance. Reference produced 39 wrong accepts versus 44 for noise and 52 for time, with identical exposure totals.
+**Local evidence** · On 96 fresh simulator scenes the frozen rule accepted 16 correctly and zero incorrectly. Fixed averaging on the same 2,048 object and reference frames accepted 39 correctly and 57 incorrectly. The rule gave up 23 correct measurements.
 
-Mini and Karla replayed experimental magnetite minus stacks of 30 two-second frames. Their 15/15 split shares the same acquisition. On a synthetic panel with matched exposure and half accepted, the reference-aware policy accepted 39 wrong phase results versus 44 for noise, while a gradient comparison worsened by 53.6%. All 22 accepted invisible-bias cases failed. The internal 5% balance rule and 24-start, 90-minute allocation come from earlier experiments.
+With constructed stable reference bias, all 16 accepted cases failed both scalar tolerances. The first review showed identical decisions and intervals for phase errors of 0.0059 and 0.3300 rad. Experimental magnetite phase disagreement was 0.537 rad between chronological halves and 0.054 rad between odd and even frames of the same acquisition. The organizer supplied the phase tolerance and the study specified the gradient tolerances. Historical evidence: Mini and Karla replayed experimental magnetite minus stacks of 30 two-second frames. Their 15/15 split shares the same acquisition. On a synthetic panel with matched exposure and half accepted, the reference-aware policy accepted 39 wrong phase results versus 44 for noise, while a gradient comparison worsened by 53.6%. All 22 accepted invisible-bias cases failed. The internal 5% balance rule and 24-start, 90-minute allocation come from earlier experiments.
 
 [Current restart brief](../../tasks/3.20-fabijan/RESTART.md) · Pre-restart review [24](../../archive/swarm/karla-reports/reviews/24.md) · negative.
 
@@ -24,15 +24,13 @@ The public DL4EM starter supplies a simulator with known truth, a Fourier baseli
 
 ## Reproduction
 
-From solutions/reliability run python3 -B check_review.py and python3 -B test_saved.py saved. See replay.ipynb for the example.
+In the Karla holography-acquisition-review project, open run/RESULTS.md and run/Acquisition review.ipynb. Independent replay reproduced 905 simulator stopping decisions and 20 experimental split comparisons. All 18 files from the three releases passed checksum verification.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.20 /absolute/new/folder`. External inputs are separate.
 
-## Next tests after restart
+## Next decision
 
-1. Worker acknowledged on Karla with personal Codex Astra 6.2 High Fast. Return the first review in the approved brief.
-2. Inventory the three organizer releases, including reference frames and genuine repeats.
-3. Compare phase and gradient reliability with fixed averaging at matched resolution and total exposure.
+1. The private notebook, first-review overlays and per-case traces are ready for owner review. The target of preserving correct accepts was missed.
 
 ## Delivery requirements
 
