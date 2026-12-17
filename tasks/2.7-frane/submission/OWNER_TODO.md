@@ -4,7 +4,7 @@ Form deadline: **Fri 18 Dec, 05:59 Zagreb**. Team target: 04:00. Everything here
 
 Already done: the twin (`solutions/frane/afm_twin/`, contact and tapping mode), one entry command (`uv run reproduce.py`, about 2 min), unit tests, an executed notebook with five cause-and-effect examples, the offline page (`solutions/frane/page/afm_twin.html`, checked in a browser for both tabs and three presets), the comparison with published results, the two failed diagnosis tests as a record (`solutions/frane/diagnosis/`), paper figures and two-page paper with **empty prose slots** (`paper/main.tex`), a teammate review sheet ([REVIEW.md](REVIEW.md)).
 
-**Honest status in one line:** this is a simulation-only twin with 19 of 25 written checks passing and 6 failing, and two attempts to diagnose a bad scan from its images that both failed. Say both plainly.
+**Honest status in one line:** this is a simulation-only twin with 19 of 25 written checks passing and 6 failing (the same before and after the review's bug fixes), and two attempts to diagnose a bad scan from its images that both failed. Say both plainly.
 
 ## Your list, in order
 
@@ -34,6 +34,6 @@ Already done: the twin (`solutions/frane/afm_twin/`, contact and tapping mode), 
 **2. Problem:** challenge 2.7 asks for a runnable, programmable AFM twin whose output changes with a physical parameter or setting; our earlier replay (0/30 pairs) was scored against another simulated loop, not the true surface.
 **3. Approach:** two kernels (contact; tapping with RK4), checks first (resonance curve, energy balance, time step), then one setting at a time against a formula written before the run; page physics ported to JavaScript and tested against Python.
 **4. Fig. 1 caption:** same synthetic sample in both modes: (a,b) contact height and peak force, (c,d) tapping height and phase.
-**5. Results:** wins: lag error within 3e-5, stability limit within 1.5 %, edge width 2.6 % / 27 %, ring-up time 3e-5, page equals Python 1e-13. Losses (all red rows): energy check 0.0126 vs 0.001 (0.0009 at finer steps), branches 94.3 % vs 95 %, gain slope -0.42, force plateau, wrong phase prediction, adhesion trend; literature: matches contact onset at 60 nm amplitude, not the steplike transitions at 10 and 30 nm; diagnosis 68.8 % and 76.1 %.
+**5. Results:** wins (bounds rounded up): lag error within 4e-5, stability limit within 2 %, edge width 3 % / 27 %, ring-up time 4e-5, page equals Python 1e-13. Losses (all red rows): energy check 0.0126 vs 0.001 (0.0009 at finer steps), branches 94.3 % vs 95 %, gain slope -0.42, force plateau, wrong phase prediction, adhesion trend; literature (Garcia and San Paulo): both planned comparisons failed, no steplike transition at any amplitude, do NOT write "matches at 60 nm" (that was a cut chosen afterwards); diagnosis 68.8 % and 76.1 % (made with the code before the review fixes).
 **6. Fig. 2 caption:** (a) lag error predicted vs simulated, (b) stability limit predicted vs simulated, (c) the wrong prediction: phase stays flat with stiffness.
 **7. Limits:** simulation only; assumed instrument constants; point-mass first mode; no real scan; one test that would settle it: measured amplitude-distance and phase-distance curves on one cantilever and sample.

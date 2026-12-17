@@ -46,10 +46,10 @@
     \toprule
     Item (written before the run) & Prediction & Simulated \\
     \midrule
-    Contact and tapping lag, 27 runs & slope $\times$ speed / gain & within $3\times10^{-5}$ \\
-    Loop stability limit, 12 cases & Nyquist formula & within 1.5\,\% \\
-    Edge width, tip 10--100 nm & sphere profile & 2.6\,\% / 27\,\% \\
-    Ring-up time, 3 Q values & $2Q/\omega_0$ & within $3\times10^{-5}$ \\
+    Contact and tapping lag, 27 runs & slope $\times$ speed / gain & within $4\times10^{-5}$ \\
+    Loop stability limit, 12 cases & Nyquist formula & within 2\,\% \\
+    Edge width, tip 10--100 nm & sphere profile & 3\,\% / 27\,\% \\
+    Ring-up time, 3 Q values & $2Q/\omega_0$ & within $4\times10^{-5}$ \\
     Page vs Python & equal & $10^{-13}$ \\
     \textcolor{negative}{Tapping energy check, 256 steps} & loss $<0.001$ & \textcolor{negative}{0.0126} (0.0009 at 1024) \\
     \textcolor{negative}{Attractive/repulsive branches} & 95\,\% agree & \textcolor{negative}{94.3\,\%} \\
@@ -57,16 +57,18 @@
     \textcolor{negative}{Tapping force vs setpoint} & monotone & \textcolor{negative}{plateau} \\
     \textcolor{negative}{Tapping phase vs stiffness} & falls & \textcolor{negative}{flat (wrong)} \\
     \textcolor{negative}{Force vs adhesion} & rises & \textcolor{negative}{leaves contact} \\
+    \textcolor{negative}{Garcia \& San Paulo 1999} & steplike at 10, 30 nm & \textcolor{negative}{not reproduced} \\
     \textcolor{negative}{Diagnosis, one scan} & $\geq$80\,\% & \textcolor{negative}{68.8\,\%} \\
     \textcolor{negative}{Diagnosis, two scans} & $\geq$85\,\% & \textcolor{negative}{76.1\,\%} \\
     \bottomrule
   \end{tabular}
-  \caption{Simulation only. 25 written items, 19 pass, 6 fail (red); the two diagnosis tests failed too and are not part of the 25. Baseline: the 14 Dec contact-only twin (@@BASELINE@@) had no written checks. Scorer: our scripts (\texttt{reproduce.py}); not an organizer score.}
+  \caption{Simulation only. 25 written items, 19 pass, 6 fail (red), the same 19 and 6 before and after the bug fixes of an independent review (limits unchanged); the literature comparison and the two diagnosis tests failed too and are not part of the 25. Baseline: the 14 Dec contact-only twin (@@BASELINE@@) had no written checks. Scorer: our scripts (\texttt{reproduce.py}); not an organizer score.}
 \end{table}
 % facts (results/*.json; solutions/frane/README.md has the full table):
-%  - Wins (all simulation): contact lag within 2e-7 (18 runs), tapping lag 3e-5 (9 runs), stability limit within 1.5 % at 7 stiffnesses and 5 loads, edge width 2.6 % contact / 27 % tapping (limit 30 %), ring-up 3e-5, drift ramp exact, page equals Python 1e-13 (a port check, not physics).
+%  - Wins (all simulation, bounds rounded up): contact lag within 3e-7 (18 runs), tapping lag 4e-5 (9 runs), stability limit within 2 % at 7 stiffnesses and 5 loads, edge width 3 % contact / 27 % tapping (limit 30 %), ring-up 4e-5, drift ramp exact, page equals Python 1e-13 (a port check, not physics).
+%  - After an independent review found bugs (tapping Kp unit, phase prediction off resonance, peak-force clamp, delay one step too long, ny>nx, tapping noise ignored and dt-dependent, engagement) all 25 items were rerun with the same limits: 19 pass / 6 fail before AND after, no item changed status (results/before_after.json). The diagnosis verdicts below were made with the earlier code and were not rerun.
 %  - LOSSES, state plainly: tapping energy check with no loss 0.0126 vs 0.001 nN nm at 256 steps per period (post hoc 0.0037, 0.0009, 0.0002 at 512, 1024, 2048; the phase relation itself held to 0.001); branch classification 94.3 % vs 95 % (the 6 misses touch the surface with a net attractive force; post hoc force-based rule 106/106); hysteresis at A0 5 nm 0.145 vs 0.2; gain slope -0.42; force plateau at 3.7 nN; phase-vs-stiffness prediction wrong (energy balance fixes sin(phase)=A/A0); adhesion trend left contact.
-%  - Against published results (Garcia and San Paulo 1999): matches contact onset at A0 60 nm (0.975 vs 0.97 of A0), does NOT reproduce steplike transitions at 10 and 30 nm (twin: continuous). Sahin: attractive regime can contain intermittent contact, as in our 6 misses.
+%  - Against published results (Garcia and San Paulo 1999): BOTH comparisons planned before the run failed in the first run. The earlier line 'matches contact onset at 60 nm (0.975 vs 0.97)' used a cut chosen afterwards and must not be repeated. Rerun with 0.05 nm steps: no steplike transition at 10, 30 or 60 nm; at 10 nm the twin stays attractive down to zc/A0 = 0.16 where the paper has a transition at 0.67; intermittent contact in the attractive regime does appear (2 points at 30 nm, 1 at 60 nm). Net: the twin does not reproduce the published small-amplitude behaviour. Sahin: attractive regime can contain intermittent contact, as in our 6 branch-check misses.
 %  - Diagnosis: one scan 68.8 % (80 needed), nothing wrong left alone 30 % (90); two scans on new surface types 76.1 % (85), 43 % (90), probe over force limit 6.1 % (5). Smooth surfaces read as a blunt tip. With the true cause the same advice would have cut height error (log ratio -1.03), so the advice works and the diagnosis does not.
 \owner{what the numbers mean, including every red row and where the twin disagrees with the literature}
 
