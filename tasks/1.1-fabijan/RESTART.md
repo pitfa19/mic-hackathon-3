@@ -1,6 +1,6 @@
 # Task 1.1 · Recover aspirin from the experimental diffraction frames
 
-Fabijan chooses the implementation worker before launch. The two options are Claude Fable 5.2 High on promo credits, with Fast if available, or Codex Astra 6.2 High with Fast on either Codex account.
+Fabijan selected Claude Fable 5.2 High through the T3 Claude API (promo) Agent SDK provider on Karla, with Fast requested where supported.
 
 Fabijan owns the task. Use Karla for the experimental data, computation and recovery. T3 on the mini coordinates the work. Existing crystallography software is welcome. Keep the task open until the aspirin structure has been recovered from the exported experimental reflections.
 
