@@ -12,7 +12,7 @@
   "data": "All four organizer archives on Karla passed the publisher MD5 checks, including the low and WARP releases. The high-to-medium results and cross-reconstruction checks cover all 14 high volumes.",
   "reproduce": "On Karla use REPORT.md, results.csv, saved transforms and replay files in multiscale-registration. All 421 manifest entries verified and two builds of task-1.6-registration.tar.gz were byte-identical.",
   "next": [
-    "The package is ready for owner review with ten TS006 alternatives, the TS008 partial overlap and the medium-to-low depth uncertainty."
+    "Follow-up acknowledged on Karla CPU with personal Codex Astra 6.2 High Fast. Compare competing TS006 placements on held-back landmarks and replay all 14 scans. Return the first review to Fabijan."
   ],
   "submission": "Private delivery bundle includes transforms, per-volume scores, controls, review views and a replay for both scales. No external submission recorded.",
   "sources": [
@@ -33,5 +33,5 @@
     "tasks/1.6-fabijan/research/zou47-audit-0620.json",
     "tasks/1.6-fabijan/research/public-1217/evidence.json"
   ],
-  "progress": "done"
+  "progress": "working"
 }

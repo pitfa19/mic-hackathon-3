@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L98-L116) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
-**Done** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Preliminary
+**In progress** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Preliminary
 
 Locate each high-magnification tomogram inside a shared medium-resolution volume and measure alignment quality.
 
@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next decision
 
-1. The package is ready for owner review with ten TS006 alternatives, the TS008 partial overlap and the medium-to-low depth uncertainty.
+1. Follow-up acknowledged on Karla CPU with personal Codex Astra 6.2 High Fast. Compare competing TS006 placements on held-back landmarks and replay all 14 scans. Return the first review to Fabijan.
 
 ## Delivery requirements
 

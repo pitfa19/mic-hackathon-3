@@ -12,7 +12,7 @@
   "data": "Karla holds the extracted 169-image SEM dataset with four masks per image, index CSVs and public key. The organizers hold a further 169 SEM cases for judging. Both 3D archives are on Karla. Vesicle cryoET has 47 volumes, 376 predictions and five references. Placenta CT has 20 volumes, 200 predictions and two references. See the input audit for paths and verification.",
   "reproduce": "Use REPLAY.md in the segmentation-quality-ranking project on Karla. results/FINAL_REPORT.md records the checks and review/FIRST_REVIEW.md contains the example panels. Reversing candidate order preserved all ranks.",
   "next": [
-    "Worker complete. Preserve the three ranking exports, the WL019 placenta regression and the frozen replay. Organizer-held outcomes remain unscored."
+    "Follow-up acknowledged on Karla CPU with personal Codex Astra 6.2 High Fast. Diagnose the WL019 ranking reversal and replay all three datasets. Return the first review to Fabijan."
   ],
   "submission": "Provide per-case quality scores and complete rankings, potential error locations and expert-review priorities. Export 3D candidate filenames best first within each ROI in CSV with the single header file.",
   "sources": [
@@ -31,5 +31,5 @@
     "tasks/1.8-fabijan/research/zou47-audit-0508.json",
     "tasks/1.8-fabijan/research/zou47-audit-0624.json"
   ],
-  "progress": "done"
+  "progress": "working"
 }

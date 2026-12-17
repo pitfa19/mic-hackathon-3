@@ -12,7 +12,7 @@
   "data": "All eight Zenodo files passed published size and MD5 checks. The Wei HDF5 matched the organizer-audited SHA-256, with ten corrected importer exclusions and 94 retained views in 64 groups. The MDF catalogue size and checksum still differ.",
   "reproduce": "On Karla follow README.md in the trustworthy-atoms run directory. REPORT.md, the executed notebook, the split manifest and independent review accompany seven locally verified rankings.",
   "next": [
-    "The local package is complete. Any external submission or use of the experimental evidence remains with Fabijan."
+    "Follow-up acknowledged on Karla CPU with personal Codex Astra 6.2 High Fast. Compare raw-image support for false columns at equal alert counts. Return the first review to Fabijan."
   ],
   "submission": "Runnable private notebook, annotated crop, paired counts, selective scores, verified inventory and independent replay complete. No external submission recorded.",
   "sources": [
@@ -33,5 +33,5 @@
     "tasks/1.18-fabijan/research/zou47-audit-0517.json",
     "tasks/1.18-fabijan/research/zou47-audit-0620.json"
   ],
-  "progress": "done"
+  "progress": "working"
 }

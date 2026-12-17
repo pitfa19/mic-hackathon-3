@@ -12,7 +12,7 @@
   "data": "The public UCF TEM twin and its normal operator controls are the input. The organizer directs participants to Chase Brown in Slack. The task-specific scenario question had no verified answer. The organizer requests a runnable agent and a short demonstration with visible goal verification.",
   "reproduce": "In the Karla virtual-tem-operation project open runs/karla-20261217/REPORT.md for replay.sh and launch.sh commands. gold-demo.mp4 is the continuous 47-second demonstration. attempts.tsv lists assisted, failed and interrupted attempts.",
   "next": [
-    "The runnable agent, recorded demonstration and attempt ledger are ready for owner review."
+    "Follow-up acknowledged on Karla CPU with personal Codex Astra 6.2 High Fast. Repeat virtual TEM recovery from paired fresh starts and verify the physical endpoint. Return the first review to Fabijan."
   ],
   "submission": "Deliver a runnable agent, recorded demonstration and trace with visible goal verification.",
   "sources": [
@@ -44,5 +44,5 @@
     "tasks/3.22-fabijan/solutions/offline/README.md",
     "tasks/3.22-fabijan/solutions/offline/review.json"
   ],
-  "progress": "done"
+  "progress": "working"
 }

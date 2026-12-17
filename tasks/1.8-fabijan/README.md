@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L139-L158) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
-**Done** · [Fabijan](../../team/FABIJAN.md) · P0 · medium effort · Replayed gain
+**In progress** · [Fabijan](../../team/FABIJAN.md) · P0 · medium effort · Replayed gain
 
 Score and rank all candidate segmentations within each image or volume using information available at prediction time. Flag probable errors and prioritize expert review.
 
@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next decision
 
-1. Worker complete. Preserve the three ranking exports, the WL019 placenta regression and the frozen replay. Organizer-held outcomes remain unscored.
+1. Follow-up acknowledged on Karla CPU with personal Codex Astra 6.2 High Fast. Diagnose the WL019 ranking reversal and replay all three datasets. Return the first review to Fabijan.
 
 ## Delivery requirements
 
