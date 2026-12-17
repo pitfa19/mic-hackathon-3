@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L979-L991) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · [Lovro](../../team/LOVRO.md) · P1 · high effort · Preliminary
+**In progress** · [Lovro](../../team/LOVRO.md) · P1 · high effort · Preliminary
 
 Find the expert focus and astigmatism settings in few observations across different specimens.
 

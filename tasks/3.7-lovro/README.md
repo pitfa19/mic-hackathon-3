@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L705-L716) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Blocked
+**Done** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Blocked
 
 Infer eleven instrument parameters from a focus series, diffraction and scanning transmission images.
 

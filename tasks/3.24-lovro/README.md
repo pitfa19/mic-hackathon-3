@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L965-L977) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · [Lovro](../../team/LOVRO.md) · P0 · low effort · Replayed gain
+**Done** · [Lovro](../../team/LOVRO.md) · P0 · low effort · Replayed gain
 
 Produce one correctly resolved and sampled gold-on-carbon image per virtual SEM condition as quickly as possible.
 
