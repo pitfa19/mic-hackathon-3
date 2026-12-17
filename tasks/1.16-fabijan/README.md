@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next decision
 
-1. Agree with Fabijan on the Pattern 2 priority, access to the authorized team frame exports, compute host and worker, and the first offline review. Frane handles portal uploads.
+1. Review the draft Karla brief for personal Codex Astra 6.2 High Fast. Extend Frane’s latest solver on organizer data, Pattern 2 first and Pattern 1 second. Locate the private exports and latest source on launch.
 
 ## Delivery requirements
 

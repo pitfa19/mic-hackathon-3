@@ -12,6 +12,7 @@ No independent review in this snapshot.
 
 [Baseline](../../tasks/1.16-fabijan/baseline) · [Data](../../tasks/1.16-fabijan/data) · [data-access-a notes](../../shared/data-access-a/BASELINE.md)
 
+- [tasks/1.16-fabijan/RESTART.md](../../tasks/1.16-fabijan/RESTART.md)
 - [shared/data-access-a/BASELINE.md](../../shared/data-access-a/BASELINE.md)
 - [tasks/1.16-fabijan/baseline/spare16.py](../../tasks/1.16-fabijan/baseline/spare16.py)
 - [archive/swarm/DEFERRED.md](../../archive/swarm/DEFERRED.md)

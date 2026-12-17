@@ -12,10 +12,11 @@
   "data": "The authenticated portal releases six 500 V and five 1 kV frames per Pattern 1 field, and seventeen 1 kV frames per Pattern 2 field. The team account on Frane’s computer has unlocked Pattern 2. Organizer starter code and the synthetic sample package are public. No real Frame Library export was verified in the inspected Karla task directories. Preserve the private real input manifest, frame slots and practice data provenance.",
   "reproduce": "Run `python3 spare_pattern1_v1.py --inputs inputs.json --output prediction.zip` on the Pattern 1 frames from the portal. It needs only NumPy. The older synthetic example is spare16.py.",
   "next": [
-    "Agree with Fabijan on the Pattern 2 priority, access to the authorized team frame exports, compute host and worker, and the first offline review. Frane handles portal uploads."
+    "Review the draft Karla brief for personal Codex Astra 6.2 High Fast. Extend Frane’s latest solver on organizer data, Pattern 2 first and Pattern 1 second. Locate the private exports and latest source on launch."
   ],
   "submission": "Provide runnable source with run.py at the root of the ZIP and declare exact frame slots by voltage. The output supplies a float32 reconstructed image per field and defect points in [x, y] coordinates. For the final entry provide the pattern-labeled submission ID, matching code commit, project description and demo video.",
   "sources": [
+    "tasks/1.16-fabijan/RESTART.md",
     "shared/data-access-a/BASELINE.md",
     "tasks/1.16-fabijan/baseline/spare16.py",
     "archive/swarm/DEFERRED.md",
