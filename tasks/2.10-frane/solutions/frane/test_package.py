@@ -1,7 +1,8 @@
 """Numbers and commands in the 2.10 package match the saved results.  python3 test_package.py   (standard library only, no simulation, no final run)"""
 import hashlib, json, re, unittest
 from pathlib import Path
-HERE = Path(__file__).resolve().parent; TASK = HERE.parents[1]; SUB = TASK / "submission"
+HERE = Path(__file__).resolve().parent; TASK = HERE.parents[1] if (HERE.parents[1] / "task.json").exists() else HERE; SUB = TASK / "submission"
+FULL = (SUB / "submission.json").exists()            # False in the public export, which has no paper and no task records
 J = lambda p: json.loads((HERE / p).read_text()); T = lambda p: (HERE / p).read_text()
 S = J("stress/results/final_summary.json"); NAMES = [c for c in S if not c.startswith("_")]
 case = lambda prefix: S[next(c for c in NAMES if c.startswith(prefix))]
@@ -36,14 +37,17 @@ class Stress(unittest.TestCase):
 
 class Documents(unittest.TestCase):
     def test_numbers_in_documents(self):
-        docs = {"README": T("README.md"), "stress README": T("stress/README.md"), "paper": (SUB / "paper/main.tex").read_text(), "task.json": (TASK / "task.json").read_text()}
+        docs = {"README": T("README.md"), "stress README": T("stress/README.md")}
+        if FULL: docs.update({"paper": (SUB / "paper/main.tex").read_text(), "task.json": (TASK / "task.json").read_text()})
         for name, tx in docs.items():
             for n in ("15.8", "111", "3.15", "108", "6.3"): self.assertIn(n, tx, (name, n))
-        for n in ("2.05", "1.22", "157"): self.assertIn(n, docs["paper"]); self.assertIn(n, docs["README"])
-        self.assertTrue(re.search(r"17 hold", docs["paper"]) and "17 HOLDS" in docs["stress README"])
+        for name, tx in docs.items():
+            if name != "stress README": [self.assertIn(n, tx, (name, n)) for n in ("2.05", "1.22", "157")]
+        self.assertIn("17 HOLDS", docs["stress README"])
+        if FULL: self.assertRegex(docs["paper"], r"17 hold")
 
     def test_one_entry_command(self):
-        for p in (HERE / "README.md", TASK / "README.md", TASK / "RESULTS.md", TASK / "task.json", HERE / "stress/README.md"):
+        for p in (HERE / "README.md", HERE / "stress/README.md") + ((TASK / "README.md", TASK / "RESULTS.md", TASK / "task.json") if FULL else ()):
             tx = p.read_text(); self.assertNotIn("uv run run_all.py", tx, p.name); self.assertNotIn("python3 run_all.py", tx, p.name)
             if p.name != "RESULTS.md": self.assertIn("uv run reproduce.py", tx, p.name)
 
@@ -57,7 +61,8 @@ class Documents(unittest.TestCase):
         self.assertTrue(any("image/png" in o.get("data", {}) for c in code for o in c["outputs"]))
 
     def test_assumptions_stated(self):
-        for tx in (T("README.md"), (SUB / "paper/main.tex").read_text(), (TASK / "task.json").read_text()):
+        texts = [T("README.md")] + ([(SUB / "paper/main.tex").read_text(), (TASK / "task.json").read_text()] if FULL else [])
+        for tx in texts:
             self.assertRegex(tx, r"(?i)assumed round")
             self.assertIn("30", tx)
 

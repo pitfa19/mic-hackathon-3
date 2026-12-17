@@ -21,7 +21,7 @@
     "video": "",
     "paper": ""
   },
-  "results_commit": "bd1ced2",
+  "results_commit": "c9be7c1",
   "headline": {
     "metric": "mean 3D drift RMSE over a 512 s scan during early temperature holds, nm (lower is better; simulation only)",
     "baseline": 108.0,
@@ -61,12 +61,50 @@
     "failed_preregistered_claims": [
       "H2 (mixed V3 vs power-only P3 calibration for slow-lag bank): -0.11 [-0.43, +0.21] nm, 79/81, FAIL",
       "H6 (pre-scan feature tracking + bank): +3.05 [-0.23, +7.75] nm, 100/60, FAIL"
-    ]
+    ],
+    "extra_stress_test_after_final_result": {
+      "label": "extra test run once AFTER the final result, simulation only; the correction was not changed and the headline 108 to 6.3 nm stays",
+      "source": "solutions/frane/stress/results/final_summary.json (rules in stress/PLAN.md, written before the run, code frozen in stress/FREEZE.txt)",
+      "cases": "22 planned cases x 40 instruments x 4 temperature programmes, scan at the start of the hold: 17 hold, 4 degrade, 1 breaks",
+      "headline_replay": {
+        "no_correction": 108.0,
+        "corrected": 6.31
+      },
+      "new_control_40_other_instruments": {
+        "no_correction": 124.6,
+        "corrected": 6.0
+      },
+      "holds_for_realistic_physics_changes_nm": {
+        "temperature_dependent_links_and_expansion": 6.2,
+        "same_3_times_stronger": 8.0,
+        "radiation_convection": 5.6,
+        "drifting_room": 8.1,
+        "drifting_room_strong": 11.2,
+        "warm_start_30_min": 9.9,
+        "all_physics_together": "10.0 (degrades, median 10.5 % left)"
+      },
+      "breaks_when_sensors_change_after_calibration_nm": {
+        "main_sensor_lag_5_s": 15.8,
+        "main_sensor_lag_10_s": 31.0,
+        "main_sensor_lag_20_s": 61.0,
+        "main_sensor_lag_40_s": "111.0 (breaks)",
+        "all_four_sensors_lag_60_s": "157.0 (breaks, worse than no correction 124.6)"
+      },
+      "loses_to_no_calibration_methods_that_cost_time_per_scan": {
+        "correction": "6.0 nm, 0 s extra per scan, 3.15 h calibration once",
+        "revisits_every_64_s_after_scan": "2.05 nm, +180 s per scan",
+        "wait_10_min_then_2_revisits": "1.22 nm, +640 s per scan",
+        "beaten_by_correction": "wait 10 min 16.7 nm (+600 s), 2 re-visits straight line 45.6 nm (+40 s), live re-visits 35.3 nm (+180 s)"
+      },
+      "calibration_cost_hours": 3.15,
+      "assumption": "re-visit time of 20 s each is assumed; sizes of the changes are assumed (stress/PLAN.md)"
+    },
+    "assumed_values_and_sensitivity": "Part sizes (lengths), heat capacities, heat links, sensor positions and noise, cantilever bending (-15 nm/K) and the geometry are assumed round values; only expansion coefficients are handbook values. Saved-result sensitivity, not a full sweep: the 40 instruments vary capacities, links and lever arms by about 30 % (one standard deviation) and the corrected error stays 6.3 [5.3, 7.5] nm; links and expansion changing with temperature by 4.5 / 13.5 / 27 % give 6.2 / 8.0 / 11.2 nm. No one-at-a-time sweep of part sizes or the bending constant."
   },
   "prior_work": [
     "3-node thermal RC baseline simulator and linear drift estimator in physics-b/BASELINE.md and physics-b/src/t210_thermal_drift.py (committed 15 Dec 15:53 CET, before the 16:30 start): cut Programme B rescan RMSE from 186.192 to 1.399 nm on a constant-power hold",
     "Earlier swarm experiments and reviews (archive/swarm/karla-reports/reviews/15.md and 37.md, 15 Dec before 16:30 CET): two-lag estimator cut power-hold B to 0.287 nm, but worsened true temperature holds C1 (2.419 to 3.664 nm) and C2 (2.703 to 4.270 nm); shared bias removal also failed",
-    "New after 15 Dec 16:30 CET: diagnosis of why the old two-lag method failed on holds (diagnose.py), the new 6-part heated-stage digital twin with PI controller and 7 physics checks, the slow-lag sensor bank and re-visit fusion estimators, the frozen 40-world evaluation (final.py), and the exploratory sensor-placement study"
+    "New after 15 Dec 16:30 CET: diagnosis of why the old two-lag method failed on holds (diagnose.py), the new 6-part heated-stage digital twin with PI controller and 7 physics checks, the slow-lag sensor bank and re-visit fusion estimators, the frozen 40-world evaluation (final.py), the exploratory sensor-placement study, and the extra stress test after the final result (stress/)"
   ],
   "credits": [
     "Material linear thermal expansion coefficients: Engineering Toolbox (copper, Macor, aluminium, 304 steel; https://www.engineeringtoolbox.com/linear-expansion-coefficients-d_95.html) and MISUMI Technical Blog (silicon 2.6e-6/K; https://us.misumi-ec.com/blog/thermal-expansion-coefficients/)",
@@ -74,7 +112,7 @@
     "Software: NumPy, SciPy, Matplotlib, FFmpeg. Simulation only: no external experimental dataset and no pretrained model was used"
   ],
   "ai_tools": [
-    "Claude Code (Anthropic Claude models): designed and coded the 6-part thermal twin, diagnosis, frozen 40-world evaluation, and exploratory analysis",
+    "Claude Code (Anthropic Claude models): designed and coded the 6-part thermal twin, diagnosis, frozen 40-world evaluation, exploratory analysis, and the stress test",
     "Google Antigravity (Gemini): submission packaging, paper figures, tables, video draft, and local export checks"
   ],
   "status": "draft"

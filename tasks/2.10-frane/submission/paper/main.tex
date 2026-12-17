@@ -16,7 +16,8 @@
 %  - A 6-part AFM thermal twin (heater, stage, holder, sample, head, frame) shows that even when the stage holds a steady temperature (within 0.02 K), hidden slower parts keep warming so drift continues 87 / 50 / 182 nm (X / Y / Z) in the first 10 min of a hold.
 %  - Across 40 random simulated instruments (160 early temperature holds, scored once), a slow-lag bank on 4 temperature sensors cuts 3D drift error from 108 to 6.3 nm (old two-lag: 24.2 nm; sensors + 64 s feature re-visits live: 1.9 nm).
 %  - Key limits: needs three ~1 h calibration runs on the same instrument; an uncalibrated twin is worse than nothing (207 nm); 15 min into a hold, 10 of 160 cases get worse than no correction.
-%  - Source: solutions/frane/results/final_summary.json, run_all.py
+%  - Source: solutions/frane/results/final_summary.json; one command: uv run reproduce.py
+%  - Extra stress test after the final result (simulation only, headline unchanged): holds for realistic physics changes, breaks when the sensors lag after calibration (main sensor 5 s: 15.8 nm, 10 s: 31, 40 s: 111, no correction 125), loses on accuracy to re-visits that cost extra time per scan, calibration costs 3.15 h once. See the facts under Results and Table 2.
 \noindent\textbf{Summary.} \owner{problem, approach and headline result in 2--3 sentences (state simulation only); reuse as the form's 500-character description}
 
 \section{Problem}
@@ -38,7 +39,7 @@
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig1.pdf}
+  \includegraphics[width=0.76\textwidth]{figures/fig1.pdf}
   % facts: simulation only. (a) Default twin Run 1 (5 K/min to +15 K, hold 40 min): stage flat in grey hold while holder/head/frame warm, giving +87/+50/+182 nm drift in first 10 min. (b) Timed 512 s scan at hold start (lines levelled); dotted circles = true 20 nm pillar positions, bottom middle pillar shifted 86 nm in X. (c) One simulated test world (seed 3000, world 1), unwarped with sensors-only slow-lag bank.
   \caption{\owner{one-sentence caption (state simulation only)} Simulation only. Dotted circles mark true pillar positions; white areas in (c) were never scanned.}
 \end{figure*}
@@ -74,34 +75,60 @@
 %    2. 15 min into a hold: little drift remains (15.1 nm), so sensors-only leaves 14.7% median and worsens 10 of 160 cases; a 2-point end-to-end line (0.88 nm) beats sensors-only (1.68 nm) in 144/160 cases.
 %    3. Failed pre-registered claims: H2 (mixed V3 vs 3 power runs P3 for the slow-lag bank: -0.11 [-0.43, +0.21] nm, 79/81); H6 (pre-scan tracking + bank: +3.05 [-0.23, +7.75] nm, 100/60, hurts some cases badly).
 %    4. Power holds: re-visits alone beat sensors alone live (8.2 vs 13.8 nm) and beat fusion after the scan (1.03 vs 1.14 nm).
+%  - EXTRA STRESS TEST, run once AFTER the final result, simulation only, correction not changed or retuned (stress/, rules in stress/PLAN.md written first; numbers in stress/results/final_summary.json, table below). 22 planned cases x 40 instruments x 4 programmes: 17 HOLDS, 4 DEGRADES, 1 BREAKS. Headline stays 108 -> 6.3 nm (replayed exactly, stress/results/repro.json); the new unbroken control on 40 other random instruments gives 124.6 -> 6.0 nm.
+%    HOLDS for realistic physics changes: temperature-dependent links and expansion (6.2; three times stronger 8.0 nm), radiation and convection (5.6; 4.9), drifting room (8.1; strong 11.2), warm start after 30 min (9.9), many small pieces (6.0 / 5.8), heater pick-up and constant offsets (6.0-10.7). All together: 10.0 nm DEGRADES (median 10.5 % left, just over the 10 % limit).
+%    BREAKS when the sensors themselves change after calibration: lag of the main sensor appearing after calibration 5 s -> 15.8 nm, 10 s -> 31, 20 s -> 61 (all DEGRADES), 40 s -> 111 nm (BREAKS, no correction 125 nm); all four sensors 60 s -> 157 nm, worse than no correction. If the lag was already there during calibration: 8.2 nm (one sensor), 23 nm (all four).
+%    Loses on accuracy to re-visits that cost extra time per scan: control, drift left 6.0 nm with 0 s extra per scan against 2.05 nm for re-visits every 64 s interpolated after the scan (+180 s per scan, no calibration) and 1.22 nm for waiting 10 min then 2 re-visits (+640 s). It beats waiting 10 min alone (16.7 nm, +600 s), 2 re-visits with a straight line (45.6, +40 s) and live re-visits (35.3, +180 s). Calibration costs 3.15 h of instrument time once (mean 11,343 s of the three runs).
+%    Re-visit time (20 s each) is an assumption. Only temperature holds at the start of the hold were scored. Two cases sit at the 10 % limit (M2, A1).
+%  - ASSUMED values: part sizes (lengths), heat capacities, heat links, sensor positions and noise, cantilever bending and the geometry are assumed round numbers, not identified on an instrument (handbook expansion coefficients only). Sensitivity from saved results, not a full sweep: the 40 instruments vary capacities, links and lever arms by about 30 % (one standard deviation) and the corrected error stays 6.3 [5.3, 7.5] nm; links and expansion changing with temperature by 4.5 / 13.5 / 27 % give 6.2 / 8.0 / 11.2 nm. No one-at-a-time sweep of part sizes or of the bending constant was run, so absolute nm values are tied to the assumed geometry.
 %  - Exploratory (24 new worlds, early temp hold): sensor position beats sensor count -- S1 near stage alone gets 6.5 nm vs S2/S3/S4 = 20/22/42 nm, all four = 5.2 nm, three without S1 = 14.9 nm. Without re-mounting: 2.0 nm; another instrument's calibration: 66 nm (130 uncorrected).
 \owner{what the simulated numbers show, including every loss and failed pre-registered claim}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig2.pdf}
+  \includegraphics[width=0.76\textwidth]{figures/fig2.pdf}
   \caption{Simulation only. (a) Early temperature hold (40 random instruments, mean and 95\,\% CI, log scale): sensors cut error from 108 to 6.3\,nm; uncalibrated twin worsens to 207\,nm. (b) 15\,min into the hold: end-to-end line (0.88\,nm) beats sensors only (1.7\,nm), and 10/160 cases worsen vs no correction. (c) Exploratory (24 worlds): one sensor near the stage (S1, 6.5\,nm) beats three farther sensors (14.9\,nm).}
 \end{figure*}
 
+\begin{table*}[t]
+  \centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lrrl@{}}
+    \toprule
+    Extra test after the final result (simulation only) & Drift left, nm & Extra time per scan & Verdict \\
+    \midrule
+    Unbroken control (no correction: 125\,nm) & 6.0 & 0 s & holds \\
+    Links and expansion depend on temperature (up to 13.5\,\%) / radiation + convection (3$\times$ area) & 8.0 / 4.9 & 0 s & holds \\
+    Drifting room ($\pm$1.5\,K, 2\,K/h) / warm start (30 min rest) / all physics together & 11.2 / 9.9 / 10.0 & 0 s & holds / holds / \textcolor{negative}{degrades} \\
+    Main sensor lag \emph{after} calibration: 5 s / 10 s / 20 s / \textbf{40 s} & \textcolor{negative}{15.8 / 31 / 61 / 111} & 0 s & \textcolor{negative}{degrades, 40 s breaks} \\
+    All four sensors lag 60 s \emph{after} calibration (worse than no correction, 125\,nm) & \textcolor{negative}{157} & 0 s & \textcolor{negative}{breaks} \\
+    \midrule
+    No calibration: wait 10 min / 2 re-visits, line / re-visits every 64 s, live & 16.7 / 45.6 / 35.3 & 600 / 40 / 180 s & ours better \\
+    No calibration: re-visits every 64 s, interpolated after the scan & \textcolor{negative}{2.05} & 180 s & \textcolor{negative}{ours worse} \\
+    No calibration: wait 10 min, then 2 re-visits, line & \textcolor{negative}{1.22} & 640 s & \textcolor{negative}{ours worse} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Extra stress test run once after the headline (108 to 6.3\,nm, unchanged), correction not retuned. Mean of 40 instruments $\times$ 4 temperature programmes, scan at the start of the hold; 22 planned cases: 17 hold, 4 degrade, 1 breaks. Calibration: 3.15\,h once. Re-visit time (20\,s) and part sizes are assumed.}
+\end{table*}
+
 \section{Limits and next steps}
 % facts (REPORT.md):
-%  - Everything is simulation: no real AFM data was used. Test worlds share the same linear RC + linear expansion model family as the twin; real AFMs also have piezo creep, slipping contacts, humidity, tip wear and scan feedback errors.
+%  - Everything is simulation: no real AFM data was used. The main test worlds share the same linear RC + linear expansion model family as the twin; the extra stress test leaves it (temperature-dependent links, radiation, drifting room, many-cell heat flow, sensor lag, pick-up) and shows where it breaks: sensors that change after calibration. Real AFMs also have piezo creep, slipping contacts, humidity, tip wear and scan feedback errors.
 %  - Parameters are assumed round numbers (except handbook thermal expansion coefficients from engtoolbox, misumi). Cantilever bending is fixed at -15 nm/K (literature spans ~4 to 166 nm/K: ramos2007, mordue2022).
 %  - Calibration needs three ~1 h runs with a trackable feature on the same instrument; another instrument's calibration gives 66 nm error.
-%  - All runs start at room equilibrium; a warm start needs a longer sensor history.
-%  - Re-visits assume 0.3--0.5 nm noise and zero time cost; live estimates linearly interpolate 1 s sensor readings (up to 1 s look-ahead). Errors measure drift relative to scan start, not absolute position.
+%  - The main runs start at room equilibrium; the extra stress test starts warm (30 min rest after a run: 9.9 nm, 2 min: 8.4 nm, both HOLDS).
+%  - Main-run re-visits assume 0.3--0.5 nm noise and zero time cost; in the stress test each re-visit costs an assumed 20 s per scan and re-visits without calibration win on accuracy (2.05 nm for +180 s per scan, 1.22 nm for +640 s, against 6.0 nm for the correction at +0 s). Live estimates linearly interpolate 1 s sensor readings (up to 1 s look-ahead). Errors measure drift relative to scan start, not absolute position.
 %  - Next step that settles it: record real temperatures and feature drift over 3 calibration runs plus a true temperature hold on one heated-stage AFM, and test whether the slow-lag bank holds under real piezo creep and contact slip.
 \owner{the honest limits of a simulation-only twin and the real-instrument test that would settle them}
 
 \section{Disclosure and attribution}
 \begin{itemize}
-  \item \textbf{Before the official start (15 Dec, 16:30 CET):} 3-node thermal RC baseline (\texttt{t210\_thermal\_drift.py}, 15 Dec 15:53 CET) cutting power-hold B rescan RMSE from 186.2 to 1.399\,nm, plus swarm reviews 15 and 37 showing a two-lag fit reached 0.287\,nm on B but worsened true temperature holds C1 (3.664\,nm) and C2 (4.270\,nm). New since then: the two-lag failure diagnosis, the 6-part heated-stage twin with 7 physics checks, slow-lag bank and re-visit fusion, frozen 40-world evaluation, and sensor-placement study.
-  \item \textbf{External code, data and models:} linear expansion tables~\cite{engtoolbox,misumi}; plausibility references for cantilever bending and heated AFMs~\cite{ramos2007,mordue2022,us8869310,us11940461}. NumPy, SciPy, Matplotlib, FFmpeg. Simulation only; no experimental dataset and no pretrained model.
-  \item \textbf{AI tools:} Claude Code (Anthropic Claude models) designed and ran the thermal twin, diagnosis, and frozen 40-world test; Google Antigravity (Gemini) built the submission package, paper figures, tables, and video draft.
+  \item \textbf{Before the official start (15 Dec, 16:30 CET):} a 3-node thermal RC baseline (\texttt{t210\_thermal\_drift.py}, 15 Dec 15:53 CET; power-hold B rescan 186.2 to 1.399\,nm) and swarm reviews 15 and 37 (two-lag fit: 0.287\,nm on B, but worse on true temperature holds C1, 3.664\,nm, and C2, 4.270\,nm). New since: the failure diagnosis, the 6-part twin with 7 physics checks, slow-lag bank, re-visit fusion, the frozen 40-world test, the sensor-placement study and the extra stress test.
+  \item \textbf{External:} expansion tables~\cite{engtoolbox,misumi}; plausibility references~\cite{ramos2007,mordue2022,us8869310,us11940461}. NumPy, SciPy, Matplotlib, FFmpeg. No experimental data, no pretrained model.
+  \item \textbf{AI tools:} Claude Code (Anthropic Claude models) designed and ran the twin, diagnosis, frozen test and stress test; Google Antigravity (Gemini) built the package, figures, tables and video draft.
 \end{itemize}
 
 \micLinks
-\small
+\footnotesize
 \nocite{mic3}
 \bibliographystyle{unsrt}
 \bibliography{refs}
