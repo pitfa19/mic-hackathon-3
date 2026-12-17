@@ -7,7 +7,7 @@
 | Task | Owner | State | Evidence history | Priority / effort | Next decision |
 |---|---|---|---|---|---|
 | [1.2 Fill missing scan lines](../tasks/1.2-fabijan/) | Fabijan | In progress | [Replayed gain](../tasks/1.2-fabijan/RESULTS.md) | P0 · medium | Compare fixed and adaptive schedules at equal scan cost on real sequences, including reconstruction using previous frames. |
-| [1.8 Rank segmentation quality](../tasks/1.8-fabijan/) | Fabijan | Paused | [Replayed gain](../tasks/1.8-fabijan/RESULTS.md) | P0 · medium | Review the draft brief before launching on Karla with Astra 6.2 High Fast. Cover both 3D releases first, then the 2D release, using organizer data only. |
+| [1.8 Rank segmentation quality](../tasks/1.8-fabijan/) | Fabijan | In progress | [Replayed gain](../tasks/1.8-fabijan/RESULTS.md) | P0 · medium | Rank the supplied masks on Karla for both 3D collections first, then the 2D SEM images. |
 | [1.20 Measure interatomic distances in STEM](../tasks/1.20-fabijan/) | Fabijan | Done | [Preliminary](../tasks/1.20-fabijan/RESULTS.md) | P0 · medium | Validate isolated shifts with local fits on independent images. Keep the pooled estimate for periodic spacings only. |
 | [2.3 Match graphene cascades](../tasks/2.3-fabijan/) | Fabijan | In progress | [Replayed gain](../tasks/2.3-fabijan/RESULTS.md) | P0 · medium | Retain both methods and report the tie. Show where experimental spectra exceed the simulated residual range. |
 | [2.5 Fast TEM image simulation](../tasks/2.5-fabijan/) | Fabijan | Paused | [Replayed gain](../tasks/2.5-fabijan/RESULTS.md) | P0 · high | Confirm that an exposed input has eligible particle or crystal windows before fitting. |

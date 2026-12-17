@@ -12,7 +12,9 @@
   "data": "Karla holds the extracted 169-image SEM dataset with four masks per image, index CSVs and public key. The organizers hold a further 169 SEM cases for judging. Both 3D archives are on Karla. Vesicle cryoET has 47 volumes, 376 predictions and five references. Placenta CT has 20 volumes, 200 predictions and two references. See the input audit for paths and verification.",
   "reproduce": "From bio-seg with local data, run python3 -I scripts/lamella_baseline.py dl_lamella for the 73-hit control. Review 01 documents the 83-hit rule and 4,056 candidate permutations.",
   "next": [
-    "Review the draft brief before launching on Karla with Astra 6.2 High Fast. Cover both 3D releases first, then the 2D release, using organizer data only."
+    "Rank the supplied masks on Karla for both 3D collections first, then the 2D SEM images.",
+    "Show first-review coverage, a sample ranked CSV, and convincing and ambiguous cases with image and mask evidence for each dataset.",
+    "Deliver all per-case rankings, scores, error maps, expert-review priorities and runnable replay commands."
   ],
   "submission": "Provide per-case quality scores and complete rankings, potential error locations and expert-review priorities. Export 3D candidate filenames best first within each ROI in CSV with the single header file.",
   "sources": [
@@ -30,5 +32,6 @@
     "tasks/1.8-fabijan/research/zou47-audit-0417.json",
     "tasks/1.8-fabijan/research/zou47-audit-0508.json",
     "tasks/1.8-fabijan/research/zou47-audit-0624.json"
-  ]
+  ],
+  "progress": "working"
 }

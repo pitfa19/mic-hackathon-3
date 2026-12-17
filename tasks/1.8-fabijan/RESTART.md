@@ -1,6 +1,6 @@
 # Task 1.8 · Rank segmentation quality without ground truth at prediction time
 
-Draft for launch approval. Fabijan selected Karla and Codex Astra 6.2 High Fast.
+Approved worker brief. Fabijan selected Karla and Codex Astra 6.2 High Fast.
 
 ## Objective and coverage
 

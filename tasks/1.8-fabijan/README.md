@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L139-L158) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · [Fabijan](../../team/FABIJAN.md) · P0 · medium effort · Replayed gain
+**In progress** · [Fabijan](../../team/FABIJAN.md) · P0 · medium effort · Replayed gain
 
 Score and rank all candidate segmentations within each image or volume using information available at prediction time. Flag probable errors and prioritize expert review.
 
@@ -28,9 +28,11 @@ From bio-seg with local data, run python3 -I scripts/lamella_baseline.py dl_lame
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.8 /absolute/new/folder`. External inputs are separate.
 
-## Next decision
+## Next tests after restart
 
-1. Review the draft brief before launching on Karla with Astra 6.2 High Fast. Cover both 3D releases first, then the 2D release, using organizer data only.
+1. Rank the supplied masks on Karla for both 3D collections first, then the 2D SEM images.
+2. Show first-review coverage, a sample ranked CSV, and convincing and ambiguous cases with image and mask evidence for each dataset.
+3. Deliver all per-case rankings, scores, error maps, expert-review priorities and runnable replay commands.
 
 ## Delivery requirements
 
