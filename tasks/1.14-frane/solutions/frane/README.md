@@ -20,7 +20,7 @@ The map has 100 rows of 100 curves.
 
 We did not run `--final` ourselves after that one run. The code path was tested with development rows in place of the final ones. The saved output is [final/locked.txt](final/locked.txt) (only the folder path in its last part was shortened), made by [final/check.py](final/check.py).
 
-The final rows are not completely fresh. Before this work, older and simpler methods had been scored on rows 50-99 and on the whole map. They also come from the same sample, probe and scan as the development rows.
+**The same map, neighbouring rows.** The 2,500 final curves are 25 neighbouring rows of one 100 x 100 map, from the same sample, probe and scan as the 7,000 curves the model learned from. They are **not 2,500 independent cases**, and this is not a test on another sample, probe or instrument. Before this work, older and simpler methods had been scored on rows 50-99 and on the whole map, so earlier versions had seen part of these final rows. The honest unit is 5 blocks of 5 rows: ours was better than straight lines in 5 of 5 blocks, curve error difference -5.67 points [-10.72, -4.31] at 15 points. [final/check.py](final/check.py) itself warns that with 5 blocks these intervals are rough and probably too narrow. Anything about other maps comes from the second and third dataset below, and those tests used the simpler version.
 
 ## Results on the final rows
 
@@ -33,9 +33,49 @@ Median error over 2,500 curves, in % of each curve's own range. "Ours" is [a/a.p
 | Forward | 38 | 3.80 | **0.63** | 1.26 | **0.00** | 0.63 | **0.00** |
 | Backward | 15 | 6.18 | **1.07** | 6.15 | **0.45** | 0.10 | 0.11 |
 
+- **Same map, neighbouring rows, not independent cases**, see the box above the table of rows.
 - At 15 points the peak is a **tie**. The even grid happens to contain sample 74, where most peaks sit.
 - 0.00 means that the exact extreme point was measured on more than half of the curves. It is not model skill.
-- With evenly spaced points, a different model ([b/b.py](b/b.py), kernel ridge regression) reaches 1.28 % at 15 points.
+- With evenly spaced points, a different model ([b/b.py](b/b.py), kernel ridge regression) reaches 1.28 % at 15 points. That is the saved final-rows number for "learned, even points". The final model itself was never scored with even points on rows 75-99.
+
+## How much comes from learning, how much from the choice of points
+
+One ladder, 15 of 150 points, [results/ladder.json](results/ladder.json), made by [ladder/ladder.py](ladder/ladder.py) from [results/ladder_rows.csv.gz](results/ladder_rows.csv.gz). Median curve error in % of each curve's range. **Development rows 0-69, every step scored on the same 7,000 curves**, seven tests of ten rows. The mean curve is the average of the calibration curves with the kept samples copied in. "Mean + lines" draws straight lines through the difference between the kept samples and the mean curve. Learned = the final model [a/a.py](a/a.py), with even or with chosen points.
+
+| Step | 8 points | 15 points | 38 points | Final rows, 15 points (saved) |
+|---|---:|---:|---:|---:|
+| Mean curve only | 14.59 | 14.26 | 12.95 | not scored (locked) |
+| Mean curve + straight lines | 8.63 | 6.40 | 3.35 | not scored (locked) |
+| **Straight lines** (the baseline) | 13.94 | 5.70 | 2.62 | 7.21 |
+| Cubic spline | 14.63 | 5.51 | 2.93 | not scored (locked) |
+| Learned, even points | 2.01 | 1.33 | 0.72 | 1.28 (other model, kernel ridge) |
+| **Learned, chosen points (final method)** | **1.51** | **1.06** | **0.62** | **1.07** |
+
+- **Learning gives about 94 to 96 % of the gain, the choice of points the rest.** At 15 points on the development rows: 5.70 to 1.33 is 4.38 points (factor 4.3), 1.33 to 1.06 is 0.26 points (6 %, factor 1.25). With 8 points 96 % and 4 %, with 38 points 95 % and 5 %. On the final rows the same split is 7.21 to 1.28 to 1.07, so 97 % and 3 %, using the other model for the even-point step. The even-point version of the final model is a bit worse than that other model (1.33 against 1.19 on the development rows), so point choice is worth between 3 and 6 % of the gain, depending on which even-point model is the reference.
+- **The prior alone does not explain it.** The calibration average alone has 14.26 %, 2.5 times worse than straight lines. The gain comes from a model that links the 15 kept values to the other 135 samples, not from the shared shape of the curves.
+- **Cubic is not a stronger baseline.** It is a little better than straight lines at 15 points (5.51 against 5.70, better in 5 of 7 tests) and worse at 8 and 38 points. Straight lines stay the baseline.
+- Mean curve, cubic and the final model with even points were not scored on the final rows. Those rows are locked and are not scored again.
+- The development numbers carry some selection optimism (about 60 variants were compared on those rows). Rebuild everything with `python3 -m unittest test_ladder_datasize`.
+
+## Data size, everything counted
+
+One map of 10,000 curves, 15 of 150 points. A learned method must first measure full **calibration curves**, and it needs a stored **model**. [results/datasize.json](results/datasize.json), made by [datasize/datasize.py](datasize/datasize.py) from [measurements/cost.txt](measurements/cost.txt), [measurements/ntrain_final_method_15.txt](measurements/ntrain_final_method_15.txt) and [datasize/model_bytes.json](datasize/model_bytes.json). Bytes per curve: raw one channel 302 (150 int16 and 2 for the baseline value), ordinary lossless compression (difference, byte shuffle, zlib) 166, 15 kept values 32. Model: simpler version 8,715 bytes, final method 76,851 bytes (8 components, float32, rebuilt from the stored numbers and checked in [datasize/model_bytes.py](datasize/model_bytes.py)). Calibration curves are counted at the raw 302 bytes.
+
+| Method | Calibration curves | Curve error, % | Total | Against raw 3,020 kB | Against lossless 1,660 kB |
+|---|---:|---:|---:|---:|---:|
+| Straight lines, 15 points | 0 | 7.21 (final rows) | 320 kB | 9.4 | 5.2 |
+| Simpler version | 200 | 2.21 (development) | 383 kB | 7.9 | 4.3 |
+| Simpler version | 500 | 2.14 | 464 kB | 6.5 | 3.6 |
+| Final method | 200 | 1.25 | 451 kB | 6.7 | 3.7 |
+| Final method | 1,000 | 1.12 | 667 kB | 4.5 | 2.5 |
+| Final method | 5,000 | 1.06 | 1,747 kB | 1.7 | **0.95, larger** |
+| **Final method, the headline model** | **7,000** | **1.07 (final rows)** | **2,287 kB** | 1.3 | **0.73, larger** |
+
+- **The headline model (7,000 calibration curves) needs more bytes than ordinary lossless compression for a 10,000-curve map**: 2.29 MB against 1.66 MB. It only becomes smaller for maps of more than 14,678 curves. The old "9.4 times fewer bytes per curve" counted only the 15 stored values and is withdrawn. 302 against 32 bytes is true for the stored values only, and only straight lines come without calibration curves and model.
+- With fewer calibration curves the trade is real: 200 curves cost 451 kB for 1.25 %, 1,000 curves 667 kB for 1.12 %. Straight lines cost 320 kB for 7.21 %.
+- If the calibration curves are themselves stored with lossless compression (166 bytes) the totals are smaller, see `total_bytes_calibration_lossless` in the json (final method, 1,000 curves: 531 kB, 3.1 times smaller than lossless; 7,000 curves: 1,335 kB, 1.24 times).
+- Accuracy next to each size is a **measured** value only: final method rows 0-69, calibration curves drawn at random from the training rows, mean of 5 draws (5,000 means every training curve of a test, about 5,000 to 5,500); simpler version rows 0-69; 7,000 is the final-rows number, on a different set of rows. Curves picked from consecutive rows give slightly worse numbers ([measurements/ntrain_final_method_15.txt](measurements/ntrain_final_method_15.txt)).
+- Reusing calibration curves for another map is not measured, and the new-material test below shows that it can fail. The simple save of bytes per map is therefore only the single-map case.
 
 ## Where it loses or does not help
 
@@ -43,14 +83,15 @@ Median error over 2,500 curves, in % of each curve's own range. "Ours" is [a/a.p
 |---|---:|---:|---|
 | New material, no new full curves, curve error % | **4.02** | 10.79 | [results/new_material.json](results/new_material.json) |
 | The same, plus 50 full curves of the new material | 4.02 | **3.17** | same file |
+| Third dataset, **planned main claim** (5, 10 and 25 % of the points): better than straight lines on curve and adhesion error on all 4 areas | | **failed** (2, 1 and 1 of 4 areas), 2.4 times worse on PS-LDPE at 25 % | [results/third_dataset.json](results/third_dataset.json), [third_dataset/final3.txt](third_dataset/final3.txt) |
 | Stiff/soft map agreement with the full map, 15 points (1 = identical) | 0.00 | 0.77 | [results/measurements.json](results/measurements.json) |
 | The same, 38 points | | 0.90 | same file |
 
-These four rows use a **simpler learned version** (one Gaussian, even points) on development rows. The final version was not run in these tests. The "new material" test splits the two materials of the same map. The learned version was trained on the less sticky one and tested on the sticky one.
+The four numeric rows use a **simpler learned version** (one Gaussian, even points) on development rows. The final version was not run in these tests. The "new material" test splits the two materials of the same map. The learned version was trained on the less sticky one and tested on the sticky one.
 
 - It saves data, not scan time. The file gives no sign that fewer stored points make the scan faster.
-- It needs full calibration curves first: about 500 for the simpler version. For the final version, 200 gave 1.25 %, 1,000 gave 1.12 % and 5,000 gave 1.06 % at 15 points (development rows).
-- If all samples are already measured, ordinary compression of full curves is smaller at the same error ([measurements/cost.txt](measurements/cost.txt)).
+- It needs full calibration curves first, and they count: see the data size table. With the calibration curves of the headline model counted, the total is larger than ordinary lossless compression of all curves.
+- If all samples are already measured, ordinary compression of full curves is smaller than the headline model with its calibration curves ([datasize.txt](datasize/datasize.txt), [measurements/cost.txt](measurements/cost.txt)).
 - A constant force offset breaks both the simpler and the final version. At 15 points this can be repaired, see the next section.
 - A time shift also hurts. One sample nearly doubles the error of the final version (1.06 to about 2 %, development rows). The offset repair does not help here ([offset/shift_15.txt](offset/shift_15.txt)).
 
@@ -152,4 +193,7 @@ uv run --python 3.12 --with-requirements requirements.txt third_dataset/score3.p
 | `second_dataset/` | reader and tests for the Bruker maps. Only the folder paths were changed after the final run |
 | `offset/` | constant offset and time shift tests, with plan and saved output |
 | `third_dataset/` | reader, scorer, plan and saved output for the Zenodo maps. `frozen3.txt` has the checksums from before scoring. Only folder paths were changed after that |
-| `results/` | every number used in the paper and video. `collect.py` and `examples.py` show how they were made |
+| `ladder/` | baseline ladder on the development rows (`ladder.py`), `collect_ladder.py` builds `results/ladder.json` |
+| `datasize/` | data size with calibration curves and model (`datasize.py`, `model_bytes.py`, saved json and text) |
+| `test_ladder_datasize.py` | rebuilds the ladder, the data-size totals and the numbers in this README from the saved rows and files |
+| `results/` | every number used in the paper and video. `collect.py` and `examples.py` show how they were made, `ladder_rows.csv.gz` has the 7,000 development curves for every step of the ladder |
