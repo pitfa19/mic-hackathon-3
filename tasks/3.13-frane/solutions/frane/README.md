@@ -78,6 +78,14 @@ python "$PKG/factory/factory.py" center_c2_aperture --start "$PKG/factory/start/
 ## Folders
 `skills/` the submission. `factory/` loop, prompts, start skills, logs of the first factory run. `earlier_versions/` older skills for comparison. `results/` raw data. `runner/` test tools. `tests/` checks that need no simulator. `third_party/` licence texts. `first_factory_version_16dec/` **the older first factory version** as first committed on 16 Dec (its `find_particles` and `raster_count` are the factory's own, before the agent work; scores 0.905 on seeds 1-3 and 0.934 on 201-210 belong to it, not to the submitted skills).
 
+## Disclosure and credits
+- **Before the official start (15 Dec 2026, 16:30 Zagreb time):** the organisers' example skills were run on 14 Dec (score 0.193, only `tem_autofocus` present). The factory's start skills, an older AI-written autofocus and a teammate's aperture skill (`factory/start/`), are older than the factory run; their dates are not recorded. The factory run, the five skills, the agent work and all tests are from 16-17 Dec.
+- **Credits:** the challenge, the TEM digital twin and the scorer are the organisers' (Christoph T. Koch, Manish Kumar, Meng Zhao, Humboldt-Universitaet zu Berlin; MLM3_Challenges, commit 0a7f657) and are not copied here. EDMORE (Apache License 2.0, commit 2a342b2) is changed in one runner file, see Licences. A colleague's working recipe is in the work order of `eucentric_height`. Lovro's skills are kept in the team's working repository and are not part of this folder. Python, NumPy, SciPy and scikit-image; no pretrained weights.
+- **AI tools:** Claude Opus 5.5 inside the factory (34 calls, called through the `claude` command, no tools). A Claude coding agent outside the factory changed `find_particles` and rewrote `raster_count`; AI test agents and an independent AI review proposed changes and checked numbers (`HISTORY.md`). Claude Code built the tests and this package description.
+
+## Team and links
+Team and names: to be filled in by the team before submission. Paper: `paper.pdf` in this repository (two pages). Video: none.
+
 ## Licences
 - **Our own code has no licence yet. The team still has to choose one; until then nobody has permission to reuse it.**
 - `runner/twin_lowmem.py` contains changed code from EDMORE (Apache License 2.0). Licence text and notices: `third_party/EDMORE/` (`LICENSE`, `NOTICE`); the file carries its own change note.
