@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L353-L366) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Deferred** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Blocked
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Baseline
 
 Compare researcher-led and agent-led development of steel phase segmentation models.
 
@@ -20,7 +20,7 @@ Use identical DP800 splits and one starting model. Measure segmentation overlap,
 
 ## Data and access
 
-Deferred. The public proxy has 144 training, 20 validation and seven test pairs. The organizer specifies 143, 20 and seven. Exact membership of the 170 prepared pairs is missing.
+The public archive is on Fabijan’s laptop under llm-ml/t121 with 164 training and seven test pairs. The proxy split uses 144 training, 20 validation and seven test pairs. The archive’s own split file lists 131 training and 33 validation images. The organizer specifies 143, 20 and seven from 170 prepared pairs, and that membership is still missing.
 
 ## Reproduction
 
@@ -28,9 +28,11 @@ The t121_b0.py baseline and archive listing document the proxy. The original com
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.21 /absolute/new/folder`. External inputs are separate.
 
-## Next decision
+## Next tests after restart
 
-1. Keep deferred until the organizer confirms the 170 prepared pairs and exact split membership.
+1. Freeze the 144, 20 and seven proxy split and record its membership so all four strategies share it.
+2. Request the official 170-pair membership from the organizer and rerun on it if it arrives.
+3. Run B0 to B3 on the frozen split under a common budget and report overlap, phase fraction error, time and effort.
 
 ## Delivery requirements
 

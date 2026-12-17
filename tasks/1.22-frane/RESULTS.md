@@ -2,7 +2,7 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Brass only, top-40 enrichment 1.294× → 1.376×. All-sample evaluation blocked.
+Brass only, top-40 enrichment 1.294× → 1.376×. Polymer and wire are unevaluated.
 
 The mixture model improved the selected set but lowered rank correlation from 0.2093 to 0.1638. A 10.0585 µm landmark discrepancy remains unresolved. Metadata alone cannot validate alignment.
 

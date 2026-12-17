@@ -2,15 +2,15 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L401-L414) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Done** · [Fabijan](../../team/FABIJAN.md) · P1 · high effort · Preliminary
+**In progress** · [Fabijan](../../team/FABIJAN.md) · P1 · high effort · Preliminary
 
 Correct scan drift, track individual defects and extract current versus voltage relative to the surrounding film.
 
 [Baseline](../../tasks/1.24-fabijan/baseline) · [Solutions](../../tasks/1.24-fabijan/solutions) · [Data](../../tasks/1.24-fabijan/data) · [Research](../../tasks/1.24-fabijan/research) · [data-access-b notes](../../shared/data-access-b/BASELINE.md)
 
-**Local evidence** · First field, 82 links. Repeat disagreement was 0.04977 nA for assignment and 0.05463 nA for the new tracker. Identity remains unconfirmed.
+**Local evidence** · Assignment gave the lowest repeat error on 45 shared trace pairs at 0.09021 nA, versus 0.10058 for discovery and 0.10302 for tracking.
 
-The new tracker retained 22 of 41 voltage settings per site. It accepted all 16 simulated replacements as continuations. Assignment lost its advantage over raw readings when +1.8 and +1.9 V were omitted together. The return pass favored the new tracker, but the uncertainty interval included no difference.
+On 50 blind synthetic movies the planned three-way vote scored 0.95304 pair F1. Geometry plus drift scored 0.95979 against 0.94727 for the prior tracker. It kept 42 of 42 moves and joined 2 of 42 replacements. All methods missed 0.981. Physical identity remains unresolved.
 
 Last review [29](../../archive/swarm/karla-reports/reviews/29.md) · blocked or inconclusive.
 
@@ -24,13 +24,13 @@ The first field contains 82 scans, two at each of 41 voltages from −2 to +2 V.
 
 ## Reproduction
 
-Follow solutions/field_tracking/README.md. Run python3 test_tracking.py without scan files. The tables and plots are in evidence/. Full recomputation requires the original first-field scans.
+Run python3 validation/verify_tables.py in solutions/identity for the new synthetic comparison. Run python3 check.py in solutions/validation and solutions/tracking for earlier results and open solutions/tracking/evidence.html for current curves.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.24 /absolute/new/folder`. External inputs are separate.
 
 ## Next decision
 
-1. Validate physical identity using an independent reference before interpreting changes in current as properties of a single defect.
+1. Measure drift with independent landmarks and obtain a separate identity signal before linking defects across gaps.
 
 ## Delivery requirements
 

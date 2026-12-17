@@ -2,11 +2,11 @@
 
 [Team split](TEAM.md) · [Fabijan](team/FABIJAN.md) · [Frane](team/FRANE.md) · [Lovro](team/LOVRO.md) · [Source guide](SOURCES.md) · [Original brief](shared/brief/problems.md)
 
-![Team 3 done, 3 in progress, 27 reviewed, 6 open, 21 waiting. Fabijan 3 done, 0 in progress, 8 reviewed, 2 open, 7 waiting. Frane 0 done, 3 in progress, 8 reviewed, 2 open, 7 waiting. Lovro 0 done, 0 in progress, 11 reviewed, 2 open, 7 waiting](team/progress.svg)
+![Team 2 done, 11 in progress, 21 reviewed, 14 open, 12 waiting. Fabijan 2 done, 1 in progress, 8 reviewed, 7 open, 2 waiting. Frane 0 done, 10 in progress, 2 reviewed, 4 open, 4 waiting. Lovro 0 done, 0 in progress, 11 reviewed, 3 open, 6 waiting](team/progress.svg)
 
-**In progress** · Frane [1.14](tasks/1.14-frane/), [2.10](tasks/2.10-frane/), [3.19](tasks/3.19-frane/)
+**In progress** · Fabijan [1.24](tasks/1.24-fabijan/) · Frane [1.14](tasks/1.14-frane/), [2.10](tasks/2.10-frane/), [3.6](tasks/3.6-frane/), [3.13](tasks/3.13-frane/), [3.19](tasks/3.19-frane/), [1.13](tasks/1.13-frane/), [1.15](tasks/1.15-frane/), [3.10](tasks/3.10-frane/), [3.12](tasks/3.12-frane/), [1.4](tasks/1.4-frane/)
 
-**Done** · Fabijan [1.20](tasks/1.20-fabijan/), [1.24](tasks/1.24-fabijan/), [1.25](tasks/1.25-fabijan/)
+**Done** · Fabijan [1.20](tasks/1.20-fabijan/), [1.25](tasks/1.25-fabijan/)
 
 **60 assigned** · 2 on [safety hold](team/UNASSIGNED.md) · [Update progress](TEAM.md#update-progress)
 
@@ -25,7 +25,7 @@ Open a **task** for its goal, scoring rule, inputs, reproduction steps and next 
 - **[3.8 · TEM focus and corrector](tasks/3.8-lovro/)**. The final solution scores 99.95 on the official evaluator over 110 seeds never used for tuning, with the corrector at 100 on all 60. Replay it independently before relying on it.
 - **[3.13 · Reusable skills](tasks/3.13-frane/)**. Frane’s five skills passed 48 of 50 local checks. Compare with Lovro under equal time and seeds. Earlier autofocus stayed faster but lost a pass on extra seeds.
 - **[1.20 · Atomic distances](tasks/1.20-fabijan/)**. U-Net reduced spacing error by 43% against equally refined Atomap on eight review geometries. Averaging across rows hid most of an isolated 7 pm shift. Use the local fit for that diagnostic.
-- **[3.19 · SEM stopping](tasks/3.19-frane/)**. Frane’s rule accepted 10 of 12 regions with no wrong accepts. The rule was chosen after seeing errors. Test the frozen policy on new specimens.
+- **[3.19 · SEM stopping](tasks/3.19-frane/)**. On 124 unused pairs of the same 12 regions the frozen rule missed its safety limit (18% wrong accepts, limit 5%), and a simple “slow at 5 kV” rule found afterwards does slightly better. New specimens are still untested.
 
 See the [team view](TEAM.md) for workload and task ownership.
 
@@ -45,30 +45,30 @@ Archived local checks reached a gain or a reproducible negative on **30 distinct
 
 | Task | Owner | State | Evidence history | Priority / effort | Best local evidence or blocker |
 |---|---|---|---|---|---|
-| [1.1 Aspirin diffraction indexing](tasks/1.1-fabijan/) | Fabijan | Paused | [Blocked](tasks/1.1-fabijan/RESULTS.md) | P2 · high | 663/664 frames had at least 20 candidate spots on the laptop. Indexing remains untested. |
+| [1.1 Aspirin diffraction indexing](tasks/1.1-fabijan/) | Fabijan | Paused | [Baseline](tasks/1.1-fabijan/RESULTS.md) | P2 · high | 663/664 frames had at least 20 candidate spots on the laptop. Indexing remains untested. |
 | [1.2 Fill missing scan lines](tasks/1.2-fabijan/) | Fabijan | Paused | [Replayed gain](tasks/1.2-fabijan/RESULTS.md) | P0 · medium | 25% missing rows, 41.31 → 41.71 dB on 24 SICM frames. Texture fidelity fell. |
 | [1.3 Predict microscopy patch choices](tasks/1.3-lovro/) | Lovro | Paused | [Replayed gain](tasks/1.3-lovro/RESULTS.md) | P0 · medium | Chronological GPT choices, 57/210 → 81/210 correct (27.1% → 38.6%). |
-| [1.4 Molecular structure from AFM](tasks/1.4-frane/) | Frane | Paused | [Blocked](tasks/1.4-frane/RESULTS.md) | P2 · high | Nearest slice identified the right stack for 56/57 queries vs 50/57. Molecular accuracy unknown. |
+| [1.4 Molecular structure from AFM](tasks/1.4-frane/) | Frane | In progress | [Blocked](tasks/1.4-frane/RESULTS.md) | P2 · high | Nearest slice identified the right stack for 56/57 queries vs 50/57. Molecular accuracy unknown. |
 | [1.5 Predict nanoscale light emission](tasks/1.5-fabijan/) | Fabijan | Paused | [Negative](tasks/1.5-fabijan/RESULTS.md) | P2 · high | Static curvature led at 108.19 RMSE vs 116.89 with early timing features on 420 optical pixels. |
-| [1.6 Align multiscale tomograms](tasks/1.6-fabijan/) | Fabijan | Paused | [Blocked](tasks/1.6-fabijan/RESULTS.md) | P2 · high | Only 33/150 medium planes in the historical projection test. No verified 3D result. |
+| [1.6 Align multiscale tomograms](tasks/1.6-fabijan/) | Fabijan | Paused | [Baseline](tasks/1.6-fabijan/RESULTS.md) | P2 · high | Only 33/150 medium planes in the historical projection test. No verified 3D result. |
 | [1.7 Align X-ray and electron volumes](tasks/1.7-fabijan/) | Fabijan | Paused | [Preliminary](tasks/1.7-fabijan/RESULTS.md) | P1 · high | 2/3 planar slabs matched by both magnitude and displaced controls. No verified 3D registration. |
 | [1.8 Rank segmentation quality](tasks/1.8-fabijan/) | Fabijan | Paused | [Replayed gain](tasks/1.8-fabijan/RESULTS.md) | P0 · medium | 73/169 → 83/169 correct on public lamella images. Unseen set unscored. |
 | [1.9 TEM focus and diffraction](tasks/1.9-lovro/) | Lovro | Paused | [Preliminary](tasks/1.9-lovro/RESULTS.md) | P1 · medium | 82.7 → 84.8 combined on 64 locally simulated cases. All 92 organizer cases remain unscored. On the held-out synthetic set s1 (160 cases) Lovro’s combined fitter scores 94.2 against 92.8 for the bias-corrected reference. |
 | [1.10 Sample, instrument or beam?](tasks/1.10-lovro/) | Lovro | Paused | [Replayed gain](tasks/1.10-lovro/RESULTS.md) | P0 · medium | 30 labelled series, 51.2 → 58.0 verified. Guard reached 65.9 in a preliminary comparison. Lovro’s thresholds score 90.7 (27/30) under leave-one-out, against 30/30 in sample. |
 | [1.11 Lung basement membrane segmentation](tasks/1.11-frane/) | Frane | Reserved | [Held](tasks/1.11-frane/RESULTS.md) | P2 · high | Frane’s ensemble averaged 0.6782 Dice on nine TEM masks. External SBF-SEM check fell to 0.0422. |
 | [1.12 Grade silicon AFM scans](tasks/1.12-fabijan/) | Fabijan | Deferred | [Blocked](tasks/1.12-fabijan/RESULTS.md) | P2 · high | Polymer proxy only. Gradient agreement fell from 0.809 to 0.757 with added noise and row offsets. |
-| [1.13 Segment force spectroscopy maps](tasks/1.13-frane/) | Frane | Paused | [Negative](tasks/1.13-frane/RESULTS.md) | P1 · medium | Four clusters, silhouette 0.577 and direction ARI 0.397. Rank scaling reduced both to 0.214 and 0.164. |
+| [1.13 Segment force spectroscopy maps](tasks/1.13-frane/) | Frane | In progress | [Negative](tasks/1.13-frane/RESULTS.md) | P1 · medium | Four clusters, silhouette 0.577 and direction ARI 0.397. Rank scaling reduced both to 0.214 and 0.164. |
 | [1.14 Reconstruct sparse force curves](tasks/1.14-frane/) | Frane | In progress | [Replayed gain](tasks/1.14-frane/RESULTS.md) | P0 · medium | On 2,500 final curves scored once, 15 of 150 points: curve error 7.21% with straight lines and 1.07% with ours, adhesion error 4.94% and 0.53%. Peak is a tie. |
-| [1.15 Detect first contact on force curves](tasks/1.15-frane/) | Frane | Paused | [Replayed gain](tasks/1.15-frane/RESULTS.md) | P1 · medium | Verified timing agreement within two samples rose from 55.50% to 59.82% on one scan. |
+| [1.15 Detect first contact on force curves](tasks/1.15-frane/) | Frane | In progress | [Replayed gain](tasks/1.15-frane/RESULTS.md) | P1 · medium | Verified timing agreement within two samples rose from 55.50% to 59.82% on one scan. |
 | [1.16 SPARE low-exposure SEM recovery](tasks/1.16-fabijan/) | Fabijan | Deferred | [Blocked](tasks/1.16-fabijan/RESULTS.md) | P2 · unknown | Four synthetic frames reached 28.20 dB and 0.9095 Dice overlap. No experimental score. |
 | [1.17 Segment grains in oxide films](tasks/1.17-frane/) | Frane | Paused | [Negative](tasks/1.17-frane/RESULTS.md) | P2 · high | No stability wins across nine fields. Grain accuracy remains unknown. |
-| [1.18 Check atomic measurements after denoising](tasks/1.18-fabijan/) | Fabijan | Deferred | [Blocked](tasks/1.18-fabijan/RESULTS.md) | P2 · medium | Historical experimental F1 fell from 0.9436 to 0.9274 after smoothing across ten images. |
-| [1.19 TileBac membrane image assessment](tasks/1.19-fabijan/) | Fabijan | Paused | [Blocked](tasks/1.19-fabijan/RESULTS.md) | P2 · unknown | Historical inner-region overlap 0.866 on 52 tiles. No discontinuity score. |
+| [1.18 Check atomic measurements after denoising](tasks/1.18-fabijan/) | Fabijan | Paused | [Baseline](tasks/1.18-fabijan/RESULTS.md) | P2 · medium | Historical experimental F1 fell from 0.9436 to 0.9274 after smoothing across ten images. |
+| [1.19 TileBac membrane image assessment](tasks/1.19-fabijan/) | Fabijan | Paused | [Baseline](tasks/1.19-fabijan/RESULTS.md) | P2 · unknown | Historical inner-region overlap 0.866 on 52 tiles. No discontinuity score. |
 | [1.20 Measure interatomic distances in STEM](tasks/1.20-fabijan/) | Fabijan | Done | [Preliminary](tasks/1.20-fabijan/RESULTS.md) | P0 · medium | On ten simulated geometries, mean spacing error was 0.373 pm clean and 0.559 pm noisy, versus 0.571 and 0.750 pm for Atomap with the same fit. |
-| [1.21 Compare agent designs for steel segmentation](tasks/1.21-fabijan/) | Fabijan | Deferred | [Blocked](tasks/1.21-fabijan/RESULTS.md) | P2 · high | Proxy split, Otsu test overlap 0.700. Small U-Net validation overlap 0.812 at epoch 10. |
-| [1.22 Rank features across microscopy channels](tasks/1.22-frane/) | Frane | Paused | [Blocked](tasks/1.22-frane/RESULTS.md) | P2 · high | Brass only, top-40 enrichment 1.294× → 1.376×. All-sample evaluation blocked. |
+| [1.21 Compare agent designs for steel segmentation](tasks/1.21-fabijan/) | Fabijan | Paused | [Baseline](tasks/1.21-fabijan/RESULTS.md) | P2 · high | Proxy split, Otsu test overlap 0.700. Small U-Net validation overlap 0.812 at epoch 10. |
+| [1.22 Rank features across microscopy channels](tasks/1.22-frane/) | Frane | Paused | [Preliminary](tasks/1.22-frane/RESULTS.md) | P2 · high | Brass only, top-40 enrichment 1.294× → 1.376×. Polymer and wire are unevaluated. |
 | [1.23 Estimate displacement and strain faster](tasks/1.23-frane/) | Frane | Paused | [Negative](tasks/1.23-frane/RESULTS.md) | P1 · high | TIFF, optical flow took 2.32 s vs 16.47 s for correlation, with higher image error of 19.17 vs 15.00. |
-| [1.24 Track MoS₂ defects across voltages](tasks/1.24-fabijan/) | Fabijan | Done | [Preliminary](tasks/1.24-fabijan/RESULTS.md) | P1 · high | First field, 82 links. Repeat disagreement was 0.04977 nA for assignment and 0.05463 nA for the new tracker. Identity remains unconfirmed. |
+| [1.24 Track MoS₂ defects across voltages](tasks/1.24-fabijan/) | Fabijan | In progress | [Preliminary](tasks/1.24-fabijan/RESULTS.md) | P1 · high | Assignment gave the lowest repeat error on 45 shared trace pairs at 0.09021 nA, versus 0.10058 for discovery and 0.10302 for tracking. |
 | [1.25 Locate defects from sparse STEM samples](tasks/1.25-fabijan/) | Fabijan | Done | [Negative](tasks/1.25-fabijan/RESULTS.md) | P1 · high | At 25% sampling, direct detection scored 0.8710 F1 versus 0.8719 for mask-aware reconstruction. No clear accuracy or speed gain. |
 | [1.26 Viral attachment](tasks/1.26-held/) | Unassigned | Safety hold | [Held](tasks/1.26-held/RESULTS.md) | P2 · unknown | Safety hold. No score. |
 
@@ -85,7 +85,7 @@ Archived local checks reached a gain or a reproducible negative on **30 distinct
 | [2.5 Fast TEM image simulation](tasks/2.5-fabijan/) | Fabijan | Paused | [Replayed gain](tasks/2.5-fabijan/RESULTS.md) | P0 · high | Full-frame control 0.33875 vs frozen taper 0.33862 and coarse 0 on 17 local specimens. Film only. |
 | [2.6 Learn symmetry-aware image features](tasks/2.6-fabijan/) | Fabijan | Paused | [Negative](tasks/2.6-fabijan/RESULTS.md) | P1 · medium | Hybrid missed 1/2,400 in ordinary folds but 409/1,800 under shift. Radial missed 170 under shift. |
 | [2.7 Simulate AFM scanning](tasks/2.7-frane/) | Frane | Paused | [Negative](tasks/2.7-frane/RESULTS.md) | P1 · medium | 0/30 paired simulations passed both criteria. Correcting force worsened height error on 29 pairs. |
-| [2.8 Recover crystals from STEM](tasks/2.8-lovro/) | Lovro | Paused | [Blocked](tasks/2.8-lovro/RESULTS.md) | P2 · high | Historical lattice error 0.165 → 0.094 Å. Only 104/352 structures passed the 0.1 Å position check. |
+| [2.8 Recover crystals from STEM](tasks/2.8-lovro/) | Lovro | Paused | [Baseline](tasks/2.8-lovro/RESULTS.md) | P2 · high | Historical lattice error 0.165 → 0.094 Å. Only 104/352 structures passed the 0.1 Å position check. |
 | [2.9 Laser pulse heating in TEM](tasks/2.9-frane/) | Frane | Paused | [Preliminary](tasks/2.9-frane/RESULTS.md) | P1 · medium | Frane’s model predicts MoSe₂ medians of 605 K at 10 ms and 536 K at 300 µs, both at 9.2 mW. |
 | [2.10 Simulate thermal drift in AFM](tasks/2.10-frane/) | Frane | In progress | [Replayed gain](tasks/2.10-frane/RESULTS.md) | P0 · medium | Simulation only: in Run 1 the stage is steady yet drift continues 87 / 50 / 182 nm (X / Y / Z) in the first 10 min of the hold. Across 40 random simulated instruments (160 early temperature holds), our slow-lag sensor bank cuts 3D drift error from 108 to 6.3 nm (old two-lag: 24.2 nm; sensors + 64 s re-visits live: 1.9 nm). |
 | [2.11 Single-bond kinetics](tasks/2.11-held/) | Unassigned | Safety hold | [Held](tasks/2.11-held/RESULTS.md) | P2 · unknown | Safety hold. No active work or eligible result. |
@@ -100,15 +100,15 @@ Archived local checks reached a gain or a reproducible negative on **30 distinct
 | [3.2 Find defects in a simulated SEM](tasks/3.2-lovro/) | Lovro | Slack parked | [Blocked](tasks/3.2-lovro/RESULTS.md) | P2 · high | No practice or scored result. Simulator access is pending. |
 | [3.3 Measure features in a simulated SEM](tasks/3.3-lovro/) | Lovro | Slack parked | [Blocked](tasks/3.3-lovro/RESULTS.md) | P2 · high | 16 measurement prompts documented. No simulator result. |
 | [3.4 RAINBOT color calibration](tasks/3.4-lovro/) | Lovro | Deferred | [Blocked](tasks/3.4-lovro/RESULTS.md) | P2 · medium | Synthetic color error fell from 5.362 to 0.645. No qualification result. |
-| [3.5 Map tip and surface interaction energy](tasks/3.5-frane/) | Frane | Paused | [Blocked](tasks/3.5-frane/RESULTS.md) | P2 · high | Historical crop, 0.172 Hz frequency error but 0.922 relative potential contrast error. |
-| [3.6 Estimate nanotube diameter distributions](tasks/3.6-frane/) | Frane | Paused | [Replayed gain](tasks/3.6-frane/RESULTS.md) | P0 · medium | Verified public diameter error 1.141 → 0.867 nm using zero images. Improved 21 of 25 cases. |
+| [3.5 Map tip and surface interaction energy](tasks/3.5-frane/) | Frane | Paused | [Baseline](tasks/3.5-frane/RESULTS.md) | P2 · high | Historical crop, 0.172 Hz frequency error but 0.922 relative potential contrast error. |
+| [3.6 Estimate nanotube diameter distributions](tasks/3.6-frane/) | Frane | In progress | [Replayed gain](tasks/3.6-frane/RESULTS.md) | P0 · medium | Verified public diameter error 1.141 → 0.867 nm using zero images. Improved 21 of 25 cases. |
 | [3.7 Calibrate a simulated TEM instrument](tasks/3.7-lovro/) | Lovro | Paused | [Blocked](tasks/3.7-lovro/RESULTS.md) | P2 · high | Synthetic instruments only, starter 8.76 → 23.98 out of 100 on five cases. |
 | [3.8 Automate TEM focus and probe correction](tasks/3.8-lovro/) | Lovro | Paused | [Replayed gain](tasks/3.8-lovro/RESULTS.md) | P0 · high | Official evaluate.py, final solution: leaderboard 99.95 on 110 seeds never used for tuning (TEM 99.9 on 300–339, corrector 100 on 400–449), 100.0 on dev 1–10. Earlier independent replay: TEM 93.6 → 98.1, corrector zero. |
 | [3.9 Audit TEM-view physics](tasks/3.9-lovro/) | Lovro | Paused | [Negative](tasks/3.9-lovro/RESULTS.md) | P1 · medium | No defocus discrepancy in 12 comparisons. Global intensity cancellation reproduced separately. SrTiO3 HAADF is frozen in both global level and within-image contrast from 2 to 80 nm. |
-| [3.10 Detect probe wear during scanning](tasks/3.10-frane/) | Frane | Paused | [Negative](tasks/3.10-frane/RESULTS.md) | P1 · high | On 14 events, zero clean alarms cost six more misses. Mean delay rose from 309 to 408 lines. |
+| [3.10 Detect probe wear during scanning](tasks/3.10-frane/) | Frane | In progress | [Negative](tasks/3.10-frane/RESULTS.md) | P1 · high | On 14 events, zero clean alarms cost six more misses. Mean delay rose from 309 to 408 lines. |
 | [3.11 Find nanoparticles and align a zone axis](tasks/3.11-lovro/) | Lovro | Paused | [Preliminary](tasks/3.11-lovro/RESULTS.md) | P2 · high | Nonzero practice scores on MgO small cubes: 0.890, 0.622 and 0.536 with nano-beam zone-axis alignment. Other specimens still score zero. Earlier review: all 32 practice cases scored zero. |
-| [3.12 Screenshot-only microscope control](tasks/3.12-frane/) | Frane | Paused | [Replayed gain](tasks/3.12-frane/RESULTS.md) | P1 · high | Level 1 replay 0.1735 single click vs 0.1367 fixed repeat |
-| [3.13 Reusable microscopy skills](tasks/3.13-frane/) | Frane | Paused | [Replayed gain](tasks/3.13-frane/RESULTS.md) | P0 · medium | Frane 0.934 on seeds 201–210 (48/50), 0.905 on 1–3. Earlier speed gain independently replayed. |
+| [3.12 Screenshot-only microscope control](tasks/3.12-frane/) | Frane | In progress | [Replayed gain](tasks/3.12-frane/RESULTS.md) | P1 · high | Level 1 replay 0.1735 single click vs 0.1367 fixed repeat |
+| [3.13 Reusable microscopy skills](tasks/3.13-frane/) | Frane | In progress | [Replayed gain](tasks/3.13-frane/RESULTS.md) | P0 · medium | Frane 0.934 on seeds 201–210 (48/50), 0.905 on 1–3. Earlier speed gain independently replayed. |
 | [3.14 Novelty or imaging artifact](tasks/3.14-lovro/) | Lovro | Deferred | [Blocked](tasks/3.14-lovro/RESULTS.md) | P2 · high | Synthetic novelty recall 1.000 at full strength, 0.003 at half strength. Physical labels missing. |
 | [3.15 Faster WaveMode imaging](tasks/3.15-frane/) | Frane | Deferred | [Blocked](tasks/3.15-frane/RESULTS.md) | P2 · high | Synthetic speed 1 to 8 increased tracking error from 0.0355 to 0.3272 in arbitrary units. |
 | [3.16 Locate the AFM tip](tasks/3.16-frane/) | Frane | Deferred | [Blocked](tasks/3.16-frane/RESULTS.md) | P2 · high | Synthetic grid search averaged 0.409 model units over 100 trials with 36 contacts each. |

@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L547-L553) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Blocked
+**Paused** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Baseline
 
 Predict lattice dimensions, atom types and fractional coordinates from simulated STEM images.
 
@@ -20,7 +20,7 @@ The earlier local diagnostic measured lattice length error and like-element posi
 
 ## Data and access
 
-The 112.7 MB training file was verified against its cached digest. The release lists 3,155 training and 352 test images. Disjoint development groups and an isolated evaluator are missing.
+Both Parquet files are on Fabijan’s laptop under gyms-data/hf, and the training file matches its recorded SHA256. The release lists 3,155 training and 352 test images. Training IDs carry the chemical formula, which allows grouped splits. The test file includes answers, so only a scorer may read them.
 
 ## Reproduction
 
@@ -28,9 +28,11 @@ Read the aggregate comparison in gyms-data/RESULTS.md and confirm comparable cou
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 2.8 /absolute/new/folder`. External inputs are separate.
 
-## Next decision
+## Next tests after restart
 
-1. Keep evaluation blocked until a permitted training-only development split with disjoint structure groups and an isolated scorer is documented.
+1. Build a training-only development split grouped by formula so no structure family crosses the split.
+2. Write a scorer for lattice error and matched position error that alone reads answer columns.
+3. Compare formula-constrained retrieval with the learned ranker on the development split before predicting the 352 test images.
 
 ## Delivery requirements
 

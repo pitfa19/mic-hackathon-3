@@ -18,7 +18,7 @@
 | [3.23 SEM all-in-focus surfaces and 3D models](../tasks/3.23-lovro/) | Lovro | Paused | [Replayed gain](../tasks/3.23-lovro/RESULTS.md) | P1 · high | Separate sphere fitting from focus selection on identical available frames. |
 | [3.25 SEM autofocus and astigmatism](../tasks/3.25-lovro/) | Lovro | Paused | [Preliminary](../tasks/3.25-lovro/RESULTS.md) | P1 · high | Separate failure to visit the optimum from failure to stop there. |
 | [2.2 Graphene interaction model](../tasks/2.2-lovro/) | Lovro | Paused | [Negative](../tasks/2.2-lovro/RESULTS.md) | P2 · high | Reconcile the nominal pixel scale with observed carbon pair distances. |
-| [2.8 Recover crystals from STEM](../tasks/2.8-lovro/) | Lovro | Paused | [Blocked](../tasks/2.8-lovro/RESULTS.md) | P2 · high | Keep evaluation blocked until a permitted training-only development split with disjoint structure groups and an isolated scorer is documented. |
+| [2.8 Recover crystals from STEM](../tasks/2.8-lovro/) | Lovro | Paused | [Baseline](../tasks/2.8-lovro/RESULTS.md) | P2 · high | Build a training-only development split grouped by formula so no structure family crosses the split. |
 | [3.7 Calibrate a simulated TEM instrument](../tasks/3.7-lovro/) | Lovro | Paused | [Blocked](../tasks/3.7-lovro/RESULTS.md) | P2 · high | Keep official evaluation blocked pending an organizer-provided scoring route. No external attempts are authorized. |
 | [3.11 Find nanoparticles and align a zone axis](../tasks/3.11-lovro/) | Lovro | Paused | [Preliminary](../tasks/3.11-lovro/RESULTS.md) | P2 · high | Make orientation work beyond MgO small cubes, starting with cubes on lacey and the random-orientation specimens. |
 

@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L4-L14) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Blocked
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Baseline
 
 Assign reflection indices consistently when two crystal axes differ by only 0.3%.
 
@@ -20,7 +20,7 @@ Use only the unit-cell dimensions and angles. The organizers try to solve the as
 
 ## Data and access
 
-The earlier laptop run read 664 TIFFs. The repository has calibration metadata only. The later recovery found zero original frames and no independent indexing reference.
+All 664 original TIFFs are on Fabijan’s laptop under data-access-a/d11/data/AspirinData/raw. Each file is 1,048,710 bytes, consistent with 512×512 32-bit frames. The Karla copy stayed empty, which caused the earlier stop. No independent indexing reference exists. A CSD aspirin structure file sits beside the frames and must stay out of fitting.
 
 ## Reproduction
 
@@ -30,9 +30,9 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Verify source permission, file identities and detector calibration for all 664 frames.
-2. Compare both axis assignments on identical spots using metric residuals without structural information.
-3. Check consistency across frames and export the usable reflections with rejection reasons.
+1. Compare both axis assignments on identical spots using metric residuals without structural information.
+2. Check consistency across frames and export the usable reflections with rejection reasons.
+3. Check the exported reflections against the bundled CSD aspirin structure only after indexing is frozen.
 
 ## Delivery requirements
 

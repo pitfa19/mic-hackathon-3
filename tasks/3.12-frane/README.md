@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L779-L793) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · [Frane](../../team/FRANE.md) · P1 · high effort · Replayed gain
+**In progress** · [Frane](../../team/FRANE.md) · P1 · high effort · Replayed gain
 
 Read unfamiliar control panels and complete tasks on three virtual microscope interfaces.
 

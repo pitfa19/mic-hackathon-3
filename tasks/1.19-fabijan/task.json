@@ -4,15 +4,17 @@
   "owner": "Fabijan",
   "priority": "P2",
   "effort": "unknown",
-  "evidence": "blocked",
+  "evidence": "baseline",
   "goal": "Assess the reliability of membrane measurements in annotated microscopy images.",
   "scoring": "The recorded metric is region overlap. Independent discontinuity labels are missing, so the requested reliability measure is unavailable.",
   "best": "Historical inner-region overlap 0.866 on 52 tiles. No discontinuity score.",
   "findings": "The earlier model and annotations use different outer-region definitions. Training overlap is unknown. The later recovery check produced no new score.",
-  "data": "Only the public annotated 640p subset was approved. The last recovery verified 51 of 52 images. A redirect blocked the remaining 165,529 bytes.",
-  "reproduce": "The recovery report lists verified coverage. The approved fetch ended without a complete set. No retry or model loading is authorized.",
+  "data": "Only the public annotated 640p subset was approved. All 52 images are on Fabijan’s laptop under bio-seg/dl_tilebac and total 8,076,598 bytes, matching the roster. The image missed on Karla is present with the expected SHA256. Discontinuity labels are still missing.",
+  "reproduce": "Count the 52 JPEGs under bio-seg/dl_tilebac/ds and compare their total size with the roster. The two weight files stay unopened until Fabijan approves loading them in isolation.",
   "next": [
-    "Keep blocked because input recovery ended incomplete and there is no approved scoring run."
+    "Define membrane discontinuity from the existing COCO annotations or request labels from the organizer.",
+    "Decide whether to load the published weights in isolation or train from the 52 annotated tiles.",
+    "Score reliability against that definition and report it apart from region overlap."
   ],
   "submission": "Quantitative reliability and independently supported outputs are outstanding.",
   "sources": [

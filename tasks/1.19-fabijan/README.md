@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L309-L336) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · unknown effort · Blocked
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · unknown effort · Baseline
 
 Assess the reliability of membrane measurements in annotated microscopy images.
 
@@ -20,17 +20,19 @@ The recorded metric is region overlap. Independent discontinuity labels are miss
 
 ## Data and access
 
-Only the public annotated 640p subset was approved. The last recovery verified 51 of 52 images. A redirect blocked the remaining 165,529 bytes.
+Only the public annotated 640p subset was approved. All 52 images are on Fabijan’s laptop under bio-seg/dl_tilebac and total 8,076,598 bytes, matching the roster. The image missed on Karla is present with the expected SHA256. Discontinuity labels are still missing.
 
 ## Reproduction
 
-The recovery report lists verified coverage. The approved fetch ended without a complete set. No retry or model loading is authorized.
+Count the 52 JPEGs under bio-seg/dl_tilebac/ds and compare their total size with the roster. The two weight files stay unopened until Fabijan approves loading them in isolation.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.19 /absolute/new/folder`. External inputs are separate.
 
-## Next decision
+## Next tests after restart
 
-1. Keep blocked because input recovery ended incomplete and there is no approved scoring run.
+1. Define membrane discontinuity from the existing COCO annotations or request labels from the organizer.
+2. Decide whether to load the published weights in isolation or train from the 52 annotated tiles.
+3. Score reliability against that definition and report it apart from region overlap.
 
 ## Delivery requirements
 

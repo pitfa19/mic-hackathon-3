@@ -60,7 +60,7 @@ class HandoverTests(unittest.TestCase):
 
     def test_preserve_pause_and_reservations(self):
         self.assertEqual(Counter(map(board.activity, self.tasks)),
-                         {"Paused": 47, "Reserved": 1, "Deferred": 10, "Safety hold": 2, "Slack parked": 2})
+                         {"Paused": 49, "Reserved": 1, "Deferred": 8, "Safety hold": 2, "Slack parked": 2})
         self.assertEqual(self.tasks["1.11"]["owner"], "Frane")
         for t in ("1.26", "2.11"):
             self.assertEqual(board.activity(t), "Safety hold")
