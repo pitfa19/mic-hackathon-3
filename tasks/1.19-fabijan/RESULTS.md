@@ -4,7 +4,7 @@
 
 Historical inner-region overlap 0.866 on 52 tiles. No discontinuity score.
 
-The earlier model and annotations use different outer-region definitions. Training overlap is unknown. The later recovery check produced no new score. On 1,200 abstract polygon shifts, two methods tied at zero magnitude error. An axis swap can pass this metric. No biological inputs or weights were used. On 48 abstract polygons, contour matching reduced shift magnitude error from 0.1881 to 0.0045 px. Only generated shapes were used. Independent synthetic check. On abstract polygons, contour error was 26.24 times lower than area correlation and 2.11 times lower than edges. Five occluded shifts failed. Independent synthetic check. Boundary capping raised incorrect shifts on abstract polygons from five to thirteen against uncapped contour. Retain uncapped contour.
+The earlier model and annotations use different outer-region definitions. Training overlap is unknown. The later recovery check produced no new score. On 1,200 abstract polygon shifts, two methods tied at zero magnitude error. An axis swap can pass this metric. No biological inputs or weights were used. On 48 abstract polygons, contour matching reduced shift magnitude error from 0.1881 to 0.0045 px. Only generated shapes were used. Independent synthetic check. On abstract polygons, contour error was 26.24 times lower than area correlation and 2.11 times lower than edges. Five occluded shifts failed. Independent synthetic check. Boundary capping raised incorrect shifts on abstract polygons from five to thirteen against uncapped contour. Retain uncapped contour. Independent synthetic check. On abstract polygons, both corrected shifts came from one polygon. One remaining error had the correct length and a 90 degree direction error. The paired interval reached zero.
 
 Last review [09](../../archive/swarm/karla-reports/reviews/09.md) · blocked or inconclusive.
 
@@ -19,6 +19,7 @@ Last review [09](../../archive/swarm/karla-reports/reviews/09.md) · blocked or 
 - [tasks/1.19-fabijan/research/zou47-audit-0224.json](../../tasks/1.19-fabijan/research/zou47-audit-0224.json)
 - [tasks/1.19-fabijan/research/zou47-audit-0244.json](../../tasks/1.19-fabijan/research/zou47-audit-0244.json)
 - [tasks/1.19-fabijan/research/zou47-audit-0304.json](../../tasks/1.19-fabijan/research/zou47-audit-0304.json)
+- [tasks/1.19-fabijan/research/zou47-audit-0333.json](../../tasks/1.19-fabijan/research/zou47-audit-0333.json)
 
 ## Independent checks
 

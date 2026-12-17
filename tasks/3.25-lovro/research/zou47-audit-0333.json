@@ -1,0 +1,27 @@
+{
+  "task": "3.25",
+  "finding": "Independent synthetic check. Curvature guidance increased hits from 563 to 607 of 756 against cautious search. It regressed on two of 42 volumes despite zero exits.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Synthetic replay",
+      "review": "57",
+      "report_sha256": "5aba5abe470201d25441ff6691dc61a55de2dd0b899220d7af0dffd935273f5b",
+      "charges": [
+        {
+          "id": 1885,
+          "rc": 0
+        },
+        {
+          "id": 1904,
+          "rc": 0
+        },
+        {
+          "id": 1934,
+          "rc": 0
+        }
+      ],
+      "results": null
+    }
+  ]
+}
