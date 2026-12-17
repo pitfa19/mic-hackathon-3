@@ -52,7 +52,9 @@ meteorite2 correct 4 queries 8
 stack retrieval 50 / 57 accuracy 0.8772
 ```
 
-## 1.16 SPARE | Synthetic only
+## 1.16 SPARE | Historical synthetic baseline
+
+The later [team task record](../../tasks/1.16-fabijan/README.md) covers the organizer portal, real Pattern 1 result and current scoring rules.
 
 The public link in central/1.16_README.md returned 404 on 2026-12-14. The README names the acquiring lab without a separate dataset URL. A private repository could also return 404.
 

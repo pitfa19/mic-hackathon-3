@@ -8,19 +8,19 @@ Reconstruct a patterned film from fewer microscope frames and outline its defect
 
 [Baseline](../../tasks/1.16-fabijan/baseline) · [Data](../../tasks/1.16-fabijan/data) · [data-access-a notes](../../shared/data-access-a/BASELINE.md)
 
-**Local evidence** · Official portal, Pattern 1: 95.41 of 100 with one 500 V frame (submission 25, 17 December).
+**Local evidence** · Team anpit scored 95.41/100 on Pattern 1 with one 500 V frame (team record: submission 25). At the 17 December audit the public board listed anpit eighth. No anpit row appeared on the Pattern 2 board.
 
-The stripes repeat along the lines and every 8 pixels, so one noisy frame holds enough copies to average. At home the similarity against the mean of five cleaner frames was 0.985 and the defect was found in all eleven frames. Pattern 2 has much stronger noise, drift and several defects.
+The team Pattern 1 solver estimates the repeating stripe profile from declared inputs and searches for defects in the residual. Team notes report local similarity of 0.985 against a five-frame proxy and detection on all 11 frames. The original M5 laptop baseline and the separate Karla/mini experiments used generated films. The independent synthetic review missed 30/30 weak defects. Historical worker limits included no downloads, four simulated frames, 12 lead starts, 45 compute minutes and six review starts. Improvement on all six low-voltage frames was a team promotion rule. The portal now allows unlimited submissions on both patterns until close.
 
 No independent review in this snapshot.
 
 ## Scoring
 
-The hidden evaluation requires minimum similarity, then rewards reconstruction quality, low beam current and fewer frames. Defect shapes are checked separately.
+Pattern 1 requires structural similarity of at least 0.88 and pooled defect F1 of at least 0.80, with a four-pixel matching radius. Pattern 2 scores every valid completed submission, with an eight-pixel matching radius. Both reward image and defect-shape recovery and lower exposure. Count all frames used for selection, calibration or alignment toward the eight-frame maximum per field.
 
 ## Data and access
 
-The portal gives 11 frames for Pattern 1 and 17 frames for Pattern 2. They stay outside the repo because no license is stated.
+The authenticated portal releases six 500 V and five 1 kV frames per Pattern 1 field, and seventeen 1 kV frames per Pattern 2 field. The team account on Frane’s computer has unlocked Pattern 2. Organizer starter code and the synthetic sample package are public. No real Frame Library export was verified in the inspected Karla task directories. Preserve the private real input manifest, frame slots and practice data provenance.
 
 ## Reproduction
 
@@ -28,15 +28,13 @@ Run `python3 spare_pattern1_v1.py --inputs inputs.json --output prediction.zip` 
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.16 /absolute/new/folder`. External inputs are separate.
 
-## Next tests after restart
+## Next decision
 
-1. Build Pattern 2 from as few frames as possible. Frane's agent started on 17 December at 12:40.
-2. Use the last Pattern 1 try of the day only for a version that is better on all six 500 V frames.
-3. Only Frane uploads. Never store anything learned from undeclared frames in the program.
+1. Agree with Fabijan on the Pattern 2 priority, access to the authorized team frame exports, compute host and worker, and the first offline review. Frane handles portal uploads.
 
 ## Delivery requirements
 
-The official entry needs the portal submission number and the matching code commit.
+Provide runnable source with run.py at the root of the ZIP and declare exact frame slots by voltage. The output supplies a float32 reconstructed image per field and defect points in [x, y] coordinates. For the final entry provide the pattern-labeled submission ID, matching code commit, project description and demo video.
 
 [Open result history](RESULTS.md) · [Edit task record](task.json)
 
