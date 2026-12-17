@@ -19,7 +19,7 @@ A runnable AFM digital twin with a Python API that shows how a physical paramete
 ## What failed (stated plainly)
 - **Energy check (tapping), no-loss case:** 0.0126 vs 0.001 nN nm at 256 steps per period; post hoc 0.0009 at 1024 and 0.0002 at 2048. The phase relation itself held to 0.001. Check whether "integration noise" is the right reading.
 - **Two branches:** 94.3 % agree vs 95 % needed; the 6 misses touch the surface with a net attractive force (also described by Sahin, arXiv:0712.2833). Small-amplitude hysteresis 0.145 vs 0.2 predicted.
-- **Gain slope on a real image** -0.42 vs -0.7 to -1.3; **tapping force** plateaus; **phase vs stiffness** prediction was wrong (energy balance fixes it); **adhesion** trend left contact.
+- **Gain slope on a synthetic particle surface** -0.42 vs -0.7 to -1.3; **tapping force** plateaus; **phase vs stiffness** prediction was wrong (energy balance fixes it); **adhesion** trend left contact.
 - **Diagnosis (made with the code before the review fixes, not rerun), one scan:** 68.8 % correct (80 % needed); nothing wrong left alone 30 % (90 %). **Two scans, new surface types:** 76.1 % (85 %), 43 % (90 %), probe over force limit 6.1 % (5 %). Smooth surfaces are read as a blunt tip.
 
 ## Where to look for weak spots (check)

@@ -14,7 +14,7 @@
 % facts (Summary, 2-3 sentences, also the form description of at most 500 characters):
 %  - EVERYTHING IS SIMULATION; nothing was tested on a real instrument. Say so. The diagnosis of a bad scan from its images FAILED TWICE; do not present it as a result.
 %  - We built a runnable AFM twin in contact mode (Hertz contact, adhesion, feedback with piezo and delay, tip shape, drift) and tapping mode (driven cantilever, DMT force, lock-in amplitude and phase, amplitude feedback) with a small Python API, an offline page with sliders and a live force needle, an executed notebook and unit tests.
-%  - 25 written items (checks and formula predictions written before the runs): 19 pass, 6 fail (list in the Results table). Source: solutions/frane/results/summary_pass_fail.json; one command: uv run reproduce.py (about 2 min).
+%  - 25 written items (checks and formula predictions written before the runs): 19 pass, 6 fail (list in the Results table). No baseline score: the 14 Dec twin was NOT TESTED against these items; do not write 0 against 19. The gain-slope item uses a synthetic particle surface (Sample.particles, seed 5), not a real image. The default time step (256 per period) fails the energy check; Tapping(dt_per_period=1024) passes (0.0009). Source: solutions/frane/results/summary_pass_fail.json; one command: uv run reproduce.py (about 2 min).
 \noindent\textbf{Summary.} \owner{problem, approach and headline result in 2--3 sentences (state simulation only); reuse as the form's 500-character description}
 
 \section{Problem}
@@ -53,7 +53,7 @@
     Page vs Python & equal & $10^{-13}$ \\
     \textcolor{negative}{Tapping energy check, 256 steps} & loss $<0.001$ & \textcolor{negative}{0.0126} (0.0009 at 1024) \\
     \textcolor{negative}{Attractive/repulsive branches} & 95\,\% agree & \textcolor{negative}{94.3\,\%} \\
-    \textcolor{negative}{Gain slope on a real image} & $-1.3$ to $-0.7$ & \textcolor{negative}{$-0.42$} \\
+    \textcolor{negative}{Gain slope, synthetic particles} & $-1.3$ to $-0.7$ & \textcolor{negative}{$-0.42$} \\
     \textcolor{negative}{Tapping force vs setpoint} & monotone & \textcolor{negative}{plateau} \\
     \textcolor{negative}{Tapping phase vs stiffness} & falls & \textcolor{negative}{flat (wrong)} \\
     \textcolor{negative}{Force vs adhesion} & rises & \textcolor{negative}{leaves contact} \\
@@ -62,7 +62,7 @@
     \textcolor{negative}{Diagnosis, two scans} & $\geq$85\,\% & \textcolor{negative}{76.1\,\%} \\
     \bottomrule
   \end{tabular}
-  \caption{Simulation only. 25 written items, 19 pass, 6 fail (red), the same 19 and 6 before and after the bug fixes of an independent review (limits unchanged); the literature comparison and the two diagnosis tests failed too and are not part of the 25. Baseline: the 14 Dec contact-only twin (@@BASELINE@@) had no written checks. Scorer: our scripts (\texttt{reproduce.py}); not an organizer score.}
+  \caption{Simulation only. 25 written items, 19 pass, 6 fail (red), the same 19 and 6 before and after the bug fixes of an independent review (limits unchanged); the literature comparison and the two diagnosis tests failed too and are not part of the 25. Baseline: not tested; the 14 Dec contact-only twin was not run against these 25 items (it had no written checks). Scorer: our scripts (\texttt{reproduce.py}); not an organizer score.}
 \end{table}
 % facts (results/*.json; solutions/frane/README.md has the full table):
 %  - Wins (all simulation, bounds rounded up): contact lag within 3e-7 (18 runs), tapping lag 4e-5 (9 runs), stability limit within 2 % at 7 stiffnesses and 5 loads, edge width 3 % contact / 27 % tapping (limit 30 %), ring-up 4e-5, drift ramp exact, page equals Python 1e-13 (a port check, not physics).
