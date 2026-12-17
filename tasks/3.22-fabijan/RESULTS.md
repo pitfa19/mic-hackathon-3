@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Offline TEM replay. Nine of ten recorded attempts passed. The patched reader passed 23/29 exposed screen tests with zero false completions.
+From a matched −20 nm start on the UCF virtual gold scenario, the feedback agent recovered from a wrong turn and reached −60.0 nm with both goals checked. The fixed baseline ended at +230 nm with zero of two goals.
 
-The M5 was used for browser probes and the mini kept recordings. Karla previously had no recording cache. Nine of ten recorded attempts passed. A patched reader passed 23/29 exposed screen tests with zero false completions on that panel. Separate synthetic stress cases still produced false successes. The offline-only rule and 16-start, 45-minute allocation belonged to the old run.
+One of four feedback attempts completed the full sequence. Ten simulator starts comprised four exploratory, two baseline and four feedback runs. The gold scenario had prior exposure. Both boxes stayed checked at −30 nm despite the −60 ± 20 nm focus requirement. Independent replay rejected the stale frame and verified restored focus in the screenshot and recording. Historical evidence: The M5 was used for browser probes and the mini kept recordings. Karla previously had no recording cache. Nine of ten recorded attempts passed. A patched reader passed 23/29 exposed screen tests with zero false completions on that panel. Separate synthetic stress cases still produced false successes. The offline-only rule and 16-start, 45-minute allocation belonged to the old run.
 
 [Current restart brief](../../tasks/3.22-fabijan/RESTART.md) · Pre-restart review [04](../../archive/swarm/karla-reports/reviews/04.md) · blocked or inconclusive.
 
