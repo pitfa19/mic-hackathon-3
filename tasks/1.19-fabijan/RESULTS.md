@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Historical inner-region overlap 0.866 on 52 tiles. No discontinuity score.
+Both membranes were assessed on 342 annotated quadrants across 19 stitched fields. No reviewed site showed two distinguishable membrane ends. Biological gap counts, missing lengths and whole-membrane continuity remain undetermined.
 
-The M5 laptop ran YOLOv11 on 52 public 640-pixel test tiles. Outer-class overlap was 0.065 directly, 0.456 when comparing rings and 0.868 when comparing enclosed regions. The mask convention matters. Karla and mini checks of bytes and generated polygons produced no real gap result. The single-fetch rule, closed model loading and compute caps were internal historical choices.
+The 52 baseline quadrants contained 188 inner and 209 outer weak-signal intervals spanning 9.78 and 10.46 µm. In 290 additional quadrants the corresponding counts were 1,659 and 1,533 over 89.26 and 87.23 µm. A 102.1 nm inner interval had unresolved ends. A 971.4 nm outer-mask closure followed a crop edge. All four historical mask-overlap values reproduced. Six outputs matched byte for byte in the fourth-field replay. A narrower search radius generalized poorly there, so the six-pixel baseline was retained. The historical single-fetch, model-loading and compute limits were internal.
 
 [Current restart brief](../../tasks/1.19-fabijan/RESTART.md) · Pre-restart review [09](../../archive/swarm/karla-reports/reviews/09.md) · blocked or inconclusive.
 
