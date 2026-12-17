@@ -1,0 +1,27 @@
+{
+  "task": "3.11",
+  "finding": "Independent synthetic check. Disjoint fitting lost to arc fitting on realized spot-centre error, 6.362 versus 6.142 mrad. The population lower bound applies in expectation. Zone-axis alignment remains unmeasured.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Synthetic replay",
+      "review": "46",
+      "report_sha256": "ad52102b2217b233f4e2c375aa1e9de8b27fc8201ce52e202a568d2cc0258132",
+      "charges": [
+        {
+          "id": 1603,
+          "rc": 0
+        },
+        {
+          "id": 1604,
+          "rc": 0
+        },
+        {
+          "id": 1605,
+          "rc": 0
+        }
+      ],
+      "results": null
+    }
+  ]
+}
