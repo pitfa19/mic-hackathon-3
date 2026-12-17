@@ -17,6 +17,8 @@ Last review [24](../../archive/swarm/karla-reports/reviews/24.md) · negative.
 - [archive/swarm/karla-reports/reviews/24.md](../../archive/swarm/karla-reports/reviews/24.md)
 - [tasks/3.20-fabijan/research/experiments/3.20-r2.md](../../tasks/3.20-fabijan/research/experiments/3.20-r2.md)
 - [tasks/3.20-fabijan/research/experiments/3.20-r3.md](../../tasks/3.20-fabijan/research/experiments/3.20-r3.md)
+- [tools/public_inputs.json](../../tools/public_inputs.json)
+- [tools/verify_input.py](../../tools/verify_input.py)
 
 ## Independent checks
 

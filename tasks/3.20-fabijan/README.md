@@ -20,7 +20,7 @@ Compare phase and gradient errors, interval coverage and width, false accepts an
 
 ## Data and access
 
-The holography starter generates repeat acquisitions for six scenes per split. Public experimental pairs are single observations. The starter needs a separate local checkout.
+The holography starter generates repeat acquisitions for six scenes per split. Public experimental pairs are single observations. The starter needs a separate local checkout. Karla verified the minus reference and object DM4 stacks against their published MD5 values. This verifies file integrity only.
 
 ## Reproduction
 

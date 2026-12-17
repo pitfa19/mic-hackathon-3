@@ -38,6 +38,14 @@
   },
   {
     "task": "3.20",
+    "name": "stack_obj_minus.dm4",
+    "size": 1709271276,
+    "md5": "md5:db5fed5d74c82ec80d0362b86326ddb1",
+    "sha256": "89f42bbf08070938f8128947e02c1fc894533cdde8eb40cdafa4e07ed6cdd6bf",
+    "source": "https://zenodo.org/records/21108532/files/stack_obj_minus.dm4"
+  },
+  {
+    "task": "3.20",
     "name": "stack_ref_minus.dm4",
     "size": 1709271290,
     "md5": "md5:d2b7df07e63d8894becc7ceedc9a43a5",
