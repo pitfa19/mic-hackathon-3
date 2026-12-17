@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Prepared for Fabijan’s later go on Karla with personal Codex Astra 6.2 High Fast.
+1. Authorized for wave 3 on Karla with personal Codex Astra 6.2 High Fast. Await the prior wave and an idle host.
 2. Recover the organizer notebook revision and the spatiotemporal extension inputs.
 3. Compare learned and physical descriptors on regime distinguishability, transfer, symmetry and runtime.
 

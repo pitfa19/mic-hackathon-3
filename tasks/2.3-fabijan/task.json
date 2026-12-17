@@ -12,7 +12,7 @@
   "data": "Cascade Hunters supplies 86 theoretical templates, QMC references, an open IPT simulator, 60 public development cases, 240 unlabelled pseudo-experiments and three published experimental comparisons. Wong and Oh refer to the same device. The host confirmed the prize task includes both pseudo-experiments and real data.",
   "reproduce": "From solutions/cascade run python3 -B replay.py /absolute/data /absolute/experiment /absolute/new-output with the original inputs listed in README.md.",
   "next": [
-    "Prepared for Fabijan’s later go on Karla with personal Codex Astra 6.2 High Fast.",
+    "Authorized for wave 2 on Karla with personal Codex Astra 6.2 High Fast. Await the prior wave and an idle host.",
     "Pin the release and distinguish original development IDs from current blind inputs.",
     "Fit the pseudo-experiments and three experimental spectra and show informative residuals."
   ],

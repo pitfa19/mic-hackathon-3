@@ -28,7 +28,7 @@ From the repository root run `python3 -B tasks/1.26-fabijan/results/score-check/
 
 ## Next tests after restart
 
-1. Prepared for Fabijan’s later go on Karla with personal Codex Astra 6.2 High Fast.
+1. Authorized for wave 2 on Karla with personal Codex Astra 6.2 High Fast. Await the prior wave and an idle host.
 2. Verify aggregate score arithmetic and record the provenance of each printed row.
 3. Report rounding, absent denominators and unresolved units under blinded group labels.
 

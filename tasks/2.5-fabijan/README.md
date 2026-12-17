@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Prepared for Fabijan’s later go on Karla with personal Codex Astra 6.2 High Fast.
+1. Authorized for wave 3 on Karla with personal Codex Astra 6.2 High Fast. Await the prior wave and an idle host.
 2. Reconcile the 13,600 publicly listed NeXus files with the 54,400 advertised patches.
 3. Run the description interface on held-out realizations across all 17 specimens with seam and resource measurements.
 

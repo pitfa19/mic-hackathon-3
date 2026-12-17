@@ -12,7 +12,7 @@
   "data": "The public DL4EM starter supplies a simulator with known truth, a Fourier baseline and acquisition replay. The main Zenodo release lists Extracted.zip, GaAs.7z and four vacuum dose/mode archives. Optional YIG and magnetite releases include experimental DM4 files. The task-channel participant results are independent context.",
   "reproduce": "From solutions/reliability run python3 -B check_review.py and python3 -B test_saved.py saved. See replay.ipynb for the example.",
   "next": [
-    "Prepared for Fabijan’s later go on Karla with personal Codex Astra 6.2 High Fast.",
+    "Authorized for wave 4 on Karla with personal Codex Astra 6.2 High Fast. Await the prior wave and an idle host.",
     "Inventory the three organizer releases, including reference frames and genuine repeats.",
     "Compare phase and gradient reliability with fixed averaging at matched resolution and total exposure."
   ],

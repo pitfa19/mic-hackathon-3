@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Prepared for Fabijan’s later go on Karla with personal Codex Astra 6.2 High Fast.
+1. Authorized for wave 2 on Karla with personal Codex Astra 6.2 High Fast. Await the prior wave and an idle host.
 2. Pin the release and distinguish original development IDs from current blind inputs.
 3. Fit the pseudo-experiments and three experimental spectra and show informative residuals.
 

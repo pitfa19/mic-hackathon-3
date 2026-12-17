@@ -1,6 +1,13 @@
 # Fabijan’s remaining 11 hackathon briefs
 
-Prepared on 17 December 2026 after the first 11 of Fabijan’s 22 assignments. The next task in sequence is **1.21**. All eleven are awaiting Fabijan’s launch instruction. The nine scientific briefs and two reporting briefs below can be dispatched together when he gives the go.
+Fabijan authorized the always-on mini to dispatch the remaining tasks on Karla on 17 December 2026. Start the first wave after the 1.2 worker, 1.5 independent reviewer and 1.19 worker have all finished and Karla is idle. Each later wave waits for all work in the previous wave to finish and for Karla to be idle. The mini checks every five minutes. Task records show which workers have actually started.
+
+| Wave | Task IDs |
+|---|---|
+| 1 | 1.21, 1.24, 1.25 |
+| 2 | 1.26, 2.1, 2.3 |
+| 3 | 2.5, 2.6, 2.11 |
+| 4 | 3.20, 3.22 |
 
 | Brief | Primary question or deliverable | Prepared scope |
 |---|---|---|
@@ -16,7 +23,7 @@ Prepared on 17 December 2026 after the first 11 of Fabijan’s 22 assignments. T
 | [3.20](../tasks/3.20-fabijan/RESTART.md) | Decide when a holographic phase or gradient measurement deserves another acquisition | Organizer task |
 | [3.22](../tasks/3.22-fabijan/RESTART.md) | Operate the UCF virtual TEM through its visible controls and verify a microscopy goal | Organizer task |
 
-## Instructions for a later batch launch
+## Worker instructions
 
 Use T3 with the Agent SDK and the **personal Codex** account on **Karla**. Request **Astra 6.2, High reasoning, Fast service** for each task. Confirm the effective host, account, model, effort and service in the launch record. Each worker receives its linked brief and these shared instructions. Keep each task’s work, provenance and outputs in a separate run directory. T3 owns allocation.
 

@@ -12,7 +12,7 @@
   "data": "UC Merced supplies four sets of 82 raw IBW scans plus rendered references. Sets 1 and 2 revisit two defects in an 85 × 85 nm field. Sets 3 and 4 revisit one defect in a 10 × 10 nm field. Each field is swept in both directions in 0.1 V steps between −2 and +2 V with duplicate scans. The numbered Slack channel added no files or instructions.",
   "reproduce": "Run python3 validation/verify_tables.py in solutions/identity for the new synthetic comparison. Run python3 check.py in solutions/validation and solutions/tracking for earlier results and open solutions/tracking/evidence.html for current curves.",
   "next": [
-    "Prepared for Fabijan’s later go on Karla with personal Codex Astra 6.2 High Fast.",
+    "Authorized for wave 1 on Karla with personal Codex Astra 6.2 High Fast. Await the prior wave and an idle host.",
     "Inventory all 328 expected scans and distinguish the two fields and opposite sweeps.",
     "Recover defect and local-background curves with registration errors and unresolved identities."
   ],

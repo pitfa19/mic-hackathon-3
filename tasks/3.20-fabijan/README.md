@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Prepared for Fabijan’s later go on Karla with personal Codex Astra 6.2 High Fast.
+1. Authorized for wave 4 on Karla with personal Codex Astra 6.2 High Fast. Await the prior wave and an idle host.
 2. Inventory the three organizer releases, including reference frames and genuine repeats.
 3. Compare phase and gradient reliability with fixed averaging at matched resolution and total exposure.
 

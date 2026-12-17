@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Prepared for Fabijan’s later go on Karla with personal Codex Astra 6.2 High Fast.
+1. Authorized for wave 1 on Karla with personal Codex Astra 6.2 High Fast. Await the prior wave and an idle host.
 2. Recover exact DP800 membership and report proxy results separately.
 3. Run the common baseline and only authentic, attributable development arms.
 

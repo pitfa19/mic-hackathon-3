@@ -28,7 +28,7 @@ From the repository root run `python3 -B tasks/2.11-fabijan/results/score-check/
 
 ## Next tests after restart
 
-1. Prepared for Fabijan’s later go on Karla with personal Codex Astra 6.2 High Fast.
+1. Authorized for wave 3 on Karla with personal Codex Astra 6.2 High Fast. Await the prior wave and an idle host.
 2. Replay the printed movie table and pooled exact-match arithmetic.
 3. Show the role of missing denominators and compatible weights in the published comparison.
 

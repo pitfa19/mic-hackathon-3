@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Prepared for Fabijan’s later go on Karla with personal Codex Astra 6.2 High Fast.
+1. Authorized for wave 4 on Karla with personal Codex Astra 6.2 High Fast. Await the prior wave and an idle host.
 2. Read the visible goal of the live UCF gold scenario on Karla.
 3. Demonstrate closed-loop control and recovery after a reversible wrong turn from a fresh reset.
 
