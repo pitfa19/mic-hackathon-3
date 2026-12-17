@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Independent synthetic group C. Learned linear made 466 transfer errors against 549 for radial. The original learned rule made 368.
+On fresh seeds, temperature transfer under changed diagonal interactions produced 17 errors in 64 cases for the learned method versus 40 for the fixed baseline. The baseline had fewer errors on the nearest-neighbor fine grid (70 versus 85 of 136) and more correct joint temperature and interaction-sign predictions (79 versus 66 of 96).
 
-Historical work used a team 32 × 32 generator. On synthetic group C the learned linear rule made 466 errors versus 549 for radial and 368 for an older learned rule. Negative-interaction transfer and middle temperatures remained difficult. A later Slavica run used 24 starts and 80 minutes. None establishes performance on the organizer’s extension.
+On four fresh switching movies, event balanced accuracy increased from 0.711 to 0.773, channel alignment from 0.739 to 0.759, and mean defect-map R² from 0.115 to 0.561. Wall-motion recall fell from 0.812 to 0.674. Historical evidence: Historical work used a team 32 × 32 generator. On synthetic group C the learned linear rule made 466 errors versus 549 for radial and 368 for an older learned rule. Negative-interaction transfer and middle temperatures remained difficult. A later Slavica run used 24 starts and 80 minutes. None establishes performance on the organizer’s extension.
 
 [Current restart brief](../../tasks/2.6-fabijan/RESTART.md) · Pre-restart review [18](../../archive/swarm/karla-reports/reviews/18.md) · negative.
 
