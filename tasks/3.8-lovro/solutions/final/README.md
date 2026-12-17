@@ -16,12 +16,13 @@ All numbers come from the official `evaluate.py`. Leaderboard = mean of the two 
 | Seeds | TEM focus/stig | Corrector | Leaderboard | Acquisitions per episode (TEM / corrector) |
 | --- | --- | --- | --- | --- |
 | dev 1–10 | **99.9** | **100** | **100.0** | 15 (max 20) / 37 (max 50) of 60 / 150 |
-| 300–339 (TEM), 400–449 (corrector): never used for tuning | 99.9 (46 × 100, 4 × 99) | 100 (60 / 60) | 99.95 | 15 / 40 (max 70) |
-| baseline (`baseline_submission.py`) | ~94 | 0 | ~47 | |
+| 300–339 (TEM), 400–449 (corrector), used in variant comparisons | 99.925 (37 × 100, 3 × 99) | 100 (50 / 50) | 99.9625 | 15.3 / 40.8 (max 21 / 70) |
+| Fresh local replay, 7001–7030 (TEM), 7001–7010 (corrector) | 99.867 | 100 | 99.933 | 14.7 / 43 (max 20 / 60) |
+| Baseline on the same fresh episodes | 93.733 | 0 | 46.867 | |
 
-Every episode across 170 evaluated seeds counted as a success, with no errors, no budget overruns and no time-limit
-hits (slowest: 4 s TEM, 22 s corrector, against limits of 120 s and 300 s). Corrector worst case: phase error
-0.96 × π/4 at 30 mrad, below the 1.0 at which the score starts to fall.
+The two historical result files include development seeds 1–10 for both tasks. Excluding them leaves
+90 episodes. Using the rounded historical task means gives 99.95. The table uses the individual episode
+scores for the historical comparison and fresh replay. [Recompute the means](../../research/replay-1217/check.py).
 
 **Tuning history (what changed and why):**
 * v1: stopped after two consecutive small corrections, offset −1.5 nm. Seeds 200–259: TEM 99.1, corrector 100,
