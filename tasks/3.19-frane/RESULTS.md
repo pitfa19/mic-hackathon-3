@@ -4,7 +4,7 @@
 
 Frane’s rule accepted 10/12. Error 1.68 percentage points, zero wrong accepts, 3.91M cost per region.
 
-Always low scored 2.40 points with one wrong accept. Always high scored 1.62 at 10.91M cost and full coverage. Models excluded the test specimen, but the decision rule was chosen after seeing errors. One region drives much of the benefit. On 240 synthetic specimens, wrong acceptance fell from 27.29% to 26.25% at equal cost and coverage. The earlier panel was inconclusive and shared bias worsened. Retain the control. Synthetic covariance correction tied the simpler estimator at 3,622 wrong accepts in 6,400. Separately, independent reconstruction matched all 96 exposed region estimates. At full coverage on 12 regions the low BSE hard estimate had 2.397 percentage points of error with one wrong stop. The two-view blend reached 2.333 with two wrong stops at double acquisition cost. Keep low BSE.
+Always low scored 2.40 points with one wrong accept. Always high scored 1.62 at 10.91M cost and full coverage. Models excluded the test specimen, but the decision rule was chosen after seeing errors. One region drives much of the benefit. On 240 synthetic specimens, wrong acceptance fell from 27.29% to 26.25% at equal cost and coverage. The earlier panel was inconclusive and shared bias worsened. Retain the control. Synthetic covariance correction tied the simpler estimator at 3,622 wrong accepts in 6,400. Separately, independent reconstruction matched all 96 exposed region estimates. At full coverage on 12 regions the low BSE hard estimate had 2.397 percentage points of error with one wrong stop. The two-view blend reached 2.333 with two wrong stops at double acquisition cost. Keep low BSE. Independent synthetic check. Switching based on disagreement added 435 wrong accepts against always applying correction. This experiment uses generated specimens.
 
 Last review [02](../../archive/swarm/karla-reports/reviews/02.md) · blocked or inconclusive.
 
@@ -21,6 +21,7 @@ Last review [02](../../archive/swarm/karla-reports/reviews/02.md) · blocked or 
 - [tasks/3.19-frane/research/experiments/3.19-r2.md](../../tasks/3.19-frane/research/experiments/3.19-r2.md)
 - [tasks/3.19-frane/research/zou47-audit-0200.json](../../tasks/3.19-frane/research/zou47-audit-0200.json)
 - [tasks/3.19-frane/research/zou47-audit-0224.json](../../tasks/3.19-frane/research/zou47-audit-0224.json)
+- [tasks/3.19-frane/research/zou47-audit-0244.json](../../tasks/3.19-frane/research/zou47-audit-0244.json)
 
 ## Independent checks
 

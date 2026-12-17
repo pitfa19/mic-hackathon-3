@@ -10,7 +10,7 @@ Reconstruct skipped microscope lines, estimate uncertainty and predict where the
 
 **Local evidence** · 25% missing rows, 41.31 → 41.71 dB on 24 SICM frames. Texture fidelity fell.
 
-Horizontal smoothing improved PSNR on all 24 frames but worsened spectrum error on every frame at both dropout rates. Eighteen frames share one series. The separate 39.70 dB baseline used another draw. Regression alone gave lower loss on 14 of 16 fresh synthetic fields, averaging 0.001136 versus 0.001244 for coherent reconstruction. The third comparator failed verification after saving its rows.
+Horizontal smoothing improved PSNR on all 24 frames but worsened spectrum error on every frame at both dropout rates. Eighteen frames share one series. The separate 39.70 dB baseline used another draw. Regression alone gave lower loss on 14 of 16 fresh synthetic fields, averaging 0.001136 versus 0.001244 for coherent reconstruction. The third comparator failed verification after saving its rows. Independent synthetic check. Ridge reduced pooled error by 11.52% against coherent reconstruction and won 15 of 16 scenes.
 
 Last review [01](../../archive/swarm/karla-reports/reviews/01.md) · local gain. Credit applies only to the replayed comparison.
 

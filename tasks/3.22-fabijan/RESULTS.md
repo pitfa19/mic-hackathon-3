@@ -4,7 +4,7 @@
 
 Mini recorded 9/10 automated successes, including 9/9 revised starts in one UCF scenario
 
-All four deliberate wrong turns reportedly recovered. The fixed 1280 × 800 viewport, persistent indicators and unpinned simulator revision limit transfer. Two exploratory sessions consumed the remaining attempts. On synthetic screens, 18 pairs of identical histories required opposite actions. A rule using only the current trace must miss at least 18 of 378. The small-text reader improved four of 21 scenario types, but false stops increased from 20 to 40 on the development panel. No safety claim. On 480 fresh synthetic offset traces, redraw detection completed 400 correctly with 32 false completions. The guard completed 240 correctly without a false completion. Reject redraw detection under the safety rule. Independent local replay (Synthetic histories only). The guard completed 416 of 704 traces with zero false completions. Delta and one-repeat waiting completed 512 and 576 but made 64 and 96 false completions. Retain the guard for this comparison.
+All four deliberate wrong turns reportedly recovered. The fixed 1280 × 800 viewport, persistent indicators and unpinned simulator revision limit transfer. Two exploratory sessions consumed the remaining attempts. On synthetic screens, 18 pairs of identical histories required opposite actions. A rule using only the current trace must miss at least 18 of 378. The small-text reader improved four of 21 scenario types, but false stops increased from 20 to 40 on the development panel. No safety claim. On 480 fresh synthetic offset traces, redraw detection completed 400 correctly with 32 false completions. The guard completed 240 correctly without a false completion. Reject redraw detection under the safety rule. Independent local replay (Synthetic histories only). The guard completed 416 of 704 traces with zero false completions. Delta and one-repeat waiting completed 512 and 576 but made 64 and 96 false completions. Retain the guard for this comparison. Independent synthetic check. Recovery completed 976 of 1,360 traces against 880 for each control. It still made 192 wrong moves. The scorer ignored 752 open or close actions on negative histories. No operational safety claim.
 
 Last review [04](../../archive/swarm/karla-reports/reviews/04.md) · blocked or inconclusive.
 
@@ -19,6 +19,7 @@ Last review [04](../../archive/swarm/karla-reports/reviews/04.md) · blocked or 
 - [tasks/3.22-fabijan/research/zou47-audit.json](../../tasks/3.22-fabijan/research/zou47-audit.json)
 - [tasks/3.22-fabijan/research/zou47-audit-0224.json](../../tasks/3.22-fabijan/research/zou47-audit-0224.json)
 - [tasks/3.22-fabijan/research/zou47-audit-0235.json](../../tasks/3.22-fabijan/research/zou47-audit-0235.json)
+- [tasks/3.22-fabijan/research/zou47-audit-0244.json](../../tasks/3.22-fabijan/research/zou47-audit-0244.json)
 
 ## Independent checks
 

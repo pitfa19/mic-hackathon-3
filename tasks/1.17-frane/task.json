@@ -8,7 +8,7 @@
   "goal": "Identify individual grains and compare size distributions across three oxide compositions.",
   "scoring": "No official numeric score or reference outlines are available. The local test measures boundary stability under scale changes.",
   "best": "No stability wins across nine fields. Grain accuracy remains unknown.",
-  "findings": "Height-only segmentation counted about 205 to 223 grains per field. Similar counts on randomized images undermine that interpretation. Independent replay reproduced the masks but found no reliable benefit from adding dielectric contrast. Synthetic partition error fell from 0.183 to 0.121 against unaligned fusion. The alignment undid the generator shift. An exploratory grain-size distribution check worsened against height alone. On 24 synthetic fields, guarded fusion lowered partition error from 0.2335 to 0.1928. It lost on all eight weak-streak fields.",
+  "findings": "Height-only segmentation counted about 205 to 223 grains per field. Similar counts on randomized images undermine that interpretation. Independent replay reproduced the masks but found no reliable benefit from adding dielectric contrast. Synthetic partition error fell from 0.183 to 0.121 against unaligned fusion. The alignment undid the generator shift. An exploratory grain-size distribution check worsened against height alone. On 24 synthetic fields, guarded fusion lowered partition error from 0.2335 to 0.1928. It lost on all eight weak-streak fields. Independent synthetic check. Partition loss fell from 0.191726 to 0.170552 but weak streaks regressed. Retain the control.",
   "data": "The release lists 36 Park TIFFs across HZO, HfO₂ and ZrO₂. It supplies surface potential in place of deflection and lacks processing labels and independent outlines.",
   "reproduce": "Use park.py to read calibrated values from tag 50434. The seg117.py loader contains a machine-specific import path that needs local resolution. Review 28 records the matched masks and scale tests.",
   "next": [
@@ -24,6 +24,7 @@
     "tasks/1.17-frane/baseline/sweep117.py",
     "archive/swarm/karla-reports/reviews/28.md",
     "tasks/1.17-frane/research/zou47-audit-0158.json",
-    "tasks/1.17-frane/research/zou47-audit-0224.json"
+    "tasks/1.17-frane/research/zou47-audit-0224.json",
+    "tasks/1.17-frane/research/zou47-audit-0244.json"
   ]
 }

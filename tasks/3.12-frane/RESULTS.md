@@ -4,7 +4,7 @@
 
 Level 1 replay 0.1735 single click vs 0.1367 fixed repeat
 
-Repeating a click undid successful valve actions. A single click matched the conditional policy on binary outcomes in eight clicks versus thirteen. Frane’s development oracle reads the page structure and cannot establish a screenshot score. In offline synthetic cases, retrying after delay reduced failure from 50.0% to 37.2%. Clicks rose from 0.75 to 1.15 and duplicate deliveries reached 5%. The replay reused the same grid, limiting independence. On 4,800 synthetic scripts the new rule avoided 118 settled failures but lost 40 verified successes versus double checking. Keep the control. Independent local replay (Synthetic west layout). On a held-out layout, panel recovery cut misses from 60% to 40% at equal action cost without wrong clicks. This test covers a subset of possible layouts.
+Repeating a click undid successful valve actions. A single click matched the conditional policy on binary outcomes in eight clicks versus thirteen. Frane’s development oracle reads the page structure and cannot establish a screenshot score. In offline synthetic cases, retrying after delay reduced failure from 50.0% to 37.2%. Clicks rose from 0.75 to 1.15 and duplicate deliveries reached 5%. The replay reused the same grid, limiting independence. On 4,800 synthetic scripts the new rule avoided 118 settled failures but lost 40 verified successes versus double checking. Keep the control. Independent local replay (Synthetic west layout). On a held-out layout, panel recovery cut misses from 60% to 40% at equal action cost without wrong clicks. This test covers a subset of possible layouts. Independent synthetic check. Retrying early added 30 failures, 53 false claims and 136 clicks against delayed retry.
 
 Last review [02](../../archive/swarm/karla-reports/reviews/02.md) · local gain. Credit applies only to the replayed comparison.
 
@@ -21,6 +21,7 @@ Last review [02](../../archive/swarm/karla-reports/reviews/02.md) · local gain.
 - [tasks/3.12-frane/research/zou47-audit-0200.json](../../tasks/3.12-frane/research/zou47-audit-0200.json)
 - [tasks/3.12-frane/research/zou47-audit-0224.json](../../tasks/3.12-frane/research/zou47-audit-0224.json)
 - [tasks/3.12-frane/research/zou47-audit-0235.json](../../tasks/3.12-frane/research/zou47-audit-0235.json)
+- [tasks/3.12-frane/research/zou47-audit-0244.json](../../tasks/3.12-frane/research/zou47-audit-0244.json)
 
 ## Independent checks
 

@@ -8,7 +8,7 @@
   "goal": "Locate each high-magnification tomogram inside a shared medium-resolution volume and measure alignment quality.",
   "scoring": "The RFI notebook transforms the lower-resolution volume before projecting three central bands. Revision 07daee43 uses 11, 10 and 11 planes despite the brief specifying three groups of ten.",
   "best": "Only 33/150 medium planes in the historical projection test. No verified 3D result.",
-  "findings": "The best image correlation and structural similarity came from different depths in a truncated volume. None of the 14 high volumes provides independent evidence about a second medium specimen. Synthetic replay recovered all 48 poses. Each comparison with the two closest controls rested on two groups out of 24, with uncertainty reaching zero gain. Independent synthetic off-grid replay reduced mean corner error from 5.869 to 0.201 voxels across 72 volumes. The candidate searched more angles. Real registration remains unverified.",
+  "findings": "The best image correlation and structural similarity came from different depths in a truncated volume. None of the 14 high volumes provides independent evidence about a second medium specimen. Synthetic replay recovered all 48 poses. Each comparison with the two closest controls rested on two groups out of 24, with uncertainty reaching zero gain. Independent synthetic off-grid replay reduced mean corner error from 5.869 to 0.201 voxels across 72 volumes. The candidate searched more angles. Real registration remains unverified. Independent synthetic check. Angular refinement cut corner error by 28.6% against grid search. All three methods missed the same five corrupted translations.",
   "data": "One pair is on Fabijan’s laptop under registration/data. High ts_007 is 552×552×68 at 11 Å and medium ts_014 is 1122×1122×150 at 40 Å. Both file sizes equal their header dimensions. Publisher checksums cover the archives only, so the extracted members are unchecked against them. The other 13 high volumes are absent.",
   "reproduce": "The historical projection test uses python3 scripts/rfi_match.py 1.6 from registration with local MRC files. It cannot reproduce the full 3D scorer. The complete medium volume is under data/et_med_full and a truncated 33-plane copy under data/et_med.",
   "next": [
@@ -24,6 +24,7 @@
     "tasks/1.6-fabijan/research/experiments/1.6-r2.md",
     "tasks/1.6-fabijan/research/methods/1.6-r2.md",
     "tasks/1.6-fabijan/research/zou47-audit-0158.json",
-    "tasks/1.6-fabijan/research/zou47-audit-0224.json"
+    "tasks/1.6-fabijan/research/zou47-audit-0224.json",
+    "tasks/1.6-fabijan/research/zou47-audit-0244.json"
   ]
 }

@@ -8,7 +8,7 @@
   "goal": "Reconstruct skipped microscope lines, estimate uncertainty and predict where the next frame needs measurements.",
   "scoring": "Measure error, peak signal-to-noise ratio (PSNR), structural similarity and correlation on missing pixels. Preserve measured pixels and check calibration, texture and scan cost.",
   "best": "25% missing rows, 41.31 → 41.71 dB on 24 SICM frames. Texture fidelity fell.",
-  "findings": "Horizontal smoothing improved PSNR on all 24 frames but worsened spectrum error on every frame at both dropout rates. Eighteen frames share one series. The separate 39.70 dB baseline used another draw. Regression alone gave lower loss on 14 of 16 fresh synthetic fields, averaging 0.001136 versus 0.001244 for coherent reconstruction. The third comparator failed verification after saving its rows.",
+  "findings": "Horizontal smoothing improved PSNR on all 24 frames but worsened spectrum error on every frame at both dropout rates. Eighteen frames share one series. The separate 39.70 dB baseline used another draw. Regression alone gave lower loss on 14 of 16 fresh synthetic fields, averaging 0.001136 versus 0.001244 for coherent reconstruction. The third comparator failed verification after saving its rows. Independent synthetic check. Ridge reduced pooled error by 11.52% against coherent reconstruction and won 15 of 16 scenes.",
   "data": "Zenodo 24306933 contains 590 SICM images in a 44.4 MB archive. Use the tracked split for the 24 aliases. No STEM data in this record.",
   "reproduce": "Restore the split12.json aliases in recon-a/run12/clean. Use the starter kit seed 0 masks at 25% and 50%, then run python3 scripts/inpaint12.py run12/scar25 run12/recon25 from recon-a in a fresh copy. This reproduces the baseline only. Review 01 records the smoothing comparison.",
   "next": [
@@ -26,6 +26,7 @@
     "tasks/1.2-fabijan/research/experiments/1.2-r3.md",
     "tasks/1.2-fabijan/solutions/fill12/run12.py",
     "tasks/1.2-fabijan/results/run12/m_linear25/run.json",
-    "tasks/1.2-fabijan/research/zou47-audit-0224.json"
+    "tasks/1.2-fabijan/research/zou47-audit-0224.json",
+    "tasks/1.2-fabijan/research/zou47-audit-0244.json"
   ]
 }
