@@ -20,7 +20,7 @@ The earlier local diagnostic measured lattice length error and like-element posi
 
 ## Data and access
 
-Both Parquet files are on Fabijan’s laptop under gyms-data/hf, and the training file matches its recorded SHA256. The release lists 3,155 training and 352 test images. Training IDs carry the chemical formula, which allows grouped splits. The test file includes answers, so only a scorer may read them.
+Both Parquet files are on Fabijan’s laptop under gyms-data/hf, and the training file matches its recorded SHA256. The release lists 3,155 training and 352 test images. Training IDs carry the chemical formula, which allows grouped splits. The test file includes answers, so only a scorer may read them. Karla verified the 112,712,527-byte training file against its published SHA256. The test file was excluded from this check.
 
 ## Reproduction
 

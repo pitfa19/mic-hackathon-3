@@ -9,7 +9,7 @@
   "scoring": "The recorded metric is region overlap. Independent discontinuity labels are missing, so the requested reliability measure is unavailable.",
   "best": "Historical inner-region overlap 0.866 on 52 tiles. No discontinuity score.",
   "findings": "The earlier model and annotations use different outer-region definitions. Training overlap is unknown. The later recovery check produced no new score.",
-  "data": "Only the public annotated 640p subset was approved. All 52 images are on Fabijan’s laptop under bio-seg/dl_tilebac and total 8,076,598 bytes, matching the roster. The image missed on Karla is present with the expected SHA256. Discontinuity labels are still missing.",
+  "data": "All 52 approved public annotated 640p images are present on the laptop and Karla. The Karla files passed individual SHA256 checks and total 8,076,598 bytes. Weights remain unopened. Discontinuity labels are missing.",
   "reproduce": "Count the 52 JPEGs under bio-seg/dl_tilebac/ds and compare their total size with the roster. The two weight files stay unopened until Fabijan approves loading them in isolation.",
   "next": [
     "Define membrane discontinuity from the existing COCO annotations or request labels from the organizer.",

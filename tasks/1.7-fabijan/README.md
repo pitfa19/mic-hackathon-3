@@ -20,7 +20,7 @@ Use transformed-volume structural similarity and absolute difference across thre
 
 ## Data and access
 
-Zenodo 25072419 supplied verified planar pairs for slabs 10, 11 and 15. Three X-ray volumes were reported verified. The tracked Slab10.zip acquisition plan lacks a final EM checksum receipt.
+Zenodo 25072419 supplied verified planar pairs for slabs 10, 11 and 15. Three X-ray volumes were reported verified. Karla verified Slab10.zip from record 25104872 against the published MD5 at 15,410,274,627 bytes. Its directory lists ten MRC files. Physical correspondence is unverified.
 
 ## Reproduction
 
@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Confirm Slab10.zip has a verified final receipt before treating it as available.
+1. Check the voxel spacing, axes and specimen identifiers of the ten Slab10 volumes against the X-ray record.
 2. Establish corresponding landmarks or document the remaining validation gap.
 3. Compare a 3D transform with a depth-order control, keeping all samples contributing to the 11/10/11 scored bands separate.
 

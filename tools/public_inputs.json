@@ -1,0 +1,47 @@
+[
+  {
+    "task": "1.5",
+    "name": "wrinkle705_00.h5",
+    "size": 13968325110,
+    "md5": "md5:7bb5cad9111143cb4114b6942ba735ac",
+    "sha256": "e9001d695811b36e56ee0dda147bcfe6fd9e48077dca96bf04ad3b7445892301",
+    "source": "https://zenodo.org/api/records/24968106/files/wrinkle705_00.h5/content"
+  },
+  {
+    "task": "1.7",
+    "name": "Slab10.zip",
+    "size": 15410274627,
+    "md5": "md5:a9e048339ccbf7c3be94b639da9c6f64",
+    "sha256": "efeb08ecfb8f5912fea4e51e53763460b98cd28830c75e501b7b846c85f9abc9",
+    "source": "https://zenodo.org/api/records/25104872/files/Slab10.zip/content"
+  },
+  {
+    "task": "1.18",
+    "name": "various_exp_data.zip",
+    "size": 41089350,
+    "sha256": "d11115da334ffbb41daa8c8c61b4ac0f95913fd3e0dc37c47785b9d8daa55942",
+    "source": "https://zenodo.org/records/10887716"
+  },
+  {
+    "task": "2.8",
+    "name": "train-00000-of-00001.parquet",
+    "size": 112712527,
+    "sha256": "f42c8853b99fac8c1d114baa1621f220171a6e4ee7967cf0b0ce5538df2cdddd",
+    "source": "https://huggingface.co/datasets/knc6/microscopygpt-c2db-stem"
+  },
+  {
+    "task": "3.5",
+    "name": "CoPc_Current_FrequencyShift_clean.h5",
+    "size": 286240479,
+    "sha256": "441277179fea0e882d7c50afa135e35f4babb768d755e1be87d7068359a32398",
+    "source": "https://zenodo.org/records/25105350"
+  },
+  {
+    "task": "3.20",
+    "name": "stack_ref_minus.dm4",
+    "size": 1709271290,
+    "md5": "md5:d2b7df07e63d8894becc7ceedc9a43a5",
+    "sha256": "d7a54b5d6707b00d86c24b15a8f2454b23d2671ab360397dc1c9eed23bdb3973",
+    "source": "https://zenodo.org/records/21108532/files/stack_ref_minus.dm4"
+  }
+]

@@ -18,6 +18,8 @@ Last review [06](../../archive/swarm/karla-reports/reviews/06.md) · blocked or 
 - [tasks/1.7-fabijan/research/experiments/1.7-r2.md](../../tasks/1.7-fabijan/research/experiments/1.7-r2.md)
 - [tasks/1.7-fabijan/research/methods/1.7-r3.md](../../tasks/1.7-fabijan/research/methods/1.7-r3.md)
 - [archive/swarm/karla-reports/Selection.md](../../archive/swarm/karla-reports/Selection.md)
+- [tools/public_inputs.json](../../tools/public_inputs.json)
+- [tools/verify_input.py](../../tools/verify_input.py)
 
 ## Independent checks
 
