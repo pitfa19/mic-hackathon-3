@@ -39,7 +39,9 @@ def row(name, cal, model, acc, where):
                 break_even_curves_vs_lossless=round((cal * (RAW - SHORT) + model) / (LOSSLESS - SHORT)))
 rows = [dict(method="raw, one channel", calibration_curves=0, model_bytes=0, accuracy_curve_error_pct=0.0, accuracy_rows="exact", total_bytes=int(N * RAW), vs_raw=1.0, vs_lossless=round(LOSSLESS / RAW, 2)),
         dict(method="ordinary lossless (difference, shuffle, zlib)", calibration_curves=0, model_bytes=0, accuracy_curve_error_pct=0.0, accuracy_rows="exact", total_bytes=int(N * LOSSLESS), vs_raw=round(RAW / LOSSLESS, 2), vs_lossless=1.0)]
-rows.append(dict(method="straight lines through 15 even points", calibration_curves=0, model_bytes=0, accuracy_curve_error_pct=final_rows["linear"]["rmse"][0], accuracy_rows="final rows 75-99 (development rows: 5.70)",
+rows.append(dict(method="straight lines through 15 even points, development rows", calibration_curves=0, model_bytes=0, accuracy_curve_error_pct=lin_dev, accuracy_rows="development rows 0-69",
+                 total_bytes=int(N * SHORT), vs_raw=round(RAW / SHORT, 2), vs_lossless=round(LOSSLESS / SHORT, 2)))
+rows.append(dict(method="straight lines through 15 even points", calibration_curves=0, model_bytes=0, accuracy_curve_error_pct=final_rows["linear"]["rmse"][0], accuracy_rows="final rows 75-99",
                  total_bytes=int(N * SHORT), vs_raw=round(RAW / SHORT, 2), vs_lossless=round(LOSSLESS / SHORT, 2)))
 for c in (200, 500, 1000):
     rows.append(row("simpler version (one Gaussian, even points)", c, SIMPLE_MODEL, simple_acc[c], "development rows 0-69"))
@@ -49,12 +51,12 @@ rows.append(row("final method", 7000, FINAL_MODEL, fin_acc[7000], "final rows 75
 out = dict(curves=N, points=M, bytes_per_curve=dict(raw=RAW, lossless=LOSSLESS, short=SHORT), straight_lines_curve_error_dev=lin_dev,
            straight_lines_curve_error_final=final_rows["linear"]["rmse"][0], rows=rows,
            note="Total = calibration curves at full size + the other curves as 15 int16 values + model. Straight lines through the same 15 points need no calibration and no model "
-                f"(total {int(N * SHORT)} B) but have {final_rows['linear']['rmse'][0]} % curve error on the final rows. "
+                f"(total {int(N * SHORT)} B) but have {lin_dev} % curve error on the development rows and {final_rows['linear']['rmse'][0]} % on the final rows. Compare a final-method value only with the straight-lines value from the same rows (development 0-69: 5.70 against 1.25, 1.12, 1.06; final 75-99: 7.21 against 1.07). "
                 "Reusing calibration curves for another map is NOT measured, and the new-material test shows it can fail.")
 (ROOT / "results/datasize.json").write_text(json.dumps(out, indent=1) + "\n")
 lines = [f"10,000 curves (one 100 x 100 map), 15 of 150 points. Raw {int(N*RAW):,} B, ordinary lossless {int(N*LOSSLESS):,} B, straight lines through 15 points {int(N*SHORT):,} B (no model, no calibration).",
-         f"{'method':46s}{'calib':>6s}{'model B':>9s}{'curve err %':>12s}{'total kB':>10s}{'vs raw':>8s}{'vs lossless':>12s}{'total kB, calib lossless':>26s}{'break-even curves':>19s}"]
+         f"{'method':58s}{'calib':>6s}{'model B':>9s}{'curve err %':>12s}{'rows':>6s}{'total kB':>10s}{'vs raw':>8s}{'vs lossless':>12s}{'total kB, calib lossless':>26s}{'break-even curves':>19s}"]
 for r in rows:
-    lines.append(f"{r['method']:46s}{r['calibration_curves']:6d}{r['model_bytes']:9d}{r['accuracy_curve_error_pct']:12.2f}{r['total_bytes']/1e3:10.1f}{r['vs_raw']:7.2f}x{r['vs_lossless']:11.2f}x"
+    lines.append(f"{r['method']:58s}{r['calibration_curves']:6d}{r['model_bytes']:9d}{r['accuracy_curve_error_pct']:12.2f}{ {'development':'dev','final':'final','exact':'-'}[r['accuracy_rows'].split(' ')[0]]:>6s}{r['total_bytes']/1e3:10.1f}{r['vs_raw']:7.2f}x{r['vs_lossless']:11.2f}x"
                  + (f"{r['total_bytes_calibration_lossless']/1e3:18.1f} ({r['vs_lossless_calibration_lossless']:.2f}x){r['break_even_curves_vs_lossless']:11,d}" if "total_bytes_calibration_lossless" in r else ""))
 (HERE / "datasize.txt").write_text("\n".join(lines) + "\n"); print("\n".join(lines))

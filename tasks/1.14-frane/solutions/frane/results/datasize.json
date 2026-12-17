@@ -30,11 +30,21 @@
    "vs_lossless": 1.0
   },
   {
+   "method": "straight lines through 15 even points, development rows",
+   "calibration_curves": 0,
+   "model_bytes": 0,
+   "accuracy_curve_error_pct": 5.7,
+   "accuracy_rows": "development rows 0-69",
+   "total_bytes": 320000,
+   "vs_raw": 9.44,
+   "vs_lossless": 5.19
+  },
+  {
    "method": "straight lines through 15 even points",
    "calibration_curves": 0,
    "model_bytes": 0,
    "accuracy_curve_error_pct": 7.214,
-   "accuracy_rows": "final rows 75-99 (development rows: 5.70)",
+   "accuracy_rows": "final rows 75-99",
    "total_bytes": 320000,
    "vs_raw": 9.44,
    "vs_lossless": 5.19
@@ -168,5 +178,5 @@
    "break_even_curves_vs_lossless": 14678
   }
  ],
- "note": "Total = calibration curves at full size + the other curves as 15 int16 values + model. Straight lines through the same 15 points need no calibration and no model (total 320000 B) but have 7.214 % curve error on the final rows. Reusing calibration curves for another map is NOT measured, and the new-material test shows it can fail."
+ "note": "Total = calibration curves at full size + the other curves as 15 int16 values + model. Straight lines through the same 15 points need no calibration and no model (total 320000 B) but have 5.7 % curve error on the development rows and 7.214 % on the final rows. Compare a final-method value only with the straight-lines value from the same rows (development 0-69: 5.70 against 1.25, 1.12, 1.06; final 75-99: 7.21 against 1.07). Reusing calibration curves for another map is NOT measured, and the new-material test shows it can fail."
 }

@@ -72,6 +72,15 @@ class DataSize(unittest.TestCase):
         cls.d = J("results/datasize.json"); cls.mb = J("datasize/model_bytes.json"); cls.rows = {(r["method"], r["calibration_curves"]): r for r in cls.d["rows"]}
         cls.readme = (ROOT / "README.md").read_text()
 
+    def test_straight_lines_shown_for_both_row_sets(self):
+        """Final-method values from development rows must stand next to the straight-lines value of the same rows (5.70), final values next to 7.21."""
+        dev = self.rows["straight lines through 15 even points, development rows", 0]; fin = self.rows["straight lines through 15 even points", 0]
+        self.assertEqual((round(dev["accuracy_curve_error_pct"], 2), round(fin["accuracy_curve_error_pct"], 2)), (5.70, 7.21))
+        self.assertEqual(dev["total_bytes"], fin["total_bytes"], 320_000)
+        self.assertIn("5.70", (ROOT / "README.md").read_text().split("## Data size")[1].split("## Where it loses")[0])
+        tex = (SUB / "paper/main.tex").read_text(); self.assertRegex(tex, r"Straight lines & 0 & 5\.70\\textsuperscript\{a\} / 7\.21")
+        self.assertIn("5.70", (SUB / "OWNER_TODO.md").read_text().split("Data size, one map")[1][:400])
+
     def test_bytes_per_curve_and_models(self):
         self.assertEqual(self.d["bytes_per_curve"], {"raw": 302.0, "lossless": 166.0, "short": 32.0})
         self.assertEqual(self.mb["final_method_total_bytes"], 8 * (1 + 150 + 150 * 15) * 4 + 15 + 4)

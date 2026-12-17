@@ -63,8 +63,8 @@ One map of 10,000 curves, 15 of 150 points. A learned method must first measure 
 
 | Method | Calibration curves | Curve error, % | Total | Against raw 3,020 kB | Against lossless 1,660 kB |
 |---|---:|---:|---:|---:|---:|
-| Straight lines, 15 points | 0 | 7.21 (final rows) | 320 kB | 9.4 | 5.2 |
-| Simpler version | 200 | 2.21 (development) | 383 kB | 7.9 | 4.3 |
+| Straight lines, 15 points | 0 | 5.70 (development rows) and 7.21 (final rows) | 320 kB | 9.4 | 5.2 |
+| Simpler version | 200 | 2.21 (development rows) | 383 kB | 7.9 | 4.3 |
 | Simpler version | 500 | 2.14 | 464 kB | 6.5 | 3.6 |
 | Final method | 200 | 1.25 | 451 kB | 6.7 | 3.7 |
 | Final method | 1,000 | 1.12 | 667 kB | 4.5 | 2.5 |
@@ -72,7 +72,7 @@ One map of 10,000 curves, 15 of 150 points. A learned method must first measure 
 | **Final method, the headline model** | **7,000** | **1.07 (final rows)** | **2,287 kB** | 1.3 | **0.73, larger** |
 
 - **The headline model (7,000 calibration curves) needs more bytes than ordinary lossless compression for a 10,000-curve map**: 2.29 MB against 1.66 MB. It only becomes smaller for maps of more than 14,678 curves. The old "9.4 times fewer bytes per curve" counted only the 15 stored values and is withdrawn. 302 against 32 bytes is true for the stored values only, and only straight lines come without calibration curves and model.
-- With fewer calibration curves the trade is real: 200 curves cost 451 kB for 1.25 %, 1,000 curves 667 kB for 1.12 %. Straight lines cost 320 kB for 7.21 %.
+- With fewer calibration curves the trade is real: 200 curves cost 451 kB for 1.25 %, 1,000 curves 667 kB for 1.12 %. Straight lines cost 320 kB for 5.70 % on the development rows (the rows of the 1.25, 1.12 and 1.06 %) and 7.21 % on the final rows (the rows of the 1.07 %).
 - If the calibration curves are themselves stored with lossless compression (166 bytes) the totals are smaller, see `total_bytes_calibration_lossless` in the json (final method, 1,000 curves: 531 kB, 3.1 times smaller than lossless; 7,000 curves: 1,335 kB, 1.24 times).
 - Accuracy next to each size is a **measured** value only: final method rows 0-69, calibration curves drawn at random from the training rows, mean of 5 draws (5,000 means every training curve of a test, about 5,000 to 5,500); simpler version rows 0-69; 7,000 is the final-rows number, on a different set of rows. Curves picked from consecutive rows give slightly worse numbers ([measurements/ntrain_final_method_15.txt](measurements/ntrain_final_method_15.txt)).
 - Reusing calibration curves for another map is not measured, and the new-material test below shows that it can fail. The simple save of bytes per map is therefore only the single-map case.
