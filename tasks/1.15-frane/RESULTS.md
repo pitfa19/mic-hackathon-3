@@ -4,7 +4,7 @@
 
 Verified timing agreement within two samples rose from 55.50% to 59.82% on one scan.
 
-The linear change-point fit reduced the mean gap from 3.25 to 2.74 samples. With the same shuffle seed its advantage above chance grew only 0.14 percentage points. A constant detector could agree perfectly. A later fit dropped to 55.51%. Synthetic onset error improved in four additional strata. Both measured consistency checks failed. The paired gap grew in every block. Independent local replay (synthetic diagnostic). The onset rule responded to 97.08% of shifts, below the required 98%. Independent synthetic check. The shape fit reduced onset error from 0.7625 to 0.5225 samples against fixed onset. Paired agreement deteriorated.
+The linear change-point fit reduced the mean gap from 3.25 to 2.74 samples. With the same shuffle seed its advantage above chance grew only 0.14 percentage points. A constant detector could agree perfectly. A later fit dropped to 55.51%. Synthetic onset error improved in four additional strata. Both measured consistency checks failed. The paired gap grew in every block. Independent local replay (synthetic diagnostic). The onset rule responded to 97.08% of shifts, below the required 98%. Independent synthetic check. The shape fit reduced onset error from 0.7625 to 0.5225 samples against fixed onset. Paired agreement deteriorated. Independent synthetic check. The blend reduced labelled onset error to 0.490 samples versus 0.554 for shoulder and 0.724 for fixed. It passed replay, but both pairing checks against fixed failed on the first panel.
 
 Last review [08](../../archive/swarm/karla-reports/reviews/08.md) · local gain. Credit applies only to the replayed comparison.
 
@@ -20,6 +20,7 @@ Last review [08](../../archive/swarm/karla-reports/reviews/08.md) · local gain.
 - [tasks/1.15-frane/research/zou47-audit-0224.json](../../tasks/1.15-frane/research/zou47-audit-0224.json)
 - [tasks/1.15-frane/research/zou47-audit-0235.json](../../tasks/1.15-frane/research/zou47-audit-0235.json)
 - [tasks/1.15-frane/research/zou47-audit-0304.json](../../tasks/1.15-frane/research/zou47-audit-0304.json)
+- [tasks/1.15-frane/research/zou47-audit-0336.json](../../tasks/1.15-frane/research/zou47-audit-0336.json)
 
 ## Independent checks
 
