@@ -12,7 +12,7 @@
   "data": "The linked Drive lists one training archive. The mini and Karla have the 1,000 beta-phase TIFFs, coordinates, metadata and recipe. The proposal describes alpha-phase A and B evaluation images and separate training patches. Those evaluation images, their references and a dedicated shared distance scorer were not located. The GitHub starter is a SrTiO₃ U-Net example.",
   "reproduce": "Use the organizer-only components of solutions/metrology. The archived full run.sh also generates team simulations. Reproduce the prior beta measurements and verify checkpoint provenance before extending the comparison.",
   "next": [
-    "Present the organizer-only extension for launch approval on the M4 mini with personal Codex Astra 6.2 High Fast.",
+    "Worker launched on the M4 mini with personal Codex Astra 6.2 High Fast. Verify organizer inputs and checkpoint provenance.",
     "Use released beta-phase images for the outer-selenium comparison and first clean/noisy review. Track SKKU alpha inputs separately.",
     "Replay the three-method comparison and deliver site errors, distance maps and histograms with coverage and exposure."
   ],
@@ -47,5 +47,6 @@
     "tasks/1.20-fabijan/research/zou47-audit-0417.json",
     "tasks/1.20-fabijan/research/zou47-audit-0508.json",
     "tasks/1.20-fabijan/research/zou47-audit-0624.json"
-  ]
+  ],
+  "progress": "working"
 }

@@ -1,6 +1,6 @@
 # 1.20 · Outer-selenium localization bias
 
-Spec for launch approval. Run on the M4 mini with the established T3 Agent SDK setup, personal Codex, Astra 6.2, high reasoning and Fast service. Extend solutions/metrology and the existing mini artifacts in ~/Documents/mic120-20261216-225825. Keep the prior run reproducible.
+Approved worker brief, launched on 17 December 2026. Run on the M4 mini with the established T3 Agent SDK setup, personal Codex, Astra 6.2, high reasoning and Fast service. Extend solutions/metrology and the existing mini artifacts in ~/Documents/mic120-20261216-225825. Keep the prior run reproducible.
 
 ## Inputs and recovery decision
 
