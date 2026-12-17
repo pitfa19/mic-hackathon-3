@@ -16,7 +16,9 @@ A model learned from 7,000 full curves (8 groups, Gaussian mixture, statistics, 
 | Peak error | 0.12 | 0.13 (tie) |
 
 - **Same map, neighbouring rows.** The 2,500 final curves are 25 neighbouring rows of one 100 x 100 map, from the sample, probe and scan the model learned from, and older versions had already scored part of them. They are not 2,500 independent cases. The honest unit is 5 blocks of 5 rows (better in 5 of 5; the intervals are rough). It is not a test on another sample, probe or instrument.
-- It saves bytes, not scan time (points were dropped in software).
+- It saves bytes, not scan time. The reduced sampling is done in software (full curves measured, 135 of 150 samples hidden); no instrument recorded fewer points.
+- **Lead with the useful operating point:** 200 to 1,000 calibration curves, 451 to 667 kB against 1,660 kB lossless, 1.25 to 1.12 % curve error (development rows). The 1.07 % above used 7,000 calibration curves and 2,287 kB, **bigger than lossless**.
+- **Extra test, after the final result** (final method on the new-material split, development rows, plan first in `new_material/PLAN_FINAL_METHOD.md`): 0 full curves 9.93 % against 4.02 % for straight lines (loses), 50 curves 1.50 %, 200 curves 1.21 %. Same map, not another sample.
 
 ## Review findings and what we found in the files
 | Finding | Checked | Result and fix |
@@ -30,14 +32,14 @@ A model learned from 7,000 full curves (8 groups, Gaussian mixture, statistics, 
 | Reproduction needs network or package install | True, small | Unchanged: `uv run` needs the package cache. Everything new (`test_ladder_datasize.py`) needs only the standard library and the saved files |
 
 ## What changed in the package
-Baseline ladder table and figure (Fig. 2a) in the paper, data-size table (Table 2), same-map text, rebuilt tests, refrozen `submission.json`, a list of what the draft video says wrongly. No locked row was scored again, `final/check.py` was not run, no raw data of the third dataset is anywhere.
+Baseline ladder table and figure (Fig. 2a) in the paper, data-size table (Table 2), same-map text, rebuilt tests, refrozen `submission.json`, a list of what the draft video says wrongly. After the strict judge: the useful operating point leads, "learned from full curves of the same kind" corrected, software subsampling stated, numpy pin loosened (2.3 to 2.5 tested), final method run on the new-material split (extra test). No locked row was scored again, `final/check.py` was not run, no raw data of the third dataset is anywhere.
 
 ## Weakest points we know of
 1. One map, one sample, one probe. The only other-map evidence uses the simpler version with 50 new full curves per map, which is calibration data too.
 2. With its calibration curves the headline model is not smaller than ordinary lossless compression of a 10,000-curve map. Only a few hundred to 1,000 calibration curves pay off, and reusing calibration curves for another map is not measured (the new-material test shows it can fail).
 3. Development numbers were chosen among about 60 variants on the same rows, so they are slightly optimistic.
 4. The final model with even points, the mean curve and cubic were never scored on the locked rows (and will not be).
-5. Failed or mixed: new material without new curves (10.79 against 4.02 %), constant offset (breaks the final method), third dataset main claim, stiffness at 15 points, time shift.
+5. Failed or mixed: new material without new curves (10.79 against 4.02 %, final method 9.93 %), constant offset (breaks the final method), third dataset main claim, stiffness at 15 points, time shift.
 
 ## Questions for you (Fabijan / Lovro)
 1. Does the paper now lead with a claim we can defend? Suggested: "about 15 points plus a model learned from a few hundred full curves of the same map".

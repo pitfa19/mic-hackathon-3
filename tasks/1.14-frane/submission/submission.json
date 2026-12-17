@@ -20,7 +20,7 @@
     "video": "",
     "paper": ""
   },
-  "results_commit": "8e0991f",
+  "results_commit": "cbcc40c",
   "headline": {
     "metric": "median curve error, RMSE in % of each curve's range, 15 of 150 points (lower is better)",
     "baseline": 7.21,
@@ -96,6 +96,20 @@
         "final_rows": 7.21,
         "note": "compare a learned value only with the straight-lines value of its own rows: development 5.70 against 1.25, 1.12, 1.06; final 7.21 against 1.07"
       }
+    },
+    "lead_useful_operating_point": {
+      "summary": "200 to 1,000 calibration curves: 451 to 667 kB for 10,000 curves against 1,660 kB for ordinary lossless compression, curve error 1.25 to 1.12 % on development rows (straight lines 5.70 %). The headline 7.21 to 1.07 % on the final rows needs 7,000 calibration curves and 2,287 kB, which is larger than lossless.",
+      "rows": "1.25 and 1.12 are development rows, 1.07 is final rows"
+    },
+    "reduced_sampling": "done in software: every curve was measured in full, 135 of 150 samples hidden; no instrument recorded fewer points",
+    "new_material_final_method_extra_test_after_final_result": {
+      "source": "solutions/frane/results/new_material_final.json (plan: new_material/PLAN_FINAL_METHOD.md, written before the run)",
+      "rows": "development rows 0-69 only, 15 points, trained on the less sticky material, tested on the sticky one; the second material is a split of the same map",
+      "straight_lines": 4.02,
+      "final_method_0_full_curves": 9.93,
+      "final_method_50_full_curves": 1.5,
+      "final_method_200_full_curves": 1.21,
+      "verdict": "loses without new full curves, wins with 50 or 200; same map, not another sample"
     }
   },
   "prior_work": [

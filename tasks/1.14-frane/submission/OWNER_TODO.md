@@ -35,12 +35,13 @@ An agent can do the steps in between: put in the links, rebuild the paper and th
 ## Facts for each paper slot
 
 **1. Summary and description (2-3 sentences)**
-- We keep 15 of 150 points and rebuild the rest, learning from full curves.
-- Final test, 2,500 curves, scored once: curve error 7.21 % with straight lines, 1.07 % with ours.
+- We keep 15 of 150 points and rebuild the rest, learning from full curves measured first. **The reduced sampling is done in software**: every curve was measured in full, 135 of 150 samples were hidden, no instrument recorded fewer points.
+- **Lead with the useful operating point:** with 200 to 1,000 calibration curves the final method needs 451 to 667 kB for 10,000 curves against 1,660 kB for lossless compression, at 1.25 to 1.12 % curve error on development rows (straight lines 5.70 %).
+- Next to it, the final test, 2,500 curves, scored once: curve error 7.21 % with straight lines, 1.07 % with ours. **That model used 7,000 calibration curves and is bigger than lossless** (2.29 against 1.66 MB).
 - Adhesion error 4.94 % and 0.53 %. Peak force is a tie (0.12 and 0.13 %).
 - **Say it right next to the headline:** the 2,500 curves are neighbouring rows of one map, the same sample, probe and scan the model learned from. They are not 2,500 independent cases, and earlier versions had already scored part of these rows (50-99 and the whole map). In 5 blocks of 5 rows ours was better in 5 of 5 (intervals from 5 blocks are rough and probably too narrow).
 - **Say what the learned curves cost:** the 7,000 calibration curves of the headline model plus the model make 2.29 MB for a 10,000-curve map, more than ordinary lossless compression (1.66 MB). 200 calibration curves cost 0.45 MB for 1.25 %, 1,000 curves 0.67 MB for 1.12 % (development rows). Straight lines cost 0.32 MB for 5.70 % on the development rows (the rows of 1.25 and 1.12 %) and 7.21 % on the final rows (the rows of 1.07 %).
-- On a new material without new full curves it loses: 4.02 % for straight lines, 10.79 % learned (simpler).
+- On a new material without new full curves it loses: 4.02 % for straight lines, 10.79 % learned (simpler version), 9.93 % (final method, extra test after the final result, development rows; the new material is a split of the same map).
 - Third dataset: the plan's main claim (5, 10 and 25 % of the points) failed, 13 and 26 points passed on 4 of 4 areas (simpler).
 
 **2. Problem**
@@ -68,6 +69,7 @@ An agent can do the steps in between: put in the links, rebuild the paper and th
 - With even points only, another model of ours (kernel ridge) gives 1.28 % at 15 points on the final rows. That is the saved number for "learned, even points" there.
 - 15 points are enough for adhesion and peak, not for stiffness. The stiff/soft map agrees 0.77 with the full one (1 is identical), and 0.90 with 38 points (simpler).
 - **The loss:** on a material it has never seen, 10.79 % against 4.02 % for straight lines. 50 full curves of the new material bring it to 3.17 % (simpler).
+- **Extra test after the final result** (final method, same test, development rows, plan written first in `new_material/PLAN_FINAL_METHOD.md`, mean of 3 random draws of the added curves): 0 curves 9.93 % (loses, peak 0.85 against 0.29 %), 50 curves 1.50 %, 200 curves 1.21 %, straight lines 4.02 %. Same map, not another sample or probe. Call it "extra test, after the final result".
 - Second dataset, 12 maps from another instrument: with 50 full curves of the new map it won on 12 of 12. About 7 times smaller error on 9 maps used in development, about 5.5 times on 3 final maps (simpler).
 - **Offset test** (development rows, 15 points): with an offset of 25 % our final method goes from 1.06 % to about 12 %. Straight lines stay at 5.70 %, so we lose. The offset-safe version stays at 1.08 %.
 - **Third dataset, mixed result** (simpler). Mixed plastics, 4 separate areas, 50 full curves of each map first, scored once. **Passed:** with 13 and 26 points it beat straight lines on all 4 areas. **Failed:** our main claim was for 5, 10 and 25 % of the points, and that did not hold, mostly because of adhesion. On one material (PS-LDPE) with 25 % of the points, straight lines had 2.4 times less error. If you mention this dataset, please give both halves.
@@ -83,7 +85,7 @@ An agent can do the steps in between: put in the links, rebuild the paper and th
 - A warning signal caught 94 % of the failures, but about 60 % of the good cases also gave an alarm (70 % on the final maps).
 - The final rows are neighbouring rows of the same map, sample, probe and scan as the learning curves, and older methods had been scored on them before. They are not completely fresh and not independent cases.
 - Nobody has tried this on the instrument. We removed points in software.
-- The test that would settle it: a new sample, recorded with fewer points on the real instrument, with 0, 50 and 200 full curves.
+- The final method was run on the new-material split (see the extra test above). The test that would settle it: a different sample, recorded with fewer points on the real instrument, with 0, 50 and 200 full curves.
 
 ## Facts for the narration, shot by shot
 
