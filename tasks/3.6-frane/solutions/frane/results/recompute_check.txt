@@ -1,0 +1,3 @@
+spec tubes max|diff| log, v1, v2 (nm), seconds
+S1 20 0.00e+00 0.00e+00 0.00e+00 2.4
+S12 49 0.00e+00 0.00e+00 0.00e+00 3.3

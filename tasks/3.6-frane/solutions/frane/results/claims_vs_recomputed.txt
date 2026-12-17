@@ -1,0 +1,21 @@
+claim | stated | recomputed from the saved files | status
+public replay, log rule, mean of 25 | 0.43 | 0.4296 | matches
+public replay, agent version 1, mean of 25 | 0.152 | 0.1524 | matches
+public replay, version 2, mean of 25 | 0.169 | 0.1688 | matches
+public replay, better than the log rule | 19 | 19 | matches
+public replay, worse than the log rule | 6 | 6 | matches
+public replay without S15, S24: log rule | 0.391 | 0.3906 | matches
+public replay without S15, S24: agent | 0.158 | 0.1577 | matches
+public replay gain over the log rule | 0.277 | 0.2772 | matches
+public replay gain, standard error | 0.083 | 0.08264 | matches
+27 test recipes, agent at 60 s | 0.172 | 0.1717 | matches
+27 test recipes, log rule | 0.502 | 0.5022 | matches
+27 test recipes, better than the log rule | 22 | 22 | matches
+27 test recipes, worse than the log rule | 5 | 5 | matches
+27 test recipes, gain over the log rule | 0.33 | 0.3304 | matches
+27 test recipes, gain standard error | 0.107 | 0.1073 | matches
+27 test recipes, 95 % range upper end (report: 0.56) | 0.56 | 0.5548 | DIFFERENT, use the recomputed number
+run-to-run standard deviation of one recipe, version 1 | 0.2 | 0.2023 | matches
+length: images and log together, distribution error (nm) | 192 | 192.3 | matches
+length: log rule, distribution error (nm) | 238 | 238 | matches
+length: gain 46 nm | 46 | 45.67 | matches

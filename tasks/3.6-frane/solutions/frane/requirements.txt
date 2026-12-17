@@ -1,0 +1,6 @@
+# Python >= 3.11 (tomllib). Offline rebuild: numpy, scipy, matplotlib only. Simulation only; no data is downloaded.
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+# Live imaging (run_live.py, organiser_run.py) also needs the organiser's simulator wheel `temtwin` built from https://github.com/cab-ucf/tem_sim (GPL-3.0-or-later; see README).
+# Notebook rebuild only: nbformat

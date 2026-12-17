@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|
 | [1.14 Reconstruct sparse force curves](../tasks/1.14-frane/) | Frane | In progress | [Replayed gain](../tasks/1.14-frane/RESULTS.md) | P0 · medium | Frane writes the paper text, description and narration listed in submission/OWNER_TODO.md. The draft video is out of date and was not re-rendered, see OWNER_TODO.md. |
 | [2.10 Simulate thermal drift in AFM](../tasks/2.10-frane/) | Frane | In progress | [Replayed gain](../tasks/2.10-frane/RESULTS.md) | P0 · medium | Frane writes the paper prose, description and narration listed in submission/OWNER_TODO.md. |
-| [3.6 Estimate nanotube diameter distributions](../tasks/3.6-frane/) | Frane | In progress | [Replayed gain](../tasks/3.6-frane/RESULTS.md) | P0 · medium | Compare a specimen-specific image method against the same shared image at matched time. |
+| [3.6 Estimate nanotube diameter distributions](../tasks/3.6-frane/) | Frane | In progress | [Preliminary](../tasks/3.6-frane/RESULTS.md) | P0 · medium | Frane writes the paper prose and description listed in submission/OWNER_TODO.md. |
 | [3.13 Reusable microscopy skills](../tasks/3.13-frane/) | Frane | In progress | [Replayed gain](../tasks/3.13-frane/RESULTS.md) | P0 · medium | Separate missed particle detections from counting errors. |
 | [3.19 When to stop SEM imaging](../tasks/3.19-frane/) | Frane | In progress | [Preliminary](../tasks/3.19-frane/RESULTS.md) | P0 · medium | Frane writes the paper prose, description and narration listed in submission/OWNER_TODO.md. |
 | [1.13 Segment force spectroscopy maps](../tasks/1.13-frane/) | Frane | In progress | [Preliminary](../tasks/1.13-frane/RESULTS.md) | P1 · medium | Frane writes the paper text, description and listed owner notes in submission/OWNER_TODO.md. No video. |
