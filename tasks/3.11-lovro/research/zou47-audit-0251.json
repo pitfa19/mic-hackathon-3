@@ -1,0 +1,36 @@
+{
+  "task": "3.11",
+  "finding": "Independent synthetic check. Arc fitting reduced simulated spot-centre error from 30.048 to 8.130 mrad. Under this generator, equally plausible centres force at least 6.811714293 mrad of population mean error. That exceeds the tenfold target of 3.005 mrad. The bound does not apply to a single realized panel or to zone-axis alignment.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Synthetic diagnostic",
+      "review": "35",
+      "report_sha256": "ff9b9438951f46182cac0ffc85275644111468a1fb02a5d916e93c43b1ed1b6a",
+      "charges": [
+        {
+          "id": 1308,
+          "rc": 0
+        },
+        {
+          "id": 1328,
+          "rc": 0
+        },
+        {
+          "id": 1353,
+          "rc": 0
+        }
+      ],
+      "results": null,
+      "analytic_check": {
+        "source_sha256": "68526cdafaadf27a7d3de4213e43b3e4703e1a82406ba893816899496fa29283",
+        "through_term": 256,
+        "lower_mrad": 6.811714293,
+        "upper_mrad": 6.811714311,
+        "previous_two_terms_mrad": 6.784004092445936,
+        "meaning": "Enclosure of ambiguity contribution to expected error if both true centres are given without labels. Only the lower endpoint bounds an actual method from below. No finite-panel or zone-axis guarantee."
+      },
+      "derivation": "spot_centre_bound.py"
+    }
+  ]
+}

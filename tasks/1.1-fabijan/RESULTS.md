@@ -4,7 +4,7 @@
 
 663/664 frames had at least 20 candidate spots on the laptop. Indexing remains untested.
 
-The detector found 127,788 spots. That says little about whether each frame has the correct axis assignment. The detector also checks saturation at 255 on 32-bit images. On 144 distinguishable synthetic frames the selected aspect fit made eight mistakes, least squares made 49 and the penalized switch made four. The switch also made fewer mistakes on the earlier two panels. Original diffraction frames remain unavailable. Independent local replay (synthetic diagnostic). Indexing errors fell from 81 to 54, but aligned distortion still regressed.
+The detector found 127,788 spots. That says little about whether each frame has the correct axis assignment. The detector also checks saturation at 255 on 32-bit images. On 144 distinguishable synthetic frames the selected aspect fit made eight mistakes, least squares made 49 and the penalized switch made four. The switch also made fewer mistakes on the earlier two panels. Original diffraction frames remain unavailable. Independent local replay (synthetic diagnostic). Indexing errors fell from 81 to 54, but aligned distortion still regressed. Independent synthetic check. Shared calibration made 13 errors in 480 distinguishable synthetic frames against 46 for disk fitting. All 96 ambiguous frames retained half loss.
 
 Last review [34](../../archive/swarm/karla-reports/reviews/34.md) · blocked or inconclusive.
 
@@ -20,6 +20,7 @@ Last review [34](../../archive/swarm/karla-reports/reviews/34.md) · blocked or 
 - [archive/swarm/karla-reports/reviews/34.md](../../archive/swarm/karla-reports/reviews/34.md)
 - [tasks/1.1-fabijan/research/zou47-audit-0200.json](../../tasks/1.1-fabijan/research/zou47-audit-0200.json)
 - [tasks/1.1-fabijan/research/zou47-audit-0235.json](../../tasks/1.1-fabijan/research/zou47-audit-0235.json)
+- [tasks/1.1-fabijan/research/zou47-audit-0251.json](../../tasks/1.1-fabijan/research/zou47-audit-0251.json)
 
 ## Independent checks
 
