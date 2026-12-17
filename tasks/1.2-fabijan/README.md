@@ -2,15 +2,15 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L16-L34) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
-**In progress** · [Fabijan](../../team/FABIJAN.md) · P0 · medium effort · Replayed gain
+**Done** · [Fabijan](../../team/FABIJAN.md) · P0 · medium effort · Replayed gain
 
 Reconstruct missing SICM measurements, quantify uncertainty and compare fixed and adaptive line selection on real sequences.
 
 [Baseline](../../tasks/1.2-fabijan/baseline) · [Solutions](../../tasks/1.2-fabijan/solutions) · [Results](../../tasks/1.2-fabijan/results) · [Data](../../tasks/1.2-fabijan/data) · [Research](../../tasks/1.2-fabijan/research) · [recon-a notes](../../shared/recon-a/BASELINE.md)
 
-**Local evidence** · Karla reproduced the full-archive linear baseline of 37.88 dB on 590 images at 25% random missing rows. The first review reports development results separately on 144 images and reserves 123 images by acquisition.
+**Local evidence** · On two held-out sequences (103 frames), adaptive scanning beat the best of four fixed schedules in 55 of 56 comparisons using current-frame reconstruction, with a mean gain of 1.7 dB. All measured pixels were preserved.
 
-On 31 frames in eight historically exposed sequences at 75% measured rows, adaptive scheduling raised error by 2.65% with local reconstruction and lowered it by 14.14% with temporal reconstruction. The earlier smoothing gain on 24 images came with worse texture. The 250 ms cutoff, synthetic targets and run caps applied to earlier experiments.
+With linear interpolation, adaptive scans using 21.6% and 12.8% of lines matched 50% uniform sampling on the two sequences. With previous-frame reconstruction adaptive lost eight of 14 comparisons. On 121 held-out images and 18 masks, U-Net averaged 37.28 dB versus 34.37 for linear. Nominal 90% intervals covered 69% to 80% in replay. The archived baseline had previously scored all 590 images. The restart froze its method before held-out evaluation. Historical evidence: On 31 frames in eight historically exposed sequences at 75% measured rows, adaptive scheduling raised error by 2.65% with local reconstruction and lowered it by 14.14% with temporal reconstruction. The earlier smoothing gain on 24 images came with worse texture. The 250 ms cutoff, synthetic targets and run caps applied to earlier experiments.
 
 [Current restart brief](../../tasks/1.2-fabijan/RESTART.md) · Pre-restart review [01](../../archive/swarm/karla-reports/reviews/01.md) · local gain. Credit applies only to the replayed comparison.
 
@@ -24,15 +24,13 @@ Karla holds the complete organizer release, 590 image entries in Zenodo 24306933
 
 ## Reproduction
 
-For the full-archive baseline, average the 590 per-image scores in results/fill12/psnr_lin25_all.json. For the historical schedule comparisons, inspect review-1.2/audit.json in the mini execution-20261217T1059Z run. Use the organizer evaluator for the restart.
+In the Karla sicm-fill-the-gaps project, follow README.md and review/final/REVIEW.md. runs/final/compare_heldout_a_b.txt reports exact agreement between two runs on 23,072 replay rows and 8,712 static rows. The archived 590-image baseline reproduced at 37.88 dB.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.2 /absolute/new/folder`. External inputs are separate.
 
-## Next tests after restart
+## Next decision
 
-1. Use the first development review and compare fixed and adaptive schedules at equal scan cost.
-2. Evaluate uncertainty and previous-frame reconstruction on grouped acquisitions.
-3. Replay the frozen package on held-out acquisitions.
+1. The runnable package, held-out acquisition results, uncertainty maps and cost curves are ready for owner review.
 
 ## Delivery requirements
 

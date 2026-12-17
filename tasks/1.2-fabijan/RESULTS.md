@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Karla reproduced the full-archive linear baseline of 37.88 dB on 590 images at 25% random missing rows. The first review reports development results separately on 144 images and reserves 123 images by acquisition.
+On two held-out sequences (103 frames), adaptive scanning beat the best of four fixed schedules in 55 of 56 comparisons using current-frame reconstruction, with a mean gain of 1.7 dB. All measured pixels were preserved.
 
-On 31 frames in eight historically exposed sequences at 75% measured rows, adaptive scheduling raised error by 2.65% with local reconstruction and lowered it by 14.14% with temporal reconstruction. The earlier smoothing gain on 24 images came with worse texture. The 250 ms cutoff, synthetic targets and run caps applied to earlier experiments.
+With linear interpolation, adaptive scans using 21.6% and 12.8% of lines matched 50% uniform sampling on the two sequences. With previous-frame reconstruction adaptive lost eight of 14 comparisons. On 121 held-out images and 18 masks, U-Net averaged 37.28 dB versus 34.37 for linear. Nominal 90% intervals covered 69% to 80% in replay. The archived baseline had previously scored all 590 images. The restart froze its method before held-out evaluation. Historical evidence: On 31 frames in eight historically exposed sequences at 75% measured rows, adaptive scheduling raised error by 2.65% with local reconstruction and lowered it by 14.14% with temporal reconstruction. The earlier smoothing gain on 24 images came with worse texture. The 250 ms cutoff, synthetic targets and run caps applied to earlier experiments.
 
 [Current restart brief](../../tasks/1.2-fabijan/RESTART.md) · Pre-restart review [01](../../archive/swarm/karla-reports/reviews/01.md) · local gain. Credit applies only to the replayed comparison.
 

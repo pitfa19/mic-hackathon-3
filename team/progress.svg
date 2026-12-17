@@ -44,8 +44,8 @@
 <rect x="238.03" y="47" width="3.98" height="16" rx="0.95" fill="#16af79"/>
 <rect x="242.77" y="47" width="3.98" height="16" rx="0.95" fill="#16af79"/>
 <rect x="247.52" y="47" width="3.98" height="16" rx="0.95" fill="#16af79"/>
-<text x="440" y="60" text-anchor="middle" class="strong">30</text>
-<rect x="252.26" y="47" width="3.98" height="16" rx="0.95" fill="#3286f6"/>
+<rect x="252.26" y="47" width="3.98" height="16" rx="0.95" fill="#16af79"/>
+<text x="440" y="60" text-anchor="middle" class="strong">31</text>
 <rect x="257.00" y="47" width="3.98" height="16" rx="0.95" fill="#3286f6"/>
 <rect x="261.74" y="47" width="3.98" height="16" rx="0.95" fill="#3286f6"/>
 <rect x="266.48" y="47" width="3.98" height="16" rx="0.95" fill="#3286f6"/>
@@ -59,7 +59,7 @@
 <rect x="304.42" y="47" width="3.98" height="16" rx="0.95" fill="#3286f6"/>
 <rect x="309.16" y="47" width="3.98" height="16" rx="0.95" fill="#3286f6"/>
 <rect x="313.90" y="47" width="3.98" height="16" rx="0.95" fill="#3286f6"/>
-<text x="521" y="60" text-anchor="middle" class="strong">14</text>
+<text x="521" y="60" text-anchor="middle" class="strong">13</text>
 <rect x="318.65" y="47" width="3.98" height="16" rx="0.95" fill="#9167df"/>
 <rect x="323.39" y="47" width="3.98" height="16" rx="0.95" fill="#9167df"/>
 <rect x="328.13" y="47" width="3.98" height="16" rx="0.95" fill="#9167df"/>
@@ -103,9 +103,9 @@
 <rect x="337.18" y="88" width="11.23" height="16" rx="2.67" fill="#16af79"/>
 <rect x="350.55" y="88" width="11.23" height="16" rx="2.67" fill="#16af79"/>
 <rect x="363.91" y="88" width="11.23" height="16" rx="2.67" fill="#16af79"/>
-<text x="440" y="101" text-anchor="middle" class="">20</text>
-<rect x="377.27" y="88" width="11.23" height="16" rx="2.67" fill="#3286f6"/>
-<text x="521" y="101" text-anchor="middle" class="">1</text>
+<rect x="377.27" y="88" width="11.23" height="16" rx="2.67" fill="#16af79"/>
+<text x="440" y="101" text-anchor="middle" class="">21</text>
+<text x="521" y="101" text-anchor="middle" class="">0</text>
 <text x="602" y="101" text-anchor="middle" class="">0</text>
 <rect x="390.64" y="88" width="11.23" height="16" rx="2.67" fill="#91a4ba"/>
 <text x="683" y="101" text-anchor="middle" class="">1</text>

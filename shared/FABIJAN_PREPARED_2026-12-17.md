@@ -1,6 +1,6 @@
 # Fabijan’s remaining 11 hackathon briefs
 
-Fabijan released all six remaining tasks concurrently on 17 December. T3 acknowledged 2.3, 2.6, 2.11, 3.20 and 3.22 on Karla CPU and 2.5 on Slavica GPU. The controller now tracks the acknowledged workers and their results. The table records the original wave assignments.
+Fabijan released all six remaining tasks concurrently on 17 December. T3 acknowledged 2.3, 2.6, 2.11, 3.20 and 3.22 on Karla CPU and 2.5 on Slavica GPU. All 11 workers in the queue and all three upstream runs finished. The task pages record the results. The table records the original wave assignments.
 
 | Wave | Task IDs |
 |---|---|

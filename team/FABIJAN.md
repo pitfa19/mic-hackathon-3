@@ -6,7 +6,7 @@
 
 | Task | Owner | State | Evidence history | Priority / effort | Next decision |
 |---|---|---|---|---|---|
-| [1.2 Fill missing scan lines](../tasks/1.2-fabijan/) | Fabijan | In progress | [Replayed gain](../tasks/1.2-fabijan/RESULTS.md) | P0 · medium | Use the first development review and compare fixed and adaptive schedules at equal scan cost. |
+| [1.2 Fill missing scan lines](../tasks/1.2-fabijan/) | Fabijan | Done | [Replayed gain](../tasks/1.2-fabijan/RESULTS.md) | P0 · medium | The runnable package, held-out acquisition results, uncertainty maps and cost curves are ready for owner review. |
 | [1.8 Rank segmentation quality](../tasks/1.8-fabijan/) | Fabijan | Done | [Replayed gain](../tasks/1.8-fabijan/RESULTS.md) | P0 · medium | Worker complete. Preserve the three ranking exports, the WL019 placenta regression and the frozen replay. Organizer-held outcomes remain unscored. |
 | [1.20 Measure interatomic distances in STEM](../tasks/1.20-fabijan/) | Fabijan | Done | [Preliminary](../tasks/1.20-fabijan/RESULTS.md) | P0 · medium | Keep organizer alpha A/B evaluation and its official scorer open until recovered. |
 | [2.3 Match graphene cascades](../tasks/2.3-fabijan/) | Fabijan | Done | [Replayed gain](../tasks/2.3-fabijan/RESULTS.md) | P0 · medium | The organizer-format CSV and experimental residual analysis are ready for owner review. Blind accuracy remains unscored. |
