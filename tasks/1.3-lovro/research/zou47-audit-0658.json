@@ -1,0 +1,17 @@
+{
+  "task": "1.3",
+  "finding": "Review 125 checked both saved panels. Slope preserved all 7,680 top choices but retained 13 more errors.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Independent saved-output audit only",
+      "review": "125",
+      "report_sha256": "e42067260e2fc959b6fd6b637db18136c159ca1930e29afdb1710263b1eb4dd7",
+      "charges": [],
+      "results": {
+        "finding": "Alder and Beech only. Slope versus reset added 128 and removed 117 retained errors on Alder, added 93 and removed 91 on Beech. Retained misses were 1955 vs 1944 and 2003 vs 2001 out of 3072 each. All 7680 top predictions were unchanged. Selection changed 155 and 115 rows, so removed errors reflect different retention. Full squared loss increased by 0.002766 [0.001551, 0.003865] and 0.002538 [0.000917, 0.004027]. Full and retained log and squared losses worsened on both panels. Slope passed both ceiling checks with zero confident misses.",
+        "passed": false
+      }
+    }
+  ]
+}

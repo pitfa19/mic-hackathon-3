@@ -34,6 +34,7 @@ Last review [11](../../archive/swarm/karla-reports/reviews/11.md) · local gain.
 - [tasks/3.6-frane/research/zou47-audit-0526.json](../../tasks/3.6-frane/research/zou47-audit-0526.json)
 - [tasks/3.6-frane/research/zou47-audit-0604.json](../../tasks/3.6-frane/research/zou47-audit-0604.json)
 - [tasks/3.6-frane/research/zou47-audit-0616.json](../../tasks/3.6-frane/research/zou47-audit-0616.json)
+- [tasks/3.6-frane/research/zou47-audit-0646.json](../../tasks/3.6-frane/research/zou47-audit-0646.json)
 
 ## Independent checks
 
