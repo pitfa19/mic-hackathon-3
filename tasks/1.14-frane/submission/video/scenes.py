@@ -51,7 +51,7 @@ def learn(T):
 def choose(T):
     f, s = page("Step 2: choose 15 moments to measure", "The same moments for every curve. Many of them sit where the tip lets go."); a = curve_axes(f, lim=(-6, 14)); y = np.array(Q["full"]); p = np.array(Q["ours_points"])
     a.plot(X, y, color=C["highlight"], lw=7, alpha=.35); V = [a.axvline(i, color=C["ours"], lw=3, alpha=0) for i in p]; d, = a.plot([], [], "o", ms=18, color=C["ours"], mec="white", mew=2, zorder=5)
-    k74 = p.tolist().index(74); z = a.annotate("sample 74, near the peak", (74, y[74]), xytext=(-30, 22), ha="right", textcoords="offset points", fontsize=28, alpha=0)
+    k74 = p.tolist().index(74); z = a.annotate("sample 74", (74, y[74]), xytext=(30, 22), textcoords="offset points", fontsize=28, alpha=0)
     def up(t):
         n = int(ease(t, .8, 5.5) * 15 + .5); d.set_data(p[:n], y[p[:n]])
         for i, v in enumerate(V): v.set_alpha(.35 if i < n else 0)

@@ -20,7 +20,7 @@
     "video": "",
     "paper": ""
   },
-  "results_commit": "3767b45",
+  "results_commit": "56ba082",
   "headline": {
     "metric": "median curve error, RMSE in % of each curve's range, 15 of 150 points (lower is better)",
     "baseline": 7.21,
