@@ -1,0 +1,93 @@
+% Two pages maximum. Numbers come from ../submission.json and solutions/frane/results (checked by solutions/frane/tests).
+% Agents fill figures, tables, lists, links and references. The red slots are prose the task owner writes.
+% Places marked "RERUN:" may change if the factory-only rerun of the two hard skills changes the story. They are listed in ../OWNER_TODO.md.
+\documentclass[10pt]{article}
+\usepackage{mic3}
+\title{Reusable microscopy skills from an AI factory (simulator only)}
+\author{Fabijan Pitlović, Frane TODO, Lovro TODO}
+\micTask{3.13}
+\micTeam{TODO team name}
+\micRepo{@@REPO@@}
+\micVideo{@@VIDEO@@}
+\begin{document}
+\maketitle
+
+% facts (Summary, 2-3 sentences, also the form description of at most 500 characters):
+%  - A language model (Claude Opus 5.5) wrote five small Python skills for the organisers' simulated TEM; a finished skill runs without any language model. SIMULATOR ONLY: nothing was tried on a real microscope. Say so early.
+%  - Result of the SUBMITTED skills: score 0.942, 25 of 25 runs passed, seeds 701-705, the organisers' scorer; the counting skill passed 14 of 14 on seeds 701-714 (five kinds of specimen). The organisers' example skills scored 0.193 (only autofocus present, seeds 1-3).
+%  - Origin, say it early (RERUN: may change): three of the five skills come from the factory alone. An AI coding agent OUTSIDE the factory later changed find_particles (about 60 lines) and rewrote raster_count; a colleague's working recipe was in one work order (eucentric_height); three label lines were added by hand.
+%  - Limits for the summary: lacey carbon 0 of 6, no tiling and stitching, fitted factors.
+%  - Source: solutions/frane/results/acceptance_701_714.jsonl, python3 runner/judge.py (VERDICT B), README.md of solutions/frane.
+\noindent\textbf{Summary.} \owner{what the factory is, the result (0.942, 25 of 25, seeds 701--705, simulator only) and, in the same breath, that three of five skills are the factory's alone and an outside agent changed the two hardest}
+
+\section{Problem}
+% facts (the organisers' brief, challenge 3.13, HU Berlin; MLM3_Challenges/skill_factory/README.md):
+%  - An LLM agent develops LLM-free skills: plain Python functions that later run on a digital twin of a TEM (AutoScript client calls, numpy, scipy, scikit-image; no LLM, no network, no twin-only calls). Five fixed skills: tem_autofocus (focus within 50 nm), eucentric_height (stage height within 0.5 um), center_c2_aperture (misalignment metric below 0.01), find_particles (F1 of at least 0.6 for a size and shape request), raster_count (count within 15 % in a 2 x 2 um region).
+%  - Score per skill = share of runs passed / (1 + mean seconds / 300); mean over the five; a missing skill scores 0. The organisers run unseen seeds. The factory may use the twin's true values while learning; the skills may not. The jury also looks at LLM calls and twin time per working skill.
+%  - Hard parts: the stage readout is not exact (hidden calibration error), the defocus readback has an arbitrary zero, the camera image is turned and mirrored against the stage; a skill must adapt in every run, not use values that fit development seeds.
+\owner{what the organisers ask for and why it is hard}
+
+\section{Approach}
+% facts (solutions/frane/factory/factory.py, HISTORY.md, factory/logs/*.jsonl):
+%  - The factory is a fixed loop around Claude Opus 5.5 (called through the claude command, no tools). Each round it gets the task text, API notes and its own earlier results, and returns either a measurement script or a whole skill. The loop runs it on the simulator (seeds 101-104), refuses forbidden calls, shows the model what happened and keeps the best-scoring skill. 34 AI calls in all: 1, 3, 2, 14, 14 for the five skills; 648,960 tokens in, 354,200 out; 61 min AI time, 85 min simulator time.
+%  - Starts: autofocus from an older AI-written skill (3 of 4 passes), aperture from a teammate's textbook-method skill (0 of 4 here); the other three from nothing. Eucentric_height's work order contained a colleague's working recipe (21.5 kx, 1024 px, 0.5 s frames at -30 um objective defocus, linear fit).
+%  - The two hardest skills took 14 calls each: find_particles passed 4 of 4 on the development seeds only at its 14th step, raster_count kept its step 8 (best score); both scored 9 of 10 on seeds 201-210. Then an AI coding agent, OUTSIDE the factory loop and not fully logged, changed find_particles (about 60 lines: broken outlines of large cubes closed and counted once, needle size from volume; reason: every request for 40-120 nm compact particles failed; seeds 401-420: 12/20 before, 20/20 after) and rewrote raster_count (particles outlined with the factory's own find_particles code; the region placed with the turned, mirrored image axes; reason: only about 8 nm gold was counted correctly and the counted square was off by 40-830 nm). Last change: the axes are measured in every run (a reviewer found them stored as constants).
+%  - The agent saw true particle positions on development seeds 301-324 and fitted two size factors and one contrast limit; the factory saw only counts and scores. Its work is counted only in part: 73 calls up to the last freeze, about 15.8 M tokens in (mostly the same conversation read again), 78 k out, for both skills plus a comparison, so it cannot be split per skill.
+%  - Who decided what: the files do not show which of the agent's work orders a person decided; reusing the outlining, closing outlines and volume came from an AI test agent's report; measuring the axes from an independent AI review. Three label lines were added by hand because the scorer files a skill under "task" (who typed them is not recorded).
+%  - RERUN: this whole bullet list is the place the story would change.
+\owner{the loop in plain steps, matching Fig.~1, and who did what outside it}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.99\textwidth]{figures/fig1.pdf}
+  % facts: numbers are from factory/logs (34 calls, 648,960 in, 354,200 out, 61 min AI, 85 min simulator) and HISTORY.md (agent: 73 calls, ~15.8 M tokens in, 78 k out, partly counted). RERUN: the orange band (outside the factory) is what a rerun could change; drawn by draw_outside_band() in figures/make.py.
+  \caption{\owner{one-sentence caption} Orange: agent work outside the loop, counted only in part.}
+\end{figure*}
+
+\section{Results}
+\begin{table*}[t]
+  \centering\footnotesize\setlength{\tabcolsep}{4pt}
+  \input{figures/table1.tex}
+  \caption{Submitted skills, organisers' scorer, simulator only, seeds 701--705 (5 runs per skill, never used for development); the baseline's seeds differ (1--3). Calls = factory AI calls. Score = share passed / (1 + mean s/300). The counting skill also passed 14 of 14 on seeds 701--714.}
+\end{table*}
+% facts (README.md and REPORT.md of solutions/frane; python3 runner/judge.py results/acceptance_701_714.jsonl):
+%  - SUBMITTED skills, seeds 701-705: 5/5 each; scores 0.968, 0.980, 0.991, 0.856, 0.918; mean 0.942. Counting skill: 14/14 on 701-714 (10 gold 8 nm, gold 20 nm, FeOx, powder, dense gold), median error 2.0 %, largest 7.0 %, 29.1 s per run. The rule (written 07:03 before the change, frozen with SHA-256) asked: pass at least as many as the older version and score at most 0.01 lower: met (14/14 against 14/14; 0.9424 against 0.9450).
+%  - NEVER quote as results of the submitted version: the older version with stored camera axes: 25/25 and 0.946 on seeds 601-605 (independent run, organisers' own harness) and 36/36 on seeds 401-428 (factory version 19/36). Fig. 2(b) is that older comparison and must say so.
+%  - Fig. 2(b): on seeds 401-428 (same computer, run once, interleaved), find_particles powder 12/20 (score 0.50) -> 20/20 (0.82); raster_count gold 19/20 (0.80) -> 20/20 (0.91); raster_count gold 20 nm, FeOx, powder (never developed on) 0/16 -> 16/16; find_particles on lacey carbon 0/6 -> 0/6. The 8 factory failures of find_particles were all 40-120 nm compact requests, drawn 8 times in 20 (about 3 expected): 12/20 understates the factory version.
+%  - The factory's own five skills before the agent work (first run, 16 Dec, laptop): 0.905 on seeds 1-3 and 0.934 on seeds 201-210 (48 of 50). Not results of the submitted skills.
+%  - Fair to Lovro's skills: the aperture skill scored 0 of 10 on seeds 501-510 only after the scorer's beam setting changed after they calibrated, 10 of 10 when the earlier start state was restored. Their find_particles is listed by them as unsolved; raster_count 7/10 alone. Factory version 0.87 against about 0.47 (0.64 with the old aperture start state) on those seeds, noisy times. The changed skills were not run there.
+%  - The cost of the last change: raster_count 29.1 s instead of 22.6 s; what it buys: a camera turned or mirrored differently, 8/8 against 7/8 (errors up to 5 % against 19 %) on development seeds 321-324.
+%  - RERUN: whole bullet list may change if the rerun gives a factory-only find_particles or raster_count.
+\owner{what the numbers mean, including where the method loses}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.99\textwidth]{figures/fig2.pdf}
+  \caption{Score as in Table~1, simulator only. (a) Submitted skills, seeds 701--705. (b) \emph{Older} versions, seeds 401--428, run once on one computer: the factory's own versions against the versions after the agent's first changes (raster\_count with stored camera axes, \emph{not} the submitted file). Passed/runs under the scores. The other three skills are the same file in both.}
+\end{figure*}
+
+\section{Limits and next steps}
+% facts (README.md and REPORT.md, Known weak points):
+%  - Simulator only; nothing on a real microscope.
+%  - Lacey carbon: find_particles fails, 0 of 6 (strands as dark as the cubes); raster_count was not tested there.
+%  - No tiling and stitching: raster_count counts from one or two wide images; the brief says tile, stitch and count. It misses some gold below about 5.5 nm.
+%  - Fitted factors: two size factors in find_particles and one contrast limit in raster_count were fitted on development seeds 301-324, where the agent saw true positions.
+%  - raster_count trusts the start focus: shifts of -1.0 to +0.3 um kept errors under 5 %, +1 um gave up to 10 % (limit 15 %); tested on the older version.
+%  - The simulator builds up a hidden stage offset in long sessions (3.6 um after about 60 runs); the acceptance test therefore began on a fresh start. Times are from a shared computer.
+%  - The agent work is partly counted; the factory itself was not rerun on the submitted skills' tasks as written (RERUN: PLAN_FACTORY_RERUN.md is an idea, not part of any number here). The submitted two hard skills are not the factory's own output.
+%  - Next step that settles it: let the factory alone build the two hard skills with better work orders and true-position feedback, and compare under the same rule.
+\owner{the honest limits and the one test that would settle them}
+
+\section{Disclosure and attribution}
+\begin{itemize}
+  \item \textbf{Before the official start (15 Dec, 16:30 CET):} the organisers' example skills run (14 Dec, 0.193); the factory's start skills, an older AI-written autofocus and a teammate's aperture skill, are older than the factory run (dates not recorded). The factory, the five skills, the agent work and all tests are from 16--17 Dec.
+  \item \textbf{External:} the organisers' challenge package~\cite{challenge313}; the EDMORE twin~\cite{edmore} (Apache-2.0, changed code in one runner file, notices included); the vendor's AutoScript client (not included); NumPy~\cite{harris2020}, SciPy~\cite{virtanen2020}, scikit-image~\cite{vanderwalt2014}. A colleague's recipe in one work order; Lovro's skills are kept and credited, not part of the submission. Our own code has no licence yet.
+  \item \textbf{AI tools:} Claude Opus 5.5 inside the factory (34 calls); an AI coding agent (Claude) outside it changed two skills; AI test agents and an AI review proposed changes. Three label lines by hand.
+\end{itemize}
+
+\micLinks
+\footnotesize
+\nocite{mic3}
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}

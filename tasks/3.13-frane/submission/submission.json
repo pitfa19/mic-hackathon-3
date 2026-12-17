@@ -1,0 +1,64 @@
+{
+  "problem_number": "3.13",
+  "title": "Reusable microscopy skills",
+  "description": "",
+  "modality_tags": [
+    "SEM/TEM/STEM",
+    "Digital Twin",
+    "AI agents",
+    "Student team"
+  ],
+  "keywords": [
+    "AI skill factory",
+    "LLM-generated skills",
+    "transmission electron microscopy",
+    "digital twin",
+    "autofocus",
+    "eucentric height",
+    "aperture alignment",
+    "particle detection",
+    "particle counting",
+    "Claude Opus 5.5"
+  ],
+  "links": {
+    "repo": "",
+    "video": "",
+    "paper": ""
+  },
+  "results_commit": "007e23b",
+  "headline": {
+    "metric": "organisers' skill score for the five submitted skills: share of runs passed / (1 + mean seconds / 300), averaged over five skills (higher is better); simulator only",
+    "baseline": 0.193,
+    "ours": 0.942,
+    "cases": "25 of 25 runs passed on seeds 701-705 (5 per skill), never used for development; the counting skill (raster_count) also passed 14 of 14 on seeds 701-714, five kinds of specimen",
+    "scorer": "the organisers' prepare and check functions of MLM3_Challenges (commit 0a7f657) with their score formula, run through our runner (solutions/frane/runner/live.py), organisers' TEM simulator from EDMORE (commit 2a342b2); simulator only, nothing on a real microscope",
+    "baseline_note": "the organisers' example skills folder (only tem_autofocus present, the other four missing and scored zero) on seeds 1-3 on 14 Dec; other seeds than ours, so only a rough comparison (shared/mlm3-agents/BASELINE.md)",
+    "per_skill_701_705": {
+      "tem_autofocus": 0.968,
+      "eucentric_height": 0.98,
+      "center_c2_aperture": 0.991,
+      "find_particles": 0.856,
+      "raster_count": 0.918
+    },
+    "origin_say_early": "three of five skills come from the factory alone; an AI coding agent outside the factory later changed find_particles (about 60 lines) and rewrote raster_count; a colleague's working recipe was in one work order (eucentric_height); three label lines were added by hand [RERUN: may change]",
+    "limits": "lacey carbon 0 of 6 (find_particles); no tiling and stitching (raster_count); two size factors and one contrast limit fitted on development seeds 301-324",
+    "never_quote_as_submitted": "older version with stored camera axes: 25/25 and 0.946 on seeds 601-605; 36/36 on seeds 401-428 (factory version 19/36). Factory's own first five skills: 0.905 on seeds 1-3 and 0.934 on 201-210 (16 Dec, laptop).",
+    "factory_cost": "34 AI calls (1, 3, 2, 14, 14), 648,960 tokens in, 354,200 out, 61 min AI time, 85 min simulator time; the later agent work is counted only in part (73 calls, about 15.8 M tokens in, 78 k out, both skills together)",
+    "lovro_note": "Lovro's aperture skill scored 0/10 on seeds 501-510 only after the scorer's beam setting changed after they calibrated; 10/10 on the same seeds when the earlier start state was restored (results/teammate_c2_walk_restored.txt)"
+  },
+  "prior_work": [
+    "Before the 15 Dec 16:30 Zagreb start: the organisers' example skills run through python -m mlm3.skills on 14 Dec (0.193, only tem_autofocus present; shared/mlm3-agents/BASELINE.md). The factory's start skills, an older AI-written autofocus (swarm P2, 3 of 4 passes) and a teammate's aperture skill (0 of 4 here), are older than the factory run; their exact dates are not recorded in the repo (the folder commit is a 16 Dec reorganisation), the owner to confirm.",
+    "New since the start (16-17 Dec): the factory run and its five skills (16 Dec), the agent work outside the factory on find_particles and raster_count, the acceptance rule written before the last change (runner/RULE.md, 17 Dec 07:03) and every test on seeds 401-428, 501-510, 601-605 and 701-714. Three label lines were added by hand. Lovro's own skills (tasks/3.13-frane/solutions/lovro) are kept and credited, not part of the submitted folder."
+  ],
+  "credits": [
+    "Challenge 3.13 of the organisers (Christoph T. Koch, Manish Kumar, Meng Zhao, Humboldt-Universitaet zu Berlin): task text, the TEM digital twin through MLM3_Challenges (github.com/christophys/MLM3_Challenges, commit 0a7f657) and its scorer. Not copied into our repo.",
+    "EDMORE twin (github.com/ben-mengz/EDMORE, commit 2a342b2, Apache License 2.0). runner/twin_lowmem.py contains changed EDMORE code (image, ctf_image, gaussian_potential, AmorphousTile.roll_to); licence text, NOTICE and a change note are in solutions/frane/third_party/EDMORE and at the top of the file. The vendor's AutoScript client wheels are not included.",
+    "A colleague's working recipe was written into the work order of eucentric_height; a teammate's earlier aperture skill and an older AI-written autofocus (swarm P2) were the factory's start skills (factory/start/). Lovro's skills are kept in tasks/3.13-frane/solutions/lovro and credited.",
+    "Software: Python, NumPy, SciPy, scikit-image (references in the paper). No pretrained weights."
+  ],
+  "ai_tools": [
+    "Claude Opus 5.5 (Anthropic), called through the claude command with no tools, is the language model inside the factory: 34 calls, 648,960 tokens in, 354,200 out (factory/logs).",
+    "A Claude coding agent outside the factory changed find_particles (about 60 lines) and rewrote raster_count; AI test agents and an independent AI review proposed changes and checked numbers (HISTORY.md). Claude Code built this package, its tests and the paper facts. The factory called Claude through the signed-in claude command (not the API); the owner adds the tag Claude API credits only if hackathon API credits were used."
+  ],
+  "status": "draft"
+}
