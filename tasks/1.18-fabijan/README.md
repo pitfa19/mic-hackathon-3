@@ -12,7 +12,7 @@ Measure which atomic columns enhancement loses, adds or shifts in scanning trans
 
 The Apple M5 laptop ran the organizer baseline. On the 21-scene synthetic test subset smoothing increased F1 from 0.8429 to 0.9692. All ten real images passed the image-level F1 threshold with both settings. Karla later tested alternatives on private synthetic scenes. The separate-export requirement, closed real-data evaluation, fixed run allowances and tenfold recovery target were internal choices. These runs did not establish experimental transfer.
 
-Last review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or inconclusive.
+[Current restart brief](../../tasks/1.18-fabijan/RESTART.md) · Pre-restart review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or inconclusive.
 
 ## Scoring
 
@@ -28,13 +28,15 @@ Use organizer revision cd3a2869 or a documented successor. Its downloader verifi
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.18 /absolute/new/folder`. External inputs are separate.
 
-## Next decision
+## Next tests after restart
 
-1. Agree with Fabijan on data scope, primary comparison, first review, host and worker model.
+1. Present the agreed worker brief for launch approval. Karla, personal Codex Astra 6.2 High Fast.
+2. On launch, fetch the complete organizer-linked release and show the paired experimental failure review.
+3. Evaluate the frozen method on the full grouped ladder and corrected Wei transfer set and deliver the reproducible organizer package.
 
 ## Delivery requirements
 
-The organizer asks for a runnable method and environment instructions, coordinate and confidence CSV, full and selective scores, a raw/enhanced overlay showing at least one failure, and a short scientific interpretation. The restart scope, host and model await Fabijan’s decision.
+The organizer asks for a runnable method and environment instructions, coordinate and confidence CSV, full and selective scores, a raw/enhanced overlay showing at least one failure, and a short scientific interpretation.
 
 [Open result history](RESULTS.md) · [Edit task record](task.json)
 

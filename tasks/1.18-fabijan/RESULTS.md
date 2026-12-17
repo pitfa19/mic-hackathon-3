@@ -6,12 +6,13 @@ On ten labeled experimental images, smoothing increased misses from 25 to 51 and
 
 The Apple M5 laptop ran the organizer baseline. On the 21-scene synthetic test subset smoothing increased F1 from 0.8429 to 0.9692. All ten real images passed the image-level F1 threshold with both settings. Karla later tested alternatives on private synthetic scenes. The separate-export requirement, closed real-data evaluation, fixed run allowances and tenfold recovery target were internal choices. These runs did not establish experimental transfer.
 
-Last review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or inconclusive.
+[Current restart brief](../../tasks/1.18-fabijan/RESTART.md) · Pre-restart review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or inconclusive.
 
 ## Sources for this handover
 
 [Solutions](../../tasks/1.18-fabijan/solutions) · [Research](../../tasks/1.18-fabijan/research) · [dl4em notes](../../shared/dl4em/BASELINE.md)
 
+- [tasks/1.18-fabijan/RESTART.md](../../tasks/1.18-fabijan/RESTART.md)
 - [tasks/1.18-fabijan/research/input-audit-2026-12-17.md](../../tasks/1.18-fabijan/research/input-audit-2026-12-17.md)
 - [shared/dl4em/BASELINE.md](../../shared/dl4em/BASELINE.md)
 - [tasks/1.18-fabijan/research/experiments/1.18.md](../../tasks/1.18-fabijan/research/experiments/1.18.md)
