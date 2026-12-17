@@ -4,7 +4,7 @@
 
 **Paused** · [Fabijan](../../team/FABIJAN.md) · P0 · medium effort · Preliminary
 
-Locate atomic columns with subpixel precision and measure distances within and between layers.
+Measure whether localization pulls outer selenium toward adjacent indium, then quantify consequences for all three layer-resolved distances.
 
 [Baseline](../../tasks/1.20-fabijan/baseline) · [Solutions](../../tasks/1.20-fabijan/solutions) · [Data](../../tasks/1.20-fabijan/data) · [Research](../../tasks/1.20-fabijan/research) · [recon-a notes](../../shared/recon-a/BASELINE.md)
 
@@ -24,13 +24,15 @@ The linked Drive lists one training archive. The mini and Karla have the 1,000 b
 
 ## Reproduction
 
-Follow solutions/metrology/README.md. The full M4 replay reproduced all seven checkpoints. Two regenerated pixels changed 80 of 2,642 aggregate rows, with a maximum absolute difference of 1.30 × 10⁻⁷. The affected predictions matched exactly with the original pixels.
+Use the organizer-only components of solutions/metrology. The archived full run.sh also generates team simulations. Reproduce the prior beta measurements and verify checkpoint provenance before extending the comparison.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.20 /absolute/new/folder`. External inputs are separate.
 
-## Next decision
+## Next tests after restart
 
-1. Agree on input recovery, the role of the exposed beta benchmark, first review, host and model before launching a restart.
+1. Present the organizer-only extension for launch approval on the M4 mini with personal Codex Astra 6.2 High Fast.
+2. Use released beta-phase images for the outer-selenium comparison and first clean/noisy review. Track SKKU alpha inputs separately.
+3. Replay the three-method comparison and deliver site errors, distance maps and histograms with coverage and exposure.
 
 ## Delivery requirements
 

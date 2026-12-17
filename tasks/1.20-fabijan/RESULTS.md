@@ -12,6 +12,7 @@ The previous completed round was a local simulation package. Its independent con
 
 [Baseline](../../tasks/1.20-fabijan/baseline) · [Solutions](../../tasks/1.20-fabijan/solutions) · [Data](../../tasks/1.20-fabijan/data) · [Research](../../tasks/1.20-fabijan/research) · [recon-a notes](../../shared/recon-a/BASELINE.md)
 
+- [tasks/1.20-fabijan/RESTART.md](../../tasks/1.20-fabijan/RESTART.md)
 - [tasks/1.20-fabijan/research/input-audit-2026-12-17.md](../../tasks/1.20-fabijan/research/input-audit-2026-12-17.md)
 - [tasks/1.20-fabijan/solutions/metrology/evidence/stress_metrics.csv](../../tasks/1.20-fabijan/solutions/metrology/evidence/stress_metrics.csv)
 - [tasks/1.20-fabijan/solutions/metrology/evidence/stress_local.csv](../../tasks/1.20-fabijan/solutions/metrology/evidence/stress_local.csv)

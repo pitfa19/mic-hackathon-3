@@ -5,17 +5,20 @@
   "priority": "P0",
   "effort": "medium",
   "evidence": "preliminary",
-  "goal": "Locate atomic columns with subpixel precision and measure distances within and between layers.",
+  "goal": "Measure whether localization pulls outer selenium toward adjacent indium, then quantify consequences for all three layer-resolved distances.",
   "scoring": "Match columns within 0.5 Å. Compare mean and standard deviation of errors in picometers against Atomap under identical scoring, including missed and extra columns.",
   "best": "On 800 exposed organizer beta-phase frames, mean absolute distance error across 121,358 common pairs was 5.3711 pm for Atomap, 1.3413 pm for Atomap with shared refinement, and 1.0047 pm for U-Net with that refinement.",
   "findings": "The previous completed round was a local simulation package. Its independent controls remain useful. Pooled fitting suppressed a single 7 pm shift to 0.400 pm, while the local fit recovered 6.941 pm. A later internal run allowed no downloads, capped 20 lead starts and 80 compute-minutes, and required a 5.6 pm response. These describe historical experiments. The organizer emphasizes directional bias by site and same-code projected distance errors, especially on multislice set B.",
   "data": "The linked Drive lists one training archive. The mini and Karla have the 1,000 beta-phase TIFFs, coordinates, metadata and recipe. The proposal describes alpha-phase A and B evaluation images and separate training patches. Those evaluation images, their references and a dedicated shared distance scorer were not located. The GitHub starter is a SrTiO₃ U-Net example.",
-  "reproduce": "Follow solutions/metrology/README.md. The full M4 replay reproduced all seven checkpoints. Two regenerated pixels changed 80 of 2,642 aggregate rows, with a maximum absolute difference of 1.30 × 10⁻⁷. The affected predictions matched exactly with the original pixels.",
+  "reproduce": "Use the organizer-only components of solutions/metrology. The archived full run.sh also generates team simulations. Reproduce the prior beta measurements and verify checkpoint provenance before extending the comparison.",
   "next": [
-    "Agree on input recovery, the role of the exposed beta benchmark, first review, host and model before launching a restart."
+    "Present the organizer-only extension for launch approval on the M4 mini with personal Codex Astra 6.2 High Fast.",
+    "Use released beta-phase images for the outer-selenium comparison and first clean/noisy review. Track SKKU alpha inputs separately.",
+    "Replay the three-method comparison and deliver site errors, distance maps and histograms with coverage and exposure."
   ],
   "submission": "Local replay and simulation package complete. Organizer alpha A/B assessment, layer-resolved presentation and official submission remain open.",
   "sources": [
+    "tasks/1.20-fabijan/RESTART.md",
     "tasks/1.20-fabijan/research/input-audit-2026-12-17.md",
     "tasks/1.20-fabijan/solutions/metrology/evidence/stress_metrics.csv",
     "tasks/1.20-fabijan/solutions/metrology/evidence/stress_local.csv",
