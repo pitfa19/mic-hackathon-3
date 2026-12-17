@@ -1,6 +1,6 @@
 # Task 1.6 · Locate the high-magnification tomograms
 
-Worker brief for review. Compute on Karla with Codex Astra 6.2 High, Fast requested. Goal: automatically locate each of the 14 high-magnification scans in the complete medium-magnification volume and quantify the reliability of each proposed placement. An unresolved case is a valid result with supporting evidence.
+Approved worker brief. Compute on Karla with Codex Astra 6.2 High, Fast requested. Goal: automatically locate each of the 14 high-magnification scans in the complete medium-magnification volume and quantify the reliability of each proposed placement. An unresolved case is a valid result with supporting evidence.
 
 ## Organizer data
 
@@ -13,7 +13,7 @@ Use only the [RFI release](https://zenodo.org/communities/vcc01/records) and [st
 3. Load be-delusional and use Hillclimb to target the largest real placement failures against the fixed baseline. Use hillclimb verify with the real local scorer where runnable and independently replay saved transforms. Historical time, start-count and synthetic improvement targets belong to the prior experiments.
 4. After the high-to-medium results, use WARP to assess whether the same placements persist under a different reconstruction of the same acquisition. Attempt the medium-to-low link to place the results in the larger context. Report these as secondary outcomes.
 
-## Proposed first review
+## First review
 
 Show the medium-volume overview with proposed high-volume footprints and distinguish unresolved cases. For the strongest and weakest candidates available, show three perpendicular overlays, RFI scores and displaced controls on comparable scales. Explain what evidence supports each placement and what remains ambiguous.
 

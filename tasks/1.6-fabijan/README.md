@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L98-L116) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Baseline
+**In progress** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Baseline
 
 Locate each high-magnification tomogram inside a shared medium-resolution volume and measure alignment quality.
 
@@ -30,9 +30,9 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Review the Karla restart brief for Astra 6.2 High Fast, using all four organizer archives.
-2. On launch, fetch the two missing archives and prioritize the 14 real high-to-medium placements using the available IsoNet volumes.
-3. Report transforms, registered views and reliability for all attempts. Document unresolved cases.
+1. Fetch the two remaining organizer archives and verify their checksums on Karla.
+2. Attempt all 14 high-to-medium registrations, replay transforms and show the strongest and weakest candidates with displaced controls.
+3. Check WARP and the medium-to-low link. Deliver a status and evidence for each case, including unresolved placements.
 
 ## Delivery requirements
 
