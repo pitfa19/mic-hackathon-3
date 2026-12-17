@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L353-L366) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
-**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Baseline
+**In progress** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Baseline
 
 Compare researcher-led and agent-led development of steel phase segmentation models.
 
@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Authorized for wave 1 on Karla with personal Codex Astra 6.2 High Fast. Await the prior wave and an idle host.
+1. Worker running on Karla with personal Codex Astra 6.2 High Fast. Return the first review in the approved brief.
 2. Recover exact DP800 membership and report proxy results separately.
 3. Run the common baseline and only authentic, attributable development arms.
 

@@ -12,7 +12,7 @@
   "data": "The SKKU brief asks for reproducible phase maps and ferrite and martensite area fractions from SEM. Its prepared DP800 benchmark has 143 training, 20 validation and seven internal-test pairs. The public Zenodo ZIP has 164 training pairs and seven testing pairs. Its own list splits the 164 into 131 and 33. The task-channel history supplied no official prepared membership. A participant’s results link cannot establish that membership.",
   "reproduce": "Run python3 research/public-1217/seg.py PROXY_DIRECTORY with split.json and the verified input and output folders. Only the 164 training pairs are required.",
   "next": [
-    "Authorized for wave 1 on Karla with personal Codex Astra 6.2 High Fast. Await the prior wave and an idle host.",
+    "Worker running on Karla with personal Codex Astra 6.2 High Fast. Return the first review in the approved brief.",
     "Recover exact DP800 membership and report proxy results separately.",
     "Run the common baseline and only authentic, attributable development arms."
   ],
@@ -38,5 +38,6 @@
     "tasks/1.21-fabijan/research/zou47-audit-0620.json",
     "tasks/1.21-fabijan/research/public-1217/evidence.json",
     "tasks/1.21-fabijan/research/public-1217/seg.py"
-  ]
+  ],
+  "progress": "working"
 }

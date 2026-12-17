@@ -1,6 +1,6 @@
 # Fabijan’s remaining 11 hackathon briefs
 
-Fabijan authorized the always-on mini to dispatch the remaining tasks on Karla on 17 December 2026. Start the first wave after the 1.2 worker, 1.5 independent reviewer and 1.19 worker have all finished and Karla is idle. Each later wave waits for all work in the previous wave to finish and for Karla to be idle. The mini checks every five minutes. Task records show which workers have actually started.
+Fabijan authorized the always-on mini to dispatch the remaining tasks on Karla on 17 December 2026. Fabijan subsequently requested immediate dispatch of wave 1. Its three Karla workers started while 1.2 continued. Each later wave waits for all work in the previous wave to finish and for Karla to be idle. The mini checks every five minutes. Task records show which workers have actually started.
 
 | Wave | Task IDs |
 |---|---|
