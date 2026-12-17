@@ -12,7 +12,7 @@ Find corresponding regions in cryogenic X-ray and electron tomograms and align t
 
 The first planar baseline ran on the M5 laptop, followed by planar comparisons on Karla and archive and fixture checks coordinated on the mini. The synthetic translation experiment reduced mean error from 0.795 to 0.066 voxels on 56 cases. Historical team plans restricted workers to headers, prohibited image decoding or downloads, capped starts and compute time, and used synthetic improvement targets and a 400 ms limit. Those restrictions belonged to individual runs. The organizers ask for real cross-modal 3D correspondence and quantified confidence.
 
-Last review [06](../../archive/swarm/karla-reports/reviews/06.md) · blocked or inconclusive.
+[Current restart brief](../../tasks/1.7-fabijan/RESTART.md) · Pre-restart review [06](../../archive/swarm/karla-reports/reviews/06.md) · blocked or inconclusive.
 
 ## Scoring
 
@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next decision
 
-1. Agree with Fabijan on the scope of real-volume placement, ambiguous cases, first review, compute host and worker model before launching.
+1. Fabijan to review the draft 1.7 brief before launch on Karla with Astra 6.2 High Fast. Scope covers every distinct organizer electron volume, with unresolved placements reported.
 
 ## Delivery requirements
 
