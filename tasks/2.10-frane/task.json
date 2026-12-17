@@ -8,7 +8,7 @@
   "goal": "Show how temperature changes cause three-axis drift and distort a timed AFM scan.",
   "scoring": "No official scalar. Compare residual height error in a simulated rescan under a separate temperature programme. Keep constant heater power distinct from a true temperature plateau.",
   "best": "Two-lag estimator cut synthetic rescan error from 1.399 to 0.287 nm on power programme B.",
-  "findings": "The stage warmed another 8.71 K during the power hold. With temperature fixed, the same method worsened error from 2.419 to 3.664 nm on C1 and 2.703 to 4.270 nm on C2. Shared bias removal also failed. On two nonlinear synthetic programs, adaptive correction reduced rescan error from 0.391 to 0.241 nm against the linear control. With a shared 0.05 K offset it reduced error from 0.494 to 0.417 nm. The adaptive method used the known sensor noise level. Dynamic correction beat both controls across six synthetic programs with and without constant offset. Clean power and clamp errors were 0.252 and 0.288 nm. Time-varying offsets remain untested here. Independent synthetic check. Correcting the intercept lost all six nonambient comparisons against leaving it unchanged. Independent synthetic check. Delayed correction worsened nonambient starts on every programme versus leaving them uncorrected. All eight offset and start pairs shared an initial observation. Drift effects changed sign across programmes on both boundaries.",
+  "findings": "The stage warmed another 8.71 K during the power hold. With temperature fixed, the same method worsened error from 2.419 to 3.664 nm on C1 and 2.703 to 4.270 nm on C2. Shared bias removal also failed. On two nonlinear synthetic programs, adaptive correction reduced rescan error from 0.391 to 0.241 nm against the linear control. With a shared 0.05 K offset it reduced error from 0.494 to 0.417 nm. The adaptive method used the known sensor noise level. Dynamic correction beat both controls across six synthetic programs with and without constant offset. Clean power and clamp errors were 0.252 and 0.288 nm. Time-varying offsets remain untested here. Independent synthetic check. Correcting the intercept lost all six nonambient comparisons against leaving it unchanged. Independent synthetic check. Delayed correction worsened nonambient starts on every programme versus leaving them uncorrected. All eight offset and start pairs shared an initial observation. Drift effects changed sign across programmes on both boundaries. Both corrected delays lost all six stressed comparisons in synthetic replay. Early errors alone ruled out tenfold gains. Charge 2272 retained its transport failure. The original remote output passed checksum verification without a retry.",
   "data": "The simulator generates a reference surface, timed raster and four sensor traces. Programme A fits the estimator. B changes heater power. C1 and C2 exercise actual temperature plateaus.",
   "reproduce": "From physics-b run python3 src/t210_thermal_drift.py for the original A/B comparison. Review 15 gives the two-lag fit and the separate constant-temperature comparison.",
   "next": [
@@ -26,7 +26,8 @@
     "tasks/2.10-frane/research/zou47-replay.json",
     "tasks/2.10-frane/research/zou47-audit-0224.json",
     "tasks/2.10-frane/research/zou47-audit-0244.json",
-    "tasks/2.10-frane/research/zou47-audit-0325.json"
+    "tasks/2.10-frane/research/zou47-audit-0325.json",
+    "tasks/2.10-frane/research/zou47-audit-0401.json"
   ],
   "progress": "working"
 }
