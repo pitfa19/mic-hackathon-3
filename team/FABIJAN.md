@@ -6,7 +6,7 @@
 
 | Task | Owner | State | Evidence history | Priority / effort | Next decision |
 |---|---|---|---|---|---|
-| [1.2 Fill missing scan lines](../tasks/1.2-fabijan/) | Fabijan | Paused | [Replayed gain](../tasks/1.2-fabijan/RESULTS.md) | P0 · medium | Compare directional interpolation with and without spectral correction at the same measured pixels. |
+| [1.2 Fill missing scan lines](../tasks/1.2-fabijan/) | Fabijan | In progress | [Replayed gain](../tasks/1.2-fabijan/RESULTS.md) | P0 · medium | Compare fixed and adaptive schedules at equal scan cost on real sequences, including reconstruction using previous frames. |
 | [1.8 Rank segmentation quality](../tasks/1.8-fabijan/) | Fabijan | Paused | [Replayed gain](../tasks/1.8-fabijan/RESULTS.md) | P0 · medium | Measure how often each proposal set contains the proofread mask before tuning its ranking. |
 | [1.20 Measure interatomic distances in STEM](../tasks/1.20-fabijan/) | Fabijan | Done | [Preliminary](../tasks/1.20-fabijan/RESULTS.md) | P0 · medium | Validate isolated shifts with local fits on independent images. Keep the pooled estimate for periodic spacings only. |
 | [2.3 Match graphene cascades](../tasks/2.3-fabijan/) | Fabijan | In progress | [Replayed gain](../tasks/2.3-fabijan/RESULTS.md) | P0 · medium | Retain both methods and report the tie. Show where experimental spectra exceed the simulated residual range. |
@@ -18,7 +18,7 @@
 | [2.6 Learn symmetry-aware image features](../tasks/2.6-fabijan/) | Fabijan | In progress | [Preliminary](../tasks/2.6-fabijan/RESULTS.md) | P1 · medium | Keep both shift directions in the comparison. Test a new rule on an independent group before selecting it. |
 | [3.22 Browser-based virtual TEM agent](../tasks/3.22-fabijan/) | Fabijan | In progress | [Preliminary](../tasks/3.22-fabijan/RESULTS.md) | P1 · medium | Test new layouts and clock formats independently before relying on the patched reader. |
 | [1.1 Aspirin diffraction indexing](../tasks/1.1-fabijan/) | Fabijan | In progress | [Preliminary](../tasks/1.1-fabijan/RESULTS.md) | P2 · high | Attempt structure recovery from the provisional real table and run an established workflow on the raw frames. |
-| [1.5 Predict nanoscale light emission](../tasks/1.5-fabijan/) | Fabijan | Paused | [Negative](../tasks/1.5-fabijan/RESULTS.md) | P2 · high | Establish why the published and HDF5 timing maps differ before selecting another feature set. |
+| [1.5 Predict nanoscale light emission](../tasks/1.5-fabijan/) | Fabijan | In progress | [Negative](../tasks/1.5-fabijan/RESULTS.md) | P2 · high | Register brightness with AFM height, mark overlap and extrapolated edges, and overlay both six-spot coordinate sets. |
 | [1.6 Align multiscale tomograms](../tasks/1.6-fabijan/) | Fabijan | Paused | [Baseline](../tasks/1.6-fabijan/RESULTS.md) | P2 · high | Confirm restart scope, compute and completion criterion with Fabijan. |
 | [1.12 Grade silicon AFM scans](../tasks/1.12-fabijan/) | Fabijan | In progress | [Preliminary](../tasks/1.12-fabijan/RESULTS.md) | P2 · high | Test a noise-resistant blur check and independently verify warning thresholds. |
 | [1.16 SPARE low-exposure SEM recovery](../tasks/1.16-fabijan/) | Fabijan | Paused | [Preliminary](../tasks/1.16-fabijan/RESULTS.md) | P2 · unknown | Build Pattern 2 from as few frames as possible. Frane's agent started on 17 December at 12:40. |

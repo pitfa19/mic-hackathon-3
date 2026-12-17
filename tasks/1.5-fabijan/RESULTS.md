@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Light emission, 400 confirmation pixels. Surface shape alone gave 71.82 counts of error versus 72.79 with HDF5 features and 82.18 with published timing.
+Historical row-block replay on 880 optical pixels of one field: surface shape gave 70.57 counts RMS error, amplitude 70.51, timing 79.67 and shuffled timing 71.13.
 
-The HDF5 method beat the control chosen on development rows. The difference against shape alone is inconclusive, as is the comparison with spatially shifted HDF5 features. The HDF5 shift map correlates 0.993 with the published map, but the timing maps correlate at only −0.005. The timing discrepancy remains unexplained. Nominal 90% intervals covered 83.75% for the candidate. Prior evidence and constraints are archived in research/public-1217/evidence.json.
+Electrical timing gains depended on the spatial split. The Zenodo and helper coordinates for the six spots differ by three to four optical rows. The display fit put 100 optical centers outside the AFM footprint. Earlier error targets and timing gates are historical. The fine brightness map requires optical-scale validation and sensitivity analysis.
 
 Last review [26](../../archive/swarm/karla-reports/reviews/26.md) · negative.
 
@@ -12,6 +12,7 @@ Last review [26](../../archive/swarm/karla-reports/reviews/26.md) · negative.
 
 [Baseline](../../tasks/1.5-fabijan/baseline) · [Solutions](../../tasks/1.5-fabijan/solutions) · [Data](../../tasks/1.5-fabijan/data) · [Research](../../tasks/1.5-fabijan/research) · [registration notes](../../shared/registration/BASELINE.md)
 
+- [tasks/1.5-fabijan/RESTART.md](../../tasks/1.5-fabijan/RESTART.md)
 - [shared/registration/BASELINE.md](../../shared/registration/BASELINE.md)
 - [tasks/1.5-fabijan/baseline/scripts/uw_baseline.py](../../tasks/1.5-fabijan/baseline/scripts/uw_baseline.py)
 - [archive/swarm/karla-reports/reviews/26.md](../../archive/swarm/karla-reports/reviews/26.md)

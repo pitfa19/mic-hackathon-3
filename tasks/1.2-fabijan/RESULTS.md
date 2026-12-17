@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-25% missing rows, 41.31 → 41.71 dB on 24 SICM frames. Texture fidelity fell.
+Full-archive baseline: linear interpolation averaged 37.88 dB over 590 SICM images at 25% random missing rows.
 
-Two-scale lag estimation with thinned training took 345 and 334 ms including calibration on synthetic long gaps. A faster version took 260 and 248 ms but failed error and interval checks. Neither met the full 250 ms rule. Horizontal smoothing improved PSNR on all 24 frames but worsened spectrum error on every frame at both dropout rates. Eighteen frames share one series. The separate 39.70 dB baseline used another draw. Regression alone gave lower loss on 14 of 16 fresh synthetic fields, averaging 0.001136 versus 0.001244 for coherent reconstruction. The third comparator failed verification after saving its rows. Independent synthetic check. Ridge reduced pooled error by 11.52% against coherent reconstruction and won 15 of 16 scenes. Independent synthetic check. Direction-specific calibration reduced the mean coverage gap from 3.21% to 2.05% with identical predictions. Earlier verification failed on start 506. Saved measurements were independently checked without repeating that start. Independent synthetic check. Lag correction increased normalized squared error at both missing-row rates. Every reversing scene worsened. All 16 zero-lag predictions matched parity. Independent synthetic check. Direct sampling lowered normalized error by 4.39% versus strata. It won all eight reversing scenes at both rates. The comparison with the original ridge control remains open. A saved audit matched 12 receipts and 48 input hashes on exposed synthetic panels. Direct reduced error against ridge by 47.7%, 52.2% and 53.3%. Missing prediction and interval arrays prevented pixel-level verification. Synthetic replay. Direct reduced missing-pixel mean squared error by 4.13% against strata. All eight reversing scenes improved. Review 121 found 1.6% lower error than strata, but 445 ms including calibration exceeded the 250 ms budget.
+On 31 frames in eight historically exposed sequences at 75% measured rows, adaptive scheduling raised error by 2.65% with local reconstruction and lowered it by 14.14% with temporal reconstruction. The earlier smoothing gain on 24 images came with worse texture. The 250 ms cutoff, synthetic targets and run caps applied to earlier experiments.
 
 Last review [01](../../archive/swarm/karla-reports/reviews/01.md) · local gain. Credit applies only to the replayed comparison.
 
@@ -12,6 +12,8 @@ Last review [01](../../archive/swarm/karla-reports/reviews/01.md) · local gain.
 
 [Baseline](../../tasks/1.2-fabijan/baseline) · [Solutions](../../tasks/1.2-fabijan/solutions) · [Results](../../tasks/1.2-fabijan/results) · [Data](../../tasks/1.2-fabijan/data) · [Research](../../tasks/1.2-fabijan/research) · [recon-a notes](../../shared/recon-a/BASELINE.md)
 
+- [tasks/1.2-fabijan/RESTART.md](../../tasks/1.2-fabijan/RESTART.md)
+- [tasks/1.2-fabijan/results/fill12/psnr_lin25_all.json](../../tasks/1.2-fabijan/results/fill12/psnr_lin25_all.json)
 - [shared/recon-a/BASELINE.md](../../shared/recon-a/BASELINE.md)
 - [shared/recon-a/RESULTS.md](../../shared/recon-a/RESULTS.md)
 - [tasks/1.2-fabijan/results/run12/split12.json](../../tasks/1.2-fabijan/results/run12/split12.json)
