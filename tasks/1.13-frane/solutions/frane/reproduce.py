@@ -63,8 +63,12 @@ def main():
     frozen_hashes()
     subprocess.run([sys.executable, str(V2 / "tables.py")], check=True, stdout=subprocess.DEVNULL)
     print("tables: v2/results/tables.md, tables.json rebuilt from v2/saved/")
-    sys.path.insert(0, str(V2)); import figs
-    figs.fig_outcomes(V2 / "figures/fig_outcomes.png"); figs.fig_sbs(V2 / "figures/fig_sbs_ps.png"); print("figures: v2/figures/ redrawn")
+    sys.path.insert(0, str(V2))
+    try:
+        import figs
+        figs.fig_outcomes(V2 / "figures/fig_outcomes.png"); figs.fig_sbs(V2 / "figures/fig_sbs_ps.png"); print("figures: v2/figures/ redrawn")
+    except ImportError as e:
+        print(f"figures skipped ({e}); install numpy and matplotlib to redraw them")
     headline(json.loads((V2 / "results/tables.json").read_text()))
     if a.rerun:
         rerun()
