@@ -1,0 +1,50 @@
+{
+  "task": "2.8",
+  "finding": "Ordered synthetic replay confirmed 137 swaps. Coverage fell from 106 to 105 of 144. All five methods kept the same 45 correct first choices.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Synthetic crystal replay",
+      "review": "118",
+      "report_sha256": "6a7b58e420437fac2cc7e8e785b43d1dff1da0dd50f9b649d66aa89a8baf44f8",
+      "charges": [
+        {
+          "id": 3942,
+          "rc": 0
+        },
+        {
+          "id": 3946,
+          "rc": 0
+        },
+        {
+          "id": 3953,
+          "rc": 0
+        },
+        {
+          "id": 3959,
+          "rc": 0
+        },
+        {
+          "id": 3980,
+          "rc": 0
+        }
+      ],
+      "results": {
+        "result": "Swap1 covered 105/144 queries with 259 passing options. Diverse covered 106 and template 101. Only 45/144 first choices passed, identical across all methods. Failure-rate differences vs template -2.78 [-7.64, +2.78] percentage points, 4 lost and 8 gained, vs diverse +0.69 [-1.39, +3.47] percentage points, 2 lost and 1 gained.",
+        "failed": [
+          "bound_template",
+          "fewer_diverse",
+          "bound_diverse",
+          "passing_diverse"
+        ],
+        "promote": false,
+        "validated_slots": {
+          "changed_slots": 137,
+          "slots": 202,
+          "gains": 1,
+          "losses": 2
+        }
+      }
+    }
+  ]
+}
