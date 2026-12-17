@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-First field, 82 links. Repeat disagreement was 0.04977 nA for assignment and 0.05463 nA for the new tracker. Identity remains unconfirmed.
+Automatic discovery recovered both earlier sites without preset positions. On 48 accepted pairs, repeat disagreement was 0.09434 nA versus 0.08463 nA for assignment.
 
-The new tracker retained 22 of 41 voltage settings per site. It accepted all 16 simulated replacements as continuations. Assignment lost its advantage over raw readings when +1.8 and +1.9 V were omitted together. The return pass favored the new tracker, but the uncertainty interval included no difference.
+Discovery retained 43 of 44 previously usable pairs and proposed five additional pairs that lack full validation. All 16 simulated replacements passed as continuations. Physical identity remains unresolved. Across all 82 pairs, assignment scored 0.04977 nA and discovery with raw fallback scored 0.05538 nA.
 
 Last review [29](../../archive/swarm/karla-reports/reviews/29.md) · blocked or inconclusive.
 
@@ -12,6 +12,12 @@ Last review [29](../../archive/swarm/karla-reports/reviews/29.md) · blocked or 
 
 [Baseline](../../tasks/1.24-fabijan/baseline) · [Solutions](../../tasks/1.24-fabijan/solutions) · [Data](../../tasks/1.24-fabijan/data) · [Research](../../tasks/1.24-fabijan/research) · [data-access-b notes](../../shared/data-access-b/BASELINE.md)
 
+- [tasks/1.24-fabijan/solutions/discovery/README.md](../../tasks/1.24-fabijan/solutions/discovery/README.md)
+- [tasks/1.24-fabijan/solutions/discovery/candidate.py](../../tasks/1.24-fabijan/solutions/discovery/candidate.py)
+- [tasks/1.24-fabijan/solutions/discovery/scores.csv](../../tasks/1.24-fabijan/solutions/discovery/scores.csv)
+- [tasks/1.24-fabijan/solutions/discovery/links.csv](../../tasks/1.24-fabijan/solutions/discovery/links.csv)
+- [tasks/1.24-fabijan/solutions/discovery/uncertainty.csv](../../tasks/1.24-fabijan/solutions/discovery/uncertainty.csv)
+- [tasks/1.24-fabijan/solutions/discovery/prior.txt](../../tasks/1.24-fabijan/solutions/discovery/prior.txt)
 - [tasks/1.24-fabijan/solutions/field_tracking/README.md](../../tasks/1.24-fabijan/solutions/field_tracking/README.md)
 - [tasks/1.24-fabijan/solutions/field_tracking/evidence/scores.csv](../../tasks/1.24-fabijan/solutions/field_tracking/evidence/scores.csv)
 - [tasks/1.24-fabijan/solutions/field_tracking/evidence/return_scores.csv](../../tasks/1.24-fabijan/solutions/field_tracking/evidence/return_scores.csv)

@@ -8,9 +8,9 @@ Correct scan drift, track individual defects and extract current versus voltage 
 
 [Baseline](../../tasks/1.24-fabijan/baseline) · [Solutions](../../tasks/1.24-fabijan/solutions) · [Data](../../tasks/1.24-fabijan/data) · [Research](../../tasks/1.24-fabijan/research) · [data-access-b notes](../../shared/data-access-b/BASELINE.md)
 
-**Local evidence** · First field, 82 links. Repeat disagreement was 0.04977 nA for assignment and 0.05463 nA for the new tracker. Identity remains unconfirmed.
+**Local evidence** · Automatic discovery recovered both earlier sites without preset positions. On 48 accepted pairs, repeat disagreement was 0.09434 nA versus 0.08463 nA for assignment.
 
-The new tracker retained 22 of 41 voltage settings per site. It accepted all 16 simulated replacements as continuations. Assignment lost its advantage over raw readings when +1.8 and +1.9 V were omitted together. The return pass favored the new tracker, but the uncertainty interval included no difference.
+Discovery retained 43 of 44 previously usable pairs and proposed five additional pairs that lack full validation. All 16 simulated replacements passed as continuations. Physical identity remains unresolved. Across all 82 pairs, assignment scored 0.04977 nA and discovery with raw fallback scored 0.05538 nA.
 
 Last review [29](../../archive/swarm/karla-reports/reviews/29.md) · blocked or inconclusive.
 
@@ -24,7 +24,7 @@ The first field contains 82 scans, two at each of 41 voltages from −2 to +2 V.
 
 ## Reproduction
 
-Follow solutions/field_tracking/README.md. Run python3 test_tracking.py without scan files. The tables and plots are in evidence/. Full recomputation requires the original first-field scans.
+Run python3 test_candidate.py in solutions/discovery. Its README covers the automatic detector and replay. See solutions/field_tracking for the earlier tracker and current curves.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.24 /absolute/new/folder`. External inputs are separate.
 
