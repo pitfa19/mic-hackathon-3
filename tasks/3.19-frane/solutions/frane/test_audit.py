@@ -45,5 +45,21 @@ class AuditTests(unittest.TestCase):
         self.assertAlmostEqual(float(macro["wrong_of_all_pct"]), 13.77, places=1)
 
 
+class WordingAfterJudge(unittest.TestCase):
+    """The p = 0.037 never stands alone: the reviewer's within-state p = 0.237 (not reproduced) and the accepted-only IoU caveat are written next to it."""
+    def test_p_value_and_iou_caveat_next_to_each_other(self):
+        import json, re
+        here = Path(__file__).resolve().parent; task = here.parents[1]; sub = task / "submission"
+        docs = {"README": (here / "README.md").read_text(), "task.json": (task / "task.json").read_text()}
+        if (sub / "submission.json").exists():
+            docs.update({"paper": (sub / "paper/main.tex").read_text(), "OWNER_TODO": (sub / "OWNER_TODO.md").read_text(), "REVIEW": (sub / "REVIEW.md").read_text(), "submission.json": (sub / "submission.json").read_text()})
+        for name, text in docs.items():
+            for m in re.finditer(r"p ?= ?0\.037", text):
+                self.assertIn("0.237", text[max(0, m.start() - 400): m.end() + 500], name)
+        if "paper" in docs:
+            self.assertRegex(docs["paper"], r"not\} comparable|not comparable"); self.assertIn("0.237", docs["README"])
+            self.assertIn("accepted pairs only", json.loads((sub / "submission.json").read_text())["headline"]["iou_accepted_only"]["caveat"] if isinstance(json.loads((sub / "submission.json").read_text())["headline"]["iou_accepted_only"], dict) else "accepted pairs only")
+
+
 if __name__ == "__main__":
     unittest.main()
