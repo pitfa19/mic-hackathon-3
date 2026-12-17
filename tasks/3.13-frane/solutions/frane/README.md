@@ -76,7 +76,7 @@ python "$PKG/factory/factory.py" center_c2_aperture --start "$PKG/factory/start/
 ```
 
 ## Folders
-`skills/` the submission. `factory/` loop, prompts, start skills, logs of the first factory run. `earlier_versions/` older skills for comparison. `results/` raw data. `runner/` test tools. `tests/` checks that need no simulator. `third_party/` licence texts. `first_factory_version_16dec/` **the older first factory version** as first committed on 16 Dec (its `find_particles` and `raster_count` are the factory's own, before the agent work; scores 0.905 on seeds 1-3 and 0.934 on 201-210 belong to it, not to the submitted skills).
+`skills/` the submission. `factory/` loop, prompts, start skills, logs of the first factory run. `earlier_versions/` older skills for comparison. `results/` raw data. `runner/` test tools. `tests/` checks that need no simulator. `third_party/` licence texts. `first_factory_version_16dec/` **the older first factory version** as first committed on 16 Dec (its `find_particles` and `raster_count` are the factory's own, before the agent work; scores 0.905 on seeds 1-3 and 0.934 on 201-210 belong to it, not to the submitted skills). The public export keeps only its skills, logs and README; its loop code, work orders and start skills are the same as `factory/`, which holds them in portable form.
 
 ## Disclosure and credits
 - **Before the official start (15 Dec 2026, 16:30 Zagreb time):** the organisers' example skills were run on 14 Dec (score 0.193, only `tem_autofocus` present). The factory's start skills, an older AI-written autofocus and a teammate's aperture skill (`factory/start/`), are older than the factory run; their dates are not recorded. The factory run, the five skills, the agent work and all tests are from 16-17 Dec.
