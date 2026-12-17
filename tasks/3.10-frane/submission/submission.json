@@ -66,7 +66,7 @@
     "Software: Python, NumPy, SciPy, PyTorch, Matplotlib. Weights were trained by us from scratch; no pretrained model."
   ],
   "ai_tools": [
-    "Claude Code (Anthropic Claude models): version 2 of the detector, its training, calibration, the single final scoring, the robustness table and this package. Version 1 and the first plan were written by an earlier agent session whose tool is not named in the notes (the task owner to confirm).",
+    "Claude Code (Anthropic Claude models): version 2 of the detector, its training, calibration, the single final scoring, the robustness table and this package. Version 1 and the first plan were written with Google Gemini (in Antigravity), with a later part by OpenAI Codex.",
     "An independent Claude review (17 Dec) checked numbers, causality and shortcut risks without scoring the validation scans again."
   ],
   "status": "draft"
