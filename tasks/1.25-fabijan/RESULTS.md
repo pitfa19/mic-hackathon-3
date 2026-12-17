@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-At 25% sampling, direct detection scored 0.8710 F1 versus 0.8719 for mask-aware reconstruction. No clear accuracy or speed gain.
+35% was the first tested sampling fraction where direct U-Net detection cleared the reliability criterion. F1 was 0.9289 (95% interval 0.9226 to 0.9351), versus 0.9264 after reconstruction (0.9192 to 0.9335).
 
-The pilot ran on the M5, timing on Slavica’s RTX A6000, with Karla and mini verification. At 25% sampling, direct detection reached F1 0.870966 versus 0.871918 following mask-aware reconstruction on 20 exposed frames and three masks. Direct detection removed 114 false calls and lost 103 true detections. Earlier timings were 16.50 and 15.79 ms. The hybrid routing target and 24-start, 95-minute allocation were internal.
+At 30%, both lower bounds fell below 0.90. The direct lattice classifier first cleared the criterion at 40%. At 10%, direct F1 was 0.6000 versus the fixed baseline of 0.5968, below the internal target of 0.95985. Across 480 matched inputs, median RTX A6000 latency was 21.01 ms direct and 21.35 ms after reconstruction. All 20 evaluation frames had prior exposure. Three seeds supplied new masks. Historical pilot: The pilot ran on the M5, timing on Slavica’s RTX A6000, with Karla and mini verification. At 25% sampling, direct detection reached F1 0.870966 versus 0.871918 following mask-aware reconstruction on 20 exposed frames and three masks. Direct detection removed 114 false calls and lost 103 true detections. Earlier timings were 16.50 and 15.79 ms. The hybrid routing target and 24-start, 95-minute allocation were internal.
 
 [Current restart brief](../../tasks/1.25-fabijan/RESTART.md) · Pre-restart review [13](../../archive/swarm/karla-reports/reviews/13.md) · negative.
 

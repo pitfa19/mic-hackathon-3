@@ -2,15 +2,15 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L416-L433) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
-**In progress** · [Fabijan](../../team/FABIJAN.md) · P1 · high effort · Negative
+**Done** · [Fabijan](../../team/FABIJAN.md) · P1 · high effort · Preliminary
 
 Find defects directly from sampled pixels and compare with reconstructing the image first.
 
 [Baseline](../../tasks/1.25-fabijan/baseline) · [Solutions](../../tasks/1.25-fabijan/solutions) · [Data](../../tasks/1.25-fabijan/data) · [Research](../../tasks/1.25-fabijan/research) · [recon-a notes](../../shared/recon-a/BASELINE.md)
 
-**Local evidence** · At 25% sampling, direct detection scored 0.8710 F1 versus 0.8719 for mask-aware reconstruction. No clear accuracy or speed gain.
+**Local evidence** · 35% was the first tested sampling fraction where direct U-Net detection cleared the reliability criterion. F1 was 0.9289 (95% interval 0.9226 to 0.9351), versus 0.9264 after reconstruction (0.9192 to 0.9335).
 
-The pilot ran on the M5, timing on Slavica’s RTX A6000, with Karla and mini verification. At 25% sampling, direct detection reached F1 0.870966 versus 0.871918 following mask-aware reconstruction on 20 exposed frames and three masks. Direct detection removed 114 false calls and lost 103 true detections. Earlier timings were 16.50 and 15.79 ms. The hybrid routing target and 24-start, 95-minute allocation were internal.
+At 30%, both lower bounds fell below 0.90. The direct lattice classifier first cleared the criterion at 40%. At 10%, direct F1 was 0.6000 versus the fixed baseline of 0.5968, below the internal target of 0.95985. Across 480 matched inputs, median RTX A6000 latency was 21.01 ms direct and 21.35 ms after reconstruction. All 20 evaluation frames had prior exposure. Three seeds supplied new masks. Historical pilot: The pilot ran on the M5, timing on Slavica’s RTX A6000, with Karla and mini verification. At 25% sampling, direct detection reached F1 0.870966 versus 0.871918 following mask-aware reconstruction on 20 exposed frames and three masks. Direct detection removed 114 false calls and lost 103 true detections. Earlier timings were 16.50 and 15.79 ms. The hybrid routing target and 24-start, 95-minute allocation were internal.
 
 [Current restart brief](../../tasks/1.25-fabijan/RESTART.md) · Pre-restart review [13](../../archive/swarm/karla-reports/reviews/13.md) · negative.
 
@@ -24,15 +24,13 @@ The organizers point to 107 WSe₂ images and bounding boxes from EMSeek, with s
 
 ## Reproduction
 
-Open solutions/direct/comparison.ipynb to recompute scores from frame counts and inspect failure cases. The README documents the frozen checkpoints and coordinate replay. All 720 cases were checked independently.
+In the Slavica sparse-stem-detection project, open slavica/RESULTS.md and the executed slavica/comparison.ipynb. The sparse-stem-results.tar.gz bundle contains masks, predictions and timings. Independent replay verified all 2,400 outputs, Hillclimb reproduced the 10% scores, and all 543 transferred files passed their final hash check.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.25 /absolute/new/folder`. External inputs are separate.
 
-## Next tests after restart
+## Next decision
 
-1. Worker running on Slavica with personal Codex Astra 6.2 High Fast. Return the first review in the approved brief.
-2. Pin the EMSeek roster, labels, exposures and common observation masks.
-3. Compare direct and reconstruction-based detection across sampling fractions and full-pipeline latency.
+1. The Slavica package and first-review hit and miss are ready for owner review. Generalization to unseen frames remains untested.
 
 ## Delivery requirements
 
