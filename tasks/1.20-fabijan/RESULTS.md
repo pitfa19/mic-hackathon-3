@@ -2,7 +2,7 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-On 800 exposed organizer beta-phase frames, mean absolute distance error across 121,358 common pairs was 5.3711 pm for Atomap, 1.3413 pm for Atomap with shared refinement, and 1.0047 pm for U-Net with that refinement.
+First review on the exposed organizer beta panel. Mean outer-Se error toward In on clean and high-noise images was +9.151 and +5.114 pm for Atomap, +0.663 and +0.870 pm for Atomap with shared fitting, and -0.170 and +0.047 pm for U-Net with the same fitting. All three archived distance MAEs reproduced on 121,358 shared pairs.
 
 The previous completed round was a local simulation package. Its independent controls remain useful. Pooled fitting suppressed a single 7 pm shift to 0.400 pm, while the local fit recovered 6.941 pm. A later internal run allowed no downloads, capped 20 lead starts and 80 compute-minutes, and required a 5.6 pm response. These describe historical experiments. The organizer emphasizes directional bias by site and same-code projected distance errors, especially on multislice set B.
 

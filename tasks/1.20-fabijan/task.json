@@ -7,13 +7,13 @@
   "evidence": "preliminary",
   "goal": "Measure whether localization pulls outer selenium toward adjacent indium, then quantify consequences for all three layer-resolved distances.",
   "scoring": "Match columns within 0.5 Å. Compare mean and standard deviation of errors in picometers against Atomap under identical scoring, including missed and extra columns.",
-  "best": "On 800 exposed organizer beta-phase frames, mean absolute distance error across 121,358 common pairs was 5.3711 pm for Atomap, 1.3413 pm for Atomap with shared refinement, and 1.0047 pm for U-Net with that refinement.",
+  "best": "First review on the exposed organizer beta panel. Mean outer-Se error toward In on clean and high-noise images was +9.151 and +5.114 pm for Atomap, +0.663 and +0.870 pm for Atomap with shared fitting, and -0.170 and +0.047 pm for U-Net with the same fitting. All three archived distance MAEs reproduced on 121,358 shared pairs.",
   "findings": "The previous completed round was a local simulation package. Its independent controls remain useful. Pooled fitting suppressed a single 7 pm shift to 0.400 pm, while the local fit recovered 6.941 pm. A later internal run allowed no downloads, capped 20 lead starts and 80 compute-minutes, and required a 5.6 pm response. These describe historical experiments. The organizer emphasizes directional bias by site and same-code projected distance errors, especially on multislice set B.",
   "data": "The linked Drive lists one training archive. The mini and Karla have the 1,000 beta-phase TIFFs, coordinates, metadata and recipe. The proposal describes alpha-phase A and B evaluation images and separate training patches. Those evaluation images, their references and a dedicated shared distance scorer were not located. The GitHub starter is a SrTiO₃ U-Net example.",
   "reproduce": "Use the organizer-only components of solutions/metrology. The archived full run.sh also generates team simulations. Reproduce the prior beta measurements and verify checkpoint provenance before extending the comparison.",
   "next": [
-    "Worker launched on the M4 mini with personal Codex Astra 6.2 High Fast. Verify organizer inputs and checkpoint provenance.",
-    "Use released beta-phase images for the outer-selenium comparison and first clean/noisy review. Track SKKU alpha inputs separately.",
+    "Complete independent mini replay of frozen coordinates, matches, sign convention and scores. The first review covered 2,768 clean and 24,561 high-noise shared outer sites.",
+    "Reconcile site scatter, errors by layer, and maps and histograms for all three distance classes. Keep missing alpha inputs open.",
     "Replay the three-method comparison and deliver site errors, distance maps and histograms with coverage and exposure."
   ],
   "submission": "Local replay and simulation package complete. Organizer alpha A/B assessment, layer-resolved presentation and official submission remain open.",

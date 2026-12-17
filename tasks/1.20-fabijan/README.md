@@ -8,7 +8,7 @@ Measure whether localization pulls outer selenium toward adjacent indium, then q
 
 [Baseline](../../tasks/1.20-fabijan/baseline) · [Solutions](../../tasks/1.20-fabijan/solutions) · [Data](../../tasks/1.20-fabijan/data) · [Research](../../tasks/1.20-fabijan/research) · [recon-a notes](../../shared/recon-a/BASELINE.md)
 
-**Local evidence** · On 800 exposed organizer beta-phase frames, mean absolute distance error across 121,358 common pairs was 5.3711 pm for Atomap, 1.3413 pm for Atomap with shared refinement, and 1.0047 pm for U-Net with that refinement.
+**Local evidence** · First review on the exposed organizer beta panel. Mean outer-Se error toward In on clean and high-noise images was +9.151 and +5.114 pm for Atomap, +0.663 and +0.870 pm for Atomap with shared fitting, and -0.170 and +0.047 pm for U-Net with the same fitting. All three archived distance MAEs reproduced on 121,358 shared pairs.
 
 The previous completed round was a local simulation package. Its independent controls remain useful. Pooled fitting suppressed a single 7 pm shift to 0.400 pm, while the local fit recovered 6.941 pm. A later internal run allowed no downloads, capped 20 lead starts and 80 compute-minutes, and required a 5.6 pm response. These describe historical experiments. The organizer emphasizes directional bias by site and same-code projected distance errors, especially on multislice set B.
 
@@ -30,8 +30,8 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Worker launched on the M4 mini with personal Codex Astra 6.2 High Fast. Verify organizer inputs and checkpoint provenance.
-2. Use released beta-phase images for the outer-selenium comparison and first clean/noisy review. Track SKKU alpha inputs separately.
+1. Complete independent mini replay of frozen coordinates, matches, sign convention and scores. The first review covered 2,768 clean and 24,561 high-noise shared outer sites.
+2. Reconcile site scatter, errors by layer, and maps and histograms for all three distance classes. Keep missing alpha inputs open.
 3. Replay the three-method comparison and deliver site errors, distance maps and histograms with coverage and exposure.
 
 ## Delivery requirements
