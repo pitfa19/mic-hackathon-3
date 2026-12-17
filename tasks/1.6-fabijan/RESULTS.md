@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Karla searched and independently replayed all 14 high-to-medium proposals. Its results table labels 12 supported, one partial and one unresolved under the worker’s tests.
+All 14 high-to-medium placements were attempted on Karla and their published RFI evaluator scores reproduced exactly. The worker classified 12 as supported, TS008 as partial and TS006 as unresolved.
 
-The strongest correlation and structural similarity favored different medium depths in the partial test. Later 5.24-fold translation gains came from synthetic data. The mini validator passed 674 of 674 fresh fixture checks. Metadata-only scope, synthetic targets and start limits were historical team choices. Earlier evidence remains in the linked audit records.
+Mean native SSIM was 0.07908 for the proposals, 0.06987 for the fixed baseline and 0.09924 for competing locations. Competitors won on SSIM in 11 of 14 cases while WARP correlation favored the proposal over both controls in 13 of 14. The four difficult cases averaged 0.06090 versus 0.06108 for the baseline. TS008 had 28.4% overlap and TS006 had 35.4%. Medium-to-low refinements disagreed by 275 nm in depth. Earlier metadata-only scope, synthetic targets and start limits were internal.
 
 [Current restart brief](../../tasks/1.6-fabijan/RESTART.md) · Pre-restart review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or inconclusive.
 

@@ -2,15 +2,15 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L98-L116) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
-**In progress** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Baseline
+**Done** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Preliminary
 
 Locate each high-magnification tomogram inside a shared medium-resolution volume and measure alignment quality.
 
 [Solutions](../../tasks/1.6-fabijan/solutions) · [Data](../../tasks/1.6-fabijan/data) · [Research](../../tasks/1.6-fabijan/research) · [registration notes](../../shared/registration/BASELINE.md) · [Shared registration](../../shared/registration/scripts/rfi_match.py)
 
-**Local evidence** · Karla searched and independently replayed all 14 high-to-medium proposals. Its results table labels 12 supported, one partial and one unresolved under the worker’s tests.
+**Local evidence** · All 14 high-to-medium placements were attempted on Karla and their published RFI evaluator scores reproduced exactly. The worker classified 12 as supported, TS008 as partial and TS006 as unresolved.
 
-The strongest correlation and structural similarity favored different medium depths in the partial test. Later 5.24-fold translation gains came from synthetic data. The mini validator passed 674 of 674 fresh fixture checks. Metadata-only scope, synthetic targets and start limits were historical team choices. Earlier evidence remains in the linked audit records.
+Mean native SSIM was 0.07908 for the proposals, 0.06987 for the fixed baseline and 0.09924 for competing locations. Competitors won on SSIM in 11 of 14 cases while WARP correlation favored the proposal over both controls in 13 of 14. The four difficult cases averaged 0.06090 versus 0.06108 for the baseline. TS008 had 28.4% overlap and TS006 had 35.4%. Medium-to-low refinements disagreed by 275 nm in depth. Earlier metadata-only scope, synthetic targets and start limits were internal.
 
 [Current restart brief](../../tasks/1.6-fabijan/RESTART.md) · Pre-restart review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or inconclusive.
 
@@ -24,19 +24,17 @@ All four organizer archives on Karla passed the publisher MD5 checks, including 
 
 ## Reproduction
 
-Use the Karla multiscale-registration project, PROGRESS.md, METHODS.md, results.csv, saved transforms and replay directory. The old 33-plane projection and synthetic tests are historical.
+On Karla use REPORT.md, results.csv, saved transforms and replay files in multiscale-registration. All 421 manifest entries verified and two builds of task-1.6-registration.tar.gz were byte-identical.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.6 /absolute/new/folder`. External inputs are separate.
 
-## Next tests after restart
+## Next decision
 
-1. Review the 12 supported, one partial and one unresolved high-to-medium placements.
-2. Reconcile the WARP checks and medium-to-low evidence, with controls and coordinate conventions.
-3. Deliver transforms, replay and per-case limitations for both scales.
+1. The package is ready for owner review with ten TS006 alternatives, the TS008 partial overlap and the medium-to-low depth uncertainty.
 
 ## Delivery requirements
 
-Supply transforms, aligned images or volumes, per-pair quality and reliability estimates. Disclose dependence on the common medium.
+Private delivery bundle includes transforms, per-volume scores, controls, review views and a replay for both scales. No external submission recorded.
 
 [Open result history](RESULTS.md) · [Edit task record](task.json)
 
