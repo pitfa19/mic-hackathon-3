@@ -8,17 +8,18 @@
   "goal": "Check the reported exact-match comparisons across three example movies.",
   "scoring": "Exact match is the fraction of labelled positions with the correct count. Pooled scores weight movies by labelled positions.",
   "best": "15 December report. Pooled exact match rose from 0.37375 to 0.46674 against the refitted rolling control, a gain of 9.30 percentage points.",
-  "findings": "All three movie scores improved in the report. The 0.412656 in-sample control used different evaluation conditions. The private test was not scored.",
+  "findings": "One set of unequal weights fits all four rows within rounding. Equal weighting fits none. The 0.412656 in-sample control used different evaluation conditions. The private test was not scored.",
   "data": "Printed aggregate scores from the 15 December report only. The table omits individual movie weights.",
   "reproduce": "From the repository root run `python3 -B tasks/2.11-fabijan/results/score-check/check.py`. Run `test_check.py` in the same folder for regression checks. Both use the printed table only.",
   "next": [
-    "Check whether the four rows can share a single set of weights within rounding. The original weights remain unavailable."
+    "Keep pooled values labelled as reported until the original movie counts are available."
   ],
   "submission": "Keep the archived example scores separate from any official evaluation. No submission scheduled.",
   "sources": [
     "archive/held/gyms-data/RESULTS-211-126.md",
     "tasks/2.11-fabijan/results/score-check/reported.md",
-    "tasks/2.11-fabijan/results/score-check/check.py"
+    "tasks/2.11-fabijan/results/score-check/check.py",
+    "tasks/2.11-fabijan/results/score-check/test_check.py"
   ],
   "progress": "working"
 }

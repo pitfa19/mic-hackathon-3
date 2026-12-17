@@ -10,7 +10,7 @@ Check the reported simulation scores and label agreement separately.
 
 **Local evidence** · 15 December report. Simulated macro F1 rose from 0.85475 to 0.93849. Agreement across wells rose from 0.66941 to 0.77671.
 
-The separate simulation-to-well comparison fell from 0.64158 to 0.63365. Agreement with previous labels cannot establish physical accuracy.
+All three rows are consistent under rounding to nearest with ties to even. For simulation to wells, 0.63365 minus 0.64158 gives −0.00793. The underlying values can support the reported −0.00794. Agreement with previous labels cannot establish physical accuracy.
 
 No independent review in this snapshot.
 
@@ -28,7 +28,7 @@ From the repository root run `python3 -B tasks/1.26-fabijan/results/score-check/
 
 ## Next decision
 
-1. Check the rounding assumptions independently before citing the reported gain. Keep the negative comparison visible.
+1. Keep the negative comparison visible and label both well comparisons as agreement with prior software labels.
 
 ## Delivery requirements
 

@@ -10,7 +10,7 @@ Check the reported exact-match comparisons across three example movies.
 
 **Local evidence** · 15 December report. Pooled exact match rose from 0.37375 to 0.46674 against the refitted rolling control, a gain of 9.30 percentage points.
 
-All three movie scores improved in the report. The 0.412656 in-sample control used different evaluation conditions. The private test was not scored.
+One set of unequal weights fits all four rows within rounding. Equal weighting fits none. The 0.412656 in-sample control used different evaluation conditions. The private test was not scored.
 
 No independent review in this snapshot.
 
@@ -28,7 +28,7 @@ From the repository root run `python3 -B tasks/2.11-fabijan/results/score-check/
 
 ## Next decision
 
-1. Check whether the four rows can share a single set of weights within rounding. The original weights remain unavailable.
+1. Keep pooled values labelled as reported until the original movie counts are available.
 
 ## Delivery requirements
 
