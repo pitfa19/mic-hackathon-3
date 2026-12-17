@@ -1,0 +1,26 @@
+{
+  "problem_number": "3.19",
+  "title": "When to stop SEM imaging",
+  "description": "",
+  "modality_tags": [
+    "Student team"
+  ],
+  "keywords": [],
+  "links": {
+    "repo": "",
+    "video": "",
+    "paper": ""
+  },
+  "results_commit": "",
+  "headline": {
+    "metric": "",
+    "baseline": null,
+    "ours": null,
+    "cases": "",
+    "scorer": ""
+  },
+  "prior_work": [],
+  "credits": [],
+  "ai_tools": [],
+  "status": "draft"
+}
