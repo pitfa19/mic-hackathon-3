@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Full-frame control 0.33875 vs frozen taper 0.33862 and coarse 0 on 17 local specimens. Film only.
+Frozen generator scored 0.39803 on 170 released frames across 17 specimens, gaining 0.06722 over the fixed full-frame baseline with one reserved realization per specimen. On fresh organizer CLI simulations the generator scored 0.3847 versus 0.3426. Both evaluations were private.
 
-Earlier Karla and Slavica experiments used local simulation, four film-only calibration patches and synthetic controls. Full-frame 0.33875 versus tapered 0.33862 established no object-resolution gain. The old CPU limits, GPU restriction and four-patch scope were internal. The earlier conclusion that NOMAD files were inaccessible is superseded.
+Object resolution improved for seven of 14 applicable types, tied for six and fell slightly for silver nanoprisms. Across ten FeOx object windows the median resolution cutoff rose from 0.0566 to 3.0725 inverse nm. Seams crossed the threshold on 23 replay frames versus 19 for the baseline. Median end-to-end generator time was 11.34 s versus 53.24 s for multislice. Median paired speedup was 2.06×. Peak generator CUDA allocation was 0.336 GB. The secondary cubic baseline gained zero on 17 local simulator cases. Historical context: Earlier Karla and Slavica experiments used local simulation, four film-only calibration patches and synthetic controls. Full-frame 0.33875 versus tapered 0.33862 established no object-resolution gain. The old CPU limits, GPU restriction and four-patch scope were internal. The earlier conclusion that NOMAD files were inaccessible is superseded.
 
 [Current restart brief](../../tasks/2.5-fabijan/RESTART.md) · Pre-restart review [38](../../archive/swarm/karla-reports/reviews/38.md) · negative. Earlier gain [06](../../archive/swarm/karla-reports/reviews/06.md) still stands. Credit applies only to the replayed comparison.
 

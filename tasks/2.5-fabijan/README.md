@@ -2,15 +2,15 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L508-L520) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
-**In progress** · [Fabijan](../../team/FABIJAN.md) · P0 · high effort · Replayed gain
+**Done** · [Fabijan](../../team/FABIJAN.md) · P0 · high effort · Replayed gain
 
 Generate a seamless atomic-resolution TEM image from a specimen description while reducing simulation cost.
 
 [Data](../../tasks/2.5-fabijan/data) · [Research](../../tasks/2.5-fabijan/research) · [mlm3-physics notes](../../shared/mlm3-physics/BASELINE.md)
 
-**Local evidence** · Full-frame control 0.33875 vs frozen taper 0.33862 and coarse 0 on 17 local specimens. Film only.
+**Local evidence** · Frozen generator scored 0.39803 on 170 released frames across 17 specimens, gaining 0.06722 over the fixed full-frame baseline with one reserved realization per specimen. On fresh organizer CLI simulations the generator scored 0.3847 versus 0.3426. Both evaluations were private.
 
-Earlier Karla and Slavica experiments used local simulation, four film-only calibration patches and synthetic controls. Full-frame 0.33875 versus tapered 0.33862 established no object-resolution gain. The old CPU limits, GPU restriction and four-patch scope were internal. The earlier conclusion that NOMAD files were inaccessible is superseded.
+Object resolution improved for seven of 14 applicable types, tied for six and fell slightly for silver nanoprisms. Across ten FeOx object windows the median resolution cutoff rose from 0.0566 to 3.0725 inverse nm. Seams crossed the threshold on 23 replay frames versus 19 for the baseline. Median end-to-end generator time was 11.34 s versus 53.24 s for multislice. Median paired speedup was 2.06×. Peak generator CUDA allocation was 0.336 GB. The secondary cubic baseline gained zero on 17 local simulator cases. Historical context: Earlier Karla and Slavica experiments used local simulation, four film-only calibration patches and synthetic controls. Full-frame 0.33875 versus tapered 0.33862 established no object-resolution gain. The old CPU limits, GPU restriction and four-patch scope were internal. The earlier conclusion that NOMAD files were inaccessible is superseded.
 
 [Current restart brief](../../tasks/2.5-fabijan/RESTART.md) · Pre-restart review [38](../../archive/swarm/karla-reports/reviews/38.md) · negative. Earlier gain [06](../../archive/swarm/karla-reports/reviews/06.md) still stands. Credit applies only to the replayed comparison.
 
@@ -20,23 +20,21 @@ The 17-specimen score combines particle and crystal resolution, film spectrum an
 
 ## Data and access
 
-The organizer advertises 54,400 NeXus patches over 17 specimen types, with object descriptions, mesoscale exit wave, thickness, class maps, optics and multislice targets. The NOMAD anonymous raw directory listed 17 specimen folders, 800 NeXus files per folder (13,600 listed files), totaling about 38.1 GB with the root README. A direct FeOx patch returned HTTP 200 and HDF5 signature bytes. That establishes access to one file header. Full file coverage and contents remain to be verified on Slavica. The task Slack channel supplied no additional release.
+Slavica retained, hashed and decoded all 13,600 listed NeXus patches across 17 specimen types. Fresh downloads matched all 2,064 cached files. The organizer advertised 54,400 patches. The live roster lacked the other 40,800 and contained no secondary-track pairs.
 
 ## Reproduction
 
-Compare aggregate scores in review 06 and timings in review 38. The 17 individual scores are missing from review 06. Only the sample data description is tracked here. Full replay needs the matching kit and frozen full-frame implementation.
+In the Slavica atomic-tem-generation project, open runs/20261217T184636Z/REPORT.md, generator.zip, metrics/comparison.csv and source/intake.csv under the same run. Independent reconstruction from the original files reproduced all 510 frozen outputs. Hillclimb confirmed both replay scores.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 2.5 /absolute/new/folder`. External inputs are separate.
 
-## Next tests after restart
+## Next decision
 
-1. Worker acknowledged on Slavica with personal Codex Astra 6.2 High Fast. Return the first review in the approved brief.
-2. Reconcile the 13,600 publicly listed NeXus files with the 54,400 advertised patches.
-3. Run the description interface on held-out realizations across all 17 specimens with seam and resource measurements.
+1. The runnable generator, per-specimen metrics, first review and seam close-ups are ready for owner review.
 
 ## Delivery requirements
 
-Deliver the full-frame generator, official per-specimen scores and matched runtime and memory measurements.
+Private generator package with per-specimen results, matched timing and peak memory. Organizer evaluation remains outstanding.
 
 [Open result history](RESULTS.md) · [Edit task record](task.json)
 
