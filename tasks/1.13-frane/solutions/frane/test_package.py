@@ -7,8 +7,9 @@ class Package(unittest.TestCase):
     def test_no_big_files(self):
         self.assertEqual([str(p) for p in FILES if p.stat().st_size > 2_000_000], [])
     def test_no_personal_paths_or_secrets(self):
-        bad = re.compile(r"/Users/|/home/|mic-agents|ghp_|github_pat_|AKIA[A-Z0-9]{16}|BEGIN (RSA|OPENSSH)")
-        hits = [str(p) for p in FILES if p.suffix in {".py", ".md", ".json", ".txt", ".ipynb", ".csv"} and p.name != "test_package.py" and bad.search(p.read_text(errors="ignore"))]
+        parts = ["/Us" + "ers/", "/ho" + "me/", "mic-" + "agents", "gh" + "p_", "github" + "_pat_", "AK" + "IA[A-Z0-9]{16}", "BEGIN (RSA|OPEN" + "SSH)"]
+        bad = re.compile("|".join(parts))
+        hits = [str(p) for p in FILES if p.suffix in {".py", ".md", ".json", ".txt", ".ipynb", ".csv"} and bad.search(p.read_text(errors="ignore"))]
         self.assertEqual(hits, [])
     def test_no_zenodo_or_4tu_pixels(self):
         names = {p.name for p in FILES if p.suffix in {".npz", ".npy", ".spm"}}
