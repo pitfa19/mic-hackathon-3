@@ -39,6 +39,7 @@ Last review [37](../../archive/swarm/karla-reports/reviews/37.md) · negative. E
 - [tasks/2.10-frane/research/zou47-audit-0325.json](../../tasks/2.10-frane/research/zou47-audit-0325.json)
 - [tasks/2.10-frane/research/zou47-audit-0401.json](../../tasks/2.10-frane/research/zou47-audit-0401.json)
 - [tasks/2.10-frane/research/zou47-audit-0444.json](../../tasks/2.10-frane/research/zou47-audit-0444.json)
+- [tasks/2.10-frane/research/zou47-audit-0539.json](../../tasks/2.10-frane/research/zou47-audit-0539.json)
 
 ## Independent checks
 
