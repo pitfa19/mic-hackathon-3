@@ -1,16 +1,16 @@
 # 1.18 · Check atomic measurements after denoising
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L293-L307) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L293-L307) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
-**In progress** · [Fabijan](../../team/FABIJAN.md) · P2 · medium effort · Baseline
+**Done** · [Fabijan](../../team/FABIJAN.md) · P2 · medium effort · Preliminary
 
 Measure which atomic columns enhancement loses, adds or shifts in scanning transmission electron microscopy images, and flag unreliable measurements.
 
 [Solutions](../../tasks/1.18-fabijan/solutions) · [Research](../../tasks/1.18-fabijan/research) · [dl4em notes](../../shared/dl4em/BASELINE.md)
 
-**Local evidence** · On ten labeled experimental images, smoothing increased misses from 25 to 51 and reduced mean position error among matched columns from 0.4103 to 0.2609 pixels. Raw and smoothed detection F1 were 0.9436 and 0.9274.
+**Local evidence** · At about 25% acceptance, raw/Gaussian agreement reduced failures from 82 to 2 on 4,596 new synthetic variants and from 12 to 11 on 24 accepted corrected Wei views. Full-coverage Gaussian F1 on Wei was 0.5828.
 
-The Apple M5 laptop ran the organizer baseline. On the 21-scene synthetic test subset smoothing increased F1 from 0.8429 to 0.9692. All ten real images passed the image-level F1 threshold with both settings. Karla later tested alternatives on private synthetic scenes. The separate-export requirement, closed real-data evaluation, fixed run allowances and tenfold recovery target were internal choices. These runs did not establish experimental transfer.
+On the 10-image experimental replay, smoothing increased misses from 25 to 51 while reducing matched-position error from 0.4103 to 0.2609 pixels. Warnings captured all 28 new misses and one of 51 Gaussian extras. At half coverage Wei pooled failures fell from 17 to 14, with tied failure rates within all 25 strata. The independent reviewer reproduced coordinates and confidence on 34 preselected views. The earlier separate-export rule, closed real-data evaluation, fixed run allowances and tenfold recovery target were internal.
 
 [Current restart brief](../../tasks/1.18-fabijan/RESTART.md) · Pre-restart review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or inconclusive.
 
@@ -20,23 +20,21 @@ Use the same finder on raw and enhanced images. The organizer scorer matches coo
 
 ## Data and access
 
-Karla now has prepared organizer manifests for all 6,000 ladder images and 94 corrected Wei records. Its real-results directory contains the ten-image replay and an annotated crop. The historical laptop baseline used 30 ladder scenes. The separate supplemental TIFF ZIP and model weight inventory are covered by the worker brief.
+All eight Zenodo files passed published size and MD5 checks. The Wei HDF5 matched the organizer-audited SHA-256, with ten corrected importer exclusions and 94 retained views in 64 groups. The MDF catalogue size and checksum still differ.
 
 ## Reproduction
 
-Use organizer revision cd3a2869 or a documented successor. Its downloader verifies source files, and its converter writes numeric arrays and grouped manifests. Replay the historical ten-image and 30-scene baseline with the official scorer. Record any newly evaluated data and preserve earlier split exposure.
+On Karla follow README.md in the trustworthy-atoms run directory. REPORT.md, the executed notebook, the split manifest and independent review accompany seven locally verified rankings.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.18 /absolute/new/folder`. External inputs are separate.
 
-## Next tests after restart
+## Next decision
 
-1. Review the paired ten-image results and annotated crop on Karla.
-2. Verify the remaining source inventory and grouped ladder comparisons.
-3. Evaluate the frozen method on corrected Wei transfer and independently replay its results.
+1. The local package is complete. Any external submission or use of the experimental evidence remains with Fabijan.
 
 ## Delivery requirements
 
-The organizer asks for a runnable method and environment instructions, coordinate and confidence CSV, full and selective scores, a raw/enhanced overlay showing at least one failure, and a short scientific interpretation.
+Runnable private notebook, annotated crop, paired counts, selective scores, verified inventory and independent replay complete. No external submission recorded.
 
 [Open result history](RESULTS.md) · [Edit task record](task.json)
 

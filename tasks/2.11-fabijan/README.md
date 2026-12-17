@@ -1,8 +1,8 @@
 # 2.11 · Single-bond kinetics
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L581-L591) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L581-L591) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
-**In progress** · [Fabijan](../../team/FABIJAN.md) · P2 · low effort · Preliminary
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · low effort · Preliminary
 
 Check the reported exact-match comparisons across three example movies.
 
@@ -10,7 +10,7 @@ Check the reported exact-match comparisons across three example movies.
 
 **Local evidence** · 15 December report. Pooled exact match rose from 0.37375 to 0.46674 against the refitted rolling control, a gain of 9.30 percentage points.
 
-One set of unequal weights fits all four rows within rounding. Equal weighting fits none. The 0.412656 in-sample control used different evaluation conditions. The private test was not scored.
+The archived table gives pooled exact match 0.37375 for the refitted control and 0.46674 for the comparison, a gain of 9.30 percentage points. Unequal weights can fit the rounded rows. Per-movie denominators and independent physical validation are missing. The run host for the original table is unverified.
 
 No independent review in this snapshot.
 
@@ -20,19 +20,21 @@ Exact match is the fraction of labelled positions with the correct count. Pooled
 
 ## Data and access
 
-Printed aggregate scores from the 15 December report only. The table omits individual movie weights.
+The organizer’s scientific task concerns single-bond kinetics from particle diffusion. Its Zenodo record lists Phage_tracking_kinetics_hackaton.zip (636,623,776 bytes), a separate archive from task 1.26. The numbered Slack channel added no files. The prepared reporting task uses release metadata and the printed table of three example movies.
 
 ## Reproduction
 
 From the repository root run `python3 -B tasks/2.11-fabijan/results/score-check/check.py`. Run `test_check.py` in the same folder for regression checks. Both use the printed table only.
 
-## Next decision
+## Next tests after restart
 
-1. Keep pooled values labelled as reported until the original movie counts are available.
+1. Prepared for Fabijan’s later go on Karla with personal Codex Astra 6.2 High Fast.
+2. Replay the printed movie table and pooled exact-match arithmetic.
+3. Show the role of missing denominators and compatible weights in the published comparison.
 
 ## Delivery requirements
 
-Keep the archived example scores separate from any official evaluation. No submission scheduled.
+Deliver reproducible aggregate checks and unresolved evidence gaps. The mechanistic question remains open.
 
 [Open result history](RESULTS.md) · [Edit task record](task.json)
 

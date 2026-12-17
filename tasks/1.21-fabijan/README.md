@@ -1,6 +1,6 @@
 # 1.21 · Compare agent designs for steel segmentation
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L353-L366) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L353-L366) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
 **Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Baseline
 
@@ -10,17 +10,17 @@ Compare researcher-led and agent-led development of steel phase segmentation mod
 
 **Local evidence** · Public steel proxy, 144 training and 20 validation images. Mean overlap rose from 0.680 for smoothed Otsu to 0.760 for gradient boosting.
 
-The classifier improved overlap on all 20 images. Mean absolute phase fraction error fell from 6.68 to 4.83 percentage points. The control selected blur and polarity on training images. The model sampled 3,000 labelled pixels per training image. Both used the same masks and ignored damage and unlabelled pixels. Plain Otsu reproduced 0.633. Earlier U-Net validation reached 0.812 under a separate protocol, so this does not establish a new overall best. See research/public-1217/evidence.json for the prior comparisons and limitations.
+Karla verified the public ZIP. On our 144/20 proxy split, smoothed Otsu reached 0.680 overlap and gradient boosting reached 0.760. Fraction error fell from 6.68 to 4.83 percentage points. The earlier U-Net’s 0.812 came from a different evaluation. Proxy-only intake and the 18-start, 100-compute-minute allocation belonged to the old run.
 
 No independent review in this snapshot.
 
 ## Scoring
 
-Use identical DP800 splits and one starting model. Measure segmentation overlap, phase fraction error, time, human effort and model usage across B0 to B3.
+Compare overlap, phase fraction error, time, human effort and model usage on common inputs and a common starting model. Label any unavailable comparison arm or official split.
 
 ## Data and access
 
-Karla verified the public archive against its published MD5. The 164 public training pairs form a frozen proxy split of 144 training and 20 validation pairs. The seven testing pairs stayed unopened during recovery. The archive split lists 131 training and 33 validation examples. The official 143/20/7 membership remains unavailable.
+The SKKU brief asks for reproducible phase maps and ferrite and martensite area fractions from SEM. Its prepared DP800 benchmark has 143 training, 20 validation and seven internal-test pairs. The public Zenodo ZIP has 164 training pairs and seven testing pairs. Its own list splits the 164 into 131 and 33. The task-channel history supplied no official prepared membership. A participant’s results link cannot establish that membership.
 
 ## Reproduction
 
@@ -30,13 +30,13 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Replay the earlier U-Net with the same split, crop, ignored labels and pooled overlap.
-2. Request the official 170-pair membership from the organizer and rerun on it if it arrives.
-3. Run B0 to B3 on the frozen split under a common budget and report overlap, phase fraction error, time and effort.
+1. Prepared for Fabijan’s later go on Karla with personal Codex Astra 6.2 High Fast.
+2. Recover exact DP800 membership and report proxy results separately.
+3. Run the common baseline and only authentic, attributable development arms.
 
 ## Delivery requirements
 
-Deliver phase maps, area fractions and a common-budget comparison of baseline, human, single-model and model-selection runs.
+Deliver phase maps, fractions and matched development comparisons with effort and model usage.
 
 [Open result history](RESULTS.md) · [Edit task record](task.json)
 

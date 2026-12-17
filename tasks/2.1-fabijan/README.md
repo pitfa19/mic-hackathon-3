@@ -1,6 +1,6 @@
 # 2.1 · Ferroelectric domain motion
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L447-L460) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L447-L460) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
 **Paused** · [Fabijan](../../team/FABIJAN.md) · P1 · medium effort · Negative
 
@@ -10,17 +10,17 @@ Explain when domain walls move or stop in time-resolved piezoresponse microscopy
 
 **Local evidence** · Copying the previous frame led at 5.334% error vs 5.503% for warping across three movies.
 
-Persistence won on each movie. Series DD accounts for the largest error at 11.10%. A global area change can conceal simultaneous motion in opposite directions. The 191 forecasting windows overlap. Independent local replay (synthetic diagnostic). Hysteresis raised disagreement from 14.938% to 16.429% and lost on all three pulse movies. Independent synthetic check. Each method missed half the pixels. Equal weighting of identical histories with complementary futures fixes that mean error. Predictions still differed sharply between endings and continuations. Independent synthetic check. Clean error fell from 3.661% for edge to 2.779% for transport. Inverted indicators cancelled the gain. All methods had 50% balanced error. In synthetic replay the conflict rule reduced pixel error from 19.53% to 18.48% against edge. It failed the adjusted significance test and the earlier panel requirements. Independent synthetic replay. Fusion reproduced the more reliable sensor on all 288 forecasts, including 144 conflicts. Its gain against the fixed reference came entirely from switching to the primary sensor at 98% reliability. Joint prediction reduced synthetic pixel error from 15.35% to 9.50% but regressed in four of eight branch conditions. Synthetic spatial correction reduced pixel error from 10.19% to 10.09%. With a correct indicator, 3.23% still exceeded the 1.5352% limit. Review 123 improved all eight cells, but correct-bit error reached 2.39% against a 1.54% limit.
+The historical Karla analysis used rendered movies. Copying the previous frame yielded 5.334% error across 191 correlated windows, versus 5.503% for warping. An imposed reference shift could generate 272 of 274 apparent turns in a control. The 20-start, 70-minute allocation and optimizing frame prediction were team choices.
 
-Last review [23](../../archive/swarm/karla-reports/reviews/23.md) · negative.
+[Current restart brief](../../tasks/2.1-fabijan/RESTART.md) · Pre-restart review [23](../../archive/swarm/karla-reports/reviews/23.md) · negative.
 
 ## Scoring
 
-No official scalar score. Compare next-frame switched-pixel disagreement averaged equally across movies. Check boundary error separately from the whole image.
+Quantify wall motion and its relationship to domain geometry, field history and drift. Measure out-of-series prediction and report limits on mechanistic interpretation.
 
 ## Data and access
 
-Three rendered PZT series, CC, DD and HH, and timing metadata were recovered. Raw phase measurements and independent specimens remain outside the comparison.
+The organizer supplies PZT time series CC, DD and HH, a PFM analysis notebook, renderings and acquisition information. Zenodo lists three downloadable archives of approximately 62, 61 and 176 MB. All three ZIP directories contain native IBW files. Verify their measured channels and timestamps on intake. The task Slack contained a participant’s phase-field work.
 
 ## Reproduction
 
@@ -30,13 +30,13 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Measure local signed wall displacement against the area-change estimate.
-2. Separate apparently pinned boundaries from moving ones and compare with time-shuffled histories.
-3. Check each movie against persistence for both boundary and whole-image errors.
+1. Prepared for Fabijan’s later go on Karla with personal Codex Astra 6.2 High Fast.
+2. Recover CC, DD and HH native IBW series and calibrate displacement and time.
+3. Measure wall motion against reference drift and compare physical explanations across series.
 
 ## Delivery requirements
 
-Supply wall trajectories, quantified physical relationships, diagnostic overlays and the limits of inference from rendered frames.
+Deliver per-series wall trajectories, physical relationships, uncertainty and diagnostic overlays.
 
 [Open result history](RESULTS.md) · [Edit task record](task.json)
 

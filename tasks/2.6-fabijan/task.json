@@ -8,14 +8,17 @@
   "goal": "Learn compact features that distinguish Ising simulation regimes while remaining stable under rotation and translation.",
   "scoring": "Check classification errors, prediction changes under symmetries and runtime. Compare ordinary cross-validation with transfer to a changed next-neighbor interaction.",
   "best": "Independent synthetic group C. Learned linear made 466 transfer errors against 549 for radial. The original learned rule made 368.",
-  "findings": "The primary learned linear model made 148 negative-shift errors versus 145 for radial. Every learned rule missed the same 316 middle-temperature reversal cases. The original rule performed better overall in this comparison.",
-  "data": "The local generator creates 32 × 32 spin images. Seeds 101–110 were exposed during development. The organizer notebook provides examples without an official score or test roster.",
+  "findings": "Historical work used a team 32 × 32 generator. On synthetic group C the learned linear rule made 466 errors versus 549 for radial and 368 for an older learned rule. Negative-interaction transfer and middle temperatures remained difficult. A later Slavica run used 24 starts and 80 minutes. None establishes performance on the organizer’s extension.",
+  "data": "The original problem supplies Ising simulations and a reference notebook. Rama’s task-channel update announces a revised notebook with a spatiotemporal extension. The numbered thread did not supply its exact file link. Recover that revision and identify its input layout before making claims about time.",
   "reproduce": "See solutions/transfer/README.md for the synthetic replay and review.json for independent errors per seed.",
   "next": [
-    "Keep both shift directions in the comparison. Test a new rule on an independent group before selecting it."
+    "Prepared for Fabijan’s later go on Karla with personal Codex Astra 6.2 High Fast.",
+    "Recover the organizer notebook revision and the spatiotemporal extension inputs.",
+    "Compare learned and physical descriptors on regime distinguishability, transfer, symmetry and runtime."
   ],
-  "submission": "Provide the feature extractor, symmetry checks, runtime and comparisons to textbook descriptors under both familiar and changed interactions.",
+  "submission": "Deliver the image descriptor, per-regime comparisons and the separate status of the time extension.",
   "sources": [
+    "tasks/2.6-fabijan/RESTART.md",
     "shared/physics-a/BASELINE.md",
     "tasks/2.6-fabijan/baseline/scripts/task26_descriptors.py",
     "archive/swarm/karla-reports/reviews/18.md",
@@ -31,6 +34,5 @@
     "tasks/2.6-fabijan/research/zou47-audit-0652.json",
     "tasks/2.6-fabijan/solutions/transfer/README.md",
     "tasks/2.6-fabijan/solutions/transfer/review.json"
-  ],
-  "progress": "working"
+  ]
 }

@@ -4,14 +4,15 @@
 
 Independent synthetic group C. Learned linear made 466 transfer errors against 549 for radial. The original learned rule made 368.
 
-The primary learned linear model made 148 negative-shift errors versus 145 for radial. Every learned rule missed the same 316 middle-temperature reversal cases. The original rule performed better overall in this comparison.
+Historical work used a team 32 × 32 generator. On synthetic group C the learned linear rule made 466 errors versus 549 for radial and 368 for an older learned rule. Negative-interaction transfer and middle temperatures remained difficult. A later Slavica run used 24 starts and 80 minutes. None establishes performance on the organizer’s extension.
 
-Last review [18](../../archive/swarm/karla-reports/reviews/18.md) · negative.
+[Current restart brief](../../tasks/2.6-fabijan/RESTART.md) · Pre-restart review [18](../../archive/swarm/karla-reports/reviews/18.md) · negative.
 
 ## Sources for this handover
 
 [Baseline](../../tasks/2.6-fabijan/baseline) · [Solutions](../../tasks/2.6-fabijan/solutions) · [Research](../../tasks/2.6-fabijan/research) · [physics-a notes](../../shared/physics-a/BASELINE.md)
 
+- [tasks/2.6-fabijan/RESTART.md](../../tasks/2.6-fabijan/RESTART.md)
 - [shared/physics-a/BASELINE.md](../../shared/physics-a/BASELINE.md)
 - [tasks/2.6-fabijan/baseline/scripts/task26_descriptors.py](../../tasks/2.6-fabijan/baseline/scripts/task26_descriptors.py)
 - [archive/swarm/karla-reports/reviews/18.md](../../archive/swarm/karla-reports/reviews/18.md)

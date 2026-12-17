@@ -1,22 +1,22 @@
 # 1.1 · Aspirin diffraction indexing
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L4-L14) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L4-L14) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
-**In progress** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Preliminary
+**Done** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Preliminary
 
 Assign reflection indices consistently when two crystal axes differ by only 0.3%.
 
 [Baseline](../../tasks/1.1-fabijan/baseline) · [Data](../../tasks/1.1-fabijan/data) · [Research](../../tasks/1.1-fabijan/research) · [data-access-a notes](../../shared/data-access-a/BASELINE.md)
 
-**Local evidence** · Karla replay A indexed 507 of 664 real frames and used 275 for merging. The worker reports recovery of a 13-atom aspirin model in its charge-flipping runs. Independent replay and agreement with the reference remain to be verified.
+**Local evidence** · Karla indexed 507 of 664 real frames and merged 275 into 1,329 unique reflections. A blind solution recovered all 13 non-hydrogen atoms. Frozen models matched the reference at 0.10 to 0.13 Å RMS after comparing axis settings.
 
-In the earlier run, 46 of the 59 provisional frames admitted an alternative axis assignment under a changed detector model. The team calibration rule excluded all 59 from the confidence-filtered table. Earlier peak counts, synthetic targets and confidence cutoffs document prior experiments only.
+Two full raw-frame replays produced byte-identical tables and models. Completeness was 99.9% to 0.91 Å. The metric did not resolve the global a/c label. The exchanged export matches the reference setting after freeze. Absolute intensity uncertainties are underestimated, R1 was 0.37 and 232 indexed frames were excluded from merging. The earlier team calibration cutoff and synthetic targets describe historical work.
 
 [Current restart brief](../../tasks/1.1-fabijan/RESTART.md) · Pre-restart review [34](../../archive/swarm/karla-reports/reviews/34.md) · blocked or inconclusive.
 
 ## Scoring
 
-Use only the unit-cell dimensions and angles. The organizers try to solve the aspirin structure from the indexed reflections and intensities. No local reference score exists.
+The organizers attempt structure solution from submitted intensities. The local blind recovery and post-freeze reference comparison are complete. No organizer score has been returned.
 
 ## Data and access
 
@@ -24,19 +24,17 @@ Karla contains all 666 entries in the saved OneDrive inventory: 664 TIFFs, datai
 
 ## Reproduction
 
-Follow RESTART.md for the Karla raw-data and export paths. The original experimental result is in execution-20261217T1059Z/1.1/result.json on the mini.
+On Karla run ./replay.sh runs/NAME in the aspirin-recovery run directory. The frozen package includes both axis settings, per-frame status, merged intensities and the post-freeze reference comparison.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.1 /absolute/new/folder`. External inputs are separate.
 
-## Next tests after restart
+## Next decision
 
-1. Verify the recovered model and both axis settings against the final replay and reference.
-2. Document which experimental frames contributed to the merge and any unresolved assignments.
-3. Package the verified reflection table and runnable structure recovery workflow.
+1. Fabijan can choose the export and disclosure of the post-freeze reference setting for any submission.
 
 ## Delivery requirements
 
-Supply runnable software, instructions and h, k, l and intensity. Record independent structure replay, the final axis assignment and comparison with the supplied reference.
+Local recovery complete. Both global axis settings are packaged. The exchanged version matches P2₁/c after the reference comparison. No submission recorded.
 
 [Open result history](RESULTS.md) · [Edit task record](task.json)
 

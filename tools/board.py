@@ -258,8 +258,11 @@ def history(x, ref):
 def task_page(x, ref):
     t = x["id"]
     owner = x["owner"] or "Unassigned"
+    navigation = f"[All tasks](../../README.md) · [Organizer brief]({x['brief']}) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)"
+    if f"tasks/{FOLDERS[t]}/RESTART.md" in x["sources"]:
+        navigation += " · [Worker brief](RESTART.md)"
     out = [f"# {t} · {x['title']}", "",
-           f"[All tasks](../../README.md) · [Organizer brief]({x['brief']}) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)", "",
+           navigation, "",
            f"**{state(x)}** · [{owner}](../../team/{owner.upper()}.md) · {x['priority']} · {x['effort']} effort · {STATUS[x['evidence']]}", "",
            x["goal"], "", *([code_links(t, ref), ""] if t not in HOLD else []), f"**Local evidence** · {x['best']}", "", x["findings"], "", review_summary(ref, x), "",
            "## Scoring", "", x["scoring"], "", "## Data and access", "", x["data"], "",
@@ -409,7 +412,10 @@ def team_pages(tasks):
         clear = sum(x["evidence"] not in ("blocked", "held") for x in paused)
         top = sum(x["priority"] == "P0" for x in paused)
         out.append(f"| [{person}]({path}) | {len(group)} | {len(paused)} | {clear} | {top} | {len(other)} | {effort} |")
-        pages[path] = [f"# {person} · {len(group)} {'task' if len(group) == 1 else 'tasks'}", "", "[Team](../TEAM.md) · [All tasks](../README.md)", "",
+        navigation = "[Team](../TEAM.md) · [All tasks](../README.md)"
+        if person == "Fabijan":
+            navigation += " · [11 prepared briefs for Karla](../shared/FABIJAN_PREPARED_2026-12-17.md)"
+        pages[path] = [f"# {person} · {len(group)} {'task' if len(group) == 1 else 'tasks'}", "", navigation, "",
                        "## Tasks by priority", ""] + table(paused, "../", True)
         if other:
             pages[path] += ["", "## Reserved, deferred or held", ""] + table(other, "../", True)

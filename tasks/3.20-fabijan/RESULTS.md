@@ -4,14 +4,15 @@
 
 Two independent simulated panels at half acceptance. Reference produced 39 wrong accepts versus 44 for noise and 52 for time, with identical exposure totals.
 
-Accepted gradient error increased 53.6% against noise. All 22 accepted invisible-bias cases failed. Both historical magnetite windows passed the balanced repeatability guard. Absolute accuracy remains unknown.
+Mini and Karla replayed experimental magnetite minus stacks of 30 two-second frames. Their 15/15 split shares the same acquisition. On a synthetic panel with matched exposure and half accepted, the reference-aware policy accepted 39 wrong phase results versus 44 for noise, while a gradient comparison worsened by 53.6%. All 22 accepted invisible-bias cases failed. The internal 5% balance rule and 24-start, 90-minute allocation come from earlier experiments.
 
-Last review [24](../../archive/swarm/karla-reports/reviews/24.md) · negative.
+[Current restart brief](../../tasks/3.20-fabijan/RESTART.md) · Pre-restart review [24](../../archive/swarm/karla-reports/reviews/24.md) · negative.
 
 ## Sources for this handover
 
 [Solutions](../../tasks/3.20-fabijan/solutions) · [Research](../../tasks/3.20-fabijan/research) · [dl4em notes](../../shared/dl4em/BASELINE.md)
 
+- [tasks/3.20-fabijan/RESTART.md](../../tasks/3.20-fabijan/RESTART.md)
 - [shared/dl4em/BASELINE.md](../../shared/dl4em/BASELINE.md)
 - [tasks/3.20-fabijan/solutions/p7/holo_p7.py](../../tasks/3.20-fabijan/solutions/p7/holo_p7.py)
 - [archive/swarm/karla-reports/reviews/24.md](../../archive/swarm/karla-reports/reviews/24.md)

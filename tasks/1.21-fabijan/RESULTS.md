@@ -4,7 +4,7 @@
 
 Public steel proxy, 144 training and 20 validation images. Mean overlap rose from 0.680 for smoothed Otsu to 0.760 for gradient boosting.
 
-The classifier improved overlap on all 20 images. Mean absolute phase fraction error fell from 6.68 to 4.83 percentage points. The control selected blur and polarity on training images. The model sampled 3,000 labelled pixels per training image. Both used the same masks and ignored damage and unlabelled pixels. Plain Otsu reproduced 0.633. Earlier U-Net validation reached 0.812 under a separate protocol, so this does not establish a new overall best. See research/public-1217/evidence.json for the prior comparisons and limitations.
+Karla verified the public ZIP. On our 144/20 proxy split, smoothed Otsu reached 0.680 overlap and gradient boosting reached 0.760. Fraction error fell from 6.68 to 4.83 percentage points. The earlier U-Net’s 0.812 came from a different evaluation. Proxy-only intake and the 18-start, 100-compute-minute allocation belonged to the old run.
 
 No independent review in this snapshot.
 
@@ -12,6 +12,7 @@ No independent review in this snapshot.
 
 [Baseline](../../tasks/1.21-fabijan/baseline) · [Research](../../tasks/1.21-fabijan/research) · [llm-ml notes](../../shared/llm-ml/BASELINE.md)
 
+- [tasks/1.21-fabijan/RESTART.md](../../tasks/1.21-fabijan/RESTART.md)
 - [shared/llm-ml/BASELINE.md](../../shared/llm-ml/BASELINE.md)
 - [tasks/1.21-fabijan/baseline/t121_b0.py](../../tasks/1.21-fabijan/baseline/t121_b0.py)
 - [tasks/1.21-fabijan/baseline/t121/1.21_README.md](../../tasks/1.21-fabijan/baseline/t121/1.21_README.md)

@@ -4,14 +4,15 @@
 
 Original public development set. Full and fixed both achieved 120/120 weighted and 60/60 exact in independent replay.
 
-Both recovered all 20 hard cases. All three measured spectra exceed the simulated residual maximum. The closest grid point for Oh is 1.06° and the reported 1.13° lies outside the grid. Public recovery alone cannot validate physical estimates. Earlier comparisons remain in the result history.
+The mini and Karla reproduced 120/120 weighted and 60/60 exact on the original public development set for both the fixed and tuned approaches. The three experimental residuals lay beyond the simulated development range. Frozen old IDs and 12 starts in 60 minutes were internal limits.
 
-Last review [25](../../archive/swarm/karla-reports/reviews/25.md) · local gain. Credit applies only to the replayed comparison.
+[Current restart brief](../../tasks/2.3-fabijan/RESTART.md) · Pre-restart review [25](../../archive/swarm/karla-reports/reviews/25.md) · local gain. Credit applies only to the replayed comparison.
 
 ## Sources for this handover
 
 [Baseline](../../tasks/2.3-fabijan/baseline) · [Solutions](../../tasks/2.3-fabijan/solutions) · [Data](../../tasks/2.3-fabijan/data) · [Research](../../tasks/2.3-fabijan/research) · [llm-ml notes](../../shared/llm-ml/BASELINE.md)
 
+- [tasks/2.3-fabijan/RESTART.md](../../tasks/2.3-fabijan/RESTART.md)
 - [shared/llm-ml/BASELINE.md](../../shared/llm-ml/BASELINE.md)
 - [tasks/2.3-fabijan/baseline/t23_run_baseline.py](../../tasks/2.3-fabijan/baseline/t23_run_baseline.py)
 - [tasks/2.3-fabijan/research/recovery/2.3-2.md](../../tasks/2.3-fabijan/research/recovery/2.3-2.md)

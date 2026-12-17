@@ -8,17 +8,19 @@
   "goal": "Check the reported simulation scores and label agreement separately.",
   "scoring": "Descriptive only. No official scorer. Macro F1 averages the four class scores equally.",
   "best": "15 December report. Simulated macro F1 rose from 0.85475 to 0.93849. Agreement across wells rose from 0.66941 to 0.77671.",
-  "findings": "All three rows are consistent under rounding to nearest with ties to even. For simulation to wells, 0.63365 minus 0.64158 gives −0.00793. The underlying values can support the reported −0.00794. Agreement with previous labels cannot establish physical accuracy.",
-  "data": "Printed aggregate scores from the 15 December report only.",
+  "findings": "The dated comparison used printed aggregates. Simulated macro F1 went from 0.85475 to 0.93849 and agreement with existing labels across wells from 0.66941 to 0.77671. A transfer comparison fell from 0.64158 to 0.63365. The original host that produced the printed scores is unverified. Those software labels are an agreement reference.",
+  "data": "The organizer asks about differences in attachment behavior from tracking data. Zenodo lists SARS2_surface_dynamics_hackathon.zip, about 1.25 GB. The public descriptions disagree on cell-line naming and on the time basis of diffusivity. The task Slack discussion concerned team formation. The inventory establishes source availability, not biological validity.",
   "reproduce": "From the repository root run `python3 -B tasks/1.26-fabijan/results/score-check/check.py`. Run `test_check.py` in the same folder for regression checks. Both use the printed table only.",
   "next": [
-    "Keep the negative comparison visible and label both well comparisons as agreement with prior software labels."
+    "Prepared for Fabijan’s later go on Karla with personal Codex Astra 6.2 High Fast.",
+    "Verify aggregate score arithmetic and record the provenance of each printed row.",
+    "Report rounding, absent denominators and unresolved units under blinded group labels."
   ],
-  "submission": "Keep the local comparison descriptive and identify the origin of each label. No submission scheduled.",
+  "submission": "Deliver the published-score audit and its limitations. The organizer’s mechanistic question remains open.",
   "sources": [
+    "tasks/1.26-fabijan/RESTART.md",
     "archive/held/gyms-data/RESULTS-211-126.md",
     "tasks/1.26-fabijan/results/score-check/reported.md",
     "tasks/1.26-fabijan/results/score-check/check.py"
-  ],
-  "progress": "working"
+  ]
 }

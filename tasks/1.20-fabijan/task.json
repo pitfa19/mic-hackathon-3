@@ -7,16 +7,14 @@
   "evidence": "preliminary",
   "goal": "Measure whether localization pulls outer selenium toward adjacent indium, then quantify consequences for all three layer-resolved distances.",
   "scoring": "Match columns within 0.5 Å. Compare mean and standard deviation of errors in picometers against Atomap under identical scoring, including missed and extra columns.",
-  "best": "First review on the exposed organizer beta panel. Mean outer-Se error toward In on clean and high-noise images was +9.151 and +5.114 pm for Atomap, +0.663 and +0.870 pm for Atomap with shared fitting, and -0.170 and +0.047 pm for U-Net with the same fitting. All three archived distance MAEs reproduced on 121,358 shared pairs.",
-  "findings": "The previous completed round was a local simulation package. Its independent controls remain useful. Pooled fitting suppressed a single 7 pm shift to 0.400 pm, while the local fit recovered 6.941 pm. A later internal run allowed no downloads, capped 20 lead starts and 80 compute-minutes, and required a 5.6 pm response. These describe historical experiments. The organizer emphasizes directional bias by site and same-code projected distance errors, especially on multislice set B.",
+  "best": "On 800 exposed organizer beta frames, mean outer-Se error toward In on clean and high-noise images was +9.151 and +5.114 pm for Atomap, +0.663 and +0.870 pm for refined Atomap, and −0.170 and +0.047 pm for equally refined U-Net. Both U-Net intervals included zero.",
+  "findings": "The reviewer reproduced all 800 frame scores, all 1,000 TIFF hashes and detector coordinates from images on 16 frames. Common-pair spacing errors on 121,358 of 122,455 eligible pairs were 5.3711, 1.3413 and 1.0047 pm respectively. No untouched beta cases. The older synthetic target, download restriction, lead-start and compute-minute limits were internal.",
   "data": "The linked Drive lists one training archive. The mini and Karla have the 1,000 beta-phase TIFFs, coordinates, metadata and recipe. The proposal describes alpha-phase A and B evaluation images and separate training patches. Those evaluation images, their references and a dedicated shared distance scorer were not located. The GitHub starter is a SrTiO₃ U-Net example.",
-  "reproduce": "Use the organizer-only components of solutions/metrology. The archived full run.sh also generates team simulations. Reproduce the prior beta measurements and verify checkpoint provenance before extending the comparison.",
+  "reproduce": "Use RESULTS.md in the mini run se-bias-20261217T164050Z and REVIEW.md in its sibling independent review directory. Replay includes matches, three spacing classes, directed site errors and grouped intervals.",
   "next": [
-    "Complete independent mini replay of frozen coordinates, matches, sign convention and scores. The first review covered 2,768 clean and 24,561 high-noise shared outer sites.",
-    "Reconcile site scatter, errors by layer, and maps and histograms for all three distance classes. Keep missing alpha inputs open.",
-    "Replay the three-method comparison and deliver site errors, distance maps and histograms with coverage and exposure."
+    "Keep organizer alpha A/B evaluation and its official scorer open until recovered."
   ],
-  "submission": "Local replay and simulation package complete. Organizer alpha A/B assessment, layer-resolved presentation and official submission remain open.",
+  "submission": "Directional bias, same-code spacing errors and independent replay are complete for the released beta training images. The separate alpha evaluation remains open.",
   "sources": [
     "tasks/1.20-fabijan/RESTART.md",
     "tasks/1.20-fabijan/research/input-audit-2026-12-17.md",
@@ -48,5 +46,5 @@
     "tasks/1.20-fabijan/research/zou47-audit-0508.json",
     "tasks/1.20-fabijan/research/zou47-audit-0624.json"
   ],
-  "progress": "working"
+  "progress": "done"
 }

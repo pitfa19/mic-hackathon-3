@@ -8,14 +8,17 @@
   "goal": "Match tunnelling spectra to simulated graphene cascades and identify where the theory fails.",
   "scoring": "Weight easy, medium and hard near hits by 1, 2 and 3. The pinned scorer accepts angle error up to 0.021°, screening error up to 1.0001 and coupling-ratio error below 0.000001.",
   "best": "Original public development set. Full and fixed both achieved 120/120 weighted and 60/60 exact in independent replay.",
-  "findings": "Both recovered all 20 hard cases. All three measured spectra exceed the simulated residual maximum. The closest grid point for Oh is 1.06° and the reported 1.13° lies outside the grid. Public recovery alone cannot validate physical estimates. Earlier comparisons remain in the result history.",
-  "data": "The original Cascade Hunters release has 86 templates, 60 public cases and 240 organizer-scored cases. Keep replacement IDs and real experiments separate from this replay.",
+  "findings": "The mini and Karla reproduced 120/120 weighted and 60/60 exact on the original public development set for both the fixed and tuned approaches. The three experimental residuals lay beyond the simulated development range. Frozen old IDs and 12 starts in 60 minutes were internal limits.",
+  "data": "Cascade Hunters supplies 86 theoretical templates, QMC references, an open IPT simulator, 60 public development cases, 240 unlabelled pseudo-experiments and three published experimental comparisons. Wong and Oh refer to the same device. The host confirmed the prize task includes both pseudo-experiments and real data.",
   "reproduce": "From solutions/cascade run python3 -B replay.py /absolute/data /absolute/experiment /absolute/new-output with the original inputs listed in README.md.",
   "next": [
-    "Retain both methods and report the tie. Show where experimental spectra exceed the simulated residual range."
+    "Prepared for Fabijan’s later go on Karla with personal Codex Astra 6.2 High Fast.",
+    "Pin the release and distinguish original development IDs from current blind inputs.",
+    "Fit the pseudo-experiments and three experimental spectra and show informative residuals."
   ],
-  "submission": "Prepare parameter predictions for the requested roster and real-sample comparisons with failure examples. Development results are not an organizer evaluation.",
+  "submission": "Prepare both organizer deliverables and a reproducible parameter and residual analysis.",
   "sources": [
+    "tasks/2.3-fabijan/RESTART.md",
     "shared/llm-ml/BASELINE.md",
     "tasks/2.3-fabijan/baseline/t23_run_baseline.py",
     "tasks/2.3-fabijan/research/recovery/2.3-2.md",
@@ -31,6 +34,5 @@
     "tasks/2.3-fabijan/research/zou47-audit-0652.json",
     "tasks/2.3-fabijan/solutions/cascade/README.md",
     "tasks/2.3-fabijan/solutions/cascade/review.json"
-  ],
-  "progress": "working"
+  ]
 }

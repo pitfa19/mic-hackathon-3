@@ -4,14 +4,15 @@
 
 Offline TEM replay. Nine of ten recorded attempts passed. The patched reader passed 23/29 exposed screen tests with zero false completions.
 
-The original guard passed 17/29 independent screen tests with four false completions. It truncated four-digit times and missed a changed time unit and a stale banner. The patch retained all four recorded recoveries. Six stress cases and the recorded setup failure remain.
+The M5 was used for browser probes and the mini kept recordings. Karla previously had no recording cache. Nine of ten recorded attempts passed. A patched reader passed 23/29 exposed screen tests with zero false completions on that panel. Separate synthetic stress cases still produced false successes. The offline-only rule and 16-start, 45-minute allocation belonged to the old run.
 
-Last review [04](../../archive/swarm/karla-reports/reviews/04.md) · blocked or inconclusive.
+[Current restart brief](../../tasks/3.22-fabijan/RESTART.md) · Pre-restart review [04](../../archive/swarm/karla-reports/reviews/04.md) · blocked or inconclusive.
 
 ## Sources for this handover
 
 [Baseline](../../tasks/3.22-fabijan/baseline) · [Solutions](../../tasks/3.22-fabijan/solutions) · [Research](../../tasks/3.22-fabijan/research) · [sem-agents notes](../../shared/sem-agents/BASELINE.md)
 
+- [tasks/3.22-fabijan/RESTART.md](../../tasks/3.22-fabijan/RESTART.md)
 - [shared/sem-agents/BASELINE.md](../../shared/sem-agents/BASELINE.md)
 - [tasks/3.22-fabijan/baseline/scripts/tem322_probe.py](../../tasks/3.22-fabijan/baseline/scripts/tem322_probe.py)
 - [archive/swarm/karla-reports/Selection.md](../../archive/swarm/karla-reports/Selection.md)

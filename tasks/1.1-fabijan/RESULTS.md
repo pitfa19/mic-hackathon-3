@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Karla replay A indexed 507 of 664 real frames and used 275 for merging. The worker reports recovery of a 13-atom aspirin model in its charge-flipping runs. Independent replay and agreement with the reference remain to be verified.
+Karla indexed 507 of 664 real frames and merged 275 into 1,329 unique reflections. A blind solution recovered all 13 non-hydrogen atoms. Frozen models matched the reference at 0.10 to 0.13 Å RMS after comparing axis settings.
 
-In the earlier run, 46 of the 59 provisional frames admitted an alternative axis assignment under a changed detector model. The team calibration rule excluded all 59 from the confidence-filtered table. Earlier peak counts, synthetic targets and confidence cutoffs document prior experiments only.
+Two full raw-frame replays produced byte-identical tables and models. Completeness was 99.9% to 0.91 Å. The metric did not resolve the global a/c label. The exchanged export matches the reference setting after freeze. Absolute intensity uncertainties are underestimated, R1 was 0.37 and 232 indexed frames were excluded from merging. The earlier team calibration cutoff and synthetic targets describe historical work.
 
 [Current restart brief](../../tasks/1.1-fabijan/RESTART.md) · Pre-restart review [34](../../archive/swarm/karla-reports/reviews/34.md) · blocked or inconclusive.
 

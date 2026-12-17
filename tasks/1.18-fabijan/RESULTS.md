@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-On ten labeled experimental images, smoothing increased misses from 25 to 51 and reduced mean position error among matched columns from 0.4103 to 0.2609 pixels. Raw and smoothed detection F1 were 0.9436 and 0.9274.
+At about 25% acceptance, raw/Gaussian agreement reduced failures from 82 to 2 on 4,596 new synthetic variants and from 12 to 11 on 24 accepted corrected Wei views. Full-coverage Gaussian F1 on Wei was 0.5828.
 
-The Apple M5 laptop ran the organizer baseline. On the 21-scene synthetic test subset smoothing increased F1 from 0.8429 to 0.9692. All ten real images passed the image-level F1 threshold with both settings. Karla later tested alternatives on private synthetic scenes. The separate-export requirement, closed real-data evaluation, fixed run allowances and tenfold recovery target were internal choices. These runs did not establish experimental transfer.
+On the 10-image experimental replay, smoothing increased misses from 25 to 51 while reducing matched-position error from 0.4103 to 0.2609 pixels. Warnings captured all 28 new misses and one of 51 Gaussian extras. At half coverage Wei pooled failures fell from 17 to 14, with tied failure rates within all 25 strata. The independent reviewer reproduced coordinates and confidence on 34 preselected views. The earlier separate-export rule, closed real-data evaluation, fixed run allowances and tenfold recovery target were internal.
 
 [Current restart brief](../../tasks/1.18-fabijan/RESTART.md) · Pre-restart review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or inconclusive.
 

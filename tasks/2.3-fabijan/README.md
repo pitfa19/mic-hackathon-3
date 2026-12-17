@@ -1,8 +1,8 @@
 # 2.3 · Match graphene cascades
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L478-L492) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L478-L492) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
-**In progress** · [Fabijan](../../team/FABIJAN.md) · P0 · medium effort · Replayed gain
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P0 · medium effort · Replayed gain
 
 Match tunnelling spectra to simulated graphene cascades and identify where the theory fails.
 
@@ -10,9 +10,9 @@ Match tunnelling spectra to simulated graphene cascades and identify where the t
 
 **Local evidence** · Original public development set. Full and fixed both achieved 120/120 weighted and 60/60 exact in independent replay.
 
-Both recovered all 20 hard cases. All three measured spectra exceed the simulated residual maximum. The closest grid point for Oh is 1.06° and the reported 1.13° lies outside the grid. Public recovery alone cannot validate physical estimates. Earlier comparisons remain in the result history.
+The mini and Karla reproduced 120/120 weighted and 60/60 exact on the original public development set for both the fixed and tuned approaches. The three experimental residuals lay beyond the simulated development range. Frozen old IDs and 12 starts in 60 minutes were internal limits.
 
-Last review [25](../../archive/swarm/karla-reports/reviews/25.md) · local gain. Credit applies only to the replayed comparison.
+[Current restart brief](../../tasks/2.3-fabijan/RESTART.md) · Pre-restart review [25](../../archive/swarm/karla-reports/reviews/25.md) · local gain. Credit applies only to the replayed comparison.
 
 ## Scoring
 
@@ -20,7 +20,7 @@ Weight easy, medium and hard near hits by 1, 2 and 3. The pinned scorer accepts 
 
 ## Data and access
 
-The original Cascade Hunters release has 86 templates, 60 public cases and 240 organizer-scored cases. Keep replacement IDs and real experiments separate from this replay.
+Cascade Hunters supplies 86 theoretical templates, QMC references, an open IPT simulator, 60 public development cases, 240 unlabelled pseudo-experiments and three published experimental comparisons. Wong and Oh refer to the same device. The host confirmed the prize task includes both pseudo-experiments and real data.
 
 ## Reproduction
 
@@ -28,13 +28,15 @@ From solutions/cascade run python3 -B replay.py /absolute/data /absolute/experim
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 2.3 /absolute/new/folder`. External inputs are separate.
 
-## Next decision
+## Next tests after restart
 
-1. Retain both methods and report the tie. Show where experimental spectra exceed the simulated residual range.
+1. Prepared for Fabijan’s later go on Karla with personal Codex Astra 6.2 High Fast.
+2. Pin the release and distinguish original development IDs from current blind inputs.
+3. Fit the pseudo-experiments and three experimental spectra and show informative residuals.
 
 ## Delivery requirements
 
-Prepare parameter predictions for the requested roster and real-sample comparisons with failure examples. Development results are not an organizer evaluation.
+Prepare both organizer deliverables and a reproducible parameter and residual analysis.
 
 [Open result history](RESULTS.md) · [Edit task record](task.json)
 

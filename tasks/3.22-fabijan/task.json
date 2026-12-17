@@ -6,16 +6,19 @@
   "effort": "medium",
   "evidence": "preliminary",
   "goal": "Complete a virtual TEM task through visible browser controls and verify progress after each action.",
-  "scoring": "The brief requests a working demonstration. The local check requires both visible goals and final confirmation. Count setup failures in the automated total.",
+  "scoring": "Verify the live scenario through visible controls, the goal panel and a separate readout. Preserve setup failures and report fixture results separately.",
   "best": "Offline TEM replay. Nine of ten recorded attempts passed. The patched reader passed 23/29 exposed screen tests with zero false completions.",
-  "findings": "The original guard passed 17/29 independent screen tests with four false completions. It truncated four-digit times and missed a changed time unit and a stale banner. The patch retained all four recorded recoveries. Six stress cases and the recorded setup failure remain.",
-  "data": "The UCF virtual TEM scenario was available in the browser. The mini retains the original recordings locally. Karla had no offline copy.",
+  "findings": "The M5 was used for browser probes and the mini kept recordings. Karla previously had no recording cache. Nine of ten recorded attempts passed. A patched reader passed 23/29 exposed screen tests with zero false completions on that panel. Separate synthetic stress cases still produced false successes. The offline-only rule and 16-start, 45-minute allocation belonged to the old run.",
+  "data": "The public UCF TEM twin and its normal operator controls are the input. The organizer directs participants to Chase Brown in Slack. The task-specific scenario question had no verified answer. The organizer requests a runnable agent and a short demonstration with visible goal verification.",
   "reproduce": "See solutions/offline/README.md for the local recording replay. Compare independent and post-fix totals in review.json.",
   "next": [
-    "Test new layouts and clock formats independently before relying on the patched reader."
+    "Prepared for Fabijan’s later go on Karla with personal Codex Astra 6.2 High Fast.",
+    "Read the visible goal of the live UCF gold scenario on Karla.",
+    "Demonstrate closed-loop control and recovery after a reversible wrong turn from a fresh reset."
   ],
-  "submission": "Prepare a runnable agent and a permitted short demonstration of goal checks and recovery. Remove any reliance on hidden page data.",
+  "submission": "Deliver a runnable agent, recorded demonstration and trace with visible goal verification.",
   "sources": [
+    "tasks/3.22-fabijan/RESTART.md",
     "shared/sem-agents/BASELINE.md",
     "tasks/3.22-fabijan/baseline/scripts/tem322_probe.py",
     "archive/swarm/karla-reports/Selection.md",
@@ -42,6 +45,5 @@
     "tasks/3.22-fabijan/research/zou47-audit-0652.json",
     "tasks/3.22-fabijan/solutions/offline/README.md",
     "tasks/3.22-fabijan/solutions/offline/review.json"
-  ],
-  "progress": "working"
+  ]
 }

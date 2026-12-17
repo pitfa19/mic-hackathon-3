@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-First review on the exposed organizer beta panel. Mean outer-Se error toward In on clean and high-noise images was +9.151 and +5.114 pm for Atomap, +0.663 and +0.870 pm for Atomap with shared fitting, and -0.170 and +0.047 pm for U-Net with the same fitting. All three archived distance MAEs reproduced on 121,358 shared pairs.
+On 800 exposed organizer beta frames, mean outer-Se error toward In on clean and high-noise images was +9.151 and +5.114 pm for Atomap, +0.663 and +0.870 pm for refined Atomap, and −0.170 and +0.047 pm for equally refined U-Net. Both U-Net intervals included zero.
 
-The previous completed round was a local simulation package. Its independent controls remain useful. Pooled fitting suppressed a single 7 pm shift to 0.400 pm, while the local fit recovered 6.941 pm. A later internal run allowed no downloads, capped 20 lead starts and 80 compute-minutes, and required a 5.6 pm response. These describe historical experiments. The organizer emphasizes directional bias by site and same-code projected distance errors, especially on multislice set B.
+The reviewer reproduced all 800 frame scores, all 1,000 TIFF hashes and detector coordinates from images on 16 frames. Common-pair spacing errors on 121,358 of 122,455 eligible pairs were 5.3711, 1.3413 and 1.0047 pm respectively. No untouched beta cases. The older synthetic target, download restriction, lead-start and compute-minute limits were internal.
 
 [Independent synthetic review](../../tasks/1.20-fabijan/solutions/metrology/evidence/audit/summary.csv) · Separate from the archived review counts.
 

@@ -4,14 +4,15 @@
 
 Full-frame control 0.33875 vs frozen taper 0.33862 and coarse 0 on 17 local specimens. Film only.
 
-No object-resolution improvement appeared. Reducing tile mismatch 283-fold changed no seam penalty. The whole-frame method took 32.10 ms vs 167.72 ms for the later tiled method in the same tracing setup. Independent local replay (exposed development only). The candidate raised loss from 43.972% to 44.128% with regressions in object and seam scores. Independent synthetic check. Detail correlation increased by 0.00119 overall. Under contrast reversal it decreased by 0.00485 against the thickness control, with losses on all three seeds. Independent synthetic check. Local fitting raised high-frequency correlation from 0.09995 to 0.17764 in reversed contrast. All three methods had zero mean object-resolution gain. In synthetic replay local correction reduced the mean object resolution score by 0.002994 versus thickness. Only one seed changed the score. It gained 0.04490 with the right sign and lost 0.22452 with the wrong one. Independent synthetic replay. All 12 improved frequency crossings among 120 comparisons came from two objects where matched blur crossed at bin zero. High-frequency detail and film scores worsened. No resolution gain established. All 60 eligible film hashes matched blur. Both changed object crossings used the wrong sign on synthetic replay. Wrong signs reduced high-frequency correlation in all ten synthetic scenes against matched blur. Five correct-sign window crossings improved and seven wrong-sign crossings worsened. Review 123 found worse high-frequency detail in every wrong-sign condition versus blur.
+Earlier Karla and Slavica experiments used local simulation, four film-only calibration patches and synthetic controls. Full-frame 0.33875 versus tapered 0.33862 established no object-resolution gain. The old CPU limits, GPU restriction and four-patch scope were internal. The earlier conclusion that NOMAD files were inaccessible is superseded.
 
-Last review [38](../../archive/swarm/karla-reports/reviews/38.md) · negative. Earlier gain [06](../../archive/swarm/karla-reports/reviews/06.md) still stands. Credit applies only to the replayed comparison.
+[Current restart brief](../../tasks/2.5-fabijan/RESTART.md) · Pre-restart review [38](../../archive/swarm/karla-reports/reviews/38.md) · negative. Earlier gain [06](../../archive/swarm/karla-reports/reviews/06.md) still stands. Credit applies only to the replayed comparison.
 
 ## Sources for this handover
 
 [Data](../../tasks/2.5-fabijan/data) · [Research](../../tasks/2.5-fabijan/research) · [mlm3-physics notes](../../shared/mlm3-physics/BASELINE.md)
 
+- [tasks/2.5-fabijan/RESTART.md](../../tasks/2.5-fabijan/RESTART.md)
 - [shared/mlm3-physics/BASELINE.md](../../shared/mlm3-physics/BASELINE.md)
 - [archive/swarm/karla-reports/reviews/06.md](../../archive/swarm/karla-reports/reviews/06.md)
 - [archive/swarm/karla-reports/reviews/38.md](../../archive/swarm/karla-reports/reviews/38.md)
