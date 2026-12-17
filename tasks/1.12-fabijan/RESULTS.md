@@ -2,17 +2,18 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-All 40 silicon scans were used. On eight Clara scans the score ordered 96/96 injected degradation steps correctly. It also rewarded a synthetic blurred-and-noisy image above its original. Physical tip wear is unverified.
+Across 40 silicon scans, the candidate assigned lower quality to every one of 280 blur-then-noise alterations and preserved all 480 prior ordering checks. The fixed scorer incorrectly rewarded 276 alterations. All 35 same-location repeat pairs aligned.
 
-The original laptop baseline used a polymer example. Karla ran the real silicon scorer on forward/backward topography, with 32 lead scans and eight Clara review scans. The mini coordinated replay. Header locations and sessions identify 35 candidate same-location pairs. Of 21 adjacent same-location pairs checked, 15 exceeded the held-patch correlation threshold. The other 14 nonadjacent pairs lack a frozen registration result. No warning fired for any of the 16 Clara noise or 16 spike injections. Later mini/Karla rounds tested generated cases. Historical team constraints included 18 lead starts, six review starts, 65 compute minutes, a 1.1 GiB acquisition cap and fixed thresholds on this grid. In Albert_A_1, both directions also contain deflection, scanner position, controller signals and WaveMode baseline. The packaged scorer reads only Topography.
+Hillclimb mean pass rate over seven checks rose from 0.857 to 0.960 on validation and 0.799 to 0.915 on the nominal holdout. All 40 scans were seen in design. Four changes followed verifier results on both splits. The detail component correlated with repeat reproducibility at 0.85 to 0.89 across 30 scans. Twelve of 28 holdout repeat-ranking checks failed for both scorers. Stripe sensitivity and physical wear remain unresolved. Prior team limits on starts, compute time, downloads and thresholds applied only to historical experiments.
 
 No independent review in this snapshot.
 
 ## Sources for this handover
 
-[Baseline](../../tasks/1.12-fabijan/baseline) · [Solutions](../../tasks/1.12-fabijan/solutions) · [nanosurf notes](../../shared/nanosurf/BASELINE.md)
+[Baseline](../../tasks/1.12-fabijan/baseline) · [Solutions](../../tasks/1.12-fabijan/solutions) · [Results](../../tasks/1.12-fabijan/results) · [nanosurf notes](../../shared/nanosurf/BASELINE.md)
 
 - [tasks/1.12-fabijan/RESTART.md](../../tasks/1.12-fabijan/RESTART.md)
+- [tasks/1.12-fabijan/results/restart-verification.md](../../tasks/1.12-fabijan/results/restart-verification.md)
 - [shared/nanosurf/BASELINE.md](../../shared/nanosurf/BASELINE.md)
 - [tasks/1.12-fabijan/baseline/t112_quality.py](../../tasks/1.12-fabijan/baseline/t112_quality.py)
 - [archive/swarm/DEFERRED.md](../../archive/swarm/DEFERRED.md)

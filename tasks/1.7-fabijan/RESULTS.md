@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-All 50 distinct electron volumes across 51 entries were attempted on Karla. The reviewed entry table marks all 51 entries unresolved. A provisional transform is available for each distinct volume.
+All 50 distinct electron volumes were attempted on Karla. Every placement remains unresolved. The 51 archive entries retain both Position 023 aliases, whose physical slab remains unknown.
 
-The first planar baseline ran on the M5 laptop, followed by planar comparisons on Karla and archive and fixture checks coordinated on the mini. The synthetic translation experiment reduced mean error from 0.795 to 0.066 voxels on 56 cases. Historical team plans restricted workers to headers, prohibited image decoding or downloads, capped starts and compute time, and used synthetic improvement targets and a 400 ms limit. Those restrictions belonged to individual runs. The organizers ask for real cross-modal 3D correspondence and quantified confidence.
+Mean native-grid structural similarity was 0.05858 for proposals, 0.05818 for fixed centers on the same target and 0.05770 for wrong depth. The eligible slab beat an unrelated slab on both organizer metrics in 17 of 50 equal-budget comparisons. The 47 volumes held out before parameter freeze share the three slabs with development. Hillclimb reproduced their saved scores. Earlier headers-only rules, synthetic targets and time, download and start limits were team choices.
 
 [Current restart brief](../../tasks/1.7-fabijan/RESTART.md) · Pre-restart review [06](../../archive/swarm/karla-reports/reviews/06.md) · blocked or inconclusive.
 
@@ -13,6 +13,11 @@ The first planar baseline ran on the M5 laptop, followed by planar comparisons o
 [Baseline](../../tasks/1.7-fabijan/baseline) · [Solutions](../../tasks/1.7-fabijan/solutions) · [Data](../../tasks/1.7-fabijan/data) · [Research](../../tasks/1.7-fabijan/research) · [registration notes](../../shared/registration/BASELINE.md) · [Shared registration](../../shared/registration/scripts/rfi_match.py)
 
 - [tasks/1.7-fabijan/RESTART.md](../../tasks/1.7-fabijan/RESTART.md)
+- [tasks/1.7-fabijan/research/final-registration/audit.json](../../tasks/1.7-fabijan/research/final-registration/audit.json)
+- [tasks/1.7-fabijan/research/final-registration/entries.csv](../../tasks/1.7-fabijan/research/final-registration/entries.csv)
+- [tasks/1.7-fabijan/research/final-registration/equal-budget.csv](../../tasks/1.7-fabijan/research/final-registration/equal-budget.csv)
+- [tasks/1.7-fabijan/research/final-registration/same-target-baselines.csv](../../tasks/1.7-fabijan/research/final-registration/same-target-baselines.csv)
+- [tasks/1.7-fabijan/research/final-registration/scores.csv](../../tasks/1.7-fabijan/research/final-registration/scores.csv)
 - [tasks/1.7-fabijan/data/karla-inventory.json](../../tasks/1.7-fabijan/data/karla-inventory.json)
 - [shared/registration/BASELINE.md](../../shared/registration/BASELINE.md)
 - [shared/registration/scripts/rfi_match.py](../../shared/registration/scripts/rfi_match.py)

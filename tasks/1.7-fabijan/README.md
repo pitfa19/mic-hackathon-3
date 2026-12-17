@@ -2,15 +2,15 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L118-L137) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
-**In progress** · [Fabijan](../../team/FABIJAN.md) · P1 · high effort · Preliminary
+**Done** · [Fabijan](../../team/FABIJAN.md) · P1 · high effort · Negative
 
 Find corresponding regions in cryogenic X-ray and electron tomograms and align them in three dimensions.
 
 [Baseline](../../tasks/1.7-fabijan/baseline) · [Solutions](../../tasks/1.7-fabijan/solutions) · [Data](../../tasks/1.7-fabijan/data) · [Research](../../tasks/1.7-fabijan/research) · [registration notes](../../shared/registration/BASELINE.md) · [Shared registration](../../shared/registration/scripts/rfi_match.py)
 
-**Local evidence** · All 50 distinct electron volumes across 51 entries were attempted on Karla. The reviewed entry table marks all 51 entries unresolved. A provisional transform is available for each distinct volume.
+**Local evidence** · All 50 distinct electron volumes were attempted on Karla. Every placement remains unresolved. The 51 archive entries retain both Position 023 aliases, whose physical slab remains unknown.
 
-The first planar baseline ran on the M5 laptop, followed by planar comparisons on Karla and archive and fixture checks coordinated on the mini. The synthetic translation experiment reduced mean error from 0.795 to 0.066 voxels on 56 cases. Historical team plans restricted workers to headers, prohibited image decoding or downloads, capped starts and compute time, and used synthetic improvement targets and a 400 ms limit. Those restrictions belonged to individual runs. The organizers ask for real cross-modal 3D correspondence and quantified confidence.
+Mean native-grid structural similarity was 0.05858 for proposals, 0.05818 for fixed centers on the same target and 0.05770 for wrong depth. The eligible slab beat an unrelated slab on both organizer metrics in 17 of 50 equal-budget comparisons. The 47 volumes held out before parameter freeze share the three slabs with development. Hillclimb reproduced their saved scores. Earlier headers-only rules, synthetic targets and time, download and start limits were team choices.
 
 [Current restart brief](../../tasks/1.7-fabijan/RESTART.md) · Pre-restart review [06](../../archive/swarm/karla-reports/reviews/06.md) · blocked or inconclusive.
 
@@ -24,19 +24,17 @@ All six organizer ZIPs from Zenodo 25072419, 25104872 and 25104929 are present o
 
 ## Reproduction
 
-Use the Karla cross-modal-registration project, REPLAY.md and reports/final for entry-level transforms, controls, scores and uncertainty.
+Follow REPLAY.md in the cross-modal-registration project on Karla. The final audit checked 251 proposal and control scores on both grids, all transforms and 50 registered views. Frozen score tables and the audit receipt are linked in the evidence record.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.7 /absolute/new/folder`. External inputs are separate.
 
-## Next tests after restart
+## Next decision
 
-1. Finish evaluating the provisional transforms against the native-grid controls.
-2. Retain the two archive paths for Position 023 and its unresolved physical slab.
-3. Report supported and unresolved outcomes with entry-level transforms and reproducible evidence.
+1. Retain the provisional transforms and their uncertainty. All volumes have final dispositions. The physical correspondence and the slab for Position 023 remain unresolved.
 
 ## Delivery requirements
 
-Identify corresponding regions, provide reproducible 3D alignments and quantify quality and confidence on the organizer volumes.
+The local evaluation is complete with all 51 entries, provisional matrices, control scores and registered views. Zero placements have sufficient support for a claimed correspondence.
 
 [Open result history](RESULTS.md) · [Edit task record](task.json)
 

@@ -2,15 +2,15 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L205-L218) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
-**In progress** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Preliminary
+**Done** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Preliminary
 
 Grade silicon AFM scan quality as an offline optimization reward. Report possible tip wear separately with uncertainty.
 
-[Baseline](../../tasks/1.12-fabijan/baseline) · [Solutions](../../tasks/1.12-fabijan/solutions) · [nanosurf notes](../../shared/nanosurf/BASELINE.md)
+[Baseline](../../tasks/1.12-fabijan/baseline) · [Solutions](../../tasks/1.12-fabijan/solutions) · [Results](../../tasks/1.12-fabijan/results) · [nanosurf notes](../../shared/nanosurf/BASELINE.md)
 
-**Local evidence** · All 40 silicon scans were used. On eight Clara scans the score ordered 96/96 injected degradation steps correctly. It also rewarded a synthetic blurred-and-noisy image above its original. Physical tip wear is unverified.
+**Local evidence** · Across 40 silicon scans, the candidate assigned lower quality to every one of 280 blur-then-noise alterations and preserved all 480 prior ordering checks. The fixed scorer incorrectly rewarded 276 alterations. All 35 same-location repeat pairs aligned.
 
-The original laptop baseline used a polymer example. Karla ran the real silicon scorer on forward/backward topography, with 32 lead scans and eight Clara review scans. The mini coordinated replay. Header locations and sessions identify 35 candidate same-location pairs. Of 21 adjacent same-location pairs checked, 15 exceeded the held-patch correlation threshold. The other 14 nonadjacent pairs lack a frozen registration result. No warning fired for any of the 16 Clara noise or 16 spike injections. Later mini/Karla rounds tested generated cases. Historical team constraints included 18 lead starts, six review starts, 65 compute minutes, a 1.1 GiB acquisition cap and fixed thresholds on this grid. In Albert_A_1, both directions also contain deflection, scanner position, controller signals and WaveMode baseline. The packaged scorer reads only Topography.
+Hillclimb mean pass rate over seven checks rose from 0.857 to 0.960 on validation and 0.799 to 0.915 on the nominal holdout. All 40 scans were seen in design. Four changes followed verifier results on both splits. The detail component correlated with repeat reproducibility at 0.85 to 0.89 across 30 scans. Twelve of 28 holdout repeat-ranking checks failed for both scorers. Stripe sensitivity and physical wear remain unresolved. Prior team limits on starts, compute time, downloads and thresholds applied only to historical experiments.
 
 No independent review in this snapshot.
 
@@ -24,19 +24,17 @@ The official Google Drive listing and the two Karla raw directories matched on a
 
 ## Reproduction
 
-From solutions/silicon run python3 -B check_review.py for the saved comparison. The README documents replay from the original silicon files.
+On Karla use restart/README.md in silicon-scan-quality and results/REPORT.md for all-scan scores, 35 pair records, 880 usable signal records, exposure and verifier details. The first review and scan-derived images are private.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.12 /absolute/new/folder`. External inputs are separate.
 
-## Next tests after restart
+## Next decision
 
-1. Review all 35 repeat-pair records in the Karla silicon-scan-quality output and their quality flags.
-2. Compare all-channel quality scoring against the frozen topography-only baseline and inspect counterexamples.
-3. Deliver offline scan scores, confidence and replay. Keep possible wear and public-figure permission separate.
+1. Fabijan can decide how strongly the reward should penalize feedback lag and row stripes, and whether to use the feedback channel only as a diagnostic.
 
 ## Delivery requirements
 
-Provide an image-quality score with examples showing how it distinguishes reproducible surface detail from noise and artifacts. Report when the reward fails and what the evidence can support about tip degradation.
+Private offline package complete with quality scores, repeats, uncertainty, limitations and replay. No wear labels were available. Session lag trends could also reflect drift or loop settling. Keep scan-derived figures private pending public-use permission.
 
 [Open result history](RESULTS.md) · [Edit task record](task.json)
 
