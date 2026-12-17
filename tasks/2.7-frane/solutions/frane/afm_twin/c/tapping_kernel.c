@@ -17,21 +17,73 @@ static inline double interp2(const double*h,int nx,int ny,double ds,double pad,d
 }
 // force params: R, Es, Hm (nN nm), a0, eta
 typedef struct { double R,Es,H,a0,eta,Fadh,A43; } FP;
-static inline double fts(const FP*f,double g,double xdot){
-  if(g>=f->a0) return -f->H*f->R/(6.0*g*g);
-  double d=f->a0-g; double sq=sqrt(d*f->R);
+static inline double fts_side(const FP*f,double g,double xdot,int in_c){
+  if(!in_c){ if(g<0.1*f->a0) g=0.1*f->a0; return -f->H*f->R/(6.0*g*g); }
+  double d=f->a0-g; if(d<=0.0) return -f->Fadh;
+  double sq=sqrt(d*f->R);
   return -f->Fadh + f->A43*d*sqrt(d) - f->eta*sq*xdot;
 }
-
-static inline void rk4step(const FP*f,double*xp,double*vp,double t,double h,double goff,double k,double c,double m,double Fd,double om){
+static inline double fts(const FP*f,double g,double xdot){
+  return fts_side(f,g,xdot,g<f->a0);
+}
+static inline void rk4_side(const FP*f,double*xp,double*vp,double t,double h,double goff,double k,double c,double m,double Fd,double om,int in_c,double*dEd){
   double x=*xp,v=*vp;
-  #define ACC(X,V,T) ((-k*(X)-c*(V)+fts(f,goff+(X),(V))+Fd*cos(om*(T)))/m)
-  double k1x=v, k1v=ACC(x,v,t);
-  double k2x=v+0.5*h*k1v, k2v=ACC(x+0.5*h*k1x,v+0.5*h*k1v,t+0.5*h);
-  double k3x=v+0.5*h*k2v, k3v=ACC(x+0.5*h*k2x,v+0.5*h*k2v,t+0.5*h);
-  double k4x=v+h*k3v, k4v=ACC(x+h*k3x,v+h*k3v,t+h);
+  double f1=fts_side(f,goff+x,v,in_c), k1x=v, k1v=(-k*x-c*v+f1+Fd*cos(om*t))/m;
+  double x2=x+0.5*h*k1x, v2=v+0.5*h*k1v, t2=t+0.5*h;
+  double f2=fts_side(f,goff+x2,v2,in_c), k2x=v2, k2v=(-k*x2-c*v2+f2+Fd*cos(om*t2))/m;
+  double x3=x+0.5*h*k2x, v3=v+0.5*h*k2v;
+  double f3=fts_side(f,goff+x3,v3,in_c), k3x=v3, k3v=(-k*x3-c*v3+f3+Fd*cos(om*t2))/m;
+  double x4=x+h*k3x, v4=v+h*k3v, t4=t+h;
+  double f4=fts_side(f,goff+x4,v4,in_c), k4x=v4, k4v=(-k*x4-c*v4+f4+Fd*cos(om*t4))/m;
   *xp=x+h/6.0*(k1x+2*k2x+2*k3x+k4x); *vp=v+h/6.0*(k1v+2*k2v+2*k3v+k4v);
-  #undef ACC
+  if(dEd) *dEd=-(h/6.0)*(f1*k1x+2*f2*k2x+2*f3*k3x+f4*k4x);
+}
+static inline void rk4step_ev(const FP*f,double*xp,double*vp,double t,double h,double goff,double k,double c,double m,double Fd,double om,double*dEd,int depth);
+static void rk4_cross(const FP*f,double*xp,double*vp,double t,double h,double goff,double k,double c,double m,double Fd,double om,double*dEd,double xt,double vt,double ed_plain,int depth){
+  double x0=*xp, v0=*vp, g0=goff+x0, g1=goff+xt;
+  int s0=(g0<f->a0)?1:0, s1=(g1<f->a0)?1:0;
+  if(s0==s1){
+    if(depth<3){
+      double e1=0,e2=0;
+      rk4step_ev(f,xp,vp,t,0.5*h,goff,k,c,m,Fd,om,dEd?&e1:NULL,depth+1);
+      rk4step_ev(f,xp,vp,t+0.5*h,0.5*h,goff,k,c,m,Fd,om,dEd?&e2:NULL,depth+1);
+      if(dEd) *dEd=e1+e2;
+      return;
+    }
+    *xp=xt; *vp=vt; if(dEd) *dEd=ed_plain; return;
+  }
+  double lo=0.0, hi=1.0, th=(f->a0-g0)/(g1-g0);
+  if(th<1e-4) th=1e-4; if(th>1.0-1e-4) th=1.0-1e-4;
+  double xm=x0, vm=v0, e1=0.0, e2=0.0;
+  for(int it=0;it<5;it++){
+    xm=x0; vm=v0; rk4_side(f,&xm,&vm,t,th*h,goff,k,c,m,Fd,om,s0,NULL);
+    double gm=goff+xm, err=gm-f->a0;
+    if(fabs(err)<1e-11) break;
+    if((s0==0 && err>0.0) || (s0==1 && err<0.0)) lo=th; else hi=th;
+    double thn=(fabs(vm*h)>1e-12 && (s0 || gm>0.5*f->a0))?(th-err/(vm*h)):0.5*(lo+hi);
+    if(thn<=lo || thn>=hi) thn=0.5*(lo+hi);
+    th=thn;
+  }
+  xm=x0; vm=v0;
+  rk4_side(f,&xm,&vm,t,th*h,goff,k,c,m,Fd,om,s0,dEd?&e1:NULL);
+  rk4_side(f,&xm,&vm,t+th*h,(1.0-th)*h,goff,k,c,m,Fd,om,s1,dEd?&e2:NULL);
+  *xp=xm; *vp=vm; if(dEd) *dEd=e1+e2;
+}
+static inline void rk4step_ev(const FP*f,double*xp,double*vp,double t,double h,double goff,double k,double c,double m,double Fd,double om,double*dEd,int depth){
+  double x=*xp, v=*vp, a0=f->a0;
+  double g1=goff+x; int c1=(g1<a0);
+  double f1=fts_side(f,g1,v,c1), k1x=v, k1v=(-k*x-c*v+f1+Fd*cos(om*t))/m;
+  double x2=x+0.5*h*k1x, v2=v+0.5*h*k1v, t2=t+0.5*h, g2=goff+x2; int c2=(g2<a0);
+  double f2=fts_side(f,g2,v2,c2), k2x=v2, k2v=(-k*x2-c*v2+f2+Fd*cos(om*t2))/m;
+  double x3=x+0.5*h*k2x, v3=v+0.5*h*k2v, g3=goff+x3; int c3=(g3<a0);
+  double f3=fts_side(f,g3,v3,c3), k3x=v3, k3v=(-k*x3-c*v3+f3+Fd*cos(om*t2))/m;
+  double x4=x+h*k3x, v4=v+h*k3v, t4=t+h, g4=goff+x4; int c4=(g4<a0);
+  double f4=fts_side(f,g4,v4,c4), k4x=v4, k4v=(-k*x4-c*v4+f4+Fd*cos(om*t4))/m;
+  double xt=x+h/6.0*(k1x+2*k2x+2*k3x+k4x), vt=v+h/6.0*(k1v+2*k2v+2*k3v+k4v);
+  int cn=(goff+xt<a0);
+  double ed=dEd?-(h/6.0)*(f1*k1x+2*f2*k2x+2*f3*k3x+f4*k4x):0.0;
+  if(c1==c2 && c1==c3 && c1==c4 && c1==cn){ *xp=xt; *vp=vt; if(dEd) *dEd=ed; return; }
+  rk4_cross(f,xp,vp,t,h,goff,k,c,m,Fd,om,dEd,xt,vt,ed,depth);
 }
 // ---- steady oscillator at fixed base height zc over a flat surface (h=0). state in/out: st[0]=x, st[1]=v, st[2]=t.
 // P: 0 dt 1 m 2 k 3 om0 4 Q 5 om 6 Fd 7 R 8 Es 9 H 10 a0 11 eta
@@ -42,8 +94,8 @@ int osc_run(const double*P,double zc,double*st,int nper,double*out){
   double x=st[0],v=st[1],t=st[2];
   double I=0,Qs=0,Ed=0,gmin=1e300,Fp=-1e300,Fm=0,xs=0,xmax=-1e300,xmin=1e300; long cnt=0;
   for(int p=0;p<nper;p++) for(int s=0;s<nst;s++){
-    double F1=fts(&f,zc+x,v); double v1=v; rk4step(&f,&x,&v,t,h,zc,k,c,m,Fd,om); t+=h;
-    double F2=fts(&f,zc+x,v); Ed+=-0.5*(F1*v1+F2*v)*h;
+    double dEd=0.0; rk4step_ev(&f,&x,&v,t,h,zc,k,c,m,Fd,om,&dEd,0); t+=h;
+    double F2=fts(&f,zc+x,v); Ed+=dEd;
     I+=2*x*cos(om*t)*h; Qs+=2*x*sin(om*t)*h; if(zc+x<gmin)gmin=zc+x; if(F2>Fp)Fp=F2; Fm+=F2; xs+=x; cnt++; if(x>xmax)xmax=x; if(x<xmin)xmin=x;
   }
   double Tm=nper*T; I/=Tm; Qs/=Tm;
@@ -76,7 +128,7 @@ int run_tap(const double*P,int nx,int ny,const double*hs,int nxs,int nys,
     double tp=0; int stable=0; int engaged=0;
     while(tp<pre_max){
       for(int s=0;s<nst;s++){
-        rk4step(&f,&x,&v,t,h,z-sf,k,c,m,Fd,om); t+=h; tp+=h;
+        rk4step_ev(&f,&x,&v,t,h,z-sf,k,c,m,Fd,om,NULL,0); t+=h; tp+=h;
         I+=((2*x*cos(om*t))-I)*alpha; Qs+=((2*x*sin(om*t))-Qs)*alpha;
         double Am=sqrt(I*I+Qs*Qs); double e=Asp-Am; integ+=Ki*e*h; double u=Kp*e+integ;
         buf[bi]=u; bi++; if(bi>=nb)bi=0; double ud=buf[bi];   /* delay = nd steps exactly (nd=0: no delay) */
@@ -98,7 +150,7 @@ int run_tap(const double*P,int nx,int ny,const double*hs,int nxs,int nys,
           double tt=tl+(ip+fr)*Tpix;
           double kdec=(tau_th>0)?(tau_th*exp(-t0/tau_th)*(1-exp(-tt/tau_th))):tt;
           double surf=interp2(hs,nxs,nys,ds,pad,xp+vx*kdec,y+vy*kdec)+vz*kdec;
-          double F=fts(&f,z+x-surf,v); rk4step(&f,&x,&v,t,h,z-surf,k,c,m,Fd,om); t+=h;
+          double F=fts(&f,z+x-surf,v); rk4step_ev(&f,&x,&v,t,h,z-surf,k,c,m,Fd,om,NULL,0); t+=h;
           double xm=x+nsx_eff*rgauss();
           I+=((2*xm*cos(om*t))-I)*alpha; Qs+=((2*xm*sin(om*t))-Qs)*alpha;
           double Am=sqrt(I*I+Qs*Qs); double e=Asp-Am; integ+=Ki*e*h; double u=Kp*e+integ;

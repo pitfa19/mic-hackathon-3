@@ -1,10 +1,14 @@
-"""Side by side: the 25 written items before and after the fixes made after the independent review. Limits and criteria are the same in both runs (they live in the check scripts, unchanged).
-Reads results/before_review_fixes/*.json (stored run) and results/*.json (current). Writes results/before_after.json. SIMULATION ONLY."""
-import json, os
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.path.join(ROOT, "results"); B = os.path.join(R, "before_review_fixes")
+"""Side by side: the 25 written items in two stored runs. Limits and criteria are the same in both runs (they live in the check scripts, unchanged).
+  python3 scripts/compare_before_after.py                                   review fixes: results/before_review_fixes -> results/before_energy_fix, writes results/before_after.json (19 / 6 -> 19 / 6)
+  python3 scripts/compare_before_after.py before_energy_fix . before_after_energy_fix.json   energy fix of the tapping kernel: stored run -> current results (19 / 6 -> 20 / 5)
+Arguments: folder of the earlier run, folder of the later run ('.' = results/), output file name. SIMULATION ONLY."""
+import json, os, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = os.path.join(ROOT, "results")
+A = sys.argv[1:] or ["before_review_fixes", "before_energy_fix", "before_after.json"]
+B = os.path.join(R, A[0]); N = os.path.normpath(os.path.join(R, A[1])); OUT = A[2]
 ld = lambda d, n: json.load(open(os.path.join(d, n)))
-sb, sa = ld(B, "summary_pass_fail.json"), ld(R, "summary_pass_fail.json")
-tb, ta = ld(B, "checks_tapping.json"), ld(R, "checks_tapping.json"); cb, ca = ld(B, "trends_contact.json"), ld(R, "trends_contact.json"); ub, ua = ld(B, "trends_tapping.json"), ld(R, "trends_tapping.json")
+sb, sa = ld(B, "summary_pass_fail.json"), ld(N, "summary_pass_fail.json")
+tb, ta = ld(B, "checks_tapping.json"), ld(N, "checks_tapping.json"); cb, ca = ld(B, "trends_contact.json"), ld(N, "trends_contact.json"); ub, ua = ld(B, "trends_tapping.json"), ld(N, "trends_tapping.json")
 def g(d, *path):
     for p in path: d = d[p]
     return d
@@ -35,6 +39,6 @@ for k in sa:
     rows.append(row)
 out = dict(count_before=dict(pass_=sum(bool(v) for v in sb.values()), fail=sum(not v for v in sb.values()), total=len(sb)),
            count_after=dict(pass_=sum(bool(v) for v in sa.values()), fail=sum(not v for v in sa.values()), total=len(sa)), changed_status=flips, items=rows)
-json.dump(out, open(os.path.join(R, "before_after.json"), "w"), indent=1); print(json.dumps({k: out[k] for k in ("count_before", "count_after", "changed_status")}))
+json.dump(out, open(os.path.join(R, OUT), "w"), indent=1); print(json.dumps({k: out[k] for k in ("count_before", "count_after", "changed_status")}))
 for r in rows:
     if "what" in r: print("%-9s %s -> %s | %s | %s -> %s" % (r["item"], r["before"], r["after"], r["what"], r["value_before"], r["value_after"]))

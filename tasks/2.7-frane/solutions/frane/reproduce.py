@@ -34,22 +34,27 @@ if tl is not None:
     run(["scripts/trends.py"], "trends against formulas"); run(["scripts/compare_literature.py"], "comparison with published results"); run(["scripts/compare_literature.py", "0.3"], "  same, first assumption (a0 0.3 nm)")
     if "--page" in sys.argv: run(["page/build_html.py"], "page (with tapping images)")
     run(["page/page_agreement.py"], "page vs Python agreement", fatal=False); run(["scripts/figs.py"], "figures")
-if os.path.isdir(os.path.join(RES, "before_review_fixes")) and tl is not None: run(["scripts/compare_before_after.py"], "before/after the review fixes")
+def _j(n): return json.load(open(os.path.join(RES, n+".json"))) if os.path.exists(os.path.join(RES, n+".json")) else None
+summ = {}   # written before the before/after comparisons, which read it
+_t = _j("checks_tapping")
+if _t: summ.update({k: v["pass"] for k, v in _t.items() if isinstance(v, dict) and "pass" in v})
+for n in ("trends_contact", "trends_tapping"):
+    _d = _j(n)
+    if _d: summ.update({k: v["pass"] for k, v in _d.items() if isinstance(v, dict) and "pass" in v})
+if _j("page_agreement"): summ["page_agreement"] = _j("page_agreement")["pass"]
+if _j("checks_contact"): summ["checks_contact"] = _j("checks_contact")["pass"]
+json.dump(summ, open(os.path.join(RES, "summary_pass_fail.json"), "w"), indent=1)
+if os.path.isdir(os.path.join(RES, "before_review_fixes")) and os.path.isdir(os.path.join(RES, "before_energy_fix")) and tl is not None:
+    run(["scripts/compare_before_after.py"], "before/after the review fixes (stored runs)"); run(["scripts/compare_before_after.py", "before_energy_fix", ".", "before_after_energy_fix.json"], "before/after the energy fix (stored -> now)")
+if tl is not None: run(["independent_check/run_check.py"], "independent scipy check (energy, stiff case)", fatal=False)
 ld = lambda n: json.load(open(os.path.join(RES, n))) if os.path.exists(os.path.join(RES, n)) else None
 def strip(o):
     if isinstance(o, dict): return {k: strip(v) for k, v in o.items() if k not in ("wall_s", "js_ms")}
     if isinstance(o, list): return [strip(v) for v in o]
     return o
-names = ["checks_contact", "checks_tapping", "checks_tapping_posthoc", "checks_energy_posthoc", "trends_contact", "trends_tapping", "compare_literature", "compare_literature_a0_0.3", "page_agreement", "before_after"]
+names = ["checks_contact", "checks_tapping", "checks_tapping_posthoc", "checks_energy_posthoc", "trends_contact", "trends_tapping", "compare_literature", "compare_literature_a0_0.3", "page_agreement", "before_after", "before_after_energy_fix"]
 allres = strip({n: ld(n+".json") for n in names}); allres["unit_tests_ok"] = tests_ok
 s = json.dumps(allres, sort_keys=True, indent=1); h = hashlib.sha256(s.encode()).hexdigest(); open(os.path.join(RES, "results.json"), "w").write(s); open(os.path.join(RES, "results.sha256"), "w").write(h+"\n")
-summ = {}
-if allres["checks_tapping"]: summ.update({k: v["pass"] for k, v in allres["checks_tapping"].items() if isinstance(v, dict) and "pass" in v})
-for n in ("trends_contact", "trends_tapping"):
-    if allres[n]: summ.update({k: v["pass"] for k, v in allres[n].items() if isinstance(v, dict) and "pass" in v})
-if allres["page_agreement"]: summ["page_agreement"] = allres["page_agreement"]["pass"]
-if allres["checks_contact"]: summ["checks_contact"] = allres["checks_contact"]["pass"]
-json.dump(summ, open(os.path.join(RES, "summary_pass_fail.json"), "w"), indent=1)
 print("\npass/fail (written criteria, failures kept):"); [print("  %-16s %s" % (k, "pass" if v else "FAIL")) for k, v in summ.items()]
 print("failed: %s" % ", ".join(k for k, v in summ.items() if not v)); print("results sha256", h); print("total %.0f s" % (time.time()-t0))
 st = os.path.join(HERE, "diagnosis", "results"); 
