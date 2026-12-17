@@ -1,0 +1,39 @@
+{
+  "task": "1.3",
+  "finding": "Synthetic replay preserved all 3,840 top choices. Zero retained 2,020 errors among 3,072 accepted predictions, four more than reset. Squared confidence loss also rose.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Independent synthetic decision replay",
+      "review": "93",
+      "report_sha256": "f88542c79178b2cf62a6b76fe3bc20fc64bc5d73197d9487c96e82e1d5982d3b",
+      "charges": [
+        {
+          "id": 2928,
+          "rc": 0
+        },
+        {
+          "id": 2954,
+          "rc": 0
+        },
+        {
+          "id": 2979,
+          "rc": 0
+        },
+        {
+          "id": 3021,
+          "rc": 0
+        },
+        {
+          "id": 3041,
+          "rc": 0
+        },
+        {
+          "id": 3057,
+          "rc": 0
+        }
+      ],
+      "results": null
+    }
+  ]
+}
