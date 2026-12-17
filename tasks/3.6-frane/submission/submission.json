@@ -22,13 +22,38 @@
     "video": "",
     "paper": ""
   },
-  "results_commit": "7d8ccff",
+  "results_commit": "23e864b",
   "headline": {
     "metric": "mean 1-Wasserstein distance between estimated and true nanotube diameter distribution, nm (lower is better); simulation only; 60 s of simulated microscope time per specimen",
     "baseline": 0.43,
     "ours": 0.152,
     "cases": "Public replay on the 25 public evaluation specimens, one run, NOT blind (the recipes are public; S15 and S24 were opened in full by an earlier agent; without them 0.158 against 0.391 on 23 specimens). 19 specimens better and 6 worse than the baseline. On 27 other training recipes (6 used for tuning excluded) 0.172 against 0.502 nm. The baseline is the rule that uses only the reactor log (first recipe line): main diameter 0.85 x catalyst size; the agent depends on that rule (if its constant is 10 % off the agent's error rises to 0.66 nm on the 27 recipes). Thin lone tubes under 1 nm are mostly missed; one specimen varies by about 0.2 nm between runs; length does not work well enough; imaging settings were fixed by hand; the limit for version 2 was doubled after a failed first choice.",
-    "scorer": "the organiser's score.py (cab-ucf/tem_cnt_data) on the public eval folder, once per estimate file; same scorer for the log-only baseline and the agent. Numbers rebuilt by solutions/frane/reproduce.py; second figure (27 recipes) from our own 200-point scorer, tasks/3.6-frane/solutions/frane/saved/step6.json.gz"
+    "scorer": "the organiser's score.py (cab-ucf/tem_cnt_data) on the public eval folder, once per estimate file; same scorer for the log-only baseline and the agent. Numbers rebuilt by solutions/frane/reproduce.py; second figure (27 recipes) from our own 200-point scorer, tasks/3.6-frane/solutions/frane/saved/step6.json.gz",
+    "version_2_beside_version_1": {
+      "note": "version 1 stays primary because it was fixed first (before any score); version 2 was made after the test result was seen and is the safer choice if the 0.85 rule is in doubt",
+      "public_replay_25": {
+        "log_rule": 0.43,
+        "version_1": 0.152,
+        "version_2": 0.169
+      },
+      "recipes_27": {
+        "log_rule": 0.502,
+        "version_1": 0.172,
+        "version_2": 0.193,
+        "version_2_scorer": "1000-point scorer (version 1: 0.171)"
+      },
+      "recipes_27_rule_constant_10_percent_too_high": {
+        "log_rule": 0.896,
+        "version_1": 0.663,
+        "version_2": 0.428
+      }
+    },
+    "images_alone_no_log_27_recipes": {
+      "value": 0.551,
+      "unit": "nm",
+      "note": "worse than the log rule alone (0.502); the gain exists only in the combination"
+    },
+    "autonomy": "partly autonomous. Automatic: where to look, which close-ups, measuring, estimating. Fixed by hand: imaging settings and the 60 s budget"
   },
   "prior_work": [
     "Zero-image diameter-prior replays and the reactor-log baseline script (tasks/3.6-frane/baseline/scripts/tem36_example.py, shared/sem-agents/BASELINE.md; run on 14-15 Dec before the 16:30 start) and earlier swarm replays and independent audits (archive/swarm/karla-reports/reviews/11.md, tasks/3.6-frane/research/): these used no images of the specimen; dates of the individual audits not confirmed",

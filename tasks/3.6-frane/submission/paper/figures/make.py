@@ -1,6 +1,6 @@
 """Paper figures for task 3.6 (SIMULATION ONLY), drawn from tasks/3.6-frane/solutions/frane/data (no simulator needed).
     uv run --offline --with matplotlib --with numpy --with scipy python3 tasks/3.6-frane/submission/paper/figures/make.py
-Fig. 1: how the agent works on real simulated images (survey, lines, close-up, fit; development specimen S12).
+Fig. 1: how the agent works on simulated images (survey, lines, close-up, fit; development specimen S12).
 Fig. 2: (a) error against microscope time with the log rule and controls, (b) public replay per specimen, (c) the 0.85 rule made wrong."""
 import os, sys
 from pathlib import Path

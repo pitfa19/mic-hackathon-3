@@ -1,4 +1,4 @@
-# Teammate review sheet · Task 3.6 (autonomous TEM, nanotube diameter distributions)
+# Teammate review sheet · Task 3.6 (partly autonomous TEM agent, nanotube diameter distributions)
 
 **Status:** everything here is **simulation only** (the organizers' TEM simulator). Code, results, a notebook, tests and a 2-page paper draft with empty prose slots (`paper/main.pdf`) are ready for review. No video. Please try to break the claims below, especially the ones marked **check**.
 
@@ -6,14 +6,14 @@
 An agent that chooses TEM imaging conditions and measurements to estimate the diameter distribution (and length) of a nanotube sample with the least imaging time; scored by Wasserstein distance to the truth, lower is better (organizer brief, section 3.6). The first line of a recipe is the reactor log; the rest is the truth.
 
 ## What we did
-1. An agent (survey at low magnification, line finder, one 0.5 s close-up per line, wall-by-wall fit, bundle fit) that sees only images, plus an estimate that combines the measured diameters with the reactor log (Bayesian weighting of candidate mixtures learned from the other 32 training recipes).
+1. A partly autonomous agent. Automatic: where to look, which close-ups, measuring, estimating. Fixed by hand: the imaging settings and the 60 s. (survey at low magnification, line finder, one 0.5 s close-up per line, wall-by-wall fit, bundle fit) that sees only images, plus an estimate that combines the measured diameters with the reactor log (Bayesian weighting of candidate mixtures learned from the other 32 training recipes).
 2. Criteria written before each result (`solutions/frane/plans/`); code frozen by hash before the test (13 files, byte-identical in the package, tested).
-3. One entry command that rebuilds every table and figure without the simulator (`python3 reproduce.py`, about 30 s), a live command for one training specimen, a command the organizer can run on the hidden folder (`organiser_run.py`; reads images and line 1 only), 25 tests, an executed notebook.
+3. One entry command that rebuilds every table and figure without the simulator (`python3 reproduce.py`, about 30 s), a live command for one training specimen, a command the organizer can run on the hidden folder (`organiser_run.py`; reads images and line 1 only), 27 tests, an executed notebook.
 4. Electron dose, never reported before: computed from the simulator's recorded dose rate (model checked on two live runs).
 
 ## Results (simulation only; `solutions/frane/results/tables.md`)
 - **Public replay, 25 evaluation specimens, one run, organizer's `score.py`:** agent **0.152** nm against **0.430** nm for the log-only rule; 19 better, 6 worse; gain 0.277 ± 0.083 (95 % 0.12 to 0.44). **Not blind.** Without S15 and S24 (opened earlier by an agent): 0.158 against 0.391, 17 better and 6 worse. The best three specimens make 49 % of the gain; without them the gain is 0.162.
-- **27 test recipes** (training recipes not used for tuning): 0.172 against 0.502, 22 better and 5 worse, gain 0.330 ± 0.107. Controls at equal time: nearest-catalyst images 0.958, shared images 2.925, own images without the log 0.551.
+- **27 test recipes** (training recipes not used for tuning): 0.172 against 0.502, 22 better and 5 worse, gain 0.330 ± 0.107. Controls at equal time: nearest-catalyst images 0.958, shared images 2.925, own images without the log 0.551 (worse than the log rule alone, 0.502: the gain is only in the combination, so it rests on reading line 1). Version 1 is primary because it was fixed first; version 2 is the safer choice if the 0.85 rule is in doubt (replay 0.169; rule 10 % too high 0.428 against 0.663).
 - **If the 0.85 rule is 10 % off:** agent 0.17 → 0.66 nm (log rule 0.50 → 0.90); version 2 0.43.
 - **Dose:** about 40 s of beam on per specimen; largest dose at one position 88 e/Å² on average (25 to 266); 4.8 × 10¹¹ electrons.
 

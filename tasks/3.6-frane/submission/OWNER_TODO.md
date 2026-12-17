@@ -2,7 +2,7 @@
 
 Form deadline: **Fri 18 Dec, 05:59 Zagreb**. Team target: 04:00. Everything here is local. Nothing has been published or sent. **No video was built** (see item 5).
 
-Already done: the agent package (`solutions/frane/`, one command `python3 reproduce.py`, about 30 s, no simulator), a live command for one training specimen (`run_live.py`) and a command for the organizers' hidden folder (`organiser_run.py`), 25 tests, an executed notebook, four figures, the electron dose per specimen, paper figures and a two-page paper with **empty prose slots** (`paper/main.tex`), a teammate review sheet ([REVIEW.md](REVIEW.md)).
+Already done: the agent package (`solutions/frane/`, one command `python3 reproduce.py`, about 30 s, no simulator), a live command for one training specimen (`run_live.py`) and a command for the organizers' hidden folder (`organiser_run.py`), 27 tests, an executed notebook, four figures, the electron dose per specimen, paper figures and a two-page paper with **empty prose slots** (`paper/main.tex`), a teammate review sheet ([REVIEW.md](REVIEW.md)).
 
 **Honest status in one line:** simulation only; 0.152 against 0.430 nm on 25 public-replay specimens (not blind; S15 and S24 were opened earlier; without them 0.158 against 0.391), 19 better and 6 worse; it depends on the 0.85 rule. Say all of that every time you quote the headline.
 
@@ -34,10 +34,10 @@ Already done: the agent package (`solutions/frane/`, one command `python3 reprod
 
 ## Facts for each paper slot
 
-**1. Summary / description:** simulation only; agent that surveys, finds tubes, takes close-ups, fits walls and combines the diameters with the reactor log; 60 s of simulated microscope time per specimen; 0.152 against 0.430 nm (25 public-replay specimens, not blind, 19 better / 6 worse); 0.172 against 0.502 on 27 recipes; depends on the 0.85 rule.
+**1. Summary / description:** simulation only; a partly autonomous agent (automatic: where to look, which close-ups, measuring, estimating; fixed by hand: imaging settings and the 60 s) that surveys, finds tubes, takes close-ups, fits walls and combines the diameters with the reactor log; 60 s of simulated microscope time per specimen; 0.152 against 0.430 nm (25 public-replay specimens, not blind, 19 better / 6 worse); 0.172 against 0.502 on 27 recipes; depends on the 0.85 rule.
 **2. Problem:** the organizers give a simulator, 33 training and 25 public evaluation recipes and score the Wasserstein distance; the log already gives the main diameter if you know the rule; images must add a hidden second group; thin tubes are faint.
 **3. Approach:** matches Fig. 1: survey 2 × 2 µm, lines, 0.5 s close-up, wall fit; Bayesian weighting with habits from the other 32 recipes; leak-checked wrapper; frozen by hash.
-**4. Fig. 1 caption:** real simulated images of development specimen S12: survey, lines found (chosen one orange), close-up, fit (3.40 nm, 3 walls).
+**4. Fig. 1 caption:** simulated images of development specimen S12: survey, lines found (chosen one orange), close-up, fit (3.40 nm, 3 walls).
 **5. Results:** wins: 0.152 vs 0.430 (public replay), 0.158 vs 0.391 without S15 and S24, 0.172 vs 0.502 on 27 recipes, controls (nearest-catalyst images 0.958; shared images 2.925; own images without the log 0.551). Losses: S16 and S12 worse; second group 0.4 to 0.8 nm missed; thin lone tubes missed; if the 0.85 constant is 10 % off, 0.17 becomes 0.66 (version 2: 0.43, costing 0.022 when the rule is right); run-to-run 0.2 nm; length fails.
 **6. Fig. 2 caption:** (a) error against microscope time with controls; (b) public replay per specimen; (c) the 0.85 constant multiplied by 0.8 to 1.2.
 **7. Limits:** simulation only; same optics in the simulator and the fit; settings fixed by hand; the log rule is the organizers' generator, not nature; the test that would settle it is a specimen set that breaks the 0.85 rule, scored once; electron dose is only computed, with no limit imposed.

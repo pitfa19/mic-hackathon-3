@@ -152,7 +152,7 @@ class JudgeFixes(unittest.TestCase):
         sub = HERE.parents[1] / "submission"
         if not (sub / "paper/main.tex").exists(): self.skipTest("paper is not part of the public export")
         tex = (sub / "paper/main.tex").read_text(); self.assertNotIn("@@BASELINE@@", tex); self.assertNotIn("Real simulated", tex)
-        self.assertIn("Images alone, no log", tex); self.assertIn("safer if 0.85", tex)
+        self.assertIn("Images alone, no log", tex); self.assertIn("safer if the 0.85 rule is in doubt", tex)
         for p in ("OWNER_TODO.md", "REVIEW.md"): self.assertNotIn("real simulated", (sub / p).read_text().lower(), p)
         sj = json.loads((sub / "submission.json").read_text())["headline"]
         self.assertEqual(sj["images_alone_no_log_27_recipes"]["value"], 0.551); self.assertEqual(sj["version_2_beside_version_1"]["public_replay_25"]["version_2"], 0.169)

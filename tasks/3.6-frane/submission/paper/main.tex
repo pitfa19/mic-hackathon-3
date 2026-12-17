@@ -14,7 +14,7 @@
 
 % facts (Summary, 2-3 sentences, also the form description of at most 500 characters):
 %  - EVERYTHING IS SIMULATION (the organisers' TEM simulator); nothing was tested on a microscope. Say so.
-%  - We built an autonomous agent: survey at low magnification, find tube lines, one 0.5 s close-up per line, fit the walls, combine the measured diameters with the specimen's reactor log (line 1 of its recipe) into a diameter distribution, 60 s of simulated microscope time per specimen.
+%  - We built a partly autonomous agent. Automatic: where to look (survey of a fixed list of stage positions, line finder), which close-ups (one 0.5 s close-up per line), measuring (wall fit, bundle test) and estimating. Fixed by hand: the imaging settings and the 60 s budget. Do not call it fully autonomous. Steps: survey at low magnification, find tube lines, one 0.5 s close-up per line, fit the walls, combine the measured diameters with the specimen's reactor log (line 1 of its recipe) into a diameter distribution, 60 s of simulated microscope time per specimen.
 %  - Headline: public replay on the 25 public evaluation specimens, mean 1-Wasserstein error 0.152 nm against 0.430 nm for the rule that uses the reactor log only; 19 better, 6 worse. NOT BLIND (public recipes; S15 and S24 were opened earlier; without them 0.158 against 0.391). On 27 other training recipes 0.172 against 0.502 nm.
 %  - Say plainly: it depends on the 0.85 rule (main diameter = 0.85 x catalyst size); if that is 10 % off, 0.17 becomes 0.66 nm. Thin lone tubes under 1 nm are mostly missed. One specimen varies by about 0.2 nm between runs. Length does not work well enough. Settings were fixed by hand.
 %  - Electron dose (never reported before): about 40 s of beam on per specimen, largest dose at one position 88 e/A^2 on average (range 25 to 266), about 4.8e11 electrons. Source: solutions/frane/results/tables.md section 8.
@@ -40,7 +40,7 @@
 \begin{figure*}[!t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig1.pdf}
-  % facts: simulation only. Real simulated images of development specimen S12 (not one of the 27 test recipes): (1) one survey, 2 x 2 um, hole rims visible as circles; (2) lines found (green), the one chosen for a close-up (orange, red circle); (3) the 0.5 s close-up, 102 nm across, a three-walled tube; (4) the straightened profile and the fitted wall model, 3.40 nm, 3 walls.
+  % facts: simulation only. Simulated images of development specimen S12 (not one of the 27 test recipes): (1) one survey, 2 x 2 um, hole rims visible as circles; (2) lines found (green), the one chosen for a close-up (orange, red circle); (3) the 0.5 s close-up, 102 nm across, a three-walled tube; (4) the straightened profile and the fitted wall model, 3.40 nm, 3 walls.
   \caption{\owner{one-sentence caption} Simulation only.}
 \end{figure*}
 
@@ -53,14 +53,15 @@
     \midrule
     Log rule only (no images) & 0.430 & 0.391 & 0.502 \\
     \textcolor{ours}{\textbf{Agent v1}} & \textcolor{ours}{\textbf{0.152}} & \textcolor{ours}{\textbf{0.158}} & \textcolor{ours}{\textbf{0.172}} \\
-    Agent v2 (post hoc) & 0.169 & 0.175 & 0.193$^\dagger$ \\
+    Agent v2$^\ddagger$ & 0.169 & 0.175 & 0.193$^\dagger$ \\
     v1 better / worse & 19 / 6 & 17 / 6 & 22 / 5 \\
+    Images alone, no log & -- & -- & \textcolor{negative}{0.551} \\
     \midrule
     \textcolor{negative}{v1, rule 10\,\% off} & -- & -- & \textcolor{negative}{0.663} \\
     v2, rule 10\,\% off & -- & -- & 0.428 \\
     \bottomrule
   \end{tabular}
-  \caption{Simulation only; 1-Wasserstein error, 60 s of simulated microscope time per specimen. Replay: organiser's \texttt{score.py}, \textbf{not blind} (S15, S24 opened earlier). 27 recipes: training recipes not used for tuning, our 200-point scorer; $^\dagger$1000-point scorer (v1: 0.171). ``--'': not run. Baseline: @@BASELINE@@. One specimen varies by 0.20\,nm between runs.}
+  \caption{Simulation only; 1-Wasserstein error, 60 s of simulated microscope time per specimen. Replay: organiser's \texttt{score.py}, \textbf{not blind} (S15, S24 opened earlier). 27 recipes: training recipes not used for tuning, our 200-point scorer; $^\dagger$1000-point scorer (v1: 0.171). $^\ddagger$Post hoc, made after the test result was seen; safer if the 0.85 rule is in doubt; v1 is primary because it was fixed first. ``--'': not run. Baseline: the log rule, main diameter 0.85 $\times$ catalyst size read from line 1 of the recipe, no images, scored the same way. One specimen varies by 0.20\,nm between runs.}
 \end{table}
 % facts (solutions/frane/results/tables.md; README.md):
 %  - Wins: public replay 0.152 vs 0.430 (median 0.089 vs 0.290), gain 0.277 +- 0.083 (95 % 0.12 to 0.44); without S15 and S24 0.158 vs 0.391, gain 0.233 +- 0.078, 17 better 6 worse; without the best three specimens (S15, S1, S9: 49 % of the gain) the gain is 0.162. 27 test recipes: 0.172 vs 0.502, gain 0.330 +- 0.107, 22 better 5 worse. Controls at equal time: nearest-catalyst images 0.958, shared images 2.925, own images without the log 0.551 (images alone no better than the log; the gain is the combination).
@@ -80,6 +81,8 @@
 
 \section{Limits and next steps}
 % facts:
+%  - Images alone (no log) score 0.551 nm on the 27 recipes, worse than the log rule alone (0.502): the gain is only in the combination, so it rests on reading line 1.
+%  - Version 1 is primary because it was fixed first; version 2 was made after the test result was seen (its limit was doubled) and is the safer choice if the 0.85 rule is in doubt.
 %  - Simulation only: the close-up fit uses the same textbook optics as the simulator; a real microscope would do worse. Imaging settings (magnification, focus, exposure, beam, survey layout) were fixed by hand on development specimens; only close-up targets adapt. Time is simulated microscope time; computing (about 2 minutes per specimen) is not counted.
 %  - The log rule describes the organisers' recipe generator, not nature; its form was chosen after seeing all 33 training recipes. The replay is not blind. One run per specimen.
 %  - The one test that would settle the dependence: specimens whose main diameter does not follow 0.85 x catalyst (another generator or experimental data), scored once; or learn the main diameter from the images (version 2 starts on this and costs a little when the rule holds).
