@@ -1,6 +1,6 @@
 # Task 1.5 · Predict photoluminescence brightness on the AFM grid
 
-Worker brief for Fabijan’s review. Use Karla with Claude Fable 5.2 High via the Claude API (promo) Agent SDK provider, Fast requested.
+Approved worker brief. Use Karla with Claude Fable 5.2 High via the Claude API (promo) Agent SDK provider, Fast requested.
 
 ## Deliverable
 
@@ -18,7 +18,7 @@ Use only the 15 [organizer files](https://doi.org/10.5281/zenodo.24968106) and [
 4. Plot the six observed decays. Where time calibration and fit quality support it, estimate decay times and report assumptions, units and uncertainty. Overlay both published A–F coordinate sets and describe how the interpretation changes between them. The decays measure local optical dynamics and have a secondary role.
 5. Apply be-delusional and Hillclimb to the actual experimental brightness error. Use hillclimb verify where a runnable local score exists and compare to the fixed baseline. The archived row-block height-only error was 70.57 optical counts. Recompute it on each scored split. Earlier run limits, synthetic targets and every-block timing rules are historical.
 
-## Proposed first review
+## First review
 
 Show the registered optical and AFM height overlay with axes, overlap and both coordinate sets. Place the fine brightness prediction beside its optical projection, the measured brightness, held-out residuals and uncertainty. Include a compact channel comparison and the six measured decays. Distinguish patterns that persist across credible alignments from patterns sensitive to the assumptions.
 
