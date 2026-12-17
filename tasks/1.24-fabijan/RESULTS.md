@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Assignment gave the lowest repeat error on 45 shared trace pairs at 0.09021 nA, versus 0.10058 for discovery and 0.10302 for tracking.
+All 328 organizer scans were recovered and decoded. Both repeats support 107 of 246 site–bias–sweep measurements. The independent pixel sampler reproduced all 214 released readings.
 
-Work spanned the laptop, mini and Karla. Earlier recovery counted 243 of 328 scans. The first 82 were complete. On 45 shared trace pairs assignment had repeat error 0.09021 nA, versus 0.10058 and 0.10302 for the comparison methods. Repeats cannot establish identity at an invisible bias. Keeping the second field sealed indefinitely and limiting the run to 16 starts and 55 minutes were team choices.
+For sites A and B in the 85 nm field, both directions were supported at 21 and 16 biases respectively. Cross-sweep displacements agreed to a median 0.52 nm at 16 biases. Registration used visible sites because topography did not independently validate a field-wide transform. For site C the broad-feature fit supported 14 descending biases and the ascending sweep remained unresolved due to clipping and ambiguity.
 
 [Current restart brief](../../tasks/1.24-fabijan/RESTART.md) · Pre-restart review [29](../../archive/swarm/karla-reports/reviews/29.md) · blocked or inconclusive.
 

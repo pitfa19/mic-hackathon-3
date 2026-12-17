@@ -12,6 +12,10 @@ The organizer advertises 54,400 NeXus patches over 17 specimen types, with objec
 
 Earlier Karla and Slavica experiments used local simulation, four film-only calibration patches and synthetic controls. Full-frame 0.33875 versus tapered 0.33862 established no object-resolution gain. The old CPU limits, GPU restriction and four-patch scope were internal. The earlier conclusion that NOMAD files were inaccessible is superseded. [Prior evidence and code](RESULTS.md)
 
+## Slavica handoff
+
+The GPU handoff under `~/Documents/mic3-runs/gpu-handoff-20261217` includes the shared briefs, the published NOMAD file list, an organizer sample and the Karla history under `history/karla-2.5`. Slavica also has its earlier run under `~/Documents/mic3-runs/2.5/20261216T235732Z`. The current listing totals 38,118,714,467 bytes of NeXus files. The Karla history includes 2,064 files matching release names and byte lengths. Validate their identity on intake and fetch remaining released inputs directly on Slavica. Keep synthetic and previously exposed inputs labeled as such.
+
 ## Decisions for the worker
 
 Make generate(description) the primary track. Cover all 17 specimens. Keep enhance(image, meta) secondary. Prioritize a correct, measurable object or crystal result alongside the film control.
