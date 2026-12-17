@@ -2,15 +2,15 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L478-L492) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
-**In progress** · [Fabijan](../../team/FABIJAN.md) · P0 · medium effort · Replayed gain
+**Done** · [Fabijan](../../team/FABIJAN.md) · P0 · medium effort · Replayed gain
 
 Match tunnelling spectra to simulated graphene cascades and identify where the theory fails.
 
 [Baseline](../../tasks/2.3-fabijan/baseline) · [Solutions](../../tasks/2.3-fabijan/solutions) · [Data](../../tasks/2.3-fabijan/data) · [Research](../../tasks/2.3-fabijan/research) · [llm-ml notes](../../shared/llm-ml/BASELINE.md)
 
-**Local evidence** · Original public development set. Full and fixed both achieved 120/120 weighted and 60/60 exact in independent replay.
+**Local evidence** · Replacement public development set, all 60 cases previously exposed. Exact parameter triples: full matcher 60/60, fixed matcher 56/60, nearest template 43/60. Full and fixed tied at 120/120 weighted near hits. Blind predictions cover 240 cases and remain unscored.
 
-The mini and Karla reproduced 120/120 weighted and 60/60 exact on the original public development set for both the fixed and tuned approaches. The three experimental residuals lay beyond the simulated development range. Frozen old IDs and 12 starts in 60 minutes were internal limits.
+In Wong, Oh and Choi, theory followed parts of the outer cascade but overpredicted spectral weight near zero bias around charge neutrality. Paired measurements from Wong and Oh did not identify one common parameter triple. The off-grid solver improved Wong and Choi slightly and worsened Oh. It converged at 16 of 17 fillings and the failed filling was excluded. Historical evidence: The mini and Karla reproduced 120/120 weighted and 60/60 exact on the original public development set for both the fixed and tuned approaches. The three experimental residuals lay beyond the simulated development range. Frozen old IDs and 12 starts in 60 minutes were internal limits.
 
 [Current restart brief](../../tasks/2.3-fabijan/RESTART.md) · Pre-restart review [25](../../archive/swarm/karla-reports/reviews/25.md) · local gain. Credit applies only to the replayed comparison.
 
@@ -24,15 +24,13 @@ Cascade Hunters supplies 86 theoretical templates, QMC references, an open IPT s
 
 ## Reproduction
 
-From solutions/cascade run python3 -B replay.py /absolute/data /absolute/experiment /absolute/new-output with the original inputs listed in README.md.
+In the Karla graphene-spectra project follow run/README.md. Independent replay reproduced all 240 rows of run/results/predictions.csv including uncertainties, byte for byte. See run/results/replay_receipt.json and run/REPORT.md.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 2.3 /absolute/new/folder`. External inputs are separate.
 
-## Next tests after restart
+## Next decision
 
-1. Worker acknowledged on Karla with personal Codex Astra 6.2 High Fast. Return the first review in the approved brief.
-2. Pin the release and distinguish original development IDs from current blind inputs.
-3. Fit the pseudo-experiments and three experimental spectra and show informative residuals.
+1. The organizer-format CSV and experimental residual analysis are ready for owner review. Blind accuracy remains unscored.
 
 ## Delivery requirements
 

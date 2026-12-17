@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Original public development set. Full and fixed both achieved 120/120 weighted and 60/60 exact in independent replay.
+Replacement public development set, all 60 cases previously exposed. Exact parameter triples: full matcher 60/60, fixed matcher 56/60, nearest template 43/60. Full and fixed tied at 120/120 weighted near hits. Blind predictions cover 240 cases and remain unscored.
 
-The mini and Karla reproduced 120/120 weighted and 60/60 exact on the original public development set for both the fixed and tuned approaches. The three experimental residuals lay beyond the simulated development range. Frozen old IDs and 12 starts in 60 minutes were internal limits.
+In Wong, Oh and Choi, theory followed parts of the outer cascade but overpredicted spectral weight near zero bias around charge neutrality. Paired measurements from Wong and Oh did not identify one common parameter triple. The off-grid solver improved Wong and Choi slightly and worsened Oh. It converged at 16 of 17 fillings and the failed filling was excluded. Historical evidence: The mini and Karla reproduced 120/120 weighted and 60/60 exact on the original public development set for both the fixed and tuned approaches. The three experimental residuals lay beyond the simulated development range. Frozen old IDs and 12 starts in 60 minutes were internal limits.
 
 [Current restart brief](../../tasks/2.3-fabijan/RESTART.md) · Pre-restart review [25](../../archive/swarm/karla-reports/reviews/25.md) · local gain. Credit applies only to the replayed comparison.
 
