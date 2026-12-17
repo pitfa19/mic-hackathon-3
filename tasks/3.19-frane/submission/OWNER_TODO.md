@@ -34,7 +34,7 @@ An agent can do the steps in between: put in the links, rebuild the paper (`tect
 
 **1. Summary and description (2-3 sentences, <= 500 chars)**
 - Headline: 124 unused quick/slow BSE pairs of the SAME 12 HCCI regions across 4 SEMs and 5/10/20 kV (no new samples).
-- Frozen sequential U-Net disagreement rule cuts mean error from 5.12 to 3.32 pp at 75% answered (93/124) and 5.11 vs 12.26 M µs cost for always slow, beating random with the same slow count (4.78 pp, expected cost 4.96 M µs, p = 0.037).
+- Frozen sequential U-Net disagreement rule cuts mean error from 5.12 to 3.32 pp at 75% answered (93/124) and 5.11 vs 12.26 M µs cost for always slow, beating random with the same slow count (4.78 pp, expected cost 4.96 M µs, p = 0.037; **always add:** the reviewer reports a within-state region-exchange p = 0.237 (and 0.051 for the macro-specimen version); this was not reproduced here).
 - Safety FAILED: 18% of accepted answers (17 of 93, 95% CI 9-29%) are >5 pp wrong against our 5% limit (12 of 17 at 5 kV).
 - Honest comparison (post-hoc, found after seeing the results): "slow scan at 5 kV, quick otherwise" scores 3.18 pp, 100% answered, 4.90 M µs, 24 of 124 wrong (19%). The rule's remaining edge is abstaining (17 wrong answers instead of 24; 31 refused).
 - Earlier 12-region check (Helios NanoLab 10 kV only, shown only beside this): 1.68 pp, 0 wrong of 10 accepted.
@@ -57,7 +57,7 @@ An agent can do the steps in between: put in the links, rebuild the paper (`tect
 
 **5. Results, including safety failure, familiarity, and masks**
 - **124 unused BSE pairs (primary, pooled):** training mean 14.17 pp (all 124 wrong); always quick 5.12 pp (37/124 = 30% wrong, cost 0.80M) -> current rule **3.32 pp** (CI 2.1-4.5; mean of 3 specimens 3.38) at **75% answered** (93/124, CI 54-94%) and cost **5.11M** vs **12.26M** for always slow (2.83 pp, 21/124 = 17% wrong). IoU over accepted pairs only: quick 0.750, rule 0.809, slow 0.843. Wrong share of all 124 pairs: rule 13.7%, quick 29.8%, slow 16.9%.
-- **Beats random (Q1c PASS):** random with the same slow count and refusals scores 4.78 pp, 28% wrong, expected cost **4.96M** (not 5.11M); difference -1.46 pp (CI -2.88 to -0.34), fair region-exchange p = 0.037; within states -1.24 pp (CI -2.52 to -0.31); sign holds leaving out any one region. Do not quote "0 of 20,000 draws": those draws permute pairs, not regions.
+- **Beats random (Q1c PASS):** random with the same slow count and refusals scores 4.78 pp, 28% wrong, expected cost **4.96M** (not 5.11M); difference -1.46 pp (CI -2.88 to -0.34), fair region-exchange p = 0.037 (the reviewer reports a within-state region-exchange p = 0.237 (and 0.051 for the macro-specimen version); this was not reproduced here); within states -1.24 pp (CI -2.52 to -0.31); sign holds leaving out any one region. Do not quote "0 of 20,000 draws": those draws permute pairs, not regions.
 - **Post-hoc baseline (found after seeing the results):** slow at 5 kV, quick otherwise: 3.18 pp, 100% answered, 24/124 wrong (19%), 4.90M, IoU 0.827. If nothing were refused the rule would score 3.82 pp. So the rule's edge is only that it abstains: 17 wrong answers vs 24, per accepted answer 18% vs 19%.
 - **Per specimen (mean of 3):** rule answered 75.4%, wrong of accepted 21.9%, wrong of all 13.8%; AsCast 12/42 answered (33% of accepted wrong), Q980_0h_WC 42/42 (14%), Q980_9h_AC 39/40 (18%).
 - **Decision trace:** of 45 upgrades, 20 helped, 21 were wasted (quick and slow both within 5 pp), 4 hurt. Of 31 refusals, 18 were unneeded.
@@ -71,7 +71,7 @@ An agent can do the steps in between: put in the links, rebuild the paper (`tect
 - **Exploratory detectors:** SE (128 pairs) 1.58 pp (2.71 state-avg), 69% answered, 3/88 wrong (always slow 3.76); InLens (105 pairs, never in training) 3.48 pp, 68% answered, 11/71 wrong (always slow 4.57).
 
 **6. Limits and next steps**
-- **No claim about new samples:** all 774 images come from 12 regions across 3 states of one HCCI alloy Independent sample size is at most 12 regions, so p = 0.037 is modest evidence.
+- **No claim about new samples:** all 774 images come from 12 regions across 3 states of one HCCI alloy Independent sample size is at most 12 regions, so p = 0.037 is modest evidence; the reviewer reports a within-state region-exchange p = 0.237 (and 0.051 for the macro-specimen version); this was not reproduced here.
 - Shared bias beats ensemble disagreement: when all 4 U-Nets fail together at 5 kV, S0 predicts low error and accepts up to 26 pp errors. The per-specimen gate is also unstable (slopes differ 12.9x).
 - The "slow at 5 kV" baseline and the BSE-vs-SE check were found after seeing the results; neither is a pre-registered result.
 - "2 of 44 wrong without 5 kV and VEGA3" is post-hoc, not proven safe.

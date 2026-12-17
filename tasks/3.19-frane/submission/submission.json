@@ -20,7 +20,7 @@
     "video": "",
     "paper": ""
   },
-  "results_commit": "e79277d",
+  "results_commit": "6d91367",
   "headline": {
     "metric": "mean absolute carbide-fraction error (pp) on accepted pairs and wrong-accept share (>5 pp error, limit <=5%) on 124 unused BSE pairs of the same 12 regions",
     "baseline": 5.12,
@@ -89,8 +89,10 @@
     "iou_accepted_only": {
       "quick": 0.75,
       "rule": 0.809,
-      "slow": 0.843
-    }
+      "slow": 0.843,
+      "caveat": "averaged over accepted pairs only; not comparable across policies with different coverage (rule: the 93 accepted pairs; quick and slow: all 124)"
+    },
+    "region_exchange_p_note": "reviewer-reported within-state region-exchange p = 0.237 and macro-specimen p = 0.051; not reproduced here; the p = 0.037 may mostly separate AsCast from the other states"
   },
   "prior_work": [
     "Organizer starter baseline replay in shared/dl4em/BASELINE.md (14 Dec, committed 15 Dec 15:53 CET, before the 16:30 start): ran DL4EM/michack3-reliable-sem on the 12-region 48-view compact subset (fitted MAE 20.06/20.97 pp, Otsu 15.67/14.41 pp, training mean 14.26 pp)",

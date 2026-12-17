@@ -20,11 +20,11 @@ Given paired quick (low-dwell) and slow (high-dwell) SEM images of high-chromium
 | **Our frozen rule** | **3.32 (CI 2.1–4.5)** | **75%** | **17/93 (18%, CI 9–29%)** | 13.7% | **5.11** |
 | Always slow | 2.83 | 100% | 21/124 (17%) | 16.9% | 12.26 |
 
-Beats random with the same slow count by −1.46 pp (CI −2.88 to −0.34, region-exchange p = 0.037, within-state −1.24 pp). Averaged over the 3 specimens the rule's wrong share of accepted answers is 21.9% (AsCast 33%, 0h 14%, 9h 18%). IoU over accepted pairs: 0.75 / 0.81 / 0.84 (quick / rule / slow). *Earlier 12-region check (Helios NanoLab 10 kV only, shown only beside this):* 1.68 pp, 10/12 answered, 0 wrong of 10.
+Beats random with the same slow count by −1.46 pp (CI −2.88 to −0.34, region-exchange p = 0.037; reviewer-reported within-state p = 0.237, not reproduced; within-state difference −1.24 pp). Averaged over the 3 specimens the rule's wrong share of accepted answers is 21.9% (AsCast 33%, 0h 14%, 9h 18%). IoU over accepted pairs only: 0.75 / 0.81 / 0.84 (quick / rule / slow), not comparable across policies with different coverage (the rule's 0.81 covers the 93 accepted pairs, quick and slow all 124). *Earlier 12-region check (Helios NanoLab 10 kV only, shown only beside this):* 1.68 pp, 10/12 answered, 0 wrong of 10.
 
 ## What changed after review (please read)
 - **The rule is not better than a free baseline.** After seeing the results we tried "slow at 5 kV, quick otherwise" (post-hoc, voltage from the file header only): 3.18 pp, 100% answered, 4.90 M µs, 24/124 wrong. It matches the rule on error and cost and answers every pair. If nothing were refused the rule would score 3.82 pp. The rule's only remaining edge is **abstaining** (17 wrong answers vs 24, with 31 pairs refused); per accepted answer it is no safer (18% vs 19%). "Beats equal-cost random" was too easy a bar.
-- **Random's cost corrected:** the equal-slow-count random baseline costs 4.96 M µs, not 5.11. "0 of 20,000 random draws as good" is dropped: those draws permute pairs, not regions; only the region-exchange p = 0.037 counts.
+- **Random's cost corrected:** the equal-slow-count random baseline costs 4.96 M µs, not 5.11. "0 of 20,000 random draws as good" is dropped: those draws permute pairs, not regions; only the region-exchange p = 0.037 counts (reviewer-reported within-state p = 0.237, not reproduced).
 - **Training mean computed properly** (training folds only): 14.17 pp pooled, all 124 wrong.
 
 ## What failed, and why
@@ -36,7 +36,7 @@ Beats random with the same slow count by −1.46 pp (CI −2.88 to −0.34, regi
 - **Reference masks (Q3):** not systematically too wide (mean −2.82 pp, 2/12 positive).
 
 ## Weakest points we know of
-1. **No new samples:** 124 pairs come from only 12 regions of 3 states of one alloy (3 specimens). Region-exchange p = 0.037 is modest evidence.
+1. **No new samples:** 124 pairs come from only 12 regions of 3 states of one alloy (3 specimens). Region-exchange p = 0.037 is modest evidence; the reviewer-reported within-state p = 0.237 was not reproduced here.
 2. **Two post-hoc findings** (the 5 kV baseline, the BSE-vs-SE check) were found after seeing the results; neither is a pre-registered result. "2 of 44 wrong without 5 kV and VEGA3" is post-hoc too.
 3. **The earlier 12-region rule was not blind:** `S0` and the 5 pp gate were chosen after seeing those errors.
 4. **Proxy cost and masks:** cost = dwell × pixels (no overhead, no dose); masks are approximate.

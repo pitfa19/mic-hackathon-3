@@ -50,7 +50,8 @@ class WordingAfterJudge(unittest.TestCase):
     def test_p_value_and_iou_caveat_next_to_each_other(self):
         import json, re
         here = Path(__file__).resolve().parent; task = here.parents[1]; sub = task / "submission"
-        docs = {"README": (here / "README.md").read_text(), "task.json": (task / "task.json").read_text()}
+        docs = {"README": (here / "README.md").read_text()}
+        if (task / "task.json").exists(): docs["task.json"] = (task / "task.json").read_text()
         if (sub / "submission.json").exists():
             docs.update({"paper": (sub / "paper/main.tex").read_text(), "OWNER_TODO": (sub / "OWNER_TODO.md").read_text(), "REVIEW": (sub / "REVIEW.md").read_text(), "submission.json": (sub / "submission.json").read_text()})
         for name, text in docs.items():
