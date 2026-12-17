@@ -6,7 +6,7 @@
 import hashlib, pathlib, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-ROOT = HERE.parent                      # solutions/frane
+ROOT = HERE.parent                      # the package folder
 FROZEN = HERE / "frozen"
 DATA = ROOT / "saved"
 for p in (FROZEN / "v2", FROZEN):

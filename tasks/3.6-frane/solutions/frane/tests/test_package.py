@@ -1,4 +1,4 @@
-"""Unit tests (standard library unittest). Run from solutions/frane:  python3 -m unittest discover -s tests -v
+"""Unit tests (standard library unittest). Run from the package folder:  python3 -m unittest discover -s tests -v
 No simulator is needed; the two live tests are skipped unless `temtwin` is installed and TEM_CNT_DATA points at the organiser's tem_cnt_data folder."""
 import builtins
 import hashlib
@@ -122,6 +122,8 @@ class Organiser(unittest.TestCase):
         self.assertTrue(set(used) <= {"readline", "close", "__exit__", "__enter__", "__iter__"}, used)       # never .read(), .readlines() or iteration over the rest
         z = np.load(out); self.assertEqual(z.files, ["S1"]); self.assertEqual(z["S1"].shape, (1000,)); self.assertTrue(np.all(np.diff(z["S1"]) >= -1e-9))
         E = np.load(DATA / "replay_estimates.npz"); self.assertLess(float(np.abs(z["S1"] - E["v1_S1"]).max()), 1e-9)         # same as the saved public-replay estimate
+        out2 = td / "mine2.npz"; sys.argv = ["organiser_run.py", "--specimens", str(td), "--out", str(out2), "--work", str(td / "work2"), "--version", "2"]
+        organiser_run.main(); z2 = np.load(out2); self.assertLess(float(np.abs(z2["S1"] - E["v2_S1"]).max()), 1e-9)         # version 2 option gives the saved version 2 estimate
 
 
 @unittest.skipUnless(HAVE_SIM and DATA_DIR, "needs temtwin and TEM_CNT_DATA")

@@ -73,7 +73,7 @@ At -60 nm, two tubes that passed the limit were still badly wrong: S7 by 2.2 nm 
 - At most 4 threads at low priority, one heavy job at a time, checked with `ok.sh` first. Nothing heavy ran before the go-ahead at 23:36.
 - Imaging took about 10 minutes for development and 8.5 for the test, plus about 3 minutes of fitting each. Peak memory for imaging was 1.8 GB. System load stayed around 3 to 4.5.
 - Swap rose from 1.5 to 2.9 GB during the first imaging run and then stayed near 2.7 GB. I cannot say how much of that was mine.
-- Disk: 2.3 GB, all inside `swarm36`. Shell profiles are unchanged. `target/` (0.4 GB) can be deleted.
+- Disk: 2.3 GB, all inside the work folder. Shell profiles are unchanged. `target/` (0.4 GB) can be deleted.
 
 ## Files
 
