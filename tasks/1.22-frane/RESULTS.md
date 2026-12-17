@@ -4,7 +4,7 @@
 
 Brass only, top-40 enrichment 1.294× → 1.376×. Polymer and wire are unevaluated.
 
-The mixture model improved the selected set but lowered rank correlation from 0.2093 to 0.1638. A 10.0585 µm landmark discrepancy remains unresolved. Metadata alone cannot validate alignment.
+The mixture model improved the selected set but lowered rank correlation from 0.2093 to 0.1638. A 10.0585 µm landmark discrepancy remains unresolved. Metadata alone cannot validate alignment. On 12 synthetic fields, site selection regret averaged 0.000242 against 0.000518 for clipping. The candidate won only six fields against clipping. No measured rasters were available.
 
 Last review [16](../../archive/swarm/karla-reports/reviews/16.md) · blocked or inconclusive.
 
@@ -17,6 +17,7 @@ Last review [16](../../archive/swarm/karla-reports/reviews/16.md) · blocked or 
 - [tasks/1.22-frane/solutions/scripts/rank22_p9.py](../../tasks/1.22-frane/solutions/scripts/rank22_p9.py)
 - [archive/swarm/results.jsonl](../../archive/swarm/results.jsonl)
 - [tasks/1.22-frane/research/experiments/1.22-r2.md](../../tasks/1.22-frane/research/experiments/1.22-r2.md)
+- [tasks/1.22-frane/research/zou47-audit-0158.json](../../tasks/1.22-frane/research/zou47-audit-0158.json)
 
 ## Independent checks
 

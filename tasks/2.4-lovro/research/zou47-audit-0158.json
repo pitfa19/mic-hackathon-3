@@ -1,0 +1,54 @@
+{
+  "task": "2.4",
+  "scope": "Independent replay on fresh synthetic cases from the same generator family. No official or instrument results.",
+  "review": "04",
+  "review_sha256": "0b26618ac2f109acb7b1dbc99ac6a5c5eb30449daedcc119dbb4836ef8fd998d",
+  "charges": [
+    605,
+    606,
+    608,
+    611
+  ],
+  "results": [
+    {
+      "reference": "clip",
+      "candidate": "bridge",
+      "panel": "replay",
+      "groups": 144,
+      "ref_mean": 0.5695454982759137,
+      "cand_mean": 0.5298112166081683,
+      "gain": 0.03973428166774539,
+      "ci95": [
+        0.02308009085485279,
+        0.05729750899052706
+      ]
+    },
+    {
+      "reference": "nonlinear",
+      "candidate": "bridge",
+      "panel": "replay",
+      "groups": 144,
+      "ref_mean": 0.5789215027600068,
+      "cand_mean": 0.5298112166081683,
+      "gain": 0.04911028615183857,
+      "ci95": [
+        0.02921158263581009,
+        0.07107988806063854
+      ]
+    },
+    {
+      "reference": "ridge",
+      "candidate": "bridge",
+      "panel": "replay",
+      "groups": 144,
+      "ref_mean": 0.6184028120933329,
+      "cand_mean": 0.5298112166081683,
+      "gain": 0.0885915954851646,
+      "ci95": [
+        0.06779352055468538,
+        0.11118984635034876
+      ]
+    }
+  ],
+  "finding": "Synthetic replay reduced column error from 0.570 to 0.530 prior units. Sensitivity to the assumed prior scale limits the result."
+}

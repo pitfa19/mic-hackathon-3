@@ -10,7 +10,7 @@ Recover an all-in-focus image and surface heights, then reconstruct visible geom
 
 **Local evidence** · S2 seed 3 replay 0.00691 to 0.01322. Lovro reports 0.435 and 0.518 on tin over five seeds.
 
-The median filter gained on the local S2 panel but lost three extra paper cases. Lovro’s sphere fit is strong on tin and his paper variant trails the example. His four-task 0.24 combines the tin method with example paper results. S3 has reference results only.
+The median filter gained on the local S2 panel but lost three extra paper cases. Lovro’s sphere fit is strong on tin and his paper variant trails the example. His four-task 0.24 combines the tin method with example paper results. S3 has reference results only. Synthetic focus-stack score rose from 0.06677 to 0.06834 on the combined panel, with gains confined to paper. Tilt score rose from 0.636 to 0.862 against an integer-only control. The two objectives were evaluated separately.
 
 Last review [07](../../archive/swarm/karla-reports/reviews/07.md) · local gain. Credit applies only to the replayed comparison.
 

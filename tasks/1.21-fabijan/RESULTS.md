@@ -4,7 +4,7 @@
 
 Proxy split, Otsu test overlap 0.700. Small U-Net validation overlap 0.812 at epoch 10.
 
-The measurements cover different splits. Training stopped at epoch 11 with no U-Net test score. The four development strategies have no matched comparison. On the 20 public proxy validation images, the Otsu threshold scored 0.633 mean overlap against 0.391 for the synthetic winner. Mean absolute phase fraction error was 5.88 versus 21.17 percentage points. Retain Otsu for this proxy.
+The measurements cover different splits. Training stopped at epoch 11 with no U-Net test score. The four development strategies have no matched comparison. On the 20 public proxy validation images, the Otsu threshold scored 0.633 mean overlap against 0.391 for the synthetic winner. Mean absolute phase fraction error was 5.88 versus 21.17 percentage points. Retain Otsu for this proxy. Synthetic replay reduced overlap loss from 0.263 to 0.103. The earlier public proxy run used a fixed centre of 31.5 pixels on 512-pixel images. That result cannot settle transfer. Keep Otsu pending a corrected comparison.
 
 No independent review in this snapshot.
 
@@ -21,6 +21,7 @@ No independent review in this snapshot.
 - [tools/public_inputs.json](../../tools/public_inputs.json)
 - [tools/verify_input.py](../../tools/verify_input.py)
 - [tasks/1.21-fabijan/research/zou47-replay.json](../../tasks/1.21-fabijan/research/zou47-replay.json)
+- [tasks/1.21-fabijan/research/zou47-audit-0158.json](../../tasks/1.21-fabijan/research/zou47-audit-0158.json)
 
 ## Candidate methods, including untested ideas
 

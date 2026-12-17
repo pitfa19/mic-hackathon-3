@@ -10,7 +10,7 @@ Identify individual grains and compare size distributions across three oxide com
 
 **Local evidence** · No stability wins across nine fields. Grain accuracy remains unknown.
 
-Height-only segmentation counted about 205 to 223 grains per field. Similar counts on randomized images undermine that interpretation. Independent replay reproduced the masks but found no reliable benefit from adding dielectric contrast.
+Height-only segmentation counted about 205 to 223 grains per field. Similar counts on randomized images undermine that interpretation. Independent replay reproduced the masks but found no reliable benefit from adding dielectric contrast. Synthetic partition error fell from 0.183 to 0.121 against unaligned fusion. The alignment undid the generator shift. An exploratory grain-size distribution check worsened against height alone.
 
 Last review [28](../../archive/swarm/karla-reports/reviews/28.md) · blocked or inconclusive.
 

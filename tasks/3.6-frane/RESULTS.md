@@ -4,7 +4,7 @@
 
 Verified public diameter error 1.141 → 0.867 nm using zero images. Improved 21 of 25 cases.
 
-A lognormal distribution centered on the catalyst diameter reduced mean error 24%. Image-based methods did poorly on specificity checks. One shared training image matched 24 of 25 outcomes of a stronger image control, so the apparent gain may be unrelated to the specimen.
+A lognormal distribution centered on the catalyst diameter reduced mean error 24%. Image-based methods did poorly on specificity checks. One shared training image matched 24 of 25 outcomes of a stronger image control, so the apparent gain may be unrelated to the specimen. Synthetic diameter distribution error fell from 0.213 to 0.110 nm. Paired edges won four of 12 fields. Overlap drove the average gain and isolated rods were tied.
 
 Last review [11](../../archive/swarm/karla-reports/reviews/11.md) · local gain. Credit applies only to the replayed comparison.
 
@@ -17,6 +17,7 @@ Last review [11](../../archive/swarm/karla-reports/reviews/11.md) · local gain.
 - [tasks/3.6-frane/research/experiments/3.6.md](../../tasks/3.6-frane/research/experiments/3.6.md)
 - [archive/swarm/karla-reports/reviews/11.md](../../archive/swarm/karla-reports/reviews/11.md)
 - [tasks/3.6-frane/research/experiments/3.6-r3.md](../../tasks/3.6-frane/research/experiments/3.6-r3.md)
+- [tasks/3.6-frane/research/zou47-audit-0158.json](../../tasks/3.6-frane/research/zou47-audit-0158.json)
 
 ## Independent checks
 

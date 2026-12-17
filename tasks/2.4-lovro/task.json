@@ -8,7 +8,7 @@
   "goal": "Infer hidden lens and deflector parameters from simulated detector observations and estimate uncertainty.",
   "scoring": "Combine 60% accuracy normalized by prior uncertainty with 40% interval score. The challenge caps each level at 3,000 acquisitions. The local comparison uses four observations per L1 column.",
   "best": "Retained four-shot ridge 0.40957 → 0.43117, winning on nine of ten public columns.",
-  "findings": "Coverage fell from 176 to 172 of 180 parameters. Clipped ridge reached 0.433528 with 173 covered on reused columns, an exploratory result. With full ridge point estimates fixed, even ideal interval widths cannot reach 0.537. Better estimates matter more than adjusting widths. The saved lens-only fit scores 0.172 on seed 211, below nominal, because its image analysis agrees with the model on only 5 of 17 settings.",
+  "findings": "Coverage fell from 176 to 172 of 180 parameters. Clipped ridge reached 0.433528 with 173 covered on reused columns, an exploratory result. With full ridge point estimates fixed, even ideal interval widths cannot reach 0.537. Better estimates matter more than adjusting widths. The saved lens-only fit scores 0.172 on seed 211, below nominal, because its image analysis agrees with the model on only 5 of 17 settings. Synthetic replay reduced column error from 0.570 to 0.530 prior units. Sensitivity to the assumed prior scale limits the result.",
   "data": "Ten exposed L1 columns cover 18 parameters each. The tracked seed-3 nominal and fitted predictions are historical examples. Secret seeds and higher levels are untested here.",
   "reproduce": "With the matching MLM3 kit, run python3 -m mlm3.column_oracle.score ../baselines/titan_l1_submission.json from MLM3_Challenges to reproduce the nominal seed-3 score of 0.412. Review 06 covers the ten-column comparison.",
   "next": [
@@ -23,6 +23,7 @@
     "archive/swarm/karla-reports/reviews/06.md",
     "archive/swarm/karla-reports/reviews/35.md",
     "tasks/2.4-lovro/research/experiments/2.4-r4.md",
-    "tasks/2.4-lovro/solutions/lovro/README.md"
+    "tasks/2.4-lovro/solutions/lovro/README.md",
+    "tasks/2.4-lovro/research/zou47-audit-0158.json"
   ]
 }
