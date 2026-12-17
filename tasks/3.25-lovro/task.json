@@ -8,7 +8,7 @@
   "goal": "Find the expert focus and astigmatism settings in few observations across different specimens.",
   "scoring": "Measure exact stops, mean steps and terminal distance under a fixed observation limit. Hold entire volumes out of training for a generalization test.",
   "best": "Whole-frame selection 144/512 vs 138 matched stops, with worse distance. Pretrained 503/512 in sample.",
-  "findings": "Whole-frame ranking found every optimum already visited, yet lost on terminal distance. Central ranking scored 113 against the historical hill baseline of 129. The pretrained controller saw all 40 volumes during training. Synthetic autofocus score rose from 0.601 to 0.724 but seven of 28 volumes regressed. Removing the gain adjustment scored 0.780. Keep the control under the frozen rule.",
+  "findings": "Whole-frame ranking found every optimum already visited, yet lost on terminal distance. Central ranking scored 113 against the historical hill baseline of 129. The pretrained controller saw all 40 volumes during training. Synthetic autofocus score rose from 0.601 to 0.724 but seven of 28 volumes regressed. Removing the gain adjustment scored 0.780. Keep the control under the frozen rule. Independent local replay (synthetic diagnostic). Cautious focusing gained 28 stops overall but lost eight on one volume. Keep the control.",
   "data": "SEM-FASTGym V1.0 totals 25,346 images in a 2.69 GB archive. The replay covers 1,372 frames from volumes 01, 02, 05 and 09 only.",
   "reproduce": "Check the 128 starts per volume in the second experiment against the historical sem_bench.py protocol, seed 0, cap 50 and margin two. The original frames are required for an exact replay.",
   "next": [
@@ -24,6 +24,7 @@
     "tasks/3.25-lovro/research/experiments/3.25-r2.md",
     "tasks/3.25-lovro/research/experiments/3.25-r3.md",
     "archive/swarm/karla-reports/Selection.md",
-    "tasks/3.25-lovro/research/zou47-audit-0158.json"
+    "tasks/3.25-lovro/research/zou47-audit-0158.json",
+    "tasks/3.25-lovro/research/zou47-audit-0235.json"
   ]
 }

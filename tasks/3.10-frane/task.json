@@ -8,7 +8,7 @@
   "goal": "Detect tip degradation from incoming scan lines while limiting false alarms.",
   "scoring": "Minimize mean and median lines after onset. Early or missed alarms pay the remaining lines. Clean-scan false alarms must stay at or below 5%.",
   "best": "On 14 events, zero clean alarms cost six more misses. Mean delay rose from 309 to 408 lines.",
-  "findings": "The original detector triggered on one of six clean scans. The best zero-alarm variants detected just one event. Thirty clean calibration scans cannot establish a 5% risk bound at 95% confidence. Grating median delay fell from 78 lines to one. The two false alarms among nine clean fiber scans still prevent promotion.",
+  "findings": "The original detector triggered on one of six clean scans. The best zero-alarm variants detected just one event. Thirty clean calibration scans cannot establish a 5% risk bound at 95% confidence. Grating median delay fell from 78 lines to one. The two false alarms among nine clean fiber scans still prevent promotion. Independent local replay (synthetic diagnostic). The mean penalty fell from 290.75 to 142 lines. The detector missed all four double tips and raised one false alarm in 60 clean scans.",
   "data": "The Auburn development archive supplied public trace and retrace scans. No untouched validation scans remain. Grading images stay excluded.",
   "reproduce": "Compare the counts in review 33 with the penalty definition in wear.py. The original run used the first 20 validation entries in manifest order. Reusing these entries would only reproduce the development result.",
   "next": [
@@ -23,7 +23,8 @@
     "tasks/3.10-frane/research/recovery/3.10-2.md",
     "archive/swarm/karla-reports/reviews/33.md",
     "tasks/3.10-frane/research/experiments/3.10-r3.md",
-    "tasks/3.10-frane/research/zou47-audit-0224.json"
+    "tasks/3.10-frane/research/zou47-audit-0224.json",
+    "tasks/3.10-frane/research/zou47-audit-0235.json"
   ],
   "progress": "working"
 }

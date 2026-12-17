@@ -10,7 +10,7 @@ Construct a chosen silicon pattern in simulated graphene reliably with low expos
 
 **Local evidence** · Lovro’s fenced hexagon 176/200 vs graph planner 166/200 and greedy 136/200 on paired simulations
 
-Lovro reports 190/200 trimer and 189/200 hexagon completions. His planner learns a rejection rate and ignores the reward, so clarify how it satisfies the reinforcement learning requirement. A separate local exposure policy trailed the planner 41/48 to 43/48. Synthetic placement score rose from 0.814 to 0.853 over 24 targets. The candidate spent 0.239 more dose units per episode and slightly increased damage.
+Lovro reports 190/200 trimer and 189/200 hexagon completions. His planner learns a rejection rate and ignores the reward, so clarify how it satisfies the reinforcement learning requirement. A separate local exposure policy trailed the planner 41/48 to 43/48. Synthetic placement score rose from 0.814 to 0.853 over 24 targets. The candidate spent 0.239 more dose units per episode and slightly increased damage. Independent local replay (synthetic diagnostic). Belief planning gained 0.0032 against balanced planning. The result remains inconclusive.
 
 Last review [20](../../archive/swarm/karla-reports/reviews/20.md) · negative.
 

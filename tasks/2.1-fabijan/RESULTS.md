@@ -4,7 +4,7 @@
 
 Copying the previous frame led at 5.334% error vs 5.503% for warping across three movies.
 
-Persistence won on each movie. Series DD accounts for the largest error at 11.10%. A global area change can conceal simultaneous motion in opposite directions. The 191 forecasting windows overlap.
+Persistence won on each movie. Series DD accounts for the largest error at 11.10%. A global area change can conceal simultaneous motion in opposite directions. The 191 forecasting windows overlap. Independent local replay (synthetic diagnostic). Hysteresis raised disagreement from 14.938% to 16.429% and lost on all three pulse movies.
 
 Last review [23](../../archive/swarm/karla-reports/reviews/23.md) · negative.
 
@@ -16,6 +16,7 @@ Last review [23](../../archive/swarm/karla-reports/reviews/23.md) · negative.
 - [tasks/2.1-fabijan/baseline/scripts/task21_pfm.py](../../tasks/2.1-fabijan/baseline/scripts/task21_pfm.py)
 - [archive/swarm/karla-reports/reviews/23.md](../../archive/swarm/karla-reports/reviews/23.md)
 - [tasks/2.1-fabijan/research/experiments/2.1-r3.md](../../tasks/2.1-fabijan/research/experiments/2.1-r3.md)
+- [tasks/2.1-fabijan/research/zou47-audit-0235.json](../../tasks/2.1-fabijan/research/zou47-audit-0235.json)
 
 ## Independent checks
 

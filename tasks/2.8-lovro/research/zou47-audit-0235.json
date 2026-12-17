@@ -1,0 +1,27 @@
+{
+  "task": "2.8",
+  "finding": "Independent local replay (training split only). Position failures fell from 185 to 173 with uncertain gain. The absolute position tolerance differs from structure matching with distance normalized by volume per atom to the one-third power.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "training split only",
+      "review": "18",
+      "report_sha256": "17c0978646a7ebbfddb7fa2a98595d001c1fe6492cea4e76ce2f8cc50c112eff",
+      "charges": [
+        {
+          "id": 1032,
+          "rc": 0
+        },
+        {
+          "id": 1042,
+          "rc": 0
+        },
+        {
+          "id": 1051,
+          "rc": 0
+        }
+      ],
+      "results": null
+    }
+  ]
+}

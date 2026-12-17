@@ -4,7 +4,7 @@
 
 Weighted near hits rose from 110/120 to 114/120 on 60 public cases. Hard exact hits fell 15 → 13.
 
-Profiled correlation gained two medium hits. Hard near hits stayed at 18/20. Only four near-hit decisions changed and the paired test gave p = 0.625. The result is sensitive to the development sample.
+Profiled correlation gained two medium hits. Hard near hits stayed at 18/20. Only four near-hit decisions changed and the paired test gave p = 0.625. The result is sensitive to the development sample. Independent local replay (synthetic diagnostic). An extra exact match left weighted error unchanged at 8.333%.
 
 Last review [25](../../archive/swarm/karla-reports/reviews/25.md) · local gain. Credit applies only to the replayed comparison.
 
@@ -17,6 +17,7 @@ Last review [25](../../archive/swarm/karla-reports/reviews/25.md) · local gain.
 - [tasks/2.3-fabijan/research/recovery/2.3-2.md](../../tasks/2.3-fabijan/research/recovery/2.3-2.md)
 - [archive/swarm/karla-reports/reviews/25.md](../../archive/swarm/karla-reports/reviews/25.md)
 - [tasks/2.3-fabijan/research/experiments/2.3-r4.md](../../tasks/2.3-fabijan/research/experiments/2.3-r4.md)
+- [tasks/2.3-fabijan/research/zou47-audit-0235.json](../../tasks/2.3-fabijan/research/zou47-audit-0235.json)
 
 ## Independent checks
 

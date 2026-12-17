@@ -10,7 +10,7 @@ Learn compact features that distinguish Ising simulation regimes while remaining
 
 **Local evidence** · Hybrid missed 1/2,400 in ordinary folds but 409/1,800 under shift. Radial missed 170 under shift.
 
-Ranking features lost five ordinary hits against raw features. The later correction reduced shifted errors to 311 but still trailed the radial control. Hand-built symmetry does not establish that the model learned it.
+Ranking features lost five ordinary hits against raw features. The later correction reduced shifted errors to 311 but still trailed the radial control. Hand-built symmetry does not establish that the model learned it. Independent local replay (synthetic diagnostic). The candidate made eight additional shifted errors. Loss rose from 12.500% to 14.722%.
 
 Last review [18](../../archive/swarm/karla-reports/reviews/18.md) · negative.
 

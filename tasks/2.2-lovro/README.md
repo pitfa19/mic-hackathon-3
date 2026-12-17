@@ -10,7 +10,7 @@ Test whether local atomic environments explain motion in silicon-doped graphene.
 
 **Local evidence** · Species-aware prediction lost to no motion, 3.015 vs 2.853 pixels median frame error.
 
-Only 49/178 silicon sites survived matching. The four-pixel matching radius favors small displacements. A later triangle model also lost and a displaced control’s lead reversed on single-frame omissions. Across 40 synthetic frames, median tracking error was 3.013 px for persistence, 2.986 for pooled estimation and 2.570 for drift correction. The generator assumes constant drift. No force law was validated.
+Only 49/178 silicon sites survived matching. The four-pixel matching radius favors small displacements. A later triangle model also lost and a displaced control’s lead reversed on single-frame omissions. Across 40 synthetic frames, median tracking error was 3.013 px for persistence, 2.986 for pooled estimation and 2.570 for drift correction. The generator assumes constant drift. No force law was validated. Independent local replay (synthetic diagnostic). Tracking error fell from 2.882 to 2.356 pixels. Reversals got worse.
 
 Last review [17](../../archive/swarm/karla-reports/reviews/17.md) · negative.
 

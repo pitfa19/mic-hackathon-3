@@ -10,7 +10,7 @@ Explain when domain walls move or stop in time-resolved piezoresponse microscopy
 
 **Local evidence** · Copying the previous frame led at 5.334% error vs 5.503% for warping across three movies.
 
-Persistence won on each movie. Series DD accounts for the largest error at 11.10%. A global area change can conceal simultaneous motion in opposite directions. The 191 forecasting windows overlap.
+Persistence won on each movie. Series DD accounts for the largest error at 11.10%. A global area change can conceal simultaneous motion in opposite directions. The 191 forecasting windows overlap. Independent local replay (synthetic diagnostic). Hysteresis raised disagreement from 14.938% to 16.429% and lost on all three pulse movies.
 
 Last review [23](../../archive/swarm/karla-reports/reviews/23.md) · negative.
 

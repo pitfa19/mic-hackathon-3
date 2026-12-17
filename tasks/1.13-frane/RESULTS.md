@@ -4,7 +4,7 @@
 
 Four clusters, silhouette 0.577 and direction ARI 0.397. Rank scaling reduced both to 0.214 and 0.164.
 
-One-sided clipping also lost on both criteria. A separate two-cluster smoothing experiment reached ARI 0.540 but sacrificed separation. Different cluster counts prevent a direct comparison. Edge weighting improved direction agreement in all six replay blocks. Agreement between directions does not establish material identity.
+One-sided clipping also lost on both criteria. A separate two-cluster smoothing experiment reached ARI 0.540 but sacrificed separation. Different cluster counts prevent a direct comparison. Edge weighting improved direction agreement in all six replay blocks. Agreement between directions does not establish material identity. Independent local replay (synthetic diagnostic). Plain spatial clustering beat boundary adaptation on all 12 maps.
 
 Last review [04](../../archive/swarm/karla-reports/reviews/04.md) · negative.
 
@@ -19,6 +19,7 @@ Last review [04](../../archive/swarm/karla-reports/reviews/04.md) · negative.
 - [archive/swarm/karla-reports/reviews/04.md](../../archive/swarm/karla-reports/reviews/04.md)
 - [tasks/1.13-frane/research/experiments/1.13-r3.md](../../tasks/1.13-frane/research/experiments/1.13-r3.md)
 - [tasks/1.13-frane/research/zou47-audit-0224.json](../../tasks/1.13-frane/research/zou47-audit-0224.json)
+- [tasks/1.13-frane/research/zou47-audit-0235.json](../../tasks/1.13-frane/research/zou47-audit-0235.json)
 
 ## Independent checks
 

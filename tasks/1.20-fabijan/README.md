@@ -10,7 +10,7 @@ Locate atomic columns with subpixel precision and measure distances within and b
 
 **Local evidence** · On ten simulated geometries, mean spacing error was 0.373 pm clean and 0.559 pm noisy, versus 0.571 and 0.750 pm for Atomap with the same fit.
 
-Averaging across repeated rows helps estimate periodic spacings. In a separate test, it retained only 0.400 pm of an isolated 7 pm shift. The local fit before averaging recovered 6.941 pm. The independent synthetic review gave 0.255 pm vs 0.448 pm over 40,417 shared pairs. No experimental or α-phase validation. On 40 new synthetic geometries, cross-prediction lowered average error from 0.4760 to 0.4291 pm but raised multi-site motion error from 0.7693 to 1.8037 pm. All three candidates failed both local motion checks.
+Averaging across repeated rows helps estimate periodic spacings. In a separate test, it retained only 0.400 pm of an isolated 7 pm shift. The local fit before averaging recovered 6.941 pm. The independent synthetic review gave 0.255 pm vs 0.448 pm over 40,417 shared pairs. No experimental or α-phase validation. On 40 new synthetic geometries, cross-prediction lowered average error from 0.4760 to 0.4291 pm but raised multi-site motion error from 0.7693 to 1.8037 pm. All three candidates failed both local motion checks. Independent local replay (synthetic diagnostic). Motion correction reduced error by 23.64% against A0. The earlier multi-site failure still prevents promotion.
 
 [Independent synthetic review](../../tasks/1.20-fabijan/solutions/metrology/evidence/audit/summary.csv) · Separate from the archived review counts.
 
