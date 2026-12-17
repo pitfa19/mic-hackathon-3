@@ -2,15 +2,15 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L83-L96) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**In progress** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Negative
+**In progress** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Preliminary
 
 Register organizer optical and AFM measurements and predict photoluminescence brightness on the AFM grid. Analyze the six measured optical decays as secondary evidence.
 
 [Baseline](../../tasks/1.5-fabijan/baseline) · [Solutions](../../tasks/1.5-fabijan/solutions) · [Data](../../tasks/1.5-fabijan/data) · [Research](../../tasks/1.5-fabijan/research) · [registration notes](../../shared/registration/BASELINE.md)
 
-**Local evidence** · The Karla run produced registered brightness maps on the 128 by 64 AFM grid, uncertainty and coverage arrays and six-spot decay analysis. Pooled holdout RMSE was 80.264 counts for registered linear height and 76.383 for the height_auto arm.
+**Local evidence** · On one organizer field the pooled held-out brightness RMSE was 99.79 optical counts for fixed height, 76.38 for registered height alone and 70.85 for the channel-selected procedure. On 264 additional pixels outside the crop, height alone scored 78.1 counts versus 121.2 for a constant.
 
-Electrical timing gains depended on the spatial split. The Zenodo and helper coordinates for the six spots differ by three to four optical rows. The display fit put 100 optical centers outside the AFM footprint. Earlier error targets and timing gates are historical. The fine brightness map requires optical-scale validation and sensitivity analysis.
+Optical data constrain periods above about 2 µm. Finer predictions depend on blur attribution. The six measured decays span 12.5 to 15.0 ns on the file time axis and show no resolved peak-versus-valley difference. The two coordinate sets differ by 1.5 to 2.1 µm. Uncertainty intervals estimated on training data were too narrow. The single exposed field limits transfer claims. Earlier timing gates and synthetic targets were historical.
 
 [Current restart brief](../../tasks/1.5-fabijan/RESTART.md) · Pre-restart review [26](../../archive/swarm/karla-reports/reviews/26.md) · negative.
 
@@ -24,15 +24,13 @@ Karla holds all 15 organizer files from UW Zenodo 24968106. Use the UW helpers a
 
 ## Reproduction
 
-For the historical comparison, inspect metrics in review-1.5/audit.json in the mini execution-20261217T1059Z run. Under the approved brief, fit alignment using training regions, blur and sample the predicted map on the native optical grid and score held-out horizontal and vertical regions.
+Use run_all.sh and replay.sh in the Karla pl-brightness project. The worker reproduced all 63 compared arrays and the scores exactly for the stages replayed. The uncertainty, decay, figure and export stages require end-to-end verification. Follow RESULTS.md and README.md for stage commands.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.5 /absolute/new/folder`. External inputs are separate.
 
-## Next tests after restart
+## Next decision
 
-1. Review the frozen brightness and height-only predictions, coverage and held-out comparisons.
-2. Inspect the six measured decays and their coordinate registration.
-3. Reconcile replay outputs and state what can be resolved beyond the measured optical grid.
+1. Independent review dispatched on Karla to reproduce the frozen maps, scores, uncertainty and decays from the 15 organizer files and record any discrepancies.
 
 ## Delivery requirements
 
