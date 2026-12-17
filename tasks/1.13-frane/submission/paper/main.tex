@@ -32,9 +32,9 @@
 
 \section{Approach}
 % facts (frozen/segment.py, methods.py, features.py; written and frozen by Codex before the locked test):
-%  - Per curve: adhesion, contact stiffness, adhesion work, dissipation, ringing, curve shape (PCA). Two passes of the same area are aligned.
+%  - Per curve: adhesion, contact stiffness, adhesion work, dissipation, ringing, curve shape (PCA). Two passes are aligned, but a real forward and backward scan exists only for the Nanosurf example SBS-PS (1 of the 10 real maps); for the other 9 real maps the two ``passes'' are the even and odd rows of one scan.
 %  - Features are smoothed with an edge-preserving filter. Candidate partitions k = 2..6 are built and each is VERIFIED: the two passes must agree (pass ARI), regions must be spatially coherent and separable (Dice, neighbour agreement, effect size d), and not explained by slope or row drift (R^2). The largest verified k is the answer; the range and "confident" or "not sure" come from agreement of strict, nominal and lenient settings.
-%  - Output: region map, boundary uncertainty map, count with range. Shuffled pixels return "1, spatially incoherent".
+%  - Output: region map, boundary uncertainty map (a weighted score of posterior entropy, neighbour disagreement and, with two real scans, pass disagreement: not a probability, not calibrated), count with range. Shuffled pixels return "1, spatially incoherent".
 %  - Locked test: 20 maps scored once, never again. All new work (baseline table, post-hoc rule, 144 new maps) used the frozen code unchanged (hash checked).
 %  - Version 2 (post-hoc): if the verdict is 1 and the 2-region candidate has pass-ARI >= 0.55, Dice >= 0.70, neighbour agreement >= 0.60, d >= 1.8 and slope and row-drift R^2 < 0.3, say "not sure, 1-2". Thresholds set after seeing the locked map FV_Fig1_dPS.
 \owner{the method in plain steps, matching Fig.~1}

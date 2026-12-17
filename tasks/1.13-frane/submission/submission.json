@@ -20,7 +20,7 @@
     "video": "",
     "paper": ""
   },
-  "results_commit": "3a29eb4",
+  "results_commit": "27c5311",
   "headline": {
     "metric": "materials counted right on real maps with a known recipe (higher is better)",
     "baseline": 9,

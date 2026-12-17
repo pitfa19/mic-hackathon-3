@@ -46,8 +46,8 @@ An agent can do the steps in between: put in the links, rebuild the paper and ru
 - Related work: classical rules for the number of clusters (Otsu, silhouette, BIC, gap statistic), all compared in Table 1. We did not survey the AFM literature, so say that. Do not write "first".
 
 **3. Approach**
-- Per curve: adhesion, stiffness, adhesion work, dissipation, ringing, curve shape. Two passes of one area are aligned. Features are smoothed without blurring edges.
-- Candidate partitions with 2 to 6 regions are each **verified**: the two passes must agree, regions must be coherent and separable, and not explained by slope or row drift. The largest verified count wins. Output: region map, boundary uncertainty map, count with range and status. Shuffled pixels give "1, spatially incoherent".
+- Per curve: adhesion, stiffness, adhesion work, dissipation, ringing, curve shape. Two passes are aligned: a real forward and backward scan only for the Nanosurf example SBS-PS (1 of the 10 real maps); for the other 9 real maps the "two passes" are the even and odd rows of one scan. Features are smoothed without blurring edges.
+- Candidate partitions with 2 to 6 regions are each **verified**: the two passes must agree, regions must be coherent and separable, and not explained by slope or row drift. The largest verified count wins. Output: region map, boundary uncertainty map (an uncalibrated score, not a probability), count with range and status. Shuffled pixels give "1, spatially incoherent".
 - The first version of the code was written and frozen by Codex, then scored once on locked maps. All later work used the frozen code unchanged (hash checked).
 - Version 2 (post-hoc): if the verdict is 1 and the 2-region candidate has pass-ARI >= 0.55, Dice >= 0.70, neighbour agreement >= 0.60, d >= 1.8 and slope and row-drift R² < 0.3, say "not sure, 1-2". The thresholds were set after seeing the locked map FV_Fig1_dPS.
 
