@@ -12,6 +12,7 @@ No independent review in this snapshot.
 
 [Baseline](../../tasks/1.12-fabijan/baseline) · [Solutions](../../tasks/1.12-fabijan/solutions) · [nanosurf notes](../../shared/nanosurf/BASELINE.md)
 
+- [tasks/1.12-fabijan/RESTART.md](../../tasks/1.12-fabijan/RESTART.md)
 - [shared/nanosurf/BASELINE.md](../../shared/nanosurf/BASELINE.md)
 - [tasks/1.12-fabijan/baseline/t112_quality.py](../../tasks/1.12-fabijan/baseline/t112_quality.py)
 - [archive/swarm/DEFERRED.md](../../archive/swarm/DEFERRED.md)

@@ -4,7 +4,7 @@
 
 **In progress** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Preliminary
 
-Score silicon image quality so that real surface detail can be distinguished from noise and tip wear.
+Grade silicon AFM scan quality as an offline optimization reward. Report possible tip wear separately with uncertainty.
 
 [Baseline](../../tasks/1.12-fabijan/baseline) · [Solutions](../../tasks/1.12-fabijan/solutions) · [nanosurf notes](../../shared/nanosurf/BASELINE.md)
 
@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next decision
 
-1. Agree with Fabijan on the offline reward, the role of tip-wear evidence, the first review and worker placement for the restart. Earlier in-progress work has its own saved results.
+1. Review the draft offline restart brief for Karla with Fable 5.2 High Fast on promo credits. Use all 40 silicon scans and all recorded channels. Launch is pending.
 
 ## Delivery requirements
 
