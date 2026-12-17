@@ -4,7 +4,7 @@
 
 Nominal overlap 0.3198 to 0.9922 on 12 layouts in replay. Lovro reports 0.993 on his branch.
 
-Targeting the development threshold improved all 12 nominal layouts. Mean dose rose 65.9% and planning took 6.67× as long, excluding training. Review 36 rejected the follow-up. Lovro’s Ours-L scored 1.000 on bowties and 0.220 under shift. His 0.959 shifted score uses an extra calibration exposure and belongs in a separate comparison. Synthetic replay scored 0.442 against 0.422 for the control and 0.415 for uniform exposure. The earlier panel did not clear the uniform comparison. Keep the control pending confirmation. Independent local replay (synthetic diagnostic). Uniform exposure beat the robust rule by 0.0614 at matched exposure. Independent synthetic check. Shifted overlap increased from 0.47484 for uniform exposure to 0.51470. A nominal dot pattern disappeared, failing the guard. Independent synthetic check. Two shifted ring layouts lost components against ration. Six more shifted masks were empty than with translations. Independent synthetic check. At matched dose, shifted overlap was 0.36807 for peaks versus 0.45395 for translations. Eight masks became empty and 129 previously covered shifted components lost all overlap.
+Targeting the development threshold improved all 12 nominal layouts. Mean dose rose 65.9% and planning took 6.67× as long, excluding training. Review 36 rejected the follow-up. Lovro’s Ours-L scored 1.000 on bowties and 0.220 under shift. His 0.959 shifted score uses an extra calibration exposure and belongs in a separate comparison. Synthetic replay scored 0.442 against 0.422 for the control and 0.415 for uniform exposure. The earlier panel did not clear the uniform comparison. Keep the control pending confirmation. Independent local replay (synthetic diagnostic). Uniform exposure beat the robust rule by 0.0614 at matched exposure. Independent synthetic check. Shifted overlap increased from 0.47484 for uniform exposure to 0.51470. A nominal dot pattern disappeared, failing the guard. Independent synthetic check. Two shifted ring layouts lost components against ration. Six more shifted masks were empty than with translations. Independent synthetic check. At matched dose, shifted overlap was 0.36807 for peaks versus 0.45395 for translations. Eight masks became empty and 129 previously covered shifted components lost all overlap. Independent synthetic replay. Fourteen shifted contacts were lost against translations. Bowtie overlap declined at equal exposure.
 
 Last review [36](../../archive/swarm/karla-reports/reviews/36.md) · negative. Earlier gain [03](../../archive/swarm/karla-reports/reviews/03.md) still stands. Credit applies only to the replayed comparison.
 
@@ -22,6 +22,7 @@ Last review [36](../../archive/swarm/karla-reports/reviews/36.md) · negative. E
 - [tasks/3.21-lovro/research/zou47-audit-0304.json](../../tasks/3.21-lovro/research/zou47-audit-0304.json)
 - [tasks/3.21-lovro/research/zou47-audit-0333.json](../../tasks/3.21-lovro/research/zou47-audit-0333.json)
 - [tasks/3.21-lovro/research/zou47-audit-0407.json](../../tasks/3.21-lovro/research/zou47-audit-0407.json)
+- [tasks/3.21-lovro/research/zou47-audit-0444.json](../../tasks/3.21-lovro/research/zou47-audit-0444.json)
 
 ## Independent checks
 

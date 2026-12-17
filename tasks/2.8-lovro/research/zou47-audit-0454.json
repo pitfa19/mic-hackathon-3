@@ -1,0 +1,31 @@
+{
+  "task": "2.8",
+  "finding": "Independent synthetic replay. Passing proposals rose from 343 to 369 while coverage fell from 109 to 94 of 144 queries. Support lost 16 queries and gained one. All methods passed 56 first choices.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Independent synthetic crystal replay",
+      "review": "89",
+      "report_sha256": "85cdaf8b0f96dbb8332bf3d914b2db3c24143b93bf2b7abf23aaafff9f95193b",
+      "charges": [
+        {
+          "id": 2932,
+          "rc": 0
+        },
+        {
+          "id": 2935,
+          "rc": 0
+        },
+        {
+          "id": 2941,
+          "rc": 0
+        },
+        {
+          "id": 2945,
+          "rc": 0
+        }
+      ],
+      "results": null
+    }
+  ]
+}
