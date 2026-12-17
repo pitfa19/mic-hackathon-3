@@ -6,7 +6,7 @@
 
 Explain when domain walls move or stop in time-resolved piezoresponse microscopy movies.
 
-[Baseline](../../tasks/2.1-fabijan/baseline) · [Results](../../tasks/2.1-fabijan/results) · [Research](../../tasks/2.1-fabijan/research) · [physics-a notes](../../shared/physics-a/BASELINE.md)
+[Baseline](../../tasks/2.1-fabijan/baseline) · [Solutions](../../tasks/2.1-fabijan/solutions) · [Results](../../tasks/2.1-fabijan/results) · [Research](../../tasks/2.1-fabijan/research) · [physics-a notes](../../shared/physics-a/BASELINE.md)
 
 **Local evidence** · Copying the previous frame led at 5.334% error vs 5.503% for warping across three movies.
 
