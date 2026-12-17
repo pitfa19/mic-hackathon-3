@@ -7,7 +7,7 @@
 | Task | Owner | State | Evidence history | Priority / effort | Next decision |
 |---|---|---|---|---|---|
 | [1.2 Fill missing scan lines](../tasks/1.2-fabijan/) | Fabijan | Done | [Replayed gain](../tasks/1.2-fabijan/RESULTS.md) | P0 · medium | The runnable package, held-out acquisition results, uncertainty maps and cost curves are ready for owner review. |
-| [1.8 Rank segmentation quality](../tasks/1.8-fabijan/) | Fabijan | In progress | [Replayed gain](../tasks/1.8-fabijan/RESULTS.md) | P0 · medium | Follow-up acknowledged on Karla CPU with personal Codex Astra 6.2 High Fast. Diagnose the WL019 ranking reversal and replay all three datasets. Return the first review to Fabijan. |
+| [1.8 Rank segmentation quality](../tasks/1.8-fabijan/) | Fabijan | Done | [Replayed gain](../tasks/1.8-fabijan/RESULTS.md) | P0 · medium | The frozen and revised rankings and first-review images are ready for owner review. The case-specific placenta repair regressed on two labeled cryoET volumes. |
 | [1.20 Measure interatomic distances in STEM](../tasks/1.20-fabijan/) | Fabijan | Done | [Preliminary](../tasks/1.20-fabijan/RESULTS.md) | P0 · medium | Keep organizer alpha A/B evaluation and its official scorer open until recovered. |
 | [2.3 Match graphene cascades](../tasks/2.3-fabijan/) | Fabijan | Done | [Replayed gain](../tasks/2.3-fabijan/RESULTS.md) | P0 · medium | The organizer-format CSV and experimental residual analysis are ready for owner review. Blind accuracy remains unscored. |
 | [2.5 Fast TEM image simulation](../tasks/2.5-fabijan/) | Fabijan | Done | [Replayed gain](../tasks/2.5-fabijan/RESULTS.md) | P0 · high | The runnable generator, per-specimen metrics, first review and seam close-ups are ready for owner review. |
