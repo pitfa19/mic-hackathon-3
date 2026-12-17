@@ -1,0 +1,59 @@
+{
+  "task": "3.11",
+  "finding": "Synthetic replay. Removing one group reversed the joint fitting gain. All narrow-eight spot errors tied at 0.108053 mrad.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Independent synthetic TEM replay",
+      "review": "105",
+      "report_sha256": "4dbd52bc04c4017a127fd9c30ab03b340f06cebe83425cdd744da1d128997cf8",
+      "charges": [
+        {
+          "id": 3328,
+          "rc": 0
+        },
+        {
+          "id": 3344,
+          "rc": 0
+        },
+        {
+          "id": 3356,
+          "rc": 0
+        }
+      ],
+      "results": {
+        "guards": {
+          "r9-A": [
+            "disjoint_majority",
+            "disjoint_narrow8",
+            "disjoint_majority_omit",
+            "disjoint_narrow-8_omit",
+            "exact_majority",
+            "exact_narrow8",
+            "exact_majority_omit",
+            "exact_narrow-8_omit"
+          ],
+          "r9-B": [
+            "disjoint_narrow8",
+            "disjoint_majority_omit",
+            "disjoint_narrow-8_omit",
+            "exact_majority",
+            "exact_narrow8",
+            "exact_tie",
+            "exact_majority_omit",
+            "exact_narrow-8_omit"
+          ],
+          "r9-replay": [
+            "disjoint_majority_omit",
+            "disjoint_narrow8",
+            "disjoint_narrow-8_omit",
+            "exact_majority_omit",
+            "exact_narrow8",
+            "exact_narrow-8_omit"
+          ]
+        },
+        "passed_all": false
+      }
+    }
+  ]
+}
