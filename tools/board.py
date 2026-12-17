@@ -414,7 +414,7 @@ def team_pages(tasks):
         out.append(f"| [{person}]({path}) | {len(group)} | {len(paused)} | {clear} | {top} | {len(other)} | {effort} |")
         navigation = "[Team](../TEAM.md) · [All tasks](../README.md)"
         if person == "Fabijan":
-            navigation += " · [11 prepared briefs for Karla](../shared/FABIJAN_PREPARED_2026-12-17.md)"
+            navigation += " · [11 Karla and Slavica briefs](../shared/FABIJAN_PREPARED_2026-12-17.md)"
         pages[path] = [f"# {person} · {len(group)} {'task' if len(group) == 1 else 'tasks'}", "", navigation, "",
                        "## Tasks by priority", ""] + table(paused, "../", True)
         if other:

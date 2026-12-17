@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Worker running on Karla with personal Codex Astra 6.2 High Fast. Return the first review in the approved brief.
+1. Worker running on Slavica with personal Codex Astra 6.2 High Fast. Return the first review in the approved brief.
 2. Recover exact DP800 membership and report proxy results separately.
 3. Run the common baseline and only authentic, attributable development arms.
 

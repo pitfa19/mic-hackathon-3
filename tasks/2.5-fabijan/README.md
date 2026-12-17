@@ -20,7 +20,7 @@ The 17-specimen score combines particle and crystal resolution, film spectrum an
 
 ## Data and access
 
-The organizer advertises 54,400 NeXus patches over 17 specimen types, with object descriptions, mesoscale exit wave, thickness, class maps, optics and multislice targets. The NOMAD anonymous raw directory listed 17 specimen folders, 800 NeXus files per folder (13,600 listed files), totaling about 38.1 GB with the root README. A direct FeOx patch returned HTTP 200 and HDF5 signature bytes. That establishes access to one file header. Full file coverage and contents remain to be verified on Karla. The task Slack channel supplied no additional release.
+The organizer advertises 54,400 NeXus patches over 17 specimen types, with object descriptions, mesoscale exit wave, thickness, class maps, optics and multislice targets. The NOMAD anonymous raw directory listed 17 specimen folders, 800 NeXus files per folder (13,600 listed files), totaling about 38.1 GB with the root README. A direct FeOx patch returned HTTP 200 and HDF5 signature bytes. That establishes access to one file header. Full file coverage and contents remain to be verified on Slavica. The task Slack channel supplied no additional release.
 
 ## Reproduction
 
@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Authorized for wave 3 on Karla with personal Codex Astra 6.2 High Fast. Await the prior wave and an idle host.
+1. Authorized for wave 3 on Slavica with personal Codex Astra 6.2 High Fast. Await the prior wave and an idle host.
 2. Reconcile the 13,600 publicly listed NeXus files with the 54,400 advertised patches.
 3. Run the description interface on held-out realizations across all 17 specimens with seam and resource measurements.
 

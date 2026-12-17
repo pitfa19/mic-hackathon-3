@@ -1,10 +1,10 @@
 # 2.5 · Generate a full atomic-resolution TEM image from a specimen description
 
-Prepared 17 December 2026 for a later T3 launch on **Karla · personal Codex · Astra 6.2 · High reasoning · Fast service**. Fabijan delegated the scope choices below during batch preparation. [Batch instructions](../../shared/FABIJAN_PREPARED_2026-12-17.md)
+Assigned to wave 3 on **Slavica · personal Codex · Astra 6.2 · High reasoning · Fast service**. Fabijan delegated the scope choices below during batch preparation. [Batch instructions](../../shared/FABIJAN_PREPARED_2026-12-17.md)
 
 ## Organizer question and inputs
 
-The organizer advertises 54,400 NeXus patches over 17 specimen types, with object descriptions, mesoscale exit wave, thickness, class maps, optics and multislice targets. The NOMAD anonymous raw directory listed 17 specimen folders, 800 NeXus files per folder (13,600 listed files), totaling about 38.1 GB with the root README. A direct FeOx patch returned HTTP 200 and HDF5 signature bytes. That establishes access to one file header. Full file coverage and contents remain to be verified on Karla. The task Slack channel supplied no additional release.
+The organizer advertises 54,400 NeXus patches over 17 specimen types, with object descriptions, mesoscale exit wave, thickness, class maps, optics and multislice targets. The NOMAD anonymous raw directory listed 17 specimen folders, 800 NeXus files per folder (13,600 listed files), totaling about 38.1 GB with the root README. A direct FeOx patch returned HTTP 200 and HDF5 signature bytes. That establishes access to one file header. Full file coverage and contents remain to be verified on Slavica. The task Slack channel supplied no additional release.
 
 [Organizer problem pool](../../shared/brief/problems.md) · [Organizer source](https://github.com/christophys/MLM3_Challenges/tree/main/tem_hrtem_surrogate) · [Supporting release](https://nomad.physik.hu-berlin.de/nomad-oasis/api/v1/uploads/i_n2aBjSSZS7o2lFk0Q63A/rawdir) · [Task Slack](https://mic-hackathon.slack.com/archives/C0CSG365KPT)
 

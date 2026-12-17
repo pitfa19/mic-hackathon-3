@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Worker running on Karla with personal Codex Astra 6.2 High Fast. Return the first review in the approved brief.
+1. Worker running on Slavica with personal Codex Astra 6.2 High Fast. Return the first review in the approved brief.
 2. Pin the EMSeek roster, labels, exposures and common observation masks.
 3. Compare direct and reconstruction-based detection across sampling fractions and full-pipeline latency.
 

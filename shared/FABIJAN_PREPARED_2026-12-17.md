@@ -1,6 +1,6 @@
 # Fabijan’s remaining 11 hackathon briefs
 
-Fabijan authorized the always-on mini to dispatch the remaining tasks on Karla on 17 December 2026. Fabijan subsequently requested immediate dispatch of wave 1. Its three Karla workers started while 1.2 continued. Each later wave waits for all work in the previous wave to finish and for Karla to be idle. The mini checks every five minutes. Task records show which workers have actually started.
+Fabijan authorized the always-on mini to dispatch the remaining tasks on Karla on 17 December 2026. Fabijan subsequently requested immediate dispatch of wave 1. Its three Karla workers started while 1.2 continued. Fabijan subsequently moved 1.21 and 1.25 to Slavica and assigned 2.5 there for wave 3. Each later wave waits for all work in the previous wave to finish and for Karla to be idle. The mini checks every five minutes. Task records show which workers have actually started.
 
 | Wave | Task IDs |
 |---|---|
@@ -25,7 +25,7 @@ Fabijan authorized the always-on mini to dispatch the remaining tasks on Karla o
 
 ## Worker instructions
 
-Use T3 with the Agent SDK and the **personal Codex** account on **Karla**. Request **Astra 6.2, High reasoning, Fast service** for each task. Confirm the effective host, account, model, effort and service in the launch record. Each worker receives its linked brief and these shared instructions. Keep each task’s work, provenance and outputs in a separate run directory. T3 owns allocation.
+Use T3 with the Agent SDK and the **personal Codex** account. Run **1.21, 1.25 and 2.5 on Slavica** for its RTX A6000. Run the other eight tasks on **Karla**. Confirm that the assigned hosts have capacity before dispatch. Request **Astra 6.2, High reasoning, Fast service** for each task. Confirm the effective host, account, model, effort and service in the launch record. Each worker receives its linked brief and these shared instructions. Keep each task’s work, provenance and outputs in a separate run directory. T3 owns allocation.
 
 Use the organizer sources and the task Slack links in each brief. Extend existing implementations when useful. For the nine scientific briefs, inventory every organizer-linked release in scope, compare available files to the published roster and record downloaded revisions, sizes, hashes, labels, splits and gaps. Collect released inputs within scope. Keep organizer-held answers blind. Distinguish an official simulator or a published simulation dataset from team-generated stand-ins. Tasks 1.26 and 2.11 use only catalogue metadata, printed aggregate reports and arithmetic fixtures under their respective briefs.
 
