@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Historical crop, 0.172 Hz frequency error but 0.922 relative potential contrast error.
+Cleaned CoPc scan. Near-surface spacing reduced interpolation error from 0.03365 to 0.01284 Hz. On three shifted grids it reduced error by factors of 2.67 to 3.43.
 
-Interpolation used 13,671 of 102,541 points. The large energy contrast error limits interpretation. A later metadata audit identified a bundled decoder but stopped before any numerical replay. Adaptive contrast improved in all four measured quadrants. Held-column similarity reached 0.413 against a required 0.5. The failed transport was separately charged before a successful retry. Independent local replay (synthetic diagnostic). Observed contrast error fell from 0.417 to 0.350 while clean-field accuracy worsened under both offsets. Independent synthetic check. Offset correction lost to pooled smoothing on all six fields at both nonzero offsets. Independent synthetic check. At 0.09 drift, subtraction lowered mean loss from 4.431 to 2.195 versus adaptive smoothing. At 0.03 drift it raised loss from 1.041 to 1.482. The direction held in all six fields at each level. Independent synthetic check. At 0.03 drift, attenuation reduced clean loss to 0.9585 versus 0.9966 for adaptive and 1.3953 for full subtraction across six fields. At 0.09 drift it tied full subtraction on every field. The earlier advantage there came from one field. Observed output stayed fixed. Independent synthetic replay. At low drift, mean clean loss fell from 0.935136 to 0.909261 against adaptive interpolation, but three of six fields regressed. High drift showed no reliable advantage over full subtraction. Synthetic replay. The high-drift gain survived deletion checks. Regression at low drift blocks adoption. Review 119 found three high-drift field regressions versus held. Removing either of two fields reversed the mean comparison.
+The independent implementation used 31 heights at all 40,000 pixels. Shifted grids share the same cleaned scan, so they check sensitivity to height placement only. Some distant heights regressed. The raw corner-region noise statistic does not bound interpolation error on cleaned data. No result here establishes performance on a new specimen, acquisition time or separation of the tip apex and bulk contributions.
 
 Last review [27](../../archive/swarm/karla-reports/reviews/27.md) · blocked or inconclusive.
 
@@ -27,6 +27,10 @@ Last review [27](../../archive/swarm/karla-reports/reviews/27.md) · blocked or 
 - [tasks/3.5-frane/research/zou47-audit-0449.json](../../tasks/3.5-frane/research/zou47-audit-0449.json)
 - [tasks/3.5-frane/research/zou47-audit-0539.json](../../tasks/3.5-frane/research/zou47-audit-0539.json)
 - [tasks/3.5-frane/research/zou47-audit-0646.json](../../tasks/3.5-frane/research/zou47-audit-0646.json)
+- [tasks/3.5-frane/research/public-1217/evidence.json](../../tasks/3.5-frane/research/public-1217/evidence.json)
+- [tasks/3.5-frane/research/public-1217/equal.py](../../tasks/3.5-frane/research/public-1217/equal.py)
+- [tasks/3.5-frane/research/public-1217/review.json](../../tasks/3.5-frane/research/public-1217/review.json)
+- [tasks/3.5-frane/research/public-1217/review.py](../../tasks/3.5-frane/research/public-1217/review.py)
 
 ## Independent checks
 

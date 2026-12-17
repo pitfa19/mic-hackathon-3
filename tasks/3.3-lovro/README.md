@@ -8,9 +8,9 @@ Return accurate dimensions for 16 requests across four virtual specimens.
 
 [Baseline](../../tasks/3.3-lovro/baseline) · [Research](../../tasks/3.3-lovro/research) · [sem-agents notes](../../shared/sem-agents/BASELINE.md)
 
-**Local evidence** · 16 measurement prompts documented. No simulator result.
+**Local evidence** · 16 measurement prompts documented. No simulator result yet. Access works since 17 Dec, 10:50.
 
-The starter limits each operator to one answer per task. The brief mentions a four-attempt command cap. Clarify the team rule before any scored use.
+Team rule clarified by the organisers on 15 and 16 Dec: one scored answer per operator per task, up to four operators, the best answer counts.
 
 No independent review in this snapshot.
 
@@ -20,7 +20,7 @@ The starter allows 180 actions and 600 simulated seconds. Outside the 1% to 4% t
 
 ## Data and access
 
-Deferred. The measurement list is local. The simulator requires the same invitation as 3.2 and the Slack handoff is parked.
+The measurement list is local. Our team is registered; joining is described in shared/sem-agents/ACCESS.md.
 
 ## Reproduction
 
@@ -28,9 +28,11 @@ The baseline documents request types and tolerances. No local practice episode i
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.3 /absolute/new/folder`. External inputs are separate.
 
-## Next decision
+## Next tests after restart
 
-1. Keep parked until Fabijan resumes the Slack handoff and access to practice measurements is confirmed.
+1. Fabijan and Lovro: join team anpit and get your own keys, see shared/sem-agents/ACCESS.md.
+2. Frane's agents build the program and practise (started 17 Dec, 10:50). Code follows on branch frane.
+3. No scored run without the key owner's yes.
 
 ## Delivery requirements
 
