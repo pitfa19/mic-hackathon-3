@@ -1,0 +1,27 @@
+{
+  "task": "2.8",
+  "finding": "Training-only audit. Among 258 previously exposed training queries, 99 had no shortlisted structure below the 0.1 Å position threshold. All 187 nonmatches among 3,063 proposals counted as failures. This limits the current shortlist only.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Reused training queries",
+      "review": "34",
+      "report_sha256": "29598fb4a07fef32863588bd0d8c7329d79393b355b57b57dc8946e0aeae1ed2",
+      "charges": [
+        {
+          "id": 1273,
+          "rc": 0
+        },
+        {
+          "id": 1285,
+          "rc": 0
+        },
+        {
+          "id": 1291,
+          "rc": 0
+        }
+      ],
+      "results": null
+    }
+  ]
+}

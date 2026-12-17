@@ -1,0 +1,27 @@
+{
+  "task": "2.4",
+  "finding": "Independent local replay (synthetic diagnostic). Empirical scaling did not improve inversion error. The control-to-candidate error ratio was 0.998.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "synthetic diagnostic",
+      "review": "17",
+      "report_sha256": "836ffe08b6283902cb01849402fb24f35ee4f862b937b249c61a6bbb79bc1d63",
+      "charges": [
+        {
+          "id": 988,
+          "rc": 0
+        },
+        {
+          "id": 994,
+          "rc": 0
+        },
+        {
+          "id": 997,
+          "rc": 0
+        }
+      ],
+      "results": null
+    }
+  ]
+}

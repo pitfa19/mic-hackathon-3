@@ -8,7 +8,7 @@
   "goal": "Estimate where the probe first touches the sample and flag ambiguous curves.",
   "scoring": "Measure the share of paired scans within two samples, their mean timing gap and agreement after shuffling. Contact accuracy requires independent labels.",
   "best": "Verified timing agreement within two samples rose from 55.50% to 59.82% on one scan.",
-  "findings": "The linear change-point fit reduced the mean gap from 3.25 to 2.74 samples. With the same shuffle seed its advantage above chance grew only 0.14 percentage points. A constant detector could agree perfectly. A later fit dropped to 55.51%. Synthetic onset error improved in four additional strata. Both measured consistency checks failed. The paired gap grew in every block.",
+  "findings": "The linear change-point fit reduced the mean gap from 3.25 to 2.74 samples. With the same shuffle seed its advantage above chance grew only 0.14 percentage points. A constant detector could agree perfectly. A later fit dropped to 55.51%. Synthetic onset error improved in four additional strata. Both measured consistency checks failed. The paired gap grew in every block. Independent local replay (synthetic diagnostic). The onset rule responded to 97.08% of shifts, below the required 98%. Independent synthetic check. The shape fit reduced onset error from 0.7625 to 0.5225 samples against fixed onset. Paired agreement deteriorated.",
   "data": "One 14.8 MB SBS-PS example in nanosurf 2.0.7 has 10,000 paired positions. No independent contact labels or second material are available.",
   "reproduce": "From nanosurf run `python3 t115_contact.py` for the threshold and `python3 p13_t115_changepoint.py` for the earlier fit. Use review 08 for the corrected shuffle comparison with seed 42 reset per method.",
   "next": [
@@ -23,7 +23,9 @@
     "tasks/1.15-frane/solutions/p13_t115_changepoint.py",
     "archive/swarm/karla-reports/reviews/08.md",
     "tasks/1.15-frane/research/experiments/1.15-r2.md",
-    "tasks/1.15-frane/research/zou47-audit-0224.json"
+    "tasks/1.15-frane/research/zou47-audit-0224.json",
+    "tasks/1.15-frane/research/zou47-audit-0235.json",
+    "tasks/1.15-frane/research/zou47-audit-0304.json"
   ],
   "progress": "working"
 }

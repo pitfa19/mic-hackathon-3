@@ -35,6 +35,7 @@ Last review [37](../../archive/swarm/karla-reports/reviews/37.md) · negative. E
 - [tasks/2.10-frane/solutions/frane/notebooks/01_thermal_drift_twin.ipynb](../../tasks/2.10-frane/solutions/frane/notebooks/01_thermal_drift_twin.ipynb)
 - [tasks/2.10-frane/research/zou47-replay.json](../../tasks/2.10-frane/research/zou47-replay.json)
 - [tasks/2.10-frane/research/zou47-audit-0224.json](../../tasks/2.10-frane/research/zou47-audit-0224.json)
+- [tasks/2.10-frane/research/zou47-audit-0244.json](../../tasks/2.10-frane/research/zou47-audit-0244.json)
 
 ## Independent checks
 

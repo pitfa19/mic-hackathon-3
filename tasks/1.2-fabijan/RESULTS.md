@@ -4,7 +4,7 @@
 
 25% missing rows, 41.31 → 41.71 dB on 24 SICM frames. Texture fidelity fell.
 
-Horizontal smoothing improved PSNR on all 24 frames but worsened spectrum error on every frame at both dropout rates. Eighteen frames share one series. The separate 39.70 dB baseline used another draw. Regression alone gave lower loss on 14 of 16 fresh synthetic fields, averaging 0.001136 versus 0.001244 for coherent reconstruction. The third comparator failed verification after saving its rows.
+Horizontal smoothing improved PSNR on all 24 frames but worsened spectrum error on every frame at both dropout rates. Eighteen frames share one series. The separate 39.70 dB baseline used another draw. Regression alone gave lower loss on 14 of 16 fresh synthetic fields, averaging 0.001136 versus 0.001244 for coherent reconstruction. The third comparator failed verification after saving its rows. Independent synthetic check. Ridge reduced pooled error by 11.52% against coherent reconstruction and won 15 of 16 scenes. Independent synthetic check. Direction-specific calibration reduced the mean coverage gap from 3.21% to 2.05% with identical predictions. Earlier verification failed on start 506. Saved measurements were independently checked without repeating that start.
 
 Last review [01](../../archive/swarm/karla-reports/reviews/01.md) · local gain. Credit applies only to the replayed comparison.
 
@@ -21,6 +21,8 @@ Last review [01](../../archive/swarm/karla-reports/reviews/01.md) · local gain.
 - [tasks/1.2-fabijan/solutions/fill12/run12.py](../../tasks/1.2-fabijan/solutions/fill12/run12.py)
 - [tasks/1.2-fabijan/results/run12/m_linear25/run.json](../../tasks/1.2-fabijan/results/run12/m_linear25/run.json)
 - [tasks/1.2-fabijan/research/zou47-audit-0224.json](../../tasks/1.2-fabijan/research/zou47-audit-0224.json)
+- [tasks/1.2-fabijan/research/zou47-audit-0244.json](../../tasks/1.2-fabijan/research/zou47-audit-0244.json)
+- [tasks/1.2-fabijan/research/zou47-audit-0304.json](../../tasks/1.2-fabijan/research/zou47-audit-0304.json)
 
 ## Independent checks
 

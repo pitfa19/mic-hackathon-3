@@ -4,7 +4,7 @@
 
 Historical crop, 0.172 Hz frequency error but 0.922 relative potential contrast error.
 
-Interpolation used 13,671 of 102,541 points. The large energy contrast error limits interpretation. A later metadata audit identified a bundled decoder but stopped before any numerical replay. Adaptive contrast improved in all four measured quadrants. Held-column similarity reached 0.413 against a required 0.5. The failed transport was separately charged before a successful retry.
+Interpolation used 13,671 of 102,541 points. The large energy contrast error limits interpretation. A later metadata audit identified a bundled decoder but stopped before any numerical replay. Adaptive contrast improved in all four measured quadrants. Held-column similarity reached 0.413 against a required 0.5. The failed transport was separately charged before a successful retry. Independent local replay (synthetic diagnostic). Observed contrast error fell from 0.417 to 0.350 while clean-field accuracy worsened under both offsets. Independent synthetic check. Offset correction lost to pooled smoothing on all six fields at both nonzero offsets.
 
 Last review [27](../../archive/swarm/karla-reports/reviews/27.md) · blocked or inconclusive.
 
@@ -20,6 +20,8 @@ Last review [27](../../archive/swarm/karla-reports/reviews/27.md) · blocked or 
 - [tools/public_inputs.json](../../tools/public_inputs.json)
 - [tools/verify_input.py](../../tools/verify_input.py)
 - [tasks/3.5-frane/research/zou47-audit-0224.json](../../tasks/3.5-frane/research/zou47-audit-0224.json)
+- [tasks/3.5-frane/research/zou47-audit-0235.json](../../tasks/3.5-frane/research/zou47-audit-0235.json)
+- [tasks/3.5-frane/research/zou47-audit-0304.json](../../tasks/3.5-frane/research/zou47-audit-0304.json)
 
 ## Independent checks
 

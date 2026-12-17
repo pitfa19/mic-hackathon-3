@@ -1,0 +1,27 @@
+{
+  "task": "3.25",
+  "finding": "Independent synthetic check. Texture selection reduced hits from 640 to 513 of 756 and introduced two volume exits. Retain the cautious method.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Synthetic replay",
+      "review": "40",
+      "report_sha256": "0f4422760cda6df7ae174b9526f02b06c181b1f8a497a8d9b1fc323db4a59138",
+      "charges": [
+        {
+          "id": 1469,
+          "rc": 0
+        },
+        {
+          "id": 1500,
+          "rc": 0
+        },
+        {
+          "id": 1555,
+          "rc": 0
+        }
+      ],
+      "results": null
+    }
+  ]
+}

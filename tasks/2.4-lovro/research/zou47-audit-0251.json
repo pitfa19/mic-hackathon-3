@@ -1,0 +1,27 @@
+{
+  "task": "2.4",
+  "finding": "Independent synthetic check. The bounded update missed the required check on all three panels. Replay error was 0.93794 against 0.92002 for the bridge control.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Synthetic diagnostic",
+      "review": "35",
+      "report_sha256": "ff9b9438951f46182cac0ffc85275644111468a1fb02a5d916e93c43b1ed1b6a",
+      "charges": [
+        {
+          "id": 1300,
+          "rc": 0
+        },
+        {
+          "id": 1316,
+          "rc": 0
+        },
+        {
+          "id": 1338,
+          "rc": 0
+        }
+      ],
+      "results": null
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 
 Official evaluate.py, final solution: leaderboard 99.95 on 110 seeds never used for tuning (TEM 99.9 on 300–339, corrector 100 on 400–449), 100.0 on dev 1–10. Earlier independent replay: TEM 93.6 → 98.1, corrector zero.
 
-The corrector is solved by a differential Ronchigram measurement: every one of 60 unseen corrector seeds scores 100, worst phase error 0.96 × π/4 at 30 mrad. TEM focus and stigmation score 99.9 after refining the specimen offset to −1.4 nm. All 170 evaluated episodes succeeded with no budget or time-limit overruns, using 15 of 60 TEM and about 40 of 150 corrector acquisitions. Developer result on the organizer evaluator, not yet independently replayed. Synthetic residual fell from 0.00928 to 0.00821 against robust projection. The paired 95% gain interval nearly touched zero. The order advantage came from cases with drift.
+The corrector is solved by a differential Ronchigram measurement: every one of 60 unseen corrector seeds scores 100, worst phase error 0.96 × π/4 at 30 mrad. TEM focus and stigmation score 99.9 after refining the specimen offset to −1.4 nm. All 170 evaluated episodes succeeded with no budget or time-limit overruns, using 15 of 60 TEM and about 40 of 150 corrector acquisitions. Developer result on the organizer evaluator, not yet independently replayed. Synthetic residual fell from 0.00928 to 0.00821 against robust projection. The paired 95% gain interval nearly touched zero. The order advantage came from cases with drift. Independent local replay (synthetic diagnostic). Robust quadratic fitting reduced residual error by a factor of 2.762. Independent synthetic check. Quadratic fitting lost on both earlier panels. Its replay timed out. Linear fitting beat ABBA on 106 of 144 groups.
 
 Last review [10](../../archive/swarm/karla-reports/reviews/10.md) · local gain. Credit applies only to the replayed comparison.
 
@@ -20,6 +20,8 @@ Last review [10](../../archive/swarm/karla-reports/reviews/10.md) · local gain.
 - [tasks/3.8-lovro/solutions/final/README.md](../../tasks/3.8-lovro/solutions/final/README.md)
 - [tasks/3.8-lovro/solutions/final/submission.py](../../tasks/3.8-lovro/solutions/final/submission.py)
 - [tasks/3.8-lovro/research/zou47-audit-0158.json](../../tasks/3.8-lovro/research/zou47-audit-0158.json)
+- [tasks/3.8-lovro/research/zou47-audit-0235.json](../../tasks/3.8-lovro/research/zou47-audit-0235.json)
+- [tasks/3.8-lovro/research/zou47-audit-0251.json](../../tasks/3.8-lovro/research/zou47-audit-0251.json)
 
 ## Independent checks
 

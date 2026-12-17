@@ -10,7 +10,7 @@ Explain which of 20 image patches a language model chooses next and predict futu
 
 **Local evidence** · Chronological GPT choices, 57/210 → 81/210 correct (27.1% → 38.6%).
 
-Adding patch descriptors and distances to prior visits cut mean log loss from 2.196 to 1.979. All three GPT traces improved over baseline, but the additional distance benefit depends on one trace. Random folds leak future history. On 32 synthetic traces, shortening the history reduced error from 0.6406 to 0.6386. The paired interval included no gain. Keep the full history. On new synthetic traces the switch missed seven more choices out of 3,840 than decay. At 80% coverage both had 65.85% selective error. Keep decay.
+Adding patch descriptors and distances to prior visits cut mean log loss from 2.196 to 1.979. All three GPT traces improved over baseline, but the additional distance benefit depends on one trace. Random folds leak future history. On 32 synthetic traces, shortening the history reduced error from 0.6406 to 0.6386. The paired interval included no gain. Keep the full history. On new synthetic traces the switch missed seven more choices out of 3,840 than decay. At 80% coverage both had 65.85% selective error. Keep decay. Independent synthetic check. Reset reduced error from 70.73% to 68.54% but worsened confidence calibration. Independent synthetic check. Calibration preserved all 3,840 top choices but raised confident errors from 32 to 60.
 
 Last review [10](../../archive/swarm/karla-reports/reviews/10.md) · local gain. Credit applies only to the replayed comparison.
 

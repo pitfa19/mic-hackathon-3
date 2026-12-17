@@ -4,7 +4,7 @@
 
 On 14 events, zero clean alarms cost six more misses. Mean delay rose from 309 to 408 lines.
 
-The original detector triggered on one of six clean scans. The best zero-alarm variants detected just one event. Thirty clean calibration scans cannot establish a 5% risk bound at 95% confidence. Grating median delay fell from 78 lines to one. The two false alarms among nine clean fiber scans still prevent promotion.
+The original detector triggered on one of six clean scans. The best zero-alarm variants detected just one event. Thirty clean calibration scans cannot establish a 5% risk bound at 95% confidence. Grating median delay fell from 78 lines to one. The two false alarms among nine clean fiber scans still prevent promotion. Independent local replay (synthetic diagnostic). The mean penalty fell from 290.75 to 142 lines. The detector missed all four double tips and raised one false alarm in 60 clean scans. Independent synthetic check. Spacing detected all four double tips on each panel. Seven false alarms among 60 clean scans on replay gave a 20.80% upper confidence bound, above the 5% requirement.
 
 Last review [33](../../archive/swarm/karla-reports/reviews/33.md) · negative.
 
@@ -18,6 +18,8 @@ Last review [33](../../archive/swarm/karla-reports/reviews/33.md) · negative.
 - [archive/swarm/karla-reports/reviews/33.md](../../archive/swarm/karla-reports/reviews/33.md)
 - [tasks/3.10-frane/research/experiments/3.10-r3.md](../../tasks/3.10-frane/research/experiments/3.10-r3.md)
 - [tasks/3.10-frane/research/zou47-audit-0224.json](../../tasks/3.10-frane/research/zou47-audit-0224.json)
+- [tasks/3.10-frane/research/zou47-audit-0235.json](../../tasks/3.10-frane/research/zou47-audit-0235.json)
+- [tasks/3.10-frane/research/zou47-audit-0304.json](../../tasks/3.10-frane/research/zou47-audit-0304.json)
 
 ## Independent checks
 

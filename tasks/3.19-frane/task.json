@@ -37,7 +37,9 @@
     "tasks/3.19-frane/solutions/frane/full_test/results/per_specimen_macro.csv",
     "tasks/3.19-frane/solutions/frane/full_test/results/failure_diagnostics.json",
     "tasks/3.19-frane/research/zou47-audit-0200.json",
-    "tasks/3.19-frane/research/zou47-audit-0224.json"
+    "tasks/3.19-frane/research/zou47-audit-0224.json",
+    "tasks/3.19-frane/research/zou47-audit-0244.json",
+    "tasks/3.19-frane/research/zou47-audit-0304.json"
   ],
   "progress": "working"
 }

@@ -4,7 +4,7 @@
 
 0/30 paired simulations passed both criteria. Correcting force worsened height error on 29 pairs.
 
-The correction lowered mean peak excess from 0.933 to 0.911 nN but raised mean height error from 0.034 to 0.059 nm. Each of ten seeds contributes three related observations. On four new synthetic surfaces, previous-row feedback reduced height error from 0.1250 to 0.0663 nm against equal-gain feedback. Mean peak force excess rose from 0.2404 to 0.2471 nN. The blend gave 0.0670 nm and 0.2391 nN. On nine synthetic surfaces, memory reduced height error from 0.09285 to 0.05041 nm versus slope. Two tilt settings increased peak force.
+The correction lowered mean peak excess from 0.933 to 0.911 nN but raised mean height error from 0.034 to 0.059 nm. Each of ten seeds contributes three related observations. On four new synthetic surfaces, previous-row feedback reduced height error from 0.1250 to 0.0663 nm against equal-gain feedback. Mean peak force excess rose from 0.2404 to 0.2471 nN. The blend gave 0.0670 nm and 0.2391 nN. On nine synthetic surfaces, memory reduced height error from 0.09285 to 0.05041 nm versus slope. Two tilt settings increased peak force. Independent synthetic check. First-line prediction lost to memory on all eight seeds. Peak force rose on 12 of 16 tilt settings.
 
 Last review [22](../../archive/swarm/karla-reports/reviews/22.md) · negative.
 
@@ -18,6 +18,7 @@ Last review [22](../../archive/swarm/karla-reports/reviews/22.md) · negative.
 - [tasks/2.7-frane/research/experiments/2.7-r2.md](../../tasks/2.7-frane/research/experiments/2.7-r2.md)
 - [tasks/2.7-frane/research/zou47-replay.json](../../tasks/2.7-frane/research/zou47-replay.json)
 - [tasks/2.7-frane/research/zou47-audit-0224.json](../../tasks/2.7-frane/research/zou47-audit-0224.json)
+- [tasks/2.7-frane/research/zou47-audit-0244.json](../../tasks/2.7-frane/research/zou47-audit-0244.json)
 
 ## Independent checks
 

@@ -1,0 +1,27 @@
+{
+  "task": "1.3",
+  "finding": "Independent synthetic check. Reset reduced error from 70.73% to 68.54% but worsened confidence calibration.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Synthetic replay",
+      "review": "27",
+      "report_sha256": "9eea429509b45f1443681179743c18a4bdc60e15eebe0fafbd4d7872dc37ae93",
+      "charges": [
+        {
+          "id": 1192,
+          "rc": 0
+        },
+        {
+          "id": 1193,
+          "rc": 0
+        },
+        {
+          "id": 1199,
+          "rc": 0
+        }
+      ],
+      "results": null
+    }
+  ]
+}
