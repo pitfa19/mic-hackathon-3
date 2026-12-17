@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L262-L276) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · unknown effort · Preliminary
+**In progress** · [Fabijan](../../team/FABIJAN.md) · P2 · unknown effort · Preliminary
 
 Reconstruct a patterned film from fewer microscope frames and outline its defects.
 
@@ -28,9 +28,11 @@ Run `python3 spare_pattern1_v1.py --inputs inputs.json --output prediction.zip` 
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.16 /absolute/new/folder`. External inputs are separate.
 
-## Next decision
+## Next tests after restart
 
-1. Review the draft Karla brief for personal Codex Astra 6.2 High Fast. Extend Frane’s latest solver on organizer data, Pattern 2 first and Pattern 1 second. Locate the private exports and latest source on launch.
+1. Locate Frane’s latest solver and the authorized organizer frame exports and manifests on Karla. Pin the source revision and reproduce it.
+2. Extend Pattern 2 first and show the private matched-crop review with frame declarations and disjoint-subset checks.
+3. Replay Pattern 1 second and prepare the pinned source and frame declaration for Frane’s portal handoff.
 
 ## Delivery requirements
 

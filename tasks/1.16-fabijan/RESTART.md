@@ -1,6 +1,6 @@
 # Task 1.16 · Recover low-exposure SEM patterns and defects
 
-Draft for launch approval. Run on Karla with personal Codex, Astra 6.2 High Fast. Pattern 2 is primary. Pattern 1 is secondary. Frane handles team portal uploads.
+Approved worker brief. Run on Karla with personal Codex, Astra 6.2 High Fast. Pattern 2 is primary. Pattern 1 is secondary. Frane handles team portal uploads.
 
 ## Starting point and data
 
