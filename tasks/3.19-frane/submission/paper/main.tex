@@ -1,5 +1,5 @@
 % Two pages maximum. Numbers come from ../submission.json and the task RESULTS.md only.
-% Agents fill figures, tables, lists, links and references. \owner{} slots are prose the task owner writes.
+% Agents fill figures, tables, lists, links and references. The red slots are prose the task owner writes.
 \documentclass[10pt]{article}
 \usepackage{mic3}
 \title{When to stop SEM imaging}
@@ -11,45 +11,92 @@
 \begin{document}
 \maketitle
 
-\noindent\textbf{Summary.} \owner{problem, approach and headline result in 2--3 sentences; reuse as the form's 500-character description}
+% facts (Summary, 2-3 sentences, also the form description of at most 500 characters):
+%  - HEADLINE MUST BE THE 124-PAIR TEST: 124 unused quick/slow BSE pairs of the SAME 12 HCCI regions across 4 SEMs and 5/10/20 kV (no new samples).
+%  - Our frozen sequential U-Net disagreement rule cuts carbide-fraction error from 5.12 to 3.32 pp at 75 % answered and 5.11 vs 12.26 M us cost for always slow, beating equal-cost random (4.78 pp, p = 0.037).
+%  - SAFETY FAILED: 18 % of accepted answers (17 of 93, 95 % CI 9-29 %) are > 5 pp wrong against our 5 % limit (12 of 17 at 5 kV). Familiarity does not fix it.
+%  - Earlier 12-region check (Helios NanoLab 10 kV only, shown only beside this): 1.68 pp, 0 wrong of 10 accepted. No claim about new samples.
+%  - Source: solutions/frane/full_test/results/summary.json
+\noindent\textbf{Summary.} \owner{problem, approach and headline result on 124 unused BSE pairs (including safety failure) in 2--3 sentences; reuse as the form's 500-character description}
 
 \section{Problem}
-\owner{what the microscope gives, what the organizers score, why it is hard}
+% facts:
+%  - Challenge 3.19 (kazimi2026) asks for a carbide area-fraction estimator and a sequential stopping rule on quick/slow SEM pairs: accept the quick scan, pay for a slow scan, or abstain if error may exceed 5 percentage points (pp).
+%  - Data: HCCI SEM dataset (bachmann2026, Zenodo 21931379, CC BY 4.0): 774 matched image/mask pairs across 4 microscopes (Helios G4, Helios NanoLab, VEGA3 XMH, Zeiss Gemini), 3 voltages (5, 10, 20 kV), 3 detectors (BSE, SE, InLens), and 2 dwell categories.
+%  - Crucial scope limit discovered from the files: there are ONLY 12 distinct masks, one per region (3 steel heat-treatment states x 2 scales x 2 etchants of one alloy). No new regions, specimens, or alloys exist in this dataset.
+%  - Starter baselines on the 12-region Helios NanoLab 10 kV subset (shared/dl4em/BASELINE.md): training mean 14.26 pp; fitted low/high 20.06 / 20.97 pp; Otsu low/high 15.67 / 14.41 pp; quality gate abstain 35--51 pp.
+%  - Cost proxy: dwell time x 1024^2 pixels (million us); slow scan adds to quick scan.
+\owner{what the microscope gives, what 3.19 asks, why stopping reliably matters, and what the dataset can and cannot test}
 
 \section{Approach}
-\owner{the method in plain steps, matching Fig.~1}
+% facts (kaggle/run.py, policy.py, full_test/PLAN.md, analyse.py, fam.py):
+%  - Segmenter ensemble: 4 U-Nets (ronneberger2015, yakubovskiy2019) -- 2 ImageNet-pretrained ResNet34 (he2016) + 2 EfficientNet-B3 (tan2019) -- trained on 2 steel states and tested on the held-out 3rd state (12 known regions, Helios NanoLab 10 kV BSE & SE). Answer = mean hard carbide share over the 4 nets x 3 test-time zooms x 8 dihedral flips.
+%  - Uncertainty signal S0: combined model + zoom disagreement. Predicted error = a + b * S0 (a, b >= 0 fitted only on inner single-state cross-fits of the 2 training states, never touching the held-out state).
+%  - Sequential rule (frozen before running any unused image, PLAN_sha1.txt): take quick BSE; if predicted error > 5 pp, take slow BSE; accept if final predicted error <= 5 pp, else abstain.
+%  - Pre-registered full test (PLAN.md): 124 unused quick/slow BSE pairs of the same 12 regions, zero retraining or tuning, all 95 % CIs resample the 12 regions (not images), plus region-exchange permutation test (20,000 draws).
+%  - Also tested pre-registered familiarity signal S7 (distance in 8 thumbnail texture/quantile features to nearest training region, versions F and C) and reference-mask edge offset (Q3, edge.py).
+\owner{the 4-U-Net ensemble, disagreement stopping rule, and frozen 124-pair evaluation protocol, matching Fig.~1}
 
-\begin{figure}[!htb]
+\begin{figure*}[t]
   \centering
-  % \includegraphics[width=\columnwidth]{figures/fig1.pdf}
-  \fbox{\parbox[c][3.5cm][c]{0.9\columnwidth}{\centering\color{muted}Fig.~1: method or data, from figures/}}
-  \caption{\owner{one-sentence caption}}
-\end{figure}
+  \includegraphics[width=\textwidth]{figures/fig1.pdf}
+  % facts: real 150x150 HCCI SEM thumbnails (bachmann2026, Zenodo 21931379, CC BY 4.0). (a) Q980_0h_WC Overview Nital, Helios G4 10 kV: quick error 1.7 pp, risk 1.9 <= 5 -> accept quick. (b) Q980_0h_WC Detail Vilella, Zeiss Gemini 5 kV: quick error 22.1 pp, risk 15.6 > 5 -> upgrade to slow -> slow error 0.3 pp, risk 1.5 -> accept. (c) Q980_0h_WC Overview Nital, Zeiss Gemini 5 kV: quick predicts 0.0 % vs 21.8 % ref (error 21.8 pp), yet all 4 nets agree so risk is 1.4 <= 5 -> WRONG ACCEPT (slow would be 1.9 pp).
+  \caption{\owner{one-sentence caption} Real HCCI SEM thumbnails~\cite{bachmann2026} (CC BY 4.0). Coloured frames mark the accepted scan.}
+\end{figure*}
 
 \section{Results}
-% Same scorer, same split, same seeds for every row. Name the conditions under the table.
 \begin{table}[h]
-  \centering\small
-  \begin{tabular}{@{}lrr@{}}
+  \centering\footnotesize\setlength{\tabcolsep}{3.0pt}
+  \begin{tabular}{@{}lrrrr@{}}
     \toprule
-    Method & Metric $\downarrow$ & Cases \\
+    Policy & MAE & Ans. & Wrong ($>$5\,pp) & Cost \\
     \midrule
-    Baseline (@@BASELINE@@) & -- & -- \\
-    \textcolor{ours}{\textbf{Ours}} & -- & -- \\
+    \multicolumn{5}{@{}l}{\textit{Primary: 124 unused BSE pairs (same 12 regions)}} \\
+    Always quick & 5.12 & 100\% & 37/124 (30\%) & 0.80 \\
+    Random (same cost) & 4.78 & 75\% & 26.0/93 (28\%) & 5.11 \\
+    \textcolor{ours}{\textbf{Current rule (S0)}} & \textbf{3.32} & 75\% & \textcolor{negative}{\textbf{17/93 (18\%)}} & \textbf{5.11} \\
+    Rule + fam. line (F) & 3.32 & 75\% & \textcolor{negative}{17/93 (18\%)} & 5.11 \\
+    Rule + fam. alarm (C) & 3.29 & 60\% & \textcolor{negative}{15/74 (20\%)} & 6.76 \\
+    Always slow & 2.83 & 100\% & 21/124 (17\%) & 12.26 \\
+    \midrule
+    \multicolumn{5}{@{}l}{\textit{Earlier check: 12 known regions (Helios NanoLab 10\,kV)\textsuperscript{*}}} \\
+    Always quick / slow & 2.40 / 1.62 & 100\% & 1/12 \,/\, 0/12 & 0.4 / 10.9 \\
+    Current rule (S0) & 1.68 & 83\% & 0/10 (0\%) & 3.91 \\
     \bottomrule
   \end{tabular}
-  \caption{Conditions: scorer, split, seeds, hardware.}
+  \caption{Carbide-fraction MAE (pp), coverage (Ans.), wrong accepts ($>$5\,pp), and dwell cost (M\,$\mu$s) from our frozen scorer (\texttt{analyse.py}). Top: 124 unused BSE pairs (pooled MAE; state-avg for rule is 3.38\,pp). Safety limit ($\le$5\,\% wrong) \textcolor{negative}{FAILED} (18\,\%, 95\,\% CI 9--29\,\%). \textsuperscript{*}Shown only alongside the 124-pair test; state-averaged MAE (pooled 1.77\,pp); rule was chosen after inspecting these 12 regions. Starter baselines scored 14.26--20.97\,pp.}
 \end{table}
-\owner{what the numbers mean, including where the method loses}
+% facts (summary.json, posthoc.log, REPORT.md):
+%  - PRIMARY (124 unused BSE pairs, same 12 regions): error 5.12 -> 3.32 pp (95% CI 2.1-4.5) at 75% answered (93/124, CI 54-94%) and cost 5.11 vs 12.26 M us for always slow (always slow MAE 2.83 pp, diff +0.49 pp, CI -0.9 to +1.8).
+%  - Beats equal-cost random: -1.46 pp (CI -2.88 to -0.34, 0 of 20,000 random draws as good; fair region-exchange p = 0.037; beats random within each state by -1.24 pp, CI -2.52 to -0.31; sign holds leaving out any one region).
+%  - SAFETY FAILED (Q1a): 17 of 93 accepted (18.3%, CI 9.2-28.6%) are >5 pp wrong vs our 5% limit (upper CI <= 10%). Overall Q1 verdict: FAIL.
+%  - Post-hoc failure breakdown: 16 of 17 wrong accepts came straight from quick BSE (only 1 of 14 after slow); 12 of 17 are at 5 kV (12 of 33 accepted there, 36%); worst are 0h overviews at 5 kV on Zeiss/VEGA3 (17-26 pp too low with predicted risk only 1.4-4.1 pp); VEGA3 is 8 of 17. Without 5 kV and VEGA3 (post-hoc): 2 of 44 accepted wrong (5%), MAE 1.82 pp. 18 of 31 refusals would have been <=5 pp.
+%  - Familiarity S7 (Q2) does NOT fix it: quick >3 pp AUC = 0.71 (CI 0.59-0.82, p = 0.008), not shown better than S0 (0.64, diff CI -0.23 to +0.38); drops to 0.62 without the 3 regions that inspired it (S0 = 0.81); for >5 pp errors AUC = 0.60 (not shown); 5 kV looks as familiar (0.89) as 10 kV (0.90). Version F changed 0 decisions; version C gave 19 fewer answers, +32% cost, higher wrong share (20%).
+%  - Reference masks (Q3): NOT systematically too wide (mean -2.82 pp, CI -4.45 to -1.29, only 2/12 positive). On the two Q980_9h_AC overviews, missing 4.2-4.4 pp has matrix brightness (0.12-0.13) and lies >4 px from predicted carbide (whole patches, not rims).
+%  - Exploratory detectors: SE (128 pairs) 1.58 pp (2.71 state-avg), 69% answered, 3/88 wrong (always slow 3.76); InLens (105 pairs, unseen) 3.48 pp, 68% answered, 11/71 wrong (always slow 4.57).
+\owner{what the 124-pair test shows, why safety failed at 5 kV, why familiarity did not help, and the mask check}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2.pdf}
+  \caption{Frozen 124-pair BSE test across the same 12 HCCI regions (no new samples). (a) Wrong-accept rate ($>$5\,pp error, 95\,\% CI over 12 regions): the rule beats equal-cost random (18\,\% vs 28\,\%, MAE 3.3 vs 4.8\,pp) at under half the cost of always slow (5.1 vs 12.3\,M\,$\mu$s), but fails the 5\,\% safety limit. (b) Wrong / accepted by microscope and voltage: 12 of 17 wrong accepts occur at 5\,kV.}
+\end{figure*}
 
 \section{Limits and next steps}
-\owner{the honest limits and the one test that would settle them}
+% facts (REPORT.md, PLAN.md):
+%  - No claim about new samples: all 774 images come from 12 regions across 3 heat-treatment states of one HCCI alloy (and some regions may be the same field etched twice). Independent sample size is at most 12 regions, so region-exchange p = 0.037 is modest evidence.
+%  - Disagreement (S0) fails on shared bias: when all 4 U-Nets agree on a wrong answer (especially at 5 kV where contrast shifts, or on Q980_9h_AC overviews), S0 predicts low risk and accepts errors up to 26 pp.
+%  - "2 of 44 wrong without 5 kV and VEGA3" was found post-hoc after seeing the results; it is NOT proven safe near training conditions.
+%  - Cost is dwell time x pixels, not real wall-clock overhead or electron dose; overlap (IoU) is secondary; reference masks are approximate.
+%  - Practical rule today: present as "cheaper and better than chance, not a safety guarantee"; gate by microscope/voltage metadata (always take slow scan at 5 kV, untested post-hoc idea); do not add familiarity S7.
+%  - Next test that settles it: collect paired quick/slow SEM images on genuinely new steel specimens and alloys, and test metadata-gated slow acquisition at 5 kV prospectively.
+\owner{the honest limits (no new samples, shared bias at 5 kV, post-hoc caveats) and the test that would settle them}
 
 \section{Disclosure and attribution}
 \begin{itemize}
-  \item \textbf{Before the official start (15 Dec, 16:30 CET):} @@PRIOR@@
-  \item \textbf{External code, data and models:} @@CREDITS@@
-  \item \textbf{AI tools:} @@AITOOLS@@
+  \item \textbf{Before the official start (15 Dec, 16:30 CET):} starter baseline replay of \texttt{michack3-reliable-sem} (14--15 Dec, \texttt{BASELINE.md}) on the 12-region compact subset (training mean 14.26\,pp, fitted 20.06/20.97\,pp, Otsu 15.67/14.41\,pp). New since then: 4-U-Net ensemble, disagreement stopping rule on 12 regions (16 Dec), pre-registered 124-pair HCCI evaluation, familiarity S7 test, and mask edge diagnostic (17 Dec).
+  \item \textbf{External code, data and models:} HCCI SEM dataset by Bachmann et al.~\cite{bachmann2026} (Zenodo 21931379, CC BY 4.0); starter repo by Kazimi~\cite{kazimi2026}; U-Net~\cite{ronneberger2015} via Segmentation Models PyTorch~\cite{yakubovskiy2019} with ImageNet-pretrained ResNet34~\cite{he2016} and EfficientNet-B3~\cite{tan2019}. PyTorch, NumPy, SciPy, Matplotlib.
+  \item \textbf{AI tools:} Claude Code (Anthropic Claude models) trained the models and ran the pre-registered full-HCCI test and diagnostics; Google Antigravity (Gemini) built the submission package, paper figures, tables, and export checks.
 \end{itemize}
 
 \micLinks

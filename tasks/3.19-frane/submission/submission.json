@@ -3,24 +3,73 @@
   "title": "When to stop SEM imaging",
   "description": "",
   "modality_tags": [
+    "SEM/TEM/STEM",
     "Student team"
   ],
-  "keywords": [],
+  "keywords": [
+    "scanning electron microscopy",
+    "selective prediction",
+    "active acquisition",
+    "carbide fraction",
+    "uncertainty quantification",
+    "U-Net ensemble",
+    "HCCI"
+  ],
   "links": {
     "repo": "",
     "video": "",
     "paper": ""
   },
-  "results_commit": "",
+  "results_commit": "45afe0d",
   "headline": {
-    "metric": "",
-    "baseline": null,
-    "ours": null,
-    "cases": "",
-    "scorer": ""
+    "metric": "mean absolute carbide-fraction error (pp) on accepted pairs and wrong-accept share (>5 pp error, limit <=5%) on 124 unused BSE pairs of the same 12 regions",
+    "baseline": 5.12,
+    "ours": 3.32,
+    "cases": "124 unused quick/slow BSE pairs of the SAME 12 HCCI regions (3 states of one alloy) across 4 SEMs and 5/10/20 kV. New imaging conditions only; NO claim about new specimens or alloys",
+    "scorer": "our pre-registered frozen evaluator (full_test/analyse.py, PLAN_sha1.txt) with region-bootstrap 95% CIs and region-exchange permutation test over the 12 regions; same scorer for all policies. Not an organizer leaderboard scalar",
+    "coverage_pct": 75.0,
+    "accepted_n": "93 of 124",
+    "cost_M_us": {
+      "always_quick": 0.80,
+      "ours": 5.11,
+      "always_slow": 12.26
+    },
+    "always_slow_mae_pp": 2.83,
+    "random_same_cost_mae_pp": 4.78,
+    "region_exchange_p": 0.037,
+    "safety_failure": {
+      "wrong_accepts": "17 of 93 (18.3%, 95% CI 9.2-28.6%)",
+      "planned_limit": "<= 5% (upper CI <= 10%)",
+      "verdict": "FAILED. 16 of 17 accepted straight from quick image; 12 of 17 at 5 kV (12 of 33 accepted there); 8 of 17 on VEGA3"
+    },
+    "earlier_12_known_regions_alongside_only": {
+      "scope": "12 regions on Helios NanoLab 10 kV BSE (rule chosen after inspecting these errors)",
+      "ours": "1.68 pp state-avg (1.77 pooled), 10/12 accepted, 0 wrong of 10, cost 3.91 M us",
+      "always_quick": "2.40 pp, 1/12 wrong, cost 0.42 M us",
+      "always_slow": "1.62 pp, 0/12 wrong, cost 10.91 M us",
+      "starter_baselines": "training mean 14.26 pp, always low 20.06 pp, always high 20.97 pp"
+    },
+    "familiarity_S7": {
+      "quick_gt3_auc": 0.714,
+      "without_3_old_bad": 0.617,
+      "quick_gt5_auc": 0.602,
+      "verdict": "weak warning; version F changed 0 decisions, version C cut coverage to 60%, raised cost 32% and wrong share to 20%"
+    }
   },
-  "prior_work": [],
-  "credits": [],
-  "ai_tools": [],
+  "prior_work": [
+    "Organizer starter baseline replay in shared/dl4em/BASELINE.md (14 Dec, committed 15 Dec 15:53 CET, before the 16:30 start): ran DL4EM/michack3-reliable-sem on the 12-region 48-view compact subset (fitted MAE 20.06/20.97 pp, Otsu 15.67/14.41 pp, training mean 14.26 pp)",
+    "Initial 12-region 4-U-Net ensemble and disagreement stopping rule in tasks/3.19-frane/solutions/frane/ (16 Dec, after start): 1.68 pp state-avg, 10/12 accepted, 0 wrong on Helios NanoLab 10 kV; decision rule was chosen after seeing those 12-region errors",
+    "Full HCCI test (17 Dec, after start): pre-registered PLAN.md and frozen code (PLAN_sha1.txt) evaluated once without retraining on all 124 unused BSE pairs (plus exploratory SE and InLens), familiarity S7 test, and reference-mask edge diagnostic"
+  ],
+  "credits": [
+    "Dataset: High-Chromium Cast Iron (HCCI) SEM dataset, Bachmann, Stiefel, Mueller, Muecklich and Weidner (2026), Zenodo 21931379, https://doi.org/10.5281/zenodo.21931379, CC BY 4.0 (777/774 registered micrographs across 12 unique regions; 6 preview 150x150 thumbnails included for Figure 1)",
+    "Organizer starter code and benchmark framing: Bashir Kazimi, DL4EM/michack3-reliable-sem (https://github.com/DL4EM/michack3-reliable-sem, commit 9521d94)",
+    "Pretrained encoders and architecture: segmentation_models_pytorch (Yakubovskiy 2019) U-Net (Ronneberger et al. 2015) with ImageNet-pretrained ResNet34 (He et al. 2016) and EfficientNet-B3 (Tan & Le 2019) backbones",
+    "Software: PyTorch, NumPy, SciPy, Matplotlib, Pillow"
+  ],
+  "ai_tools": [
+    "Claude Code (Anthropic Claude models): trained the 4-U-Net ensemble on Kaggle GPUs, wrote the pre-registered full-HCCI test (PLAN.md, analyse.py, fam.py, edge.py), ran inference and diagnostics",
+    "Google Antigravity (Gemini): submission packaging, paper figures, tables, OWNER_TODO.md, REVIEW.md, and local export checks"
+  ],
   "status": "draft"
 }
