@@ -1,0 +1,540 @@
+{
+  "series": "Diana",
+  "method": "difference",
+  "rows": [
+    {
+      "index": 1,
+      "sha256": "8328aee48f6a19830de1df50d7c9dc2099b396c529c4d4d06ef258deb1b74750",
+      "predictions": {
+        "native0": {
+          "score": 0.371929658579527
+        },
+        "noise1": {
+          "score": 0.3534024612195602
+        },
+        "line1": {
+          "score": 0.36293468557336256
+        },
+        "common_line1": {
+          "score": 0.371929658579527
+        },
+        "glitch1": {
+          "score": 0.3614295085384548
+        },
+        "offset1": {
+          "score": 0.2919416744771295
+        },
+        "pickup1": {
+          "score": 0.371929658579527
+        },
+        "texture1": {
+          "score": 0.371929658579527
+        },
+        "blur1": {
+          "score": 0.5062870124700131
+        },
+        "noise3": {
+          "score": 0.2695995605699195
+        },
+        "line3": {
+          "score": 0.309829391379125
+        },
+        "common_line3": {
+          "score": 0.371929658579527
+        },
+        "glitch3": {
+          "score": 0.3030109845337779
+        },
+        "offset3": {
+          "score": 0.24988958557150392
+        },
+        "pickup3": {
+          "score": 0.371929658579527
+        },
+        "texture3": {
+          "score": 0.371929658579527
+        },
+        "blur3": {
+          "score": 0.7324224678578758
+        }
+      },
+      "failures": [
+        "common_line1",
+        "common_line3",
+        "pickup1",
+        "pickup3",
+        "blur1",
+        "blur3"
+      ]
+    },
+    {
+      "index": 2,
+      "sha256": "2b97534e3486f4cb2f03841ded4049cca8b0d875b3fc7a3b1a550bd19f8b0913",
+      "predictions": {
+        "native0": {
+          "score": 0.37043830374125236
+        },
+        "noise1": {
+          "score": 0.351974531533621
+        },
+        "line1": {
+          "score": 0.36050754175518995
+        },
+        "common_line1": {
+          "score": 0.37043830374125236
+        },
+        "glitch1": {
+          "score": 0.3592398044752157
+        },
+        "offset1": {
+          "score": 0.2897806080894943
+        },
+        "pickup1": {
+          "score": 0.37043830374125236
+        },
+        "texture1": {
+          "score": 0.3704383037412523
+        },
+        "blur1": {
+          "score": 0.5106171267157311
+        },
+        "noise3": {
+          "score": 0.26895994948980495
+        },
+        "line3": {
+          "score": 0.3059062808582732
+        },
+        "common_line3": {
+          "score": 0.37043830374125236
+        },
+        "glitch3": {
+          "score": 0.2982433664945259
+        },
+        "offset3": {
+          "score": 0.24811973688531108
+        },
+        "pickup3": {
+          "score": 0.37043830374125236
+        },
+        "texture3": {
+          "score": 0.37043830374125236
+        },
+        "blur3": {
+          "score": 0.7706696281247486
+        }
+      },
+      "failures": [
+        "common_line1",
+        "common_line3",
+        "pickup1",
+        "pickup3",
+        "blur1",
+        "blur3"
+      ]
+    },
+    {
+      "index": 3,
+      "sha256": "76d588da59b1bc8db982f40f334c50eba0f5ca80a881ac9b0d72c6e5878d376b",
+      "predictions": {
+        "native0": {
+          "score": 0.3657872980974393
+        },
+        "noise1": {
+          "score": 0.3481060790655692
+        },
+        "line1": {
+          "score": 0.35595329555698024
+        },
+        "common_line1": {
+          "score": 0.3657872980974393
+        },
+        "glitch1": {
+          "score": 0.354091516484365
+        },
+        "offset1": {
+          "score": 0.28596660077492014
+        },
+        "pickup1": {
+          "score": 0.3657872980974393
+        },
+        "texture1": {
+          "score": 0.3657872980974393
+        },
+        "blur1": {
+          "score": 0.5069996188723349
+        },
+        "noise3": {
+          "score": 0.2673019373115024
+        },
+        "line3": {
+          "score": 0.3011589144505189
+        },
+        "common_line3": {
+          "score": 0.3657872980974393
+        },
+        "glitch3": {
+          "score": 0.2919746387886278
+        },
+        "offset3": {
+          "score": 0.24543590037101273
+        },
+        "pickup3": {
+          "score": 0.3657872980974393
+        },
+        "texture3": {
+          "score": 0.3657872980974393
+        },
+        "blur3": {
+          "score": 0.7719627502420903
+        }
+      },
+      "failures": [
+        "common_line1",
+        "common_line3",
+        "pickup1",
+        "pickup3",
+        "blur1",
+        "blur3"
+      ]
+    },
+    {
+      "index": 4,
+      "sha256": "8e16f832b9a3388ffe135fb89d60c77cd3dfbf38cd533eed8ccb244da2565a0e",
+      "predictions": {
+        "native0": {
+          "score": 0.3596688402807624
+        },
+        "noise1": {
+          "score": 0.3427313492012486
+        },
+        "line1": {
+          "score": 0.3506697563079858
+        },
+        "common_line1": {
+          "score": 0.3596688402807624
+        },
+        "glitch1": {
+          "score": 0.3491331393350017
+        },
+        "offset1": {
+          "score": 0.2827815458739977
+        },
+        "pickup1": {
+          "score": 0.3596688402807624
+        },
+        "texture1": {
+          "score": 0.3596688402807624
+        },
+        "blur1": {
+          "score": 0.5019224852674536
+        },
+        "noise3": {
+          "score": 0.26504710302754986
+        },
+        "line3": {
+          "score": 0.2983416286470563
+        },
+        "common_line3": {
+          "score": 0.3596688402807624
+        },
+        "glitch3": {
+          "score": 0.2915654289418239
+        },
+        "offset3": {
+          "score": 0.24539919181859116
+        },
+        "pickup3": {
+          "score": 0.3596688402807624
+        },
+        "texture3": {
+          "score": 0.3596688402807624
+        },
+        "blur3": {
+          "score": 0.7669043286256643
+        }
+      },
+      "failures": [
+        "common_line1",
+        "common_line3",
+        "pickup1",
+        "pickup3",
+        "blur1",
+        "blur3"
+      ]
+    },
+    {
+      "index": 5,
+      "sha256": "e094200c5c590e9a4e73cf34b83aec130698cfff3015b9d58717637bf5050c68",
+      "predictions": {
+        "native0": {
+          "score": 0.35770919752709207
+        },
+        "noise1": {
+          "score": 0.3412597249376575
+        },
+        "line1": {
+          "score": 0.3480968069195134
+        },
+        "common_line1": {
+          "score": 0.35770919752709207
+        },
+        "glitch1": {
+          "score": 0.34741115619216845
+        },
+        "offset1": {
+          "score": 0.28214898357369517
+        },
+        "pickup1": {
+          "score": 0.35770919752709207
+        },
+        "texture1": {
+          "score": 0.35770919752709207
+        },
+        "blur1": {
+          "score": 0.499558313123917
+        },
+        "noise3": {
+          "score": 0.2645874702076736
+        },
+        "line3": {
+          "score": 0.29616553287407044
+        },
+        "common_line3": {
+          "score": 0.35770919752709207
+        },
+        "glitch3": {
+          "score": 0.29127074261828145
+        },
+        "offset3": {
+          "score": 0.24531313022201795
+        },
+        "pickup3": {
+          "score": 0.35770919752709207
+        },
+        "texture3": {
+          "score": 0.35770919752709207
+        },
+        "blur3": {
+          "score": 0.7675242051193193
+        }
+      },
+      "failures": [
+        "common_line1",
+        "common_line3",
+        "pickup1",
+        "pickup3",
+        "blur1",
+        "blur3"
+      ]
+    },
+    {
+      "index": 6,
+      "sha256": "7cb72330b95f0364e716c72b5ac74172b3a3e41cce728d103f8afd3ab96ccabd",
+      "predictions": {
+        "native0": {
+          "score": 0.35826562596639855
+        },
+        "noise1": {
+          "score": 0.3418085760898556
+        },
+        "line1": {
+          "score": 0.34822549561392074
+        },
+        "common_line1": {
+          "score": 0.35826562596639855
+        },
+        "glitch1": {
+          "score": 0.3481224801594269
+        },
+        "offset1": {
+          "score": 0.28283746418413835
+        },
+        "pickup1": {
+          "score": 0.35826562596639855
+        },
+        "texture1": {
+          "score": 0.35826562596639855
+        },
+        "blur1": {
+          "score": 0.498754382537488
+        },
+        "noise3": {
+          "score": 0.2647398318468626
+        },
+        "line3": {
+          "score": 0.2917013234260633
+        },
+        "common_line3": {
+          "score": 0.35826562596639855
+        },
+        "glitch3": {
+          "score": 0.29104507446602346
+        },
+        "offset3": {
+          "score": 0.24570576535903058
+        },
+        "pickup3": {
+          "score": 0.35826562596639855
+        },
+        "texture3": {
+          "score": 0.35826562596639855
+        },
+        "blur3": {
+          "score": 0.7614931544711816
+        }
+      },
+      "failures": [
+        "common_line1",
+        "common_line3",
+        "pickup1",
+        "pickup3",
+        "blur1",
+        "blur3"
+      ]
+    },
+    {
+      "index": 7,
+      "sha256": "a0d3099c469096f784978a54039c1777d41379c28b09f4098f5cbfd5eea6709e",
+      "predictions": {
+        "native0": {
+          "score": 0.3560053711712365
+        },
+        "noise1": {
+          "score": 0.33990443309533097
+        },
+        "line1": {
+          "score": 0.3491716361111081
+        },
+        "common_line1": {
+          "score": 0.3560053711712365
+        },
+        "glitch1": {
+          "score": 0.3460208087410799
+        },
+        "offset1": {
+          "score": 0.28082625949074674
+        },
+        "pickup1": {
+          "score": 0.3560053711712365
+        },
+        "texture1": {
+          "score": 0.3560053711712365
+        },
+        "blur1": {
+          "score": 0.49588947681258033
+        },
+        "noise3": {
+          "score": 0.26392548952611344
+        },
+        "line3": {
+          "score": 0.30556754930831953
+        },
+        "common_line3": {
+          "score": 0.3560053711712365
+        },
+        "glitch3": {
+          "score": 0.29034315422662693
+        },
+        "offset3": {
+          "score": 0.24365118667561583
+        },
+        "pickup3": {
+          "score": 0.3560053711712365
+        },
+        "texture3": {
+          "score": 0.3560053711712365
+        },
+        "blur3": {
+          "score": 0.7623508718892705
+        }
+      },
+      "failures": [
+        "common_line1",
+        "common_line3",
+        "pickup1",
+        "pickup3",
+        "blur1",
+        "blur3"
+      ]
+    },
+    {
+      "index": 8,
+      "sha256": "a0f79bf182710b72c01e94ad25e53bc13eda74cd85127058795823dc23364dd5",
+      "predictions": {
+        "native0": {
+          "score": 0.3536981303944293
+        },
+        "noise1": {
+          "score": 0.33800593411509183
+        },
+        "line1": {
+          "score": 0.3456763133160061
+        },
+        "common_line1": {
+          "score": 0.3536981303944293
+        },
+        "glitch1": {
+          "score": 0.34375265630999585
+        },
+        "offset1": {
+          "score": 0.2794582671350955
+        },
+        "pickup1": {
+          "score": 0.3536981303944293
+        },
+        "texture1": {
+          "score": 0.3536981303944293
+        },
+        "blur1": {
+          "score": 0.4923803048605313
+        },
+        "noise3": {
+          "score": 0.26324464785320806
+        },
+        "line3": {
+          "score": 0.29794941760820715
+        },
+        "common_line3": {
+          "score": 0.3536981303944293
+        },
+        "glitch3": {
+          "score": 0.28972334474000583
+        },
+        "offset3": {
+          "score": 0.24261279368003436
+        },
+        "pickup3": {
+          "score": 0.3536981303944293
+        },
+        "texture3": {
+          "score": 0.3536981303944293
+        },
+        "blur3": {
+          "score": 0.7528551294384174
+        }
+      },
+      "failures": [
+        "common_line1",
+        "common_line3",
+        "pickup1",
+        "pickup3",
+        "blur1",
+        "blur3"
+      ]
+    }
+  ],
+  "misses": {
+    "noise": 0,
+    "line": 0,
+    "common_line": 16,
+    "glitch": 0,
+    "offset": 0,
+    "pickup": 16,
+    "texture": 0,
+    "blur": 16
+  },
+  "primary_misses": 32,
+  "primary_total": 96,
+  "compute_seconds": 0.24813677577185445,
+  "wall_seconds": 2.1982677729974966
+}

@@ -2,21 +2,23 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Polymer proxy only. Gradient agreement fell from 0.809 to 0.757 with added noise and row offsets.
+Silicon Clara series. Zero misses on 96 ordered degradation steps versus 32 for each control. No noise or spike warnings fired.
 
-The test shows sensitivity to injected degradation in one polymer scan. The original noise level is unknown and no silicon or tip-wear examples were evaluated.
+15 of 21 adjacent pairs at the same recorded location passed registration. The synthetic noisy blur scored 0.751 versus 0.636 for the original. A high score cannot certify tip condition or drive optimization by itself.
 
 No independent review in this snapshot.
 
 ## Sources for this handover
 
-[Baseline](../../tasks/1.12-fabijan/baseline) · [nanosurf notes](../../shared/nanosurf/BASELINE.md)
+[Baseline](../../tasks/1.12-fabijan/baseline) · [Solutions](../../tasks/1.12-fabijan/solutions) · [nanosurf notes](../../shared/nanosurf/BASELINE.md)
 
 - [shared/nanosurf/BASELINE.md](../../shared/nanosurf/BASELINE.md)
 - [tasks/1.12-fabijan/baseline/t112_quality.py](../../tasks/1.12-fabijan/baseline/t112_quality.py)
 - [archive/swarm/DEFERRED.md](../../archive/swarm/DEFERRED.md)
 - [archive/swarm/karla-reports/Selection.md](../../archive/swarm/karla-reports/Selection.md)
 - [shared/nanosurf/NEW_DATA_2026-12-17.md](../../shared/nanosurf/NEW_DATA_2026-12-17.md)
+- [tasks/1.12-fabijan/solutions/silicon/README.md](../../tasks/1.12-fabijan/solutions/silicon/README.md)
+- [tasks/1.12-fabijan/solutions/silicon/review.json](../../tasks/1.12-fabijan/solutions/silicon/review.json)
 
 ## Candidate methods, including untested ideas
 

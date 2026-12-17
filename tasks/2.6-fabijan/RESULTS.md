@@ -2,15 +2,15 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Hybrid missed 1/2,400 in ordinary folds but 409/1,800 under shift. Radial missed 170 under shift.
+Independent synthetic group C. Learned linear made 466 transfer errors against 549 for radial. The original learned rule made 368.
 
-Ranking features lost five ordinary hits against raw features. The later correction reduced shifted errors to 311 but still trailed the radial control. Hand-built symmetry does not establish that the model learned it. Independent local replay (synthetic diagnostic). The candidate made eight additional shifted errors. Loss rose from 12.500% to 14.722%. Development replay. With a fresh training draw on previously seen evaluation fields, calibration missed 112 of 360 shifted fields versus 46 for radial features. Unchanged predictions under transformations did not ensure accuracy. Exposed development check. Correction made 137 shifted errors in 360 fields versus 133 for raw and 45 for radial. Retain radial. On exposed development fields, standardization canceled the linear correction to within 3.89e-15 across 7,200 values. Both variants missed 97 of 360 shifted fields versus 44 for radial features. All 720 replay images had prior development exposure. Splitting features reduced shifted errors from 44 to 41 of 360 against radial features but increased ordinary errors from eight to 39 of 360. Scaling changed no predictions. On exposed fields, ridge reduced shifted errors from 45 to 36 but increased ordinary errors from 13 to 24. On exposed fields, residual features made 47 shifted errors versus 34 combined. None of 6,480 transformed decisions changed. Review 123 counted 38 shifted errors each for pooled and combined on exposed fields. Rounding hid the tie. First-class errors increased from 11 to 12.
+The primary learned linear model made 148 negative-shift errors versus 145 for radial. Every learned rule missed the same 316 middle-temperature reversal cases. The original rule performed better overall in this comparison.
 
 Last review [18](../../archive/swarm/karla-reports/reviews/18.md) · negative.
 
 ## Sources for this handover
 
-[Baseline](../../tasks/2.6-fabijan/baseline) · [Research](../../tasks/2.6-fabijan/research) · [physics-a notes](../../shared/physics-a/BASELINE.md)
+[Baseline](../../tasks/2.6-fabijan/baseline) · [Solutions](../../tasks/2.6-fabijan/solutions) · [Research](../../tasks/2.6-fabijan/research) · [physics-a notes](../../shared/physics-a/BASELINE.md)
 
 - [shared/physics-a/BASELINE.md](../../shared/physics-a/BASELINE.md)
 - [tasks/2.6-fabijan/baseline/scripts/task26_descriptors.py](../../tasks/2.6-fabijan/baseline/scripts/task26_descriptors.py)
@@ -25,6 +25,8 @@ Last review [18](../../archive/swarm/karla-reports/reviews/18.md) · negative.
 - [tasks/2.6-fabijan/research/zou47-audit-0517.json](../../tasks/2.6-fabijan/research/zou47-audit-0517.json)
 - [tasks/2.6-fabijan/research/zou47-audit-0604.json](../../tasks/2.6-fabijan/research/zou47-audit-0604.json)
 - [tasks/2.6-fabijan/research/zou47-audit-0652.json](../../tasks/2.6-fabijan/research/zou47-audit-0652.json)
+- [tasks/2.6-fabijan/solutions/transfer/README.md](../../tasks/2.6-fabijan/solutions/transfer/README.md)
+- [tasks/2.6-fabijan/solutions/transfer/review.json](../../tasks/2.6-fabijan/solutions/transfer/review.json)
 
 ## Independent checks
 

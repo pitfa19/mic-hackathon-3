@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640">
+<rect width="1000" height="640" fill="#fafaf8"/>
+<g font-family="Arial,sans-serif" fill="#192d3d">
+<text x="42" y="44" text-anchor="start" font-weight="700" font-size="28" fill="#192d3d">Silicon scan quality</text>
+<text x="42" y="74" text-anchor="start" font-weight="400" font-size="17" fill="#192d3d">Diana   /   Eight scans after the scoring rule was frozen</text>
+<text x="42" y="120" text-anchor="start" font-weight="700" font-size="18" fill="#192d3d">Median quality score</text>
+<circle cx="624" cy="115" r="6" fill="#596572"/>
+<text x="636" y="120" text-anchor="start" font-weight="400" font-size="15" fill="#192d3d">Native</text>
+<circle cx="732" cy="115" r="6" fill="#008274"/>
+<text x="744" y="120" text-anchor="start" font-weight="400" font-size="15" fill="#192d3d">Mild</text>
+<circle cx="840" cy="115" r="6" fill="#953353"/>
+<text x="852" y="120" text-anchor="start" font-weight="400" font-size="15" fill="#192d3d">Strong</text>
+<path d="M222.0 154 L222.0 409" stroke="#d4dedf" stroke-width="1"/>
+<text x="222.0" y="148" text-anchor="middle" font-weight="400" font-size="13" fill="#192d3d">0.0</text>
+<path d="M364.0 154 L364.0 409" stroke="#d4dedf" stroke-width="1"/>
+<text x="364.0" y="148" text-anchor="middle" font-weight="400" font-size="13" fill="#192d3d">0.1</text>
+<path d="M506.0 154 L506.0 409" stroke="#d4dedf" stroke-width="1"/>
+<text x="506.0" y="148" text-anchor="middle" font-weight="400" font-size="13" fill="#192d3d">0.2</text>
+<path d="M648.0 154 L648.0 409" stroke="#d4dedf" stroke-width="1"/>
+<text x="648.0" y="148" text-anchor="middle" font-weight="400" font-size="13" fill="#192d3d">0.3</text>
+<path d="M790.0 154 L790.0 409" stroke="#d4dedf" stroke-width="1"/>
+<text x="790.0" y="148" text-anchor="middle" font-weight="400" font-size="13" fill="#192d3d">0.4</text>
+<path d="M932.0 154 L932.0 409" stroke="#d4dedf" stroke-width="1"/>
+<text x="932.0" y="148" text-anchor="middle" font-weight="400" font-size="13" fill="#192d3d">0.5</text>
+<text x="42" y="177" text-anchor="start" font-weight="400" font-size="15" fill="#192d3d">Pixel noise</text>
+<path d="M626.141166259609 172 L743.9841686693934 172" stroke="#9babb0" stroke-width="2"/>
+<circle cx="743.9841686693934" cy="172" r="5" fill="#596572"/>
+<circle cx="724.3211871800867" cy="172" r="5" fill="#008274"/>
+<circle cx="626.141166259609" cy="172" r="5" fill="#953353"/>
+<text x="42" y="209" text-anchor="start" font-weight="400" font-size="15" fill="#192d3d">Single-pass rows</text>
+<path d="M586.8628176928335 204 L743.9841686693934 204" stroke="#9babb0" stroke-width="2"/>
+<circle cx="743.9841686693934" cy="204" r="5" fill="#596572"/>
+<circle cx="714.677313510148" cy="204" r="5" fill="#008274"/>
+<circle cx="586.8628176928335" cy="204" r="5" fill="#953353"/>
+<text x="42" y="241" text-anchor="start" font-weight="400" font-size="15" fill="#192d3d">Shared rows</text>
+<path d="M492.8919325751552 236 L743.9841686693934 236" stroke="#9babb0" stroke-width="2"/>
+<circle cx="743.9841686693934" cy="236" r="5" fill="#596572"/>
+<circle cx="675.8414082582383" cy="236" r="5" fill="#008274"/>
+<circle cx="492.8919325751552" cy="236" r="5" fill="#953353"/>
+<text x="42" y="273" text-anchor="start" font-weight="400" font-size="15" fill="#192d3d">Spikes</text>
+<path d="M662.055191605632 268 L743.9841686693934 268" stroke="#9babb0" stroke-width="2"/>
+<circle cx="743.9841686693934" cy="268" r="5" fill="#596572"/>
+<circle cx="732.0581729708531" cy="268" r="5" fill="#008274"/>
+<circle cx="662.055191605632" cy="268" r="5" fill="#953353"/>
+<text x="42" y="305" text-anchor="start" font-weight="400" font-size="15" fill="#192d3d">Pass shift</text>
+<path d="M401.13047981846455 300 L743.9841686693934 300" stroke="#9babb0" stroke-width="2"/>
+<circle cx="743.9841686693934" cy="300" r="5" fill="#596572"/>
+<circle cx="600.3209546128754" cy="300" r="5" fill="#008274"/>
+<circle cx="401.13047981846455" cy="300" r="5" fill="#953353"/>
+<text x="42" y="337" text-anchor="start" font-weight="400" font-size="15" fill="#192d3d">Shared pickup</text>
+<path d="M581.2347847045731 332 L743.9841686693934 332" stroke="#9babb0" stroke-width="2"/>
+<circle cx="743.9841686693934" cy="332" r="5" fill="#596572"/>
+<circle cx="713.4445202649752" cy="332" r="5" fill="#008274"/>
+<circle cx="581.2347847045731" cy="332" r="5" fill="#953353"/>
+<text x="42" y="369" text-anchor="start" font-weight="400" font-size="15" fill="#192d3d">Shared blur</text>
+<path d="M222.24282060023998 364 L743.9841686693934 364" stroke="#9babb0" stroke-width="2"/>
+<circle cx="743.9841686693934" cy="364" r="5" fill="#596572"/>
+<circle cx="251.09275478457238" cy="364" r="5" fill="#008274"/>
+<circle cx="222.24282060023998" cy="364" r="5" fill="#953353"/>
+<text x="42" y="401" text-anchor="start" font-weight="400" font-size="15" fill="#192d3d">Coherent detail</text>
+<path d="M743.9841686693934 396 L847.8074431103427 396" stroke="#9babb0" stroke-width="2"/>
+<circle cx="743.9841686693934" cy="396" r="5" fill="#596572"/>
+<circle cx="759.4760060338654" cy="396" r="5" fill="#008274"/>
+<circle cx="847.8074431103427" cy="396" r="5" fill="#953353"/>
+<path d="M42 426 L952 426" stroke="#d4dedf" stroke-width="1"/>
+<text x="42" y="460" text-anchor="start" font-weight="700" font-size="18" fill="#192d3d">Unmodified scans</text>
+<text x="305" y="460" text-anchor="start" font-weight="400" font-size="15" fill="#192d3d">Row step size (nm)</text>
+<text x="655" y="460" text-anchor="start" font-weight="400" font-size="14" fill="#a54513">Orange indicates values above 0.05 nm</text>
+<path d="M50 554 L246 554" stroke="#d4dedf" stroke-width="1"/>
+<path d="M50 524 L246 524" stroke="#dbaf96" stroke-width="1"/>
+<path d="M64 554 L64 522.1137401815838" stroke="#bb561f" stroke-width="13"/>
+<path d="M88 554 L88 524.9549789178989" stroke="#008274" stroke-width="13"/>
+<path d="M112 554 L112 516.1371490297421" stroke="#bb561f" stroke-width="13"/>
+<path d="M136 554 L136 527.1970549809777" stroke="#008274" stroke-width="13"/>
+<path d="M160 554 L160 518.5797012892743" stroke="#bb561f" stroke-width="13"/>
+<path d="M184 554 L184 525.0308980196339" stroke="#008274" stroke-width="13"/>
+<path d="M208 554 L208 518.8105538710518" stroke="#bb561f" stroke-width="13"/>
+<path d="M232 554 L232 521.2945624855508" stroke="#bb561f" stroke-width="13"/>
+<text x="148" y="577" text-anchor="middle" font-weight="400" font-size="15" fill="#192d3d">Albert 1–8</text>
+<path d="M282 554 L478 554" stroke="#d4dedf" stroke-width="1"/>
+<path d="M282 524 L478 524" stroke="#dbaf96" stroke-width="1"/>
+<path d="M296 554 L296 534.3530238948248" stroke="#008274" stroke-width="13"/>
+<path d="M320 554 L320 536.2148446930115" stroke="#008274" stroke-width="13"/>
+<path d="M344 554 L344 535.38655522153" stroke="#008274" stroke-width="13"/>
+<path d="M368 554 L368 538.235789632433" stroke="#008274" stroke-width="13"/>
+<path d="M392 554 L392 535.4416571436566" stroke="#008274" stroke-width="13"/>
+<path d="M416 554 L416 532.1266207575276" stroke="#008274" stroke-width="13"/>
+<path d="M440 554 L440 534.7556540910136" stroke="#008274" stroke-width="13"/>
+<path d="M464 554 L464 535.4964439353871" stroke="#008274" stroke-width="13"/>
+<text x="380" y="577" text-anchor="middle" font-weight="400" font-size="15" fill="#192d3d">Bob 1–8</text>
+<path d="M514 554 L710 554" stroke="#d4dedf" stroke-width="1"/>
+<path d="M514 524 L710 524" stroke="#dbaf96" stroke-width="1"/>
+<path d="M528 554 L528 499.64601409546844" stroke="#bb561f" stroke-width="13"/>
+<path d="M552 554 L552 507.92468572223623" stroke="#bb561f" stroke-width="13"/>
+<path d="M576 554 L576 510.8382426416059" stroke="#bb561f" stroke-width="13"/>
+<path d="M600 554 L600 486.0757209074756" stroke="#bb561f" stroke-width="13"/>
+<path d="M624 554 L624 495.6277682942372" stroke="#bb561f" stroke-width="13"/>
+<path d="M648 554 L648 503.19525650401664" stroke="#bb561f" stroke-width="13"/>
+<path d="M672 554 L672 487.07219863587585" stroke="#bb561f" stroke-width="13"/>
+<path d="M696 554 L696 491.071774852936" stroke="#bb561f" stroke-width="13"/>
+<text x="612" y="577" text-anchor="middle" font-weight="400" font-size="15" fill="#192d3d">Bob 19–26</text>
+<path d="M746 554 L942 554" stroke="#d4dedf" stroke-width="1"/>
+<path d="M746 524 L942 524" stroke="#dbaf96" stroke-width="1"/>
+<path d="M760 554 L760 531.9958468502181" stroke="#008274" stroke-width="13"/>
+<path d="M784 554 L784 537.629639318505" stroke="#008274" stroke-width="13"/>
+<path d="M808 554 L808 535.3830694087699" stroke="#008274" stroke-width="13"/>
+<path d="M832 554 L832 535.7236106273373" stroke="#008274" stroke-width="13"/>
+<path d="M856 554 L856 536.5011098638203" stroke="#008274" stroke-width="13"/>
+<path d="M880 554 L880 535.7062804183219" stroke="#008274" stroke-width="13"/>
+<path d="M904 554 L904 536.3420899209738" stroke="#008274" stroke-width="13"/>
+<path d="M928 554 L928 532.8658454953583" stroke="#008274" stroke-width="13"/>
+<text x="844" y="577" text-anchor="middle" font-weight="400" font-size="15" fill="#192d3d">Diana 1–8</text>
+<text x="42" y="615" text-anchor="start" font-weight="400" font-size="15" fill="#192d3d">Injected defects test ordering. Native flags have no independent quality or tip-wear labels.</text>
+</g></svg>

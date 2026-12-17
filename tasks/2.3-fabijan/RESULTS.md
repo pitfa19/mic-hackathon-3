@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Weighted near hits rose from 110/120 to 114/120 on 60 public cases. Hard exact hits fell 15 → 13.
+Original public development set. Full and fixed both achieved 120/120 weighted and 60/60 exact in independent replay.
 
-Profiled correlation gained two medium hits. Hard near hits stayed at 18/20. Only four near-hit decisions changed and the paired test gave p = 0.625. The result is sensitive to the development sample. Independent local replay (synthetic diagnostic). An extra exact match left weighted error unchanged at 8.333%. Independent synthetic check. Joint fitting cut weighted misses from 26 to 17 of 72 but lost the exact match for hard case 14. The guard failed. Independent synthetic check. Alignment reduced weighted offset misses from 41 to 28 of 72 on replay. Earlier exact-match regressions still block adoption. On precomputed spectra with simulated offsets, the veto tied alignment at 54 weighted misses out of 192 and lost five exact matches without recovering any. Independent replay on precomputed spectra. Shared shift and alignment both recovered 43 of 96 exact codes. Weighted offset misses rose from 66 to 68 of 144. Only 59_2_high changed near-match status. On exposed spectra, alternate columns tied alignment at 73 weighted misses and lost one hard exact match against scale. On exposed development spectra, reserved-column fitting reduced exact matches from 41 to 21 of 96. Weighted offset misses rose from 66 to 79 of 144. On exposed spectra, review 123 cut weighted offset misses from 44 to 40 versus alignment. Four exact matches were lost against scale, vetoing the earlier pass.
+Both recovered all 20 hard cases. All three measured spectra exceed the simulated residual maximum. The closest grid point for Oh is 1.06° and the reported 1.13° lies outside the grid. Public recovery alone cannot validate physical estimates. Earlier comparisons remain in the result history.
 
 Last review [25](../../archive/swarm/karla-reports/reviews/25.md) · local gain. Credit applies only to the replayed comparison.
 
@@ -25,6 +25,8 @@ Last review [25](../../archive/swarm/karla-reports/reviews/25.md) · local gain.
 - [tasks/2.3-fabijan/research/zou47-audit-0517.json](../../tasks/2.3-fabijan/research/zou47-audit-0517.json)
 - [tasks/2.3-fabijan/research/zou47-audit-0604.json](../../tasks/2.3-fabijan/research/zou47-audit-0604.json)
 - [tasks/2.3-fabijan/research/zou47-audit-0652.json](../../tasks/2.3-fabijan/research/zou47-audit-0652.json)
+- [tasks/2.3-fabijan/solutions/cascade/README.md](../../tasks/2.3-fabijan/solutions/cascade/README.md)
+- [tasks/2.3-fabijan/solutions/cascade/review.json](../../tasks/2.3-fabijan/solutions/cascade/review.json)
 
 ## Independent checks
 

@@ -4,22 +4,25 @@
   "owner": "Fabijan",
   "priority": "P2",
   "effort": "high",
-  "evidence": "blocked",
+  "evidence": "preliminary",
   "goal": "Score silicon image quality so that real surface detail can be distinguished from noise and tip wear.",
-  "scoring": "The brief asks for a quality score with examples. The offline proxy measures agreement of horizontal and vertical gradients between forward and reverse scans. No silicon reference score exists.",
-  "best": "Polymer proxy only. Gradient agreement fell from 0.809 to 0.757 with added noise and row offsets.",
-  "findings": "The test shows sensitivity to injected degradation in one polymer scan. The original noise level is unknown and no silicon or tip-wear examples were evaluated.",
+  "scoring": "Count incorrect orderings on controlled degradation steps. Check individual warning triggers separately. No official score or wear labels.",
+  "best": "Silicon Clara series. Zero misses on 96 ordered degradation steps versus 32 for each control. No noise or spike warnings fired.",
+  "findings": "15 of 21 adjacent pairs at the same recorded location passed registration. The synthetic noisy blur scored 0.751 versus 0.636 for the original. A high score cannot certify tip condition or drive optimization by itself.",
   "data": "Open since 17 December: 40 silicon scans in four series on the organizer’s Google Drive. No labels for noise or tip wear and no stated licence. The earlier proxy used the SBS-PS polymer example.",
-  "reproduce": "Inspect the recorded t112_quality.py output in nanosurf/BASELINE.md. The listed python3 t112_quality.py command from nanosurf uses only the package example and cannot reproduce the silicon task.",
+  "reproduce": "From solutions/silicon run python3 -B check_review.py for the saved comparison. The README documents replay from the original silicon files.",
   "next": [
-    "Build and test the score on the 40 silicon scans. Take the scanned place from item_name inside the file, not from the file name. Keep one whole series closed until the end."
+    "Test a noise-resistant blur check and independently verify warning thresholds."
   ],
-  "submission": "A silicon quality score and examples distinguishing signal, artifacts and tip degradation are still missing.",
+  "submission": "Include matched-scan evidence and the noisy blur failure. Tip wear remains unvalidated.",
   "sources": [
     "shared/nanosurf/BASELINE.md",
     "tasks/1.12-fabijan/baseline/t112_quality.py",
     "archive/swarm/DEFERRED.md",
     "archive/swarm/karla-reports/Selection.md",
-    "shared/nanosurf/NEW_DATA_2026-12-17.md"
-  ]
+    "shared/nanosurf/NEW_DATA_2026-12-17.md",
+    "tasks/1.12-fabijan/solutions/silicon/README.md",
+    "tasks/1.12-fabijan/solutions/silicon/review.json"
+  ],
+  "progress": "working"
 }

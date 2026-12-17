@@ -4,17 +4,15 @@
   "owner": "Fabijan",
   "priority": "P2",
   "effort": "high",
-  "evidence": "negative",
+  "evidence": "preliminary",
   "goal": "Estimate phase and gradients from electron holograms and decide when additional observations help.",
   "scoring": "Compare phase and gradient errors, interval coverage and width, false accepts and accepted fraction at matched resolution. Charge both object and reference frames.",
-  "best": "Real repeat measurements. Aligning each frame reduced phase disagreement from 0.12314 to 0.01863 rad. The extra fringe correction tied.",
-  "findings": "With seven frames per half, confirmation disagreement rose from 0.01853 rad at nearly matched times to 0.08717 rad with a seven-frame offset. Object-only disagreement rose from 0.01499 to 0.08695 rad while reference-only stayed near 0.011 rad. The timing test was exploratory. This pattern cannot identify the physical cause or establish absolute phase accuracy. Counting-noise intervals covered 96.34% at a nominal 95%. Prior evidence and constraints are archived in research/public-1217/evidence.json.",
+  "best": "Two independent simulated panels at half acceptance. Reference produced 39 wrong accepts versus 44 for noise and 52 for time, with identical exposure totals.",
+  "findings": "Accepted gradient error increased 53.6% against noise. All 22 accepted invisible-bias cases failed. Both historical magnetite windows passed the balanced repeatability guard. Absolute accuracy remains unknown.",
   "data": "Zenodo 21108532. Each verified minus DM4 stack contains 30 two-second frames. The first 15 frames of each stack were used for development and the remaining 15 for confirmation. The score measures repeatability because absolute phase truth is unavailable.",
-  "reproduce": "Run python3 research/public-1217/phase_replay.py DM4_DIRECTORY inside this task. The replay estimates the carrier from reference frames 0, 7 and 14 only. It reproduces both phase comparisons and separates object from reference contributions.",
+  "reproduce": "From solutions/reliability run python3 -B check_review.py and python3 -B test_saved.py saved. See replay.ipynb for the example.",
   "next": [
-    "Include a time-separated validation split alongside the interleaved check at fixed dose and resolution.",
-    "Compare a fixed frame budget against adaptive allocation at nonzero coverage.",
-    "Test sensitivity to reference drift separately from object noise."
+    "Keep the noise rule available for gradients. Require independent reference evidence before treating an accepted measurement as accurate."
   ],
   "submission": "Provide a notebook, confidence overlays and replay traces. Keep synthetic truth separate from experimental diagnostics.",
   "sources": [
@@ -45,6 +43,9 @@
     "tasks/3.20-fabijan/research/zou47-audit-0646.json",
     "tasks/3.20-fabijan/research/public-1217/evidence.json",
     "tasks/3.20-fabijan/research/public-1217/phase_replay.py",
-    "tasks/3.20-fabijan/research/public-1217/dm4.py"
-  ]
+    "tasks/3.20-fabijan/research/public-1217/dm4.py",
+    "tasks/3.20-fabijan/solutions/reliability/README.md",
+    "tasks/3.20-fabijan/solutions/reliability/review.json"
+  ],
+  "progress": "working"
 }

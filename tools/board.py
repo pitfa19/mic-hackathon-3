@@ -22,7 +22,7 @@ COLORS = {"Done": "#16af79", "In progress": "#3286f6", "Reviewed": "#9167df",
           "Open": "#91a4ba", "Waiting": "#e9a23b"}
 HOLD = set()
 PARKED = {"3.2", "3.3"}
-DEFER = set("1.12 1.16 3.1 3.4 3.14 3.15 3.16 3.17".split())
+DEFER = set("3.1 3.4 3.14 3.15 3.16 3.17".split())
 STATUS = {"verified": "Replayed gain", "preliminary": "Preliminary", "negative": "Negative",
           "blocked": "Blocked", "baseline": "Baseline", "held": "Held"}
 VERDICT = {"+": "Local gain", "-": "Negative", "?": "Blocked or inconclusive"}

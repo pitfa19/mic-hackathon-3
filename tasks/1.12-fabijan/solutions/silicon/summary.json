@@ -1,0 +1,260 @@
+{
+  "Albert": {
+    "scans": 8,
+    "primary_steps": 96,
+    "primary_misses": {
+      "gradient": 56,
+      "difference": 32,
+      "guarded": 0
+    },
+    "term_misses": {
+      "gradient": {
+        "noise": 8,
+        "line": 0,
+        "common_line": 16,
+        "glitch": 8,
+        "offset": 8,
+        "pickup": 16,
+        "texture": 0,
+        "blur": 16
+      },
+      "difference": {
+        "noise": 0,
+        "line": 0,
+        "common_line": 16,
+        "glitch": 0,
+        "offset": 0,
+        "pickup": 16,
+        "texture": 0,
+        "blur": 16
+      },
+      "guarded": {
+        "noise": 0,
+        "line": 0,
+        "common_line": 0,
+        "glitch": 0,
+        "offset": 0,
+        "pickup": 0,
+        "texture": 0,
+        "blur": 0
+      }
+    },
+    "median_scores": {
+      "native0": 0.23247412222368655,
+      "noise1": 0.2260389702113595,
+      "line1": 0.22206699359233345,
+      "common_line1": 0.20774428551958551,
+      "glitch1": 0.22864320861451815,
+      "offset1": 0.1750481255667819,
+      "pickup1": 0.2213687783290012,
+      "texture1": 0.24931322109087728,
+      "blur1": 0.01636202617664865,
+      "noise3": 0.18986162347287291,
+      "line3": 0.1746246579455799,
+      "common_line3": 0.13345291107077123,
+      "glitch3": 0.20414486119494435,
+      "offset3": 0.028915841542528194,
+      "pickup3": 0.16967832843907232,
+      "texture3": 0.328813249485977,
+      "blur3": 0.00016087856263954277
+    },
+    "any_flags": {
+      "native0": 5,
+      "noise1": 5,
+      "line1": 8,
+      "common_line1": 8,
+      "glitch1": 5,
+      "offset1": 5,
+      "pickup1": 8,
+      "texture1": 5,
+      "blur1": 8,
+      "noise3": 5,
+      "line3": 8,
+      "common_line3": 8,
+      "glitch3": 5,
+      "offset3": 8,
+      "pickup3": 8,
+      "texture3": 8,
+      "blur3": 8
+    },
+    "adjacent_pairs": 7,
+    "bottom_correlation_above_half": 4,
+    "ms_per_pair": {
+      "gradient": 7.680858051839202,
+      "difference": 1.4253851028008606,
+      "guarded": 87.07326721410294
+    }
+  },
+  "Bob": {
+    "scans": 16,
+    "primary_steps": 192,
+    "primary_misses": {
+      "gradient": 100,
+      "difference": 64,
+      "guarded": 0
+    },
+    "term_misses": {
+      "gradient": {
+        "noise": 10,
+        "line": 0,
+        "common_line": 32,
+        "glitch": 10,
+        "offset": 16,
+        "pickup": 32,
+        "texture": 0,
+        "blur": 32
+      },
+      "difference": {
+        "noise": 0,
+        "line": 0,
+        "common_line": 32,
+        "glitch": 0,
+        "offset": 0,
+        "pickup": 32,
+        "texture": 0,
+        "blur": 32
+      },
+      "guarded": {
+        "noise": 0,
+        "line": 0,
+        "common_line": 0,
+        "glitch": 0,
+        "offset": 0,
+        "pickup": 0,
+        "texture": 0,
+        "blur": 0
+      }
+    },
+    "median_scores": {
+      "native0": 0.24280551138480164,
+      "noise1": 0.23572853788913783,
+      "line1": 0.23298028628003203,
+      "common_line1": 0.21609247762828085,
+      "glitch1": 0.23827615748440067,
+      "offset1": 0.18075196702268004,
+      "pickup1": 0.22994689619008657,
+      "texture1": 0.26060783906101115,
+      "blur1": 0.015275935846358352,
+      "noise3": 0.19496216978016,
+      "line3": 0.17841960555547082,
+      "common_line3": 0.1333639751587325,
+      "glitch3": 0.21010209694854048,
+      "offset3": 0.03580978496121556,
+      "pickup3": 0.17462809534837254,
+      "texture3": 0.3397641851136038,
+      "blur3": 0.00013046903261617287
+    },
+    "any_flags": {
+      "native0": 8,
+      "noise1": 8,
+      "line1": 8,
+      "common_line1": 16,
+      "glitch1": 8,
+      "offset1": 8,
+      "pickup1": 16,
+      "texture1": 8,
+      "blur1": 16,
+      "noise3": 8,
+      "line3": 16,
+      "common_line3": 16,
+      "glitch3": 8,
+      "offset3": 16,
+      "pickup3": 16,
+      "texture3": 16,
+      "blur3": 16
+    },
+    "adjacent_pairs": 14,
+    "bottom_correlation_above_half": 4,
+    "ms_per_pair": {
+      "gradient": 12.226532646095352,
+      "difference": 1.621626739292611,
+      "guarded": 94.22955221966464
+    }
+  },
+  "Diana": {
+    "scans": 8,
+    "primary_steps": 96,
+    "primary_misses": {
+      "gradient": 32,
+      "difference": 32,
+      "guarded": 0
+    },
+    "term_misses": {
+      "gradient": {
+        "noise": 0,
+        "line": 0,
+        "common_line": 16,
+        "glitch": 0,
+        "offset": 0,
+        "pickup": 16,
+        "texture": 0,
+        "blur": 16
+      },
+      "difference": {
+        "noise": 0,
+        "line": 0,
+        "common_line": 16,
+        "glitch": 0,
+        "offset": 0,
+        "pickup": 16,
+        "texture": 0,
+        "blur": 16
+      },
+      "guarded": {
+        "noise": 0,
+        "line": 0,
+        "common_line": 0,
+        "glitch": 0,
+        "offset": 0,
+        "pickup": 0,
+        "texture": 0,
+        "blur": 0
+      }
+    },
+    "median_scores": {
+      "native0": 0.36759448497844605,
+      "noise1": 0.353747314915554,
+      "line1": 0.3469558545846113,
+      "common_line1": 0.3196066255339706,
+      "glitch1": 0.3591958964583472,
+      "offset1": 0.26642320747385595,
+      "pickup1": 0.34608769032744735,
+      "texture1": 0.37850422960131364,
+      "blur1": 0.020487855482093226,
+      "noise3": 0.2846064551124007,
+      "line3": 0.2569456462625587,
+      "common_line3": 0.19076896660222195,
+      "glitch3": 0.30989802225748736,
+      "offset3": 0.12614822522427083,
+      "pickup3": 0.2529822427496994,
+      "texture3": 0.44070946697911456,
+      "blur3": 0.00017100042270420308
+    },
+    "any_flags": {
+      "native0": 0,
+      "noise1": 0,
+      "line1": 0,
+      "common_line1": 8,
+      "glitch1": 0,
+      "offset1": 0,
+      "pickup1": 7,
+      "texture1": 0,
+      "blur1": 8,
+      "noise3": 0,
+      "line3": 8,
+      "common_line3": 8,
+      "glitch3": 0,
+      "offset3": 8,
+      "pickup3": 8,
+      "texture3": 3,
+      "blur3": 8
+    },
+    "adjacent_pairs": 7,
+    "bottom_correlation_above_half": 3,
+    "ms_per_pair": {
+      "gradient": 12.792841478478616,
+      "difference": 1.824535115969518,
+      "guarded": 93.05323200725765
+    }
+  }
+}

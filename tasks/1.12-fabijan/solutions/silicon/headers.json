@@ -1,0 +1,482 @@
+[
+  {
+    "series": "Clara",
+    "index": 1,
+    "item_name": "A",
+    "offset_um": [
+      0.0,
+      0.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "8d1312686c65f649d4121533e0d9db1c1d51a64138dda942282f2f26c701098c",
+    "bytes": 22562562
+  },
+  {
+    "series": "Clara",
+    "index": 2,
+    "item_name": "A",
+    "offset_um": [
+      0.0,
+      0.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "395b981c579269cff584d6fbe005e50dd3eabf7867268e240ea45426787b845e",
+    "bytes": 22562562
+  },
+  {
+    "series": "Clara",
+    "index": 3,
+    "item_name": "A",
+    "offset_um": [
+      0.0,
+      0.0
+    ],
+    "filename_letter_matches": false,
+    "sha256": "f77a32f7c445b721eea17fd8e326b5b9f369f8dc59b4bf5a2f04e20fa9f2279a",
+    "bytes": 22562562
+  },
+  {
+    "series": "Clara",
+    "index": 4,
+    "item_name": "B",
+    "offset_um": [
+      2.0,
+      3.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "94f0d88c735071fa234d79f83ff19fe3953d8ddfbfdda628d3d09e4fd0a4ac83",
+    "bytes": 22562562
+  },
+  {
+    "series": "Clara",
+    "index": 5,
+    "item_name": "B",
+    "offset_um": [
+      2.0,
+      3.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "440ecd7f38c34a125810b8a52d629986fad4006c137f06c7d7783d6742feec6f",
+    "bytes": 22562562
+  },
+  {
+    "series": "Clara",
+    "index": 6,
+    "item_name": "B",
+    "offset_um": [
+      2.0,
+      3.0
+    ],
+    "filename_letter_matches": false,
+    "sha256": "00d7f908eaadec8200a8330f4379eec2b78366b0d55e1c945fa021e2d03319d2",
+    "bytes": 22562562
+  },
+  {
+    "series": "Clara",
+    "index": 7,
+    "item_name": "C",
+    "offset_um": [
+      -2.0,
+      -3.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "85f16cd45b5a7796b1c6fb958a8c5ff0e56d3b9be17e3af4ce01b4fa615fc78a",
+    "bytes": 22562562
+  },
+  {
+    "series": "Clara",
+    "index": 8,
+    "item_name": "C",
+    "offset_um": [
+      -2.0,
+      -3.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "ada03c9fd3d79ba79e1787415598b7edb478cc22037c9d2263b863db83f61c77",
+    "bytes": 22562562
+  },
+  {
+    "series": "Albert",
+    "index": 1,
+    "item_name": "A",
+    "offset_um": [
+      0.0,
+      0.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "4ca05be5cc79633c9a4a698924a2e51fb257dc6e257f2e241f5017a886d43da4",
+    "bytes": 22562562
+  },
+  {
+    "series": "Albert",
+    "index": 2,
+    "item_name": "A",
+    "offset_um": [
+      0.0,
+      0.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "b8ecfdd392535e25e96c58af90cfa1daf2605c6581895a4511cb81b3992c7daf",
+    "bytes": 22562562
+  },
+  {
+    "series": "Albert",
+    "index": 3,
+    "item_name": "A",
+    "offset_um": [
+      0.0,
+      0.0
+    ],
+    "filename_letter_matches": false,
+    "sha256": "f8653f3f605ed8dd1f0c8997e5b4bf9db842c2341e0596e6a776c756b47a0f54",
+    "bytes": 22562562
+  },
+  {
+    "series": "Albert",
+    "index": 4,
+    "item_name": "B",
+    "offset_um": [
+      2.0,
+      3.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "2805d527ec81b4e387290c5328b914741e92da0541f6d3bc980e19d1757a3d6a",
+    "bytes": 22562562
+  },
+  {
+    "series": "Albert",
+    "index": 5,
+    "item_name": "B",
+    "offset_um": [
+      2.0,
+      3.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "a4ad3b694fef61cf75fada226da49bb7a4e2f31fee94a3063d8fbdbad98f6594",
+    "bytes": 22562562
+  },
+  {
+    "series": "Albert",
+    "index": 6,
+    "item_name": "B",
+    "offset_um": [
+      2.0,
+      3.0
+    ],
+    "filename_letter_matches": false,
+    "sha256": "491cd0d7168ac3fa11203c19c6abb849aef80a0bb5b9cff49c36f987dd2f4821",
+    "bytes": 22562562
+  },
+  {
+    "series": "Albert",
+    "index": 7,
+    "item_name": "C",
+    "offset_um": [
+      -2.0,
+      -3.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "cc92169f5e4875b23efc3156f83104c7f1f8c91dd2311347e0e6c202a1e62234",
+    "bytes": 22562562
+  },
+  {
+    "series": "Albert",
+    "index": 8,
+    "item_name": "C",
+    "offset_um": [
+      -2.0,
+      -3.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "38c0bd1465c790f5aaaa48b97b3658a7f57d444bd40b9c42ce5c22a5943ef96f",
+    "bytes": 22562562
+  },
+  {
+    "series": "Bob",
+    "index": 1,
+    "item_name": "A",
+    "offset_um": [
+      0.0,
+      0.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "08289af20d1897e7b1d61cf1002250576f320558294c770d36839bc962e3c1c9",
+    "bytes": 22562562
+  },
+  {
+    "series": "Bob",
+    "index": 19,
+    "item_name": "A",
+    "offset_um": [
+      0.0,
+      0.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "0bbbf98f946a82dbd0ec743bdb19c005f34c5456a400dfa3e519a1cb8fc7223b",
+    "bytes": 22562562
+  },
+  {
+    "series": "Bob",
+    "index": 24,
+    "item_name": "C",
+    "offset_um": [
+      -2.0,
+      -3.0
+    ],
+    "filename_letter_matches": false,
+    "sha256": "c6623bb9cf5afe75ebf6fcdc3ddcfb0bf797cf7119082cd9ee46f1adbcfa6af9",
+    "bytes": 22562562
+  },
+  {
+    "series": "Bob",
+    "index": 6,
+    "item_name": "C",
+    "offset_um": [
+      -2.0,
+      -3.0
+    ],
+    "filename_letter_matches": false,
+    "sha256": "f3b894fa9d46238df0e9ed6973eb62c04b7d9d8709bf5c4f64fe6e6bbb6a4ef2",
+    "bytes": 22562562
+  },
+  {
+    "series": "Bob",
+    "index": 2,
+    "item_name": "A",
+    "offset_um": [
+      0.0,
+      0.0
+    ],
+    "filename_letter_matches": false,
+    "sha256": "cc579cd5e113a8b6c11430e09e32389523bbf62e3550099a1756dcb947f97857",
+    "bytes": 22562562
+  },
+  {
+    "series": "Bob",
+    "index": 20,
+    "item_name": "A",
+    "offset_um": [
+      0.0,
+      0.0
+    ],
+    "filename_letter_matches": false,
+    "sha256": "87da48873a39d866a202c7c6a507a29a55b0c74cf0214e2b57810e0739e39307",
+    "bytes": 22562562
+  },
+  {
+    "series": "Bob",
+    "index": 21,
+    "item_name": "B",
+    "offset_um": [
+      2.0,
+      3.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "5178005b15ff7e63bfd0185a28893fd0204b66ed6d33c2394c12ce5b31cba8e3",
+    "bytes": 22562562
+  },
+  {
+    "series": "Bob",
+    "index": 25,
+    "item_name": "A",
+    "offset_um": [
+      0.0,
+      0.0
+    ],
+    "filename_letter_matches": false,
+    "sha256": "b869ff41ce9c5f7f4f1c1777e5e672108aed2024a5f68b48761bc5a72b9ae9c1",
+    "bytes": 22562562
+  },
+  {
+    "series": "Bob",
+    "index": 3,
+    "item_name": "B",
+    "offset_um": [
+      2.0,
+      3.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "7f8bd5c0e320637dab12c0959f39f9cb47821eb64ad8b75c60de2a2e07eb94b2",
+    "bytes": 22562562
+  },
+  {
+    "series": "Bob",
+    "index": 7,
+    "item_name": "A",
+    "offset_um": [
+      0.0,
+      0.0
+    ],
+    "filename_letter_matches": false,
+    "sha256": "41edd015d4e7181c685c738b158fa92fca7948cb40164eff918a0ac912b3c7a8",
+    "bytes": 22562562
+  },
+  {
+    "series": "Bob",
+    "index": 22,
+    "item_name": "B",
+    "offset_um": [
+      2.0,
+      3.0
+    ],
+    "filename_letter_matches": false,
+    "sha256": "5dff242853f7a6f23bb73e538e9cbfca6adbfd38383cc20b7c5e47043d9608f2",
+    "bytes": 22562562
+  },
+  {
+    "series": "Bob",
+    "index": 23,
+    "item_name": "C",
+    "offset_um": [
+      -2.0,
+      -3.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "4af80261346bb7119dcbe87e53ccbfa23d6ed5d8d325fc4f40b8190d1bce4f86",
+    "bytes": 22562562
+  },
+  {
+    "series": "Bob",
+    "index": 26,
+    "item_name": "B",
+    "offset_um": [
+      2.0,
+      3.0
+    ],
+    "filename_letter_matches": false,
+    "sha256": "d0c834500151eb4d194b70bccc27a125a5425f0d9b97b657a6db0a8e7cc095c9",
+    "bytes": 22562562
+  },
+  {
+    "series": "Bob",
+    "index": 4,
+    "item_name": "B",
+    "offset_um": [
+      2.0,
+      3.0
+    ],
+    "filename_letter_matches": false,
+    "sha256": "a20e27b48378ad31d7a9cf5c00c317a8ef098f6fbece13f288f7967ed536c6dc",
+    "bytes": 22562562
+  },
+  {
+    "series": "Bob",
+    "index": 5,
+    "item_name": "C",
+    "offset_um": [
+      -2.0,
+      -3.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "547d638dfc3b0dba1d8ea9c08f584371092ce6bdbe2567db9c725fc5a6443ed7",
+    "bytes": 22562562
+  },
+  {
+    "series": "Bob",
+    "index": 8,
+    "item_name": "B",
+    "offset_um": [
+      2.0,
+      3.0
+    ],
+    "filename_letter_matches": false,
+    "sha256": "cad1ea8af235d6cc8336b9ca8f80913a14ceb0a2321d60dd629589de54322af0",
+    "bytes": 22562562
+  },
+  {
+    "series": "Diana",
+    "index": 1,
+    "item_name": "A",
+    "offset_um": [
+      0.0,
+      0.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "8328aee48f6a19830de1df50d7c9dc2099b396c529c4d4d06ef258deb1b74750",
+    "bytes": 22562562
+  },
+  {
+    "series": "Diana",
+    "index": 2,
+    "item_name": "A",
+    "offset_um": [
+      0.0,
+      0.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "2b97534e3486f4cb2f03841ded4049cca8b0d875b3fc7a3b1a550bd19f8b0913",
+    "bytes": 22562562
+  },
+  {
+    "series": "Diana",
+    "index": 3,
+    "item_name": "A",
+    "offset_um": [
+      0.0,
+      0.0
+    ],
+    "filename_letter_matches": false,
+    "sha256": "76d588da59b1bc8db982f40f334c50eba0f5ca80a881ac9b0d72c6e5878d376b",
+    "bytes": 22562562
+  },
+  {
+    "series": "Diana",
+    "index": 4,
+    "item_name": "B",
+    "offset_um": [
+      2.0,
+      3.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "8e16f832b9a3388ffe135fb89d60c77cd3dfbf38cd533eed8ccb244da2565a0e",
+    "bytes": 22562562
+  },
+  {
+    "series": "Diana",
+    "index": 5,
+    "item_name": "B",
+    "offset_um": [
+      2.0,
+      3.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "e094200c5c590e9a4e73cf34b83aec130698cfff3015b9d58717637bf5050c68",
+    "bytes": 22562562
+  },
+  {
+    "series": "Diana",
+    "index": 6,
+    "item_name": "B",
+    "offset_um": [
+      2.0,
+      3.0
+    ],
+    "filename_letter_matches": false,
+    "sha256": "7cb72330b95f0364e716c72b5ac74172b3a3e41cce728d103f8afd3ab96ccabd",
+    "bytes": 22562562
+  },
+  {
+    "series": "Diana",
+    "index": 7,
+    "item_name": "C",
+    "offset_um": [
+      -2.0,
+      -3.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "a0d3099c469096f784978a54039c1777d41379c28b09f4098f5cbfd5eea6709e",
+    "bytes": 22562562
+  },
+  {
+    "series": "Diana",
+    "index": 8,
+    "item_name": "C",
+    "offset_um": [
+      -2.0,
+      -3.0
+    ],
+    "filename_letter_matches": true,
+    "sha256": "a0f79bf182710b72c01e94ad25e53bc13eda74cd85127058795823dc23364dd5",
+    "bytes": 22562562
+  }
+]

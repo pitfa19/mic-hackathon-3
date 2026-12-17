@@ -1,0 +1,8 @@
+{
+  "method": "guarded",
+  "native": 0.6355082394632066,
+  "shared_rows": 0.21120351817119418,
+  "blurred": 0.0037763588382481246,
+  "noisy_blur": 0.7512561711105108,
+  "shared_texture_artifact": 0.6925767536378399
+}

@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Real repeat measurements. Aligning each frame reduced phase disagreement from 0.12314 to 0.01863 rad. The extra fringe correction tied.
+Two independent simulated panels at half acceptance. Reference produced 39 wrong accepts versus 44 for noise and 52 for time, with identical exposure totals.
 
-With seven frames per half, confirmation disagreement rose from 0.01853 rad at nearly matched times to 0.08717 rad with a seven-frame offset. Object-only disagreement rose from 0.01499 to 0.08695 rad while reference-only stayed near 0.011 rad. The timing test was exploratory. This pattern cannot identify the physical cause or establish absolute phase accuracy. Counting-noise intervals covered 96.34% at a nominal 95%. Prior evidence and constraints are archived in research/public-1217/evidence.json.
+Accepted gradient error increased 53.6% against noise. All 22 accepted invisible-bias cases failed. Both historical magnetite windows passed the balanced repeatability guard. Absolute accuracy remains unknown.
 
 Last review [24](../../archive/swarm/karla-reports/reviews/24.md) · negative.
 
@@ -40,6 +40,8 @@ Last review [24](../../archive/swarm/karla-reports/reviews/24.md) · negative.
 - [tasks/3.20-fabijan/research/public-1217/evidence.json](../../tasks/3.20-fabijan/research/public-1217/evidence.json)
 - [tasks/3.20-fabijan/research/public-1217/phase_replay.py](../../tasks/3.20-fabijan/research/public-1217/phase_replay.py)
 - [tasks/3.20-fabijan/research/public-1217/dm4.py](../../tasks/3.20-fabijan/research/public-1217/dm4.py)
+- [tasks/3.20-fabijan/solutions/reliability/README.md](../../tasks/3.20-fabijan/solutions/reliability/README.md)
+- [tasks/3.20-fabijan/solutions/reliability/review.json](../../tasks/3.20-fabijan/solutions/reliability/review.json)
 
 ## Independent checks
 

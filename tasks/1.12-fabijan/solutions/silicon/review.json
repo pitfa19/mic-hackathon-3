@@ -1,0 +1,210 @@
+{
+  "task": "1.12",
+  "review_sha256": "370c6147797d6cffd98c9660acb429bd619e309b06eaded8458e738f00db5f69",
+  "freeze_sha256": "b5a8897be407a80cd37d53da279ab9e4991912d2c93c24134f90b77017e735e6",
+  "lead_sha256": "9ec2e6730b3d8ff61ddf0522afefaf2533380054c25b47e5fa5cc1b61ffaf0e2",
+  "lead_ledger_sha256": "5df7981add937a3401e5963b99ff73209a92ec82e6d6f23bb62885d4d3826fe0",
+  "review_ledger_sha256": "502807ebc8cf947ddf7909a6f8e6bb2fa1725c4520af2b601d04d6501c4f6c9b",
+  "starts": 18,
+  "review_starts": 6,
+  "Clara": {
+    "gradient": {
+      "primary_missed": 32,
+      "primary_total": 96,
+      "all_misses": {
+        "noise": 0,
+        "line": 0,
+        "common_line": 16,
+        "glitch": 0,
+        "offset": 0,
+        "pickup": 16,
+        "texture": 0,
+        "blur": 16
+      },
+      "misses_by_scan": {
+        "1": [
+          "common_line1",
+          "common_line3",
+          "pickup1",
+          "pickup3",
+          "blur1",
+          "blur3"
+        ],
+        "2": [
+          "common_line1",
+          "common_line3",
+          "pickup1",
+          "pickup3",
+          "blur1",
+          "blur3"
+        ],
+        "3": [
+          "common_line1",
+          "common_line3",
+          "pickup1",
+          "pickup3",
+          "blur1",
+          "blur3"
+        ],
+        "4": [
+          "common_line1",
+          "common_line3",
+          "pickup1",
+          "pickup3",
+          "blur1",
+          "blur3"
+        ],
+        "5": [
+          "common_line1",
+          "common_line3",
+          "pickup1",
+          "pickup3",
+          "blur1",
+          "blur3"
+        ],
+        "6": [
+          "common_line1",
+          "common_line3",
+          "pickup1",
+          "pickup3",
+          "blur1",
+          "blur3"
+        ],
+        "7": [
+          "common_line1",
+          "common_line3",
+          "pickup1",
+          "pickup3",
+          "blur1",
+          "blur3"
+        ],
+        "8": [
+          "common_line1",
+          "common_line3",
+          "pickup1",
+          "pickup3",
+          "blur1",
+          "blur3"
+        ]
+      },
+      "ms_per_pair": 7.211086970688912,
+      "wall_seconds": 2.746848303009756
+    },
+    "difference": {
+      "primary_missed": 32,
+      "primary_total": 96,
+      "all_misses": {
+        "noise": 0,
+        "line": 0,
+        "common_line": 16,
+        "glitch": 0,
+        "offset": 0,
+        "pickup": 16,
+        "texture": 0,
+        "blur": 16
+      },
+      "misses_by_scan": {
+        "1": [
+          "common_line1",
+          "common_line3",
+          "pickup1",
+          "pickup3",
+          "blur1",
+          "blur3"
+        ],
+        "2": [
+          "common_line1",
+          "common_line3",
+          "pickup1",
+          "pickup3",
+          "blur1",
+          "blur3"
+        ],
+        "3": [
+          "common_line1",
+          "common_line3",
+          "pickup1",
+          "pickup3",
+          "blur1",
+          "blur3"
+        ],
+        "4": [
+          "common_line1",
+          "common_line3",
+          "pickup1",
+          "pickup3",
+          "blur1",
+          "blur3"
+        ],
+        "5": [
+          "common_line1",
+          "common_line3",
+          "pickup1",
+          "pickup3",
+          "blur1",
+          "blur3"
+        ],
+        "6": [
+          "common_line1",
+          "common_line3",
+          "pickup1",
+          "pickup3",
+          "blur1",
+          "blur3"
+        ],
+        "7": [
+          "common_line1",
+          "common_line3",
+          "pickup1",
+          "pickup3",
+          "blur1",
+          "blur3"
+        ],
+        "8": [
+          "common_line1",
+          "common_line3",
+          "pickup1",
+          "pickup3",
+          "blur1",
+          "blur3"
+        ]
+      },
+      "ms_per_pair": 1.1858339044813286,
+      "wall_seconds": 1.848886310996022
+    },
+    "guarded": {
+      "primary_missed": 0,
+      "primary_total": 96,
+      "all_misses": {
+        "noise": 0,
+        "line": 0,
+        "common_line": 0,
+        "glitch": 0,
+        "offset": 0,
+        "pickup": 0,
+        "texture": 0,
+        "blur": 0
+      },
+      "misses_by_scan": {
+        "1": [],
+        "2": [],
+        "3": [],
+        "4": [],
+        "5": [],
+        "6": [],
+        "7": [],
+        "8": []
+      },
+      "ms_per_pair": 78.50092030254446,
+      "wall_seconds": 12.351952981989598
+    }
+  },
+  "repeats": "35 header-matched pairs. The 35 chronological adjacent pairs are a different set, intersecting in 21. Held-patch correlation >0.5 after top-patch alignment for 11/16 lead same-place adjacent pairs and 4/5 Clara, 0/14 different-place pairs. Six same-place pairs failed the held patch. No new pixel comparisons on prior series.",
+  "limitations": [
+    "Do not deploy as an autonomous reward. On the synthetic fixture independent 0.015 nm noise after 1.5 pixel blur raises the score above native and clears the bandwidth flag. Shared texture-like interference also improves the score.",
+    "The Clara score orders isolated injections, but no flag fires on any of 16 noise or 16 spike injections. Native flags are not validated against labels.",
+    "The lead 11/28 is an adjacency statistic. Only 16 of those 28 pairs share the same session and header location. Fourteen of 35 same-location pairs across all sessions are nonadjacent and lack a frozen registration result.",
+    "One sealed session has three locations and eight scans. The 96 transitions share source scans and random draws. No labeled wear, clean reference, official score or proof of field independence across sessions. Do not equate filename or offset reuse with the same physical sample region.",
+    "Same acquisition cost but unequal runtime. Guarded averaged about 78.5 ms per pair versus 7.2 ms gradient and 1.2 ms difference."
+  ]
+}

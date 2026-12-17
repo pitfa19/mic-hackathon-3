@@ -1,0 +1,110 @@
+[
+  {
+    "start": 1,
+    "method": "gradient",
+    "panel": "Albert",
+    "wall_seconds_including_launch": 4.017434583045542
+  },
+  {
+    "start": 2,
+    "method": "difference",
+    "panel": "Albert",
+    "wall_seconds_including_launch": 3.345074584009126
+  },
+  {
+    "start": 3,
+    "method": "quality",
+    "panel": "Albert",
+    "wall_seconds_including_launch": 13.787145040929317
+  },
+  {
+    "start": 4,
+    "method": "guarded",
+    "panel": "Albert",
+    "wall_seconds_including_launch": 15.066784208873287
+  },
+  {
+    "start": 5,
+    "method": "gradient",
+    "panel": "Bob",
+    "wall_seconds_including_launch": 9.043217583093792
+  },
+  {
+    "start": 6,
+    "method": "difference",
+    "panel": "Bob",
+    "wall_seconds_including_launch": 5.66715499991551
+  },
+  {
+    "start": 7,
+    "method": "guarded",
+    "panel": "Bob",
+    "wall_seconds_including_launch": 30.86689283302985
+  },
+  {
+    "start": 8,
+    "method": "repeat",
+    "panel": "Albert",
+    "wall_seconds_including_launch": 4.506781207863241
+  },
+  {
+    "start": 9,
+    "method": "repeat",
+    "panel": "Bob",
+    "wall_seconds_including_launch": 6.569958333158866
+  },
+  {
+    "start": 10,
+    "method": "gradient",
+    "panel": "Diana",
+    "wall_seconds_including_launch": 5.213409999851137
+  },
+  {
+    "start": 11,
+    "method": "difference",
+    "panel": "Diana",
+    "wall_seconds_including_launch": 3.5932145409751683
+  },
+  {
+    "start": 12,
+    "method": "guarded",
+    "panel": "Diana",
+    "wall_seconds_including_launch": 16.814268958987668
+  },
+  {
+    "start": 13,
+    "method": "repeat",
+    "panel": "Diana",
+    "wall_seconds_including_launch": 4.909619499929249
+  },
+  {
+    "start": 14,
+    "method": "guarded",
+    "panel": "unit",
+    "wall_seconds_including_launch": 2.2265485420357436
+  },
+  {
+    "start": 15,
+    "method": "gradient",
+    "panel": "Diana/saved",
+    "wall_seconds_including_launch": 0.30412741703912616
+  },
+  {
+    "start": 16,
+    "method": "difference",
+    "panel": "Diana/saved",
+    "wall_seconds_including_launch": 0.281551499851048
+  },
+  {
+    "start": 17,
+    "method": "guarded",
+    "panel": "Diana/saved",
+    "wall_seconds_including_launch": 0.2888968330807984
+  },
+  {
+    "start": 18,
+    "method": "cli",
+    "panel": "Albert/1",
+    "wall_seconds_including_launch": 1.8850277499295771
+  }
+]

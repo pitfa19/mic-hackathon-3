@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L262-L276) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Deferred** · [Fabijan](../../team/FABIJAN.md) · P2 · unknown effort · Baseline
+**Paused** · [Fabijan](../../team/FABIJAN.md) · P2 · unknown effort · Baseline
 
 Reconstruct a patterned film from fewer microscope frames and outline its defects.
 
