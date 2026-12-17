@@ -19,7 +19,7 @@ class SubmissionTests(unittest.TestCase):
         shutil.copytree(board.ROOT / "shared/submission-kit", self.tmp / "shared/submission-kit")
         self.patches = [mock.patch.object(submission, "ROOT", self.tmp),
                         mock.patch.object(submission, "KIT", self.tmp / "shared/submission-kit"),
-                        mock.patch.object(board, "FOLDERS", {"1.20": "1.20-fabijan", "1.26": "1.26-held"})]
+                        mock.patch.object(board, "FOLDERS", {"1.20": "1.20-fabijan", "9.9": "9.9-held"})]
         for p in self.patches:
             p.start()
 
@@ -42,8 +42,8 @@ class SubmissionTests(unittest.TestCase):
             submission.new("1.20")
 
     def test_held_tasks_cannot_submit(self):
-        with self.assertRaises(ValueError):
-            submission.folder("1.26")
+        with mock.patch.object(board, "HOLD", {"9.9"}), self.assertRaises(ValueError):
+            submission.folder("9.9")
 
     def test_description_limit(self):
         submission.new("1.20")

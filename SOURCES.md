@@ -16,7 +16,7 @@ This copies the current task files and shared helpers into a separate working di
 
 ## Coverage limits
 
-56 tasks have their own tracked Python, shell or notebook files. Tasks 3.15 to 3.17 share [one baseline](shared/nanosurf/t315_317_smoke.py). [2.5](tasks/2.5-fabijan/) has reports and a data description, but the original scorer and implementation are absent. The two safety holds are excluded. Some original references point to missing diagrams, notebooks, notices and external specifications. These are marked in the relevant notes.
+56 tasks have their own tracked Python, shell or notebook files. Tasks 3.15 to 3.17 share [one baseline](shared/nanosurf/t315_317_smoke.py). [2.5](tasks/2.5-fabijan/) has reports and a data description, but the original scorer and implementation are absent. The legacy copy tool excludes 1.26 and 2.11. Their score checks use archived summaries. Some original references point to missing diagrams, notebooks, notices and external specifications. These are marked in the relevant notes.
 
 ## What the archive contains
 
@@ -39,7 +39,7 @@ Older boards describe the time of export. Source-specific reports take precedenc
 | [data-access-a](shared/data-access-a/BASELINE.md) | [1.1](tasks/1.1-fabijan/) · [1.4](tasks/1.4-frane/) · [1.16](tasks/1.16-fabijan/) · [1.17](tasks/1.17-frane/) |
 | [data-access-b](shared/data-access-b/BASELINE.md) | [1.11](tasks/1.11-frane/) · [1.22](tasks/1.22-frane/) · [1.23](tasks/1.23-frane/) · [1.24](tasks/1.24-fabijan/) |
 | [dl4em](shared/dl4em/BASELINE.md) | [1.18](tasks/1.18-fabijan/) · [3.19](tasks/3.19-frane/) · [3.20](tasks/3.20-fabijan/) |
-| [gyms-data](shared/gyms-data/BASELINE.md) | [1.26](tasks/1.26-held/) · [2.8](tasks/2.8-lovro/) · [2.11](tasks/2.11-held/) · [3.18](tasks/3.18-lovro/) · [3.25](tasks/3.25-lovro/) |
+| [gyms-data](shared/gyms-data/BASELINE.md) | [1.26](tasks/1.26-fabijan/) · [2.8](tasks/2.8-lovro/) · [2.11](tasks/2.11-fabijan/) · [3.18](tasks/3.18-lovro/) · [3.25](tasks/3.25-lovro/) |
 | [llm-ml](shared/llm-ml/BASELINE.md) | [1.3](tasks/1.3-lovro/) · [1.21](tasks/1.21-fabijan/) · [2.3](tasks/2.3-fabijan/) |
 | [mlm3-agents](shared/mlm3-agents/BASELINE.md) | [3.11](tasks/3.11-lovro/) · [3.12](tasks/3.12-frane/) · [3.13](tasks/3.13-frane/) |
 | [mlm3-physics](shared/mlm3-physics/BASELINE.md) | [2.4](tasks/2.4-lovro/) · [2.5](tasks/2.5-fabijan/) · [3.23](tasks/3.23-lovro/) · [3.24](tasks/3.24-lovro/) |

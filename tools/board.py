@@ -7,6 +7,11 @@ import re
 import sys
 from urllib.parse import quote, unquote
 
+if __package__:
+    from . import prepare
+else:
+    import prepare
+
 ROOT = Path(__file__).resolve().parents[1]
 GH = "https://github.com/pitfa19/mic-hackathon-3"
 ARCH = "archive/swarm/karla-reports"
@@ -15,7 +20,7 @@ TEAM = ("Fabijan", "Frane", "Lovro", "Unassigned")
 PROGRESS = {"done": "Done", "working": "In progress"}
 COLORS = {"Done": "#16af79", "In progress": "#3286f6", "Reviewed": "#9167df",
           "Open": "#91a4ba", "Waiting": "#e9a23b"}
-HOLD = {"1.26", "2.11"}
+HOLD = set()
 PARKED = {"3.2", "3.3"}
 DEFER = set("1.12 1.16 3.1 3.4 3.14 3.15 3.16 3.17".split())
 STATUS = {"verified": "Replayed gain", "preliminary": "Preliminary", "negative": "Negative",
@@ -202,6 +207,8 @@ def code_links(t, ref):
     for person in ("frane", "lovro"):
         if ref[person] or (person == "frane" and t == "1.11"):
             links.append(local(f"tasks/{FOLDERS[t]}/solutions/{person}", person.title()))
+    if t in prepare.HOLD:
+        return " · ".join(links + [local("archive/held/gyms-data/RESULTS-211-126.md", "Archived comparison")])
     for family in ref["family"]:
         links.append(local(f"shared/{family}/BASELINE.md", f"{family} notes"))
     if t in ("3.15", "3.16", "3.17"):
@@ -237,7 +244,7 @@ def history(x, ref):
         for n, kind, path in ref["archive"]:
             if kind in ("mini", "recovery"):
                 out.extend(["", local(path, f"{kind.title()} · {Path(path).name}")])
-    if t in HOLD:
+    if t in HOLD or t in prepare.HOLD:
         return out
     for key, title in (("results", "Original result rows"), ("methods", "Candidate methods, including untested ideas")):
         if ref[key]:
@@ -253,7 +260,7 @@ def task_page(x, ref):
            x["goal"], "", *([code_links(t, ref), ""] if t not in HOLD else []), f"**Local evidence** · {x['best']}", "", x["findings"], "", review_summary(ref, x), "",
            "## Scoring", "", x["scoring"], "", "## Data and access", "", x["data"], "",
            "## Reproduction", "", x["reproduce"], ""]
-    if t not in HOLD:
+    if t not in HOLD and t not in prepare.HOLD:
         out += ["Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) "
                 f"with `python3 tools/prepare.py {t} /absolute/new/folder`. External inputs are separate.", ""]
     out += ["## Next decision" if len(x["next"]) == 1 else "## Next tests after restart", ""]
@@ -339,7 +346,7 @@ def dashboard(tasks, rows):
                 groups.append(owner + " " + ", ".join(links))
         if groups:
             out += [f"**{label}** · " + " · ".join(groups), ""]
-    out += [f"**{sum(rows['Team'].values())} assigned** · {len(HOLD)} on [safety hold](team/UNASSIGNED.md) · "
+    out += [f"**{sum(rows['Team'].values())} assigned** · [{len(HOLD)} unassigned](team/UNASSIGNED.md) · "
             "[Update progress](TEAM.md#update-progress)", "",
             "Each segment is one task. Owners mark work in progress or done. Reviewed means an independent local check reached a result. "
             "Waiting includes blockers, deferrals and reservations.", ""]
@@ -356,7 +363,7 @@ def board(tasks, refs, rows):
            "The automated run and report sync are paused. Old “Work” and “In progress” labels describe the last export. "
            "The 1.7 data download was the sole exception at pause. Its completion is unconfirmed.", "",
            "## Workspace", "",
-           "Open [tasks](tasks/) for code, results and research. Folders show the task ID and owner. The suffix `-held` marks the two safety holds. [Shared](shared/) contains cross-task dependencies, "
+           "Open [tasks](tasks/) for code, results and research. Folders show the task ID and owner. [Shared](shared/) contains cross-task dependencies, "
            "briefs and family baselines. [Archive](archive/) preserves previous coordination records and independent reviews.", "",
            "Open a **task** for its goal, scoring rule, inputs, reproduction steps and next decision. "
            "Open **evidence** for the underlying code, comparisons and independent checks.", "",
@@ -385,8 +392,8 @@ def board(tasks, refs, rows):
 
 def team_pages(tasks):
     out = ["# Team split", "", "[All tasks](README.md) · [Code and archives](SOURCES.md)", "",
-           "The initial split assigned 20 tasks per person. The two safety holds stay unassigned. "
-           "Ownership covers planning and handoff, with the run still paused. Frane retains his reservation on 1.11.", "",
+           "The initial split assigned 20 tasks per person. "
+           "Frane retains his reservation on 1.11.", "",
            "| Worklist | Total | In scope | In scope without a recorded blocker | P0 | Deferred, reserved or held | Effort in scope (low / medium / high / unknown) |",
            "|---|---:|---:|---:|---:|---:|---|"]
     pages = {}
@@ -411,19 +418,18 @@ def team_pages(tasks):
         "- **Lovro** · Simulator policies, TEM physics and geometry. Start with [3.24](tasks/3.24/), [3.21](tasks/3.21/) and [3.8](tasks/3.8/).",
         "", "For [3.13](tasks/3.13/), Frane leads the comparison and both contributors’ solutions are retained. "
         "Deferred tasks stay with their listed owner for tracking. Slack access for 3.2 and 3.3 stays parked. "
-        "[1.26](tasks/1.26/) and [2.11](tasks/2.11/) remain on safety hold.", "",
+        "Fabijan owns the archived score checks for [1.26](tasks/1.26/) and [2.11](tasks/2.11/).", "",
         "## Update progress", "",
         "Run one command from the repo root with your task ID. These examples show the three options for 1.20.", "",
         "```sh", "python3 tools/board.py --set 1.20 working", "python3 tools/board.py --set 1.20 done",
         "python3 tools/board.py --set 1.20 reset", "```", "",
         "Use **working** when you start and **done** when your work is complete and the handoff is current. "
         "Use **reset** to clear your mark. Without a mark, blocked, deferred, parked and reserved tasks show as waiting. "
-        "An independent positive or negative result counts as reviewed. Remaining tasks are open. "
-        "The two safety holds stay outside the bars.", "",
+        "An independent positive or negative result counts as reviewed. Remaining tasks are open.", "",
         "Commit the task record and regenerated files together, including `team/progress.svg`. "
         "The shared dashboard reflects changes merged into main. Status edits never start jobs, change evidence or submit results.", "",
         "## Editing and checks", "",
-        "Edit `tasks/<id>-<owner>/task.json` in your branch. Set `owner` to `Fabijan`, `Frane` or `Lovro`. Leave both safety holds at `null`. After changing an owner run `python3 tools/owners.py` in a clean checkout with only that record edited. It uses Git to rename the folder and updates links. Stage the remaining edits with the rename. "
+        "Edit `tasks/<id>-<owner>/task.json` in your branch. Set `owner` to `Fabijan`, `Frane` or `Lovro`. After changing an owner run `python3 tools/owners.py` in a clean checkout with only that record edited. It uses Git to rename the folder and updates links. Stage the remaining edits with the rename. "
         "Update the result, comparison conditions, next steps and tracked sources together. Use a single stop reason or three prioritized actions.", "",
         "```sh", "python3 tools/board.py", "python3 tools/board.py --check", "python3 -m unittest discover -s tools", "```", "",
         "Use Python 3.10 or later from the repository root. Commit the edited records with the regenerated pages. "
@@ -451,7 +457,7 @@ def sources(tasks, refs):
            "## Coverage limits", "",
            "56 tasks have their own tracked Python, shell or notebook files. Tasks 3.15 to 3.17 share "
            "[one baseline](shared/nanosurf/t315_317_smoke.py). [2.5](tasks/2.5/) has reports and a data description, "
-           "but the original scorer and implementation are absent. The two safety holds are excluded. "
+           "but the original scorer and implementation are absent. The legacy copy tool excludes 1.26 and 2.11. Their score checks use archived summaries. "
            "Some original references point to missing diagrams, notebooks, notices and external specifications. "
            "These are marked in the relevant notes.", "",
            "## What the archive contains", "",

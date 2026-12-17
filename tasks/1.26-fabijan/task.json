@@ -1,0 +1,22 @@
+{
+  "id": "1.26",
+  "title": "Viral attachment",
+  "owner": "Fabijan",
+  "priority": "P2",
+  "effort": "low",
+  "evidence": "preliminary",
+  "goal": "Check the reported simulation scores and label agreement separately.",
+  "scoring": "Descriptive only. No official scorer. Macro F1 averages the four class scores equally.",
+  "best": "15 December report. Simulated macro F1 rose from 0.85475 to 0.93849. Agreement across wells rose from 0.66941 to 0.77671.",
+  "findings": "The separate simulation-to-well comparison fell from 0.64158 to 0.63365. Agreement with previous labels cannot establish physical accuracy.",
+  "data": "Printed aggregate scores from the 15 December report only.",
+  "reproduce": "In the archived report, compare each four-class mean and the reported change with the rounded entries in its row.",
+  "next": [
+    "Verify all three rows with rounding bounds and retain the negative comparison."
+  ],
+  "submission": "Keep the local comparison descriptive and identify the origin of each label. No submission scheduled.",
+  "sources": [
+    "archive/held/gyms-data/RESULTS-211-126.md"
+  ],
+  "progress": "working"
+}

@@ -2,14 +2,14 @@
 
 [All tasks](README.md) · [Code and archives](SOURCES.md)
 
-The initial split assigned 20 tasks per person. The two safety holds stay unassigned. Ownership covers planning and handoff, with the run still paused. Frane retains his reservation on 1.11.
+The initial split assigned 20 tasks per person. Frane retains his reservation on 1.11.
 
 | Worklist | Total | In scope | In scope without a recorded blocker | P0 | Deferred, reserved or held | Effort in scope (low / medium / high / unknown) |
 |---|---:|---:|---:|---:|---:|---|
-| [Fabijan](team/FABIJAN.md) | 20 | 18 | 18 | 5 | 2 | 0 / 8 / 9 / 1 |
+| [Fabijan](team/FABIJAN.md) | 22 | 20 | 20 | 5 | 2 | 2 / 8 / 9 / 1 |
 | [Frane](team/FRANE.md) | 20 | 16 | 15 | 5 | 4 | 0 / 9 / 7 / 0 |
 | [Lovro](team/LOVRO.md) | 20 | 15 | 14 | 6 | 5 | 1 / 6 / 8 / 0 |
-| [Unassigned](team/UNASSIGNED.md) | 2 | 0 | 0 | 0 | 2 | 0 / 0 / 0 / 0 |
+| [Unassigned](team/UNASSIGNED.md) | 0 | 0 | 0 | 0 | 0 | 0 / 0 / 0 / 0 |
 
 ## How the initial split works
 
@@ -19,7 +19,7 @@ The initial split gave each person 13 paused tasks without a recorded blocker. C
 - **Frane** · Existing factory, GUI, stopping policy and heat work, plus force curves. Start with [3.13](tasks/3.13-frane/), [3.19](tasks/3.19-frane/) and [1.14](tasks/1.14-frane/).
 - **Lovro** · Simulator policies, TEM physics and geometry. Start with [3.24](tasks/3.24-lovro/), [3.21](tasks/3.21-lovro/) and [3.8](tasks/3.8-lovro/).
 
-For [3.13](tasks/3.13-frane/), Frane leads the comparison and both contributors’ solutions are retained. Deferred tasks stay with their listed owner for tracking. Slack access for 3.2 and 3.3 stays parked. [1.26](tasks/1.26-held/) and [2.11](tasks/2.11-held/) remain on safety hold.
+For [3.13](tasks/3.13-frane/), Frane leads the comparison and both contributors’ solutions are retained. Deferred tasks stay with their listed owner for tracking. Slack access for 3.2 and 3.3 stays parked. Fabijan owns the archived score checks for [1.26](tasks/1.26-fabijan/) and [2.11](tasks/2.11-fabijan/).
 
 ## Update progress
 
@@ -31,13 +31,13 @@ python3 tools/board.py --set 1.20 done
 python3 tools/board.py --set 1.20 reset
 ```
 
-Use **working** when you start and **done** when your work is complete and the handoff is current. Use **reset** to clear your mark. Without a mark, blocked, deferred, parked and reserved tasks show as waiting. An independent positive or negative result counts as reviewed. Remaining tasks are open. The two safety holds stay outside the bars.
+Use **working** when you start and **done** when your work is complete and the handoff is current. Use **reset** to clear your mark. Without a mark, blocked, deferred, parked and reserved tasks show as waiting. An independent positive or negative result counts as reviewed. Remaining tasks are open.
 
 Commit the task record and regenerated files together, including `team/progress.svg`. The shared dashboard reflects changes merged into main. Status edits never start jobs, change evidence or submit results.
 
 ## Editing and checks
 
-Edit `tasks/<id>-<owner>/task.json` in your branch. Set `owner` to `Fabijan`, `Frane` or `Lovro`. Leave both safety holds at `null`. After changing an owner run `python3 tools/owners.py` in a clean checkout with only that record edited. It uses Git to rename the folder and updates links. Stage the remaining edits with the rename. Update the result, comparison conditions, next steps and tracked sources together. Use a single stop reason or three prioritized actions.
+Edit `tasks/<id>-<owner>/task.json` in your branch. Set `owner` to `Fabijan`, `Frane` or `Lovro`. After changing an owner run `python3 tools/owners.py` in a clean checkout with only that record edited. It uses Git to rename the folder and updates links. Stage the remaining edits with the rename. Update the result, comparison conditions, next steps and tracked sources together. Use a single stop reason or three prioritized actions.
 
 ```sh
 python3 tools/board.py

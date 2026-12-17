@@ -7,6 +7,7 @@ import unittest
 from xml.etree import ElementTree
 
 import board
+import prepare
 
 
 class HandoverTests(unittest.TestCase):
@@ -43,7 +44,7 @@ class HandoverTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             board.folder_name("1.11", "Fabijan")
         with self.assertRaises(ValueError):
-            board.folder_name("1.26", "Lovro")
+            board.folder_name("1.26", None)
 
     def test_complete_handover(self):
         for t, x in self.tasks.items():
@@ -60,19 +61,19 @@ class HandoverTests(unittest.TestCase):
 
     def test_preserve_pause_and_reservations(self):
         self.assertEqual(Counter(map(board.activity, self.tasks)),
-                         {"Paused": 49, "Reserved": 1, "Deferred": 8, "Safety hold": 2, "Slack parked": 2})
+                         {"Paused": 51, "Reserved": 1, "Deferred": 8, "Slack parked": 2})
         self.assertEqual(self.tasks["1.11"]["owner"], "Frane")
         for t in ("1.26", "2.11"):
-            self.assertEqual(board.activity(t), "Safety hold")
-            self.assertEqual(self.tasks[t]["evidence"], "held")
-            self.assertIsNone(self.tasks[t]["owner"])
-            self.assertEqual(len(self.tasks[t]["next"]), 1)
+            self.assertNotIn(t, board.HOLD)
+            self.assertIn(self.tasks[t]["owner"], board.TEAM[:3])
+            self.assertNotEqual(self.tasks[t]["evidence"], "held")
+            self.assertNotIn("tools/prepare.py", self.pages[f"tasks/{board.FOLDERS[t]}/README.md"])
 
     def test_dashboard_accounts_for_all_assignments(self):
         rows = board.progress_rows(self.tasks, self.refs)
         svg = ElementTree.fromstring(self.pages["team/progress.svg"])
         self.assertIn("](team/progress.svg)", self.pages["README.md"])
-        self.assertEqual(sum(rows["Team"].values()), 60)
+        self.assertEqual(sum(rows["Team"].values()), len(self.tasks) - len(board.HOLD))
         self.assertEqual(rows["Team"], sum((rows[p] for p in board.TEAM[:3]), Counter()))
         groups = svg.findall("{*}g")
         self.assertEqual(len(groups), 4)
@@ -113,7 +114,7 @@ class HandoverTests(unittest.TestCase):
     def test_original_rows_and_versions(self):
         for t, ref in self.refs.items():
             page = self.pages[f"tasks/{board.FOLDERS[t]}/RESULTS.md"]
-            if t in board.HOLD:
+            if t in board.HOLD or t in prepare.HOLD:
                 self.assertNotIn(".jsonl#L", page)
                 continue
             for kind in ("methods", "results"):

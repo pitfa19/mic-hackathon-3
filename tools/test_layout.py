@@ -37,7 +37,7 @@ class LayoutTests(unittest.TestCase):
 
     def test_compatibility_coverage(self):
         for t in self.tasks:
-            if t in board.HOLD:
+            if t in prepare.HOLD:
                 with self.assertRaises(ValueError):
                     prepare.selection(board.ROOT, t)
                 continue

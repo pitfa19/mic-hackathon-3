@@ -1,4 +1,4 @@
-# Fabijan · 20 tasks
+# Fabijan · 22 tasks
 
 [Team](../TEAM.md) · [All tasks](../README.md)
 
@@ -23,6 +23,8 @@
 | [1.18 Check atomic measurements after denoising](../tasks/1.18-fabijan/) | Fabijan | Paused | [Baseline](../tasks/1.18-fabijan/RESULTS.md) | P2 · medium | Replay raw and smoothed detection on the nine validation groups with the fixed finder and two-pixel matching. |
 | [1.19 TileBac membrane image assessment](../tasks/1.19-fabijan/) | Fabijan | Paused | [Baseline](../tasks/1.19-fabijan/RESULTS.md) | P2 · unknown | Define membrane discontinuity from the existing COCO annotations or request labels from the organizer. |
 | [1.21 Compare agent designs for steel segmentation](../tasks/1.21-fabijan/) | Fabijan | Paused | [Baseline](../tasks/1.21-fabijan/RESULTS.md) | P2 · high | Replay the earlier U-Net with the same split, crop, ignored labels and pooled overlap. |
+| [1.26 Viral attachment](../tasks/1.26-fabijan/) | Fabijan | In progress | [Preliminary](../tasks/1.26-fabijan/RESULTS.md) | P2 · low | Verify all three rows with rounding bounds and retain the negative comparison. |
+| [2.11 Single-bond kinetics](../tasks/2.11-fabijan/) | Fabijan | In progress | [Preliminary](../tasks/2.11-fabijan/RESULTS.md) | P2 · low | Verify the reported changes and distinguish the pooled comparison from the in-sample control. |
 | [3.20 Reliable holographic phase measurements](../tasks/3.20-fabijan/) | Fabijan | Paused | [Negative](../tasks/3.20-fabijan/RESULTS.md) | P2 · high | Include a time-separated validation split alongside the interleaved check at fixed dose and resolution. |
 
 ## Reserved, deferred or held

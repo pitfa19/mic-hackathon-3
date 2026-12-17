@@ -1,0 +1,22 @@
+{
+  "id": "2.11",
+  "title": "Single-bond kinetics",
+  "owner": "Fabijan",
+  "priority": "P2",
+  "effort": "low",
+  "evidence": "preliminary",
+  "goal": "Check the reported exact-match comparisons across three example movies.",
+  "scoring": "Exact match is the fraction of labelled positions with the correct count. Pooled scores weight movies by labelled positions.",
+  "best": "15 December report. Pooled exact match rose from 0.37375 to 0.46674 against the refitted rolling control, a gain of 9.30 percentage points.",
+  "findings": "All three movie scores improved in the report. The 0.412656 in-sample control used different evaluation conditions. The private test was not scored.",
+  "data": "Printed aggregate scores from the 15 December report only. The table omits individual movie weights.",
+  "reproduce": "Compare the printed pooled scores and changes against the rolling row. Per-movie means alone cannot reconstruct the pooled score.",
+  "next": [
+    "Verify the reported changes and distinguish the pooled comparison from the in-sample control."
+  ],
+  "submission": "Keep the archived example scores separate from any official evaluation. No submission scheduled.",
+  "sources": [
+    "archive/held/gyms-data/RESULTS-211-126.md"
+  ],
+  "progress": "working"
+}
