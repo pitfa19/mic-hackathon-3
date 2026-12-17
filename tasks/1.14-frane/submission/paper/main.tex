@@ -8,6 +8,7 @@
 \micTeam{TODO team name}
 \micRepo{@@REPO@@}
 \micVideo{@@VIDEO@@}
+\renewcommand{\dbltopfraction}{.9}\renewcommand{\textfraction}{.1}
 \begin{document}
 \maketitle
 
@@ -15,7 +16,10 @@
 %  - An AFM force curve here has 150 samples. We keep 15 and rebuild the rest with a model learned from full curves.
 %  - 2,500 final curves, scored once: curve error 7.21 % (straight lines) -> 1.07 % (ours); adhesion error 4.94 % -> 0.53 %; peak force is a tie (0.12 and 0.13 %).
 %  - It loses on a new material without new full curves: 4.02 % straight lines, 10.79 % a simpler learned version.
-%  - Source: solutions/frane/final/locked.txt, results/new_material.json
+%  - THE SAME MAP: the 2,500 final curves are 25 neighbouring rows of ONE 100 x 100 map, same sample, probe and scan as the 7,000 learning curves, and older versions had already scored part of them (rows 50-99 and the whole map). They are not 2,500 independent cases. The honest unit is 5 blocks of 5 rows: better in 5 of 5, paired difference 15 points straight lines minus ours -5.67 [-10.72, -4.31] points. Not a test on another sample, probe or instrument.
+%  - Data: the old claim of 9.4 times fewer bytes per curve is withdrawn, it counted only the 15 stored values. With the full curves the method must learn from, 10,000 curves cost 2,287 kB for the final method with 7,000 calibration curves, MORE than ordinary lossless compression (1,660 kB). With 1,000 calibration curves 667 kB (1.12 %), with 200 curves 451 kB (1.25 %), development rows. Straight lines need 320 kB and have 7.21 %.
+%  - Third dataset (do not leave out): planned main claim (5, 10, 25 % of the points) FAILED; 13 and 26 points passed on 4 of 4 areas.
+%  - Source: solutions/frane/final/locked.txt, results/new_material.json, results/datasize.json, results/ladder.json
 \noindent\textbf{Summary.} \owner{problem, approach and headline result in 2--3 sentences; reuse as the form's 500-character description}
 
 \section{Problem}
@@ -35,7 +39,9 @@
 %  - Step 3: choose 15 sample times, the same for every curve, that leave the least uncertainty about the curve, its maximum and its minimum. One of them is always sample 74, near the peak.
 %  - Step 4: for a new curve, use only its 15 values to judge which groups fit, then fill in the other 135 samples. The 15 measured values stay exactly as measured.
 %  - Hidden samples never reach the method. All choices were made on rows 0-69.
-%  - Most of the gain is the model, the chosen points add less (rows 0-69, even points: 1.33 %, chosen points: 1.06 %, straight lines: 5.70 %).
+%  - Baseline ladder (results/ladder.json, rows 0-69, 15 points, same curves for every rung): mean curve 14.26 %, mean curve plus straight lines 6.40 %, straight lines 5.70 %, cubic spline 5.51 %, learned with even points 1.33 %, learned with chosen points 1.06 %. So the average curve alone is far worse than straight lines, and cubic is no real step (better than lines in 5 of 7 tests at 15 points, worse at 8 and 38).
+%  - Learning gives 4.38 of the 4.64 points gained (94 %, factor 4.3); choosing the points gives 0.26 (6 %, factor 1.25). Final rows, saved numbers: straight lines 7.21, other learned model with even points 1.28, ours 1.07, so 0.21 points (3 %) come from point choice there. The final model with even points was never scored on the final rows.
+%  - Development numbers carry some selection optimism: about 60 variants were compared on those rows.
 \owner{the method in plain steps, matching Fig.~1}
 
 \begin{figure*}[t]
@@ -66,7 +72,7 @@
     \multicolumn{8}{@{}l}{\textcolor{negative}{but only 2, 1 and 1 of 4 with 5, 10 and 25\,\% (main claim failed)}} \\
     \bottomrule
   \end{tabular}
-  \caption{Median error in \% of each curve's range, straight lines through even points against ours (lower is better). Rows 75--99, 2,500 curves per scan, scored once with our own scorer, trained on 7,000 Forward curves. 0.00 means the extreme point itself was measured on more than half of the curves. \textsuperscript{*}Development rows, a simpler learned version trained without the tested material. \textsuperscript{\dag}Development rows, +25\,\% of the range added to the test curves only. The offset-safe version was never scored on rows 75--99. \textsuperscript{\ddag}Polymer blends~\cite{wagner2025}, simpler version, 50 full curves of each map first, scored once. Passed: lower curve and adhesion error than straight lines.}
+  \caption{Median error in \% of each curve's range, straight lines through even points against ours (lower is better). Rows 75--99: 2,500 neighbouring curves of one map, not independent cases (5 blocks of 5 rows, ours better in 5 of 5; older versions had scored part of them), scored once, own scorer, trained on 7,000 curves of the same map. 0.00 means the extreme point itself was measured on more than half of the curves. \textsuperscript{*}Development rows, a simpler learned version trained without the tested material. \textsuperscript{\dag}Development rows, +25\,\% of the range added to the test curves only. The offset-safe version was never scored on rows 75--99. \textsuperscript{\ddag}Polymer blends~\cite{wagner2025}, simpler version, 50 full curves of each map first, scored once. Passed: lower curve and adhesion error than straight lines.}
   % Sources: solutions/frane/results/offset.json and third_dataset.json. If you mention the third dataset, give both the pass and the failed claim.
 \end{table}
 % facts:
@@ -79,25 +85,44 @@
 %  - Constant force offset (rows 0-69, 15 points): +25 % takes our final method from 1.06 to 11.94 %, worse than straight lines (5.70 %). An offset-safe version stays at 1.08 %, with or without an offset. It costs about 0.01 points on normal data. With 8 points it fails its own rule (1.51 -> 1.63 %).
 %  - Third dataset, 4 independent areas of polymer blends (wagner2025), scored once, 50 full curves of each map first. The simpler version beat straight lines on all 4 areas with 13 and 26 points (curve error 0.14 to 0.52 of theirs). The main claim of the plan (5, 10, 25 % of the points) FAILED, mostly on adhesion. On PS-LDPE at 25 % straight lines have 2.4 times lower curve error.
 %  - Exploratory only (no pass rule, one draw): the final method gave 0.1 to 0.5 % on the block copolymers and 1.5 to 1.9 % on PS-LDPE (Fig4 of that dataset) with 13 and 26 points.
-%  - Data size (simpler version): 32 bytes instead of 302 per curve, 9.4 times less. For a 10,000-curve map with 500 full curves and the model: 444 kB instead of 3,000 kB, 6.8 times less.
+%  - Data size, one map of 10,000 curves, 15 points (Table 2, results/datasize.json): raw 3,020 kB, ordinary lossless 1,660 kB, straight lines 320 kB. Learned methods need full calibration curves (stored at 302 bytes) and the model (simpler 8.7 kB, final 76.9 kB, float32, checked). Final method: 200 calibration curves 451 kB (1.25 %), 1,000 curves 667 kB (1.12 %), 5,000 curves 1,747 kB (1.06 %), 7,000 curves 2,287 kB (1.07 %, the headline model). Simpler version: 500 curves 464 kB (2.14 %). The headline model needs more bytes than lossless compression until a map has 14,678 curves.
+%  - Accuracies next to calibration sizes are measured values only: final method rows 0-69, random calibration curves, mean of 5 draws; 7,000 is the final-rows number from a different set of rows. Reusing calibration curves for another map is not measured.
+%  - Third dataset: give both the pass (13 and 26 points) and the failed main claim (5, 10, 25 %).
 \owner{what the numbers mean, including where the method loses}
+
+\begin{table}[h]
+  \centering\small\setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    10,000 curves, 15 points & Calibration & Error & Total & vs lossless \\
+    \midrule
+    Raw, one channel & -- & 0 & 3,020 kB & 0.55$\times$ \\
+    Ordinary lossless & -- & 0 & 1,660 kB & 1.00$\times$ \\
+    Straight lines & 0 & 7.21 & 320 kB & 5.2$\times$ \\
+    \textcolor{ours}{Ours} & 200 & 1.25\textsuperscript{a} & 451 kB & 3.7$\times$ \\
+    \textcolor{ours}{Ours} & 1,000 & 1.12\textsuperscript{a} & 667 kB & 2.5$\times$ \\
+    \textcolor{ours}{Ours} & 7,000 & 1.07 & \textcolor{negative}{2,287 kB} & \textcolor{negative}{0.73$\times$} \\
+    \bottomrule
+  \end{tabular}
+  \caption{All bytes counted: calibration curves (302 B each), other curves as 15 int16 (32 B), model (76.9 kB). Error: median curve error, \% of range, rows 75--99; \textsuperscript{a}development rows.}
+\end{table}
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig2.pdf}
-  \caption{(a) Final rows. (b) Trained on the less sticky material, tested on the sticky one (development rows): without new full curves the learned version loses. (c) Twelve Bruker maps, learned from older maps only or with 50 full curves of the new map. Below the dashed line: final maps, scored once. (b) and (c) use a simpler version with even points.}
+  \caption{(a) Baseline ladder, 15 points. Dots: development rows 0--69, same curves for every step. Diamonds and brackets: final rows, where scored once (there the even-point learned value is another model). Learning gives 94\,\% of the gain, point choice 6\,\%. (b) Trained on the less sticky material, tested on the sticky one (development rows): without new full curves the learned version loses. (c) Twelve Bruker maps, learned from older maps only or with 50 full curves of the new map. Below the dashed line: final maps, scored once. (b) and (c) use a simpler version with even points.}
 \end{figure*}
 
 \section{Limits and next steps}
 % facts:
 %  - It saves data, not scan time: the file gives no sign that fewer stored points make the scan faster. We dropped points in software, the instrument was not tested.
-%  - It needs full calibration curves first, about 500 for the simpler version. Final version at 15 points: 200 curves 1.25 %, 1,000 curves 1.12 %, 5,000 curves 1.06 %.
-%  - If everything is measured anyway, ordinary compression of full curves is smaller at the same error.
+%  - It needs full calibration curves first. Final version at 15 points: 200 curves 1.25 %, 1,000 curves 1.12 %, 5,000 curves 1.06 % (development rows). With the calibration curves, model and points counted, the headline model (7,000 curves) is larger than ordinary lossless compression for a 10,000-curve map (2.29 against 1.66 MB); 200 to 1,000 calibration curves are smaller (0.45 to 0.67 MB).
+%  - The 2,500 final curves are one block of neighbouring rows of one map. Do not call them independent cases.
 %  - A warning signal catches 94 % of the failures but raises a false alarm in 60 % of the good cases (development maps), 70 % on the final maps.
 %  - The final rows come from the same sample, probe and scan, and older simpler methods had already been scored on them.
 %  - A constant force offset breaks the final method. Our example file has the offset already removed, the 12 Bruker maps do not. The offset-safe version repairs it at 15 and 38 points, not cleanly at 8. It was never scored on the final rows.
 %  - A time shift is not repaired: one sample nearly doubles the error (about 2 %).
-%  - Third dataset: passed with 13 and 26 points, main claim at 5, 10 and 25 % failed. With many points straight lines can be better. One research group, 3 probes.
+%  - Third dataset: passed with 13 and 26 points, main claim at 5, 10 and 25 % FAILED (4 areas, 2, 1 and 1 of 4 passed). Put the failed claim in the text, not only in the README. With many points straight lines can be better. One research group, 3 probes.
 %  - The final version was not tested on a new material. The one test that would settle it: a new sample with 0, 50 and 200 full curves, recorded with fewer points on the real instrument.
 \owner{the honest limits and the one test that would settle them}
 

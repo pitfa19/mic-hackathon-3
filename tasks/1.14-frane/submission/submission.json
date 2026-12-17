@@ -20,12 +20,12 @@
     "video": "",
     "paper": ""
   },
-  "results_commit": "1f7dc14",
+  "results_commit": "c5b518e",
   "headline": {
     "metric": "median curve error, RMSE in % of each curve's range, 15 of 150 points (lower is better)",
     "baseline": 7.21,
     "ours": 1.07,
-    "cases": "2,500 real Forward curves, rows 75-99 of one SBS-PS map, scored once after the method was fixed. Same sample, probe and scan as the training rows",
+    "cases": "2,500 real Forward curves, rows 75-99 of one SBS-PS map, scored once after the method was fixed. They are 25 neighbouring rows of the same map, sample, probe and scan as the 7,000 learning curves, not 2,500 independent cases. Older versions had already scored part of these rows. In 5 blocks of 5 rows ours was better in 5 of 5 (intervals from 5 blocks are rough)",
     "scorer": "our own scorer, solutions/frane/common/score114.py, used for both methods. Not an organizer score",
     "adhesion": {
       "baseline": 4.94,
@@ -44,7 +44,7 @@
       "verdict": "loss. Measured with a simpler learned version on development rows"
     },
     "constant_force_offset_25_percent": {
-      "baseline": 5.70,
+      "baseline": 5.7,
       "ours": 11.94,
       "offset_safe_version": 1.08,
       "verdict": "our final method loses. The offset-safe version fixes this at 15 points but fails its own rule at 8 points. Development rows only, never scored on the final rows"
@@ -52,7 +52,45 @@
     "third_dataset_polymer_blends": {
       "points_13_and_26": "passed on 4 of 4 independent areas with the simpler version",
       "points_5_10_25_percent": "FAILED, the main claim of the plan. Mostly on adhesion",
-      "verdict": "mixed. Scored once, 50 full curves of each map first"
+      "verdict": "mixed. The plan's main claim failed. Scored once, 50 full curves of each map first"
+    },
+    "baseline_ladder_development_rows_15_points": {
+      "mean_curve_only": 14.26,
+      "mean_curve_plus_straight_lines": 6.4,
+      "straight_lines": 5.7,
+      "cubic_spline": 5.51,
+      "learned_even_points": 1.33,
+      "learned_chosen_points": 1.06,
+      "share_of_gain": "learning about 94 %, point choice about 6 %",
+      "final_rows_saved": {
+        "straight_lines": 7.21,
+        "other_learned_model_even_points": 1.28,
+        "final_method": 1.07,
+        "note": "mean curve and cubic were never scored on the locked final rows; the final model with even points was not scored there either"
+      }
+    },
+    "data_size_10000_curves_15_points": {
+      "unit": "bytes for one map of 10,000 curves, calibration curves counted at full size (302 B) plus other curves as 15 int16 (32 B) plus stored model",
+      "raw": 3020000,
+      "ordinary_lossless": 1660000,
+      "straight_lines_no_calibration": 320000,
+      "final_method_200_calibration_curves": {
+        "bytes": 450851,
+        "curve_error_pct": 1.25,
+        "rows": "development"
+      },
+      "final_method_1000_calibration_curves": {
+        "bytes": 666851,
+        "curve_error_pct": 1.12,
+        "rows": "development"
+      },
+      "final_method_7000_calibration_curves": {
+        "bytes": 2286851,
+        "curve_error_pct": 1.07,
+        "rows": "final",
+        "verdict": "larger than ordinary lossless compression for one map of 10,000 curves; smaller only above 14,678 curves"
+      },
+      "withdrawn": "the claim of 9.4 times fewer bytes per curve counted only the 15 stored values"
     }
   },
   "prior_work": [

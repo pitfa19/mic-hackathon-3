@@ -2,7 +2,9 @@
 
 Form deadline: **Fri 18 Dec, 05:59 Zagreb**. Team target: 04:00. Everything here is local. Nothing has been published or sent.
 
-Already done: code, results, figures, tables, references, a paper PDF with empty text slots, and a 2:01 video with a computer voice.
+Already done: code, results, figures, tables, references, a paper PDF with empty text slots, and a 2:01 video with a computer voice. **The draft video is out of date, see "What the draft video says wrongly" below. It was not re-rendered.**
+
+Changed after the independent review (17 Dec): one baseline ladder (mean curve, straight lines, cubic, learned with even points, learned with chosen points), a data-size total that counts the calibration curves and the model (the old "9 times fewer bytes" is withdrawn), the same-map warning next to every headline, the failed third-dataset claim in the summary facts. Teammate sheet: `REVIEW.md`.
 
 ## Your list, in order
 
@@ -18,7 +20,7 @@ Already done: code, results, figures, tables, references, a paper PDF with empty
 7. **Upload the video** to YouTube as Unlisted, with the title `MIC Hackathon 3 · Task 1.14 · Reconstruct sparse force curves`.
 8. **Send the form.** `python3 tools/submission.py form 1.14` prints the answers. You tick the two agreement boxes yourself.
 
-An agent can do the steps in between: put in the links, rebuild the paper and the video, and run the check. Paper command, from `paper/`: `tectonic main.tex`. The text has room: about 60, 95, 120, 150 and 90 words for the five paragraphs still fit on two pages.
+An agent can do the steps in between: put in the links, rebuild the paper and the video, and run the check. Paper command, from `paper/`: `tectonic main.tex`. Tested with filler text: summary 60, problem 60, approach 95, Fig. 1 caption 20, results 150 and limits 90 words still fit on two pages. More than that needs a cut somewhere.
 
 ## Words used here
 
@@ -36,7 +38,10 @@ An agent can do the steps in between: put in the links, rebuild the paper and th
 - We keep 15 of 150 points and rebuild the rest, learning from full curves.
 - Final test, 2,500 curves, scored once: curve error 7.21 % with straight lines, 1.07 % with ours.
 - Adhesion error 4.94 % and 0.53 %. Peak force is a tie (0.12 and 0.13 %).
+- **Say it right next to the headline:** the 2,500 curves are neighbouring rows of one map, the same sample, probe and scan the model learned from. They are not 2,500 independent cases, and earlier versions had already scored part of these rows (50-99 and the whole map). In 5 blocks of 5 rows ours was better in 5 of 5 (intervals from 5 blocks are rough and probably too narrow).
+- **Say what the learned curves cost:** the 7,000 calibration curves of the headline model plus the model make 2.29 MB for a 10,000-curve map, more than ordinary lossless compression (1.66 MB). 200 calibration curves cost 0.45 MB for 1.25 %, 1,000 curves 0.67 MB for 1.12 % (development rows). Straight lines cost 0.32 MB for 7.21 %.
 - On a new material without new full curves it loses: 4.02 % for straight lines, 10.79 % learned (simpler).
+- Third dataset: the plan's main claim (5, 10 and 25 % of the points) failed, 13 and 26 points passed on 4 of 4 areas (simpler).
 
 **2. Problem**
 - Nanosurf asks whether fewer points plus machine learning can be good enough.
@@ -50,7 +55,9 @@ An agent can do the steps in between: put in the links, rebuild the paper and th
 - Choose 15 moments to measure, the same for every curve. They are the ones that tell the most about the curve, its peak and its adhesion.
 - For a new curve, see which groups fit the 15 values, then fill in the other 135.
 - This is statistics, not a neural network.
-- Most of the gain comes from the learning: 5.70 % with straight lines, 1.33 % with learning on even points, 1.06 % with chosen points (development rows).
+- Baseline ladder, 15 points, development rows 0-69, every step on the same curves: mean curve alone 14.26 %, mean curve plus straight lines 6.40 %, straight lines 5.70 %, cubic spline 5.51 %, learned with even points 1.33 %, learned with chosen points 1.06 %. Cubic is not a real step (better than lines in 5 of 7 tests at 15 points, worse at 8 and 38). The average curve alone is far worse than straight lines.
+- **Learning gives about 94 % of the gain, choosing the points about 6 %** (5.70 to 1.33 is 4.38 points, 1.33 to 1.06 is 0.26 points). On the final rows, with the other model for even points: 7.21 to 1.28 to 1.07, so 97 % and 3 %. The final model with even points was never scored on the final rows.
+- The development numbers are slightly optimistic: about 60 variants were compared on those rows.
 
 **4. Fig. 1 caption (one sentence)**
 - Left: full curves to learn from. Middle: the 15 chosen points. Right: rebuilt curve over the measured one.
@@ -58,7 +65,7 @@ An agent can do the steps in between: put in the links, rebuild the paper and th
 **5. Results, including the loss**
 - Curve error is about 6.7 times smaller, adhesion error about 9 times smaller, in both scan directions.
 - With 8 points: 15.94 % and 1.52 %. With 38 points: 3.80 % and 0.63 %.
-- With even points only, another model of ours gives 1.28 % at 15 points.
+- With even points only, another model of ours (kernel ridge) gives 1.28 % at 15 points on the final rows. That is the saved number for "learned, even points" there.
 - 15 points are enough for adhesion and peak, not for stiffness. The stiff/soft map agrees 0.77 with the full one (1 is identical), and 0.90 with 38 points (simpler).
 - **The loss:** on a material it has never seen, 10.79 % against 4.02 % for straight lines. 50 full curves of the new material bring it to 3.17 % (simpler).
 - Second dataset, 12 maps from another instrument: with 50 full curves of the new map it won on 12 of 12. About 7 times smaller error on 9 maps used in development, about 5.5 times on 3 final maps (simpler).
@@ -67,14 +74,14 @@ An agent can do the steps in between: put in the links, rebuild the paper and th
 - You may add, only with the word "exploratory": our final method had 0.1 to 0.5 % error on the two block copolymers and 1.5 to 1.9 % on PS-LDPE. We had set no pass rule for it and tried it once.
 
 **6. Limits and next steps**
-- It saves data, not scan time. About 9 times fewer bytes per curve, about 7 times with the 500 full curves counted (simpler).
-- It needs full curves first. About 500 for the simpler version. The final one gets 1.25 % with 200 and 1.12 % with 1,000.
-- If everything is measured anyway, normal file compression does better.
+- It does not save scan time (we dropped points in software). Data size, one map of 10,000 curves, with the calibration curves and the model counted: raw 3,020 kB, ordinary lossless 1,660 kB, straight lines 320 kB (7.21 %). Final method with 200 calibration curves 451 kB (1.25 %), 1,000 curves 667 kB (1.12 %), 5,000 curves 1,747 kB (1.06 %), 7,000 curves 2,287 kB (1.07 %, the headline model, **larger than lossless**; it only wins for maps of more than 14,678 curves). Simpler version with 500 curves 464 kB (2.14 %). The old "9.4 times fewer bytes per curve" and "6.8 times" counted too little and are withdrawn. Do not write them.
+- Accuracy next to each calibration size is a measured value only (development rows, random calibration curves, mean of 5 draws; 7,000 is the final-rows number). Reusing calibration curves for another map is not measured.
+- If everything is measured anyway, ordinary lossless compression is smaller than the headline model with its 7,000 calibration curves.
 - An offset in the force breaks our final method. The example file has the offset already removed, the 12 Bruker maps do not. The offset-safe version solves this for 15 and 38 points. With 8 points it costs too much (1.51 % becomes 1.63 %) and fails our own rule.
 - A shift in time is not solved. One sample nearly doubles the error.
-- With many points, straight lines can be as good or better (third dataset: the claim for 5, 10 and 25 % failed, 13 and 26 points passed).
+- With many points, straight lines can be as good or better (third dataset: the plan's main claim for 5, 10 and 25 % of the points FAILED, 13 and 26 points passed). Say the failed claim in the text, not only in the README.
 - A warning signal caught 94 % of the failures, but about 60 % of the good cases also gave an alarm (70 % on the final maps).
-- The final rows are from the same sample and scan, and older methods had been scored on them before. So they are not completely fresh.
+- The final rows are neighbouring rows of the same map, sample, probe and scan as the learning curves, and older methods had been scored on them before. They are not completely fresh and not independent cases.
 - Nobody has tried this on the instrument. We removed points in software.
 - The test that would settle it: a new sample, recorded with fewer points on the real instrument, with 0, 50 and 200 full curves.
 
@@ -89,10 +96,21 @@ An agent can do the steps in between: put in the links, rebuild the paper and th
 | 0:36 | 25 | 15 blue lines | the same 15 moments for every curve, most where the tip lets go |
 | 0:46 | 27 | the blue curve follows the measured one | 15 measured, 135 computed, 1.1 % error. A typical curve, not the best one |
 | 0:57 | 25 | adhesion map and two error maps | darker red means a bigger error. Ours is much paler |
-| 1:07 | 35 | bars | 7.21 to 1.07 %. Adhesion 4.94 to 0.53 %. Peak is a tie. Scored once |
+| 1:07 | 35 | bars | 7.21 to 1.07 %. Adhesion 4.94 to 0.53 %. Peak is a tie. Scored once, on neighbouring rows of the same map |
 | 1:21 | 33 | the red curve goes wrong | new material: 10.79 % against 4.02 %. 50 new full curves bring it to 3.17 % |
 | 1:34 | 25 | 12 maps, points move left | another polymer, another instrument, 12 of 12 with 50 full curves |
-| 1:44 | 23 | four limits, one small line on the third dataset | saves data, not scan time. Needs full curves. Not for stiffness at 15 points. If you mention the third dataset, say both: passed with 13 and 26 points, main claim failed |
+| 1:44 | 23 | four limits, one small line on the third dataset | not scan time, and the data saving needs full calibration curves: with them the headline model is larger than lossless compression. Not for stiffness at 15 points. Third dataset: passed with 13 and 26 points, main claim failed |
 | 1:53 | 8 | end card | where the code is |
 
 Shots 1:21 and 1:34 use the simpler version. The screen says so in small print.
+
+## What the draft video says wrongly (not re-rendered)
+
+The 2:01 draft with the computer voice (`video/build`, `video/clips`, `video/scenes.py`, `video/scratch.txt`) was made before the review. Do not use it as it is.
+
+1. **Limits shot (`scenes.py` line 121, scratch line `limits`)**: "It saves data. It does not make the scan faster." and "It saves data, not scan time." Without the calibration curves and the model this is wrong: the headline model needs more bytes than lossless compression for one map.
+2. **Result shot (scratch line `result`, "2500 curves, scored once")**: no mention that these are neighbouring rows of one map, the same sample the model learned from, and not independent cases.
+3. **Result shot**: shows only straight lines against ours. The ladder (mean curve, cubic, learned with even points) is missing, so it looks as if the point choice made the gain. About 94 % of it is learning.
+4. **Limits shot**: the third-dataset line says "passed with 13 and 26 points, failed its main claim at 5 to 25 %" in small print only. The narration has to say both.
+5. **"Second" shot ("it wins on 12 of 12 maps")** does not say it is the simpler version with 50 full curves of each new map, which is also calibration data.
+6. Nothing in the draft claims 9.4 or 6.8 times, but an owner narration that follows the old table above would have.

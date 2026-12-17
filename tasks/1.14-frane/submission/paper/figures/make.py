@@ -1,12 +1,12 @@
 """Draw every paper figure from the frozen result files.
     uv run --with matplotlib --with numpy python3 figures/make.py"""
-import json, pathlib, sys
+import decimal, json, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent; TASK = HERE.parents[2]; RES = TASK / "solutions/frane/results"
 sys.path.insert(0, str(TASK.parents[1] / "shared/submission-kit"))
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt, numpy as np, mic3style as S
 C = S.PALETTE; load = lambda n: json.loads((RES / f"{n}.json").read_text())
-EX, FINAL, NEW, SECOND = load("examples"), load("final_rows"), load("new_material"), load("second_dataset")
+EX, FINAL, NEW, SECOND, LAD = load("examples"), load("final_rows"), load("new_material"), load("second_dataset"), load("ladder")
 X = np.arange(150); W = S.PAPER_WIDTH_IN["page"]
 MAPS = [("S0", "surface 0 %"), ("S2", "surface 2 %"), ("S5", "surface 5 %"), ("S10", "surface 10 %"), ("X0", "section 0 %"), ("X1", "section 1 %"), ("X2", "section 2 %"),
         ("X5", "section 5 %"), ("X10", "section 10 %"), ("S15", "surface 15 %"), ("X15", "section 15 %"), ("X1b", "section 1 %, other additive")]
@@ -15,7 +15,7 @@ new_material = lambda k="simple_even": [NEW["cluster 0->1" + (f" +{n} full" if n
 
 
 def fig1():
-    f, ax = plt.subplots(1, 3, figsize=(W, 1.95), sharey=True, gridspec_kw=dict(wspace=.08)); q = EX["curves"]["less sticky"]
+    f, ax = plt.subplots(1, 3, figsize=(W, 1.7), sharey=True, gridspec_kw=dict(wspace=.08)); q = EX["curves"]["less sticky"]
     for y in EX["sample_curves"]: ax[0].plot(X, y, color=C["baseline"], lw=.45, alpha=.65)
     for i in q["ours_points"]: ax[1].axvline(i, color=C["ours"], lw=.6, alpha=.45)
     ax[1].plot(X, q["full"], color=C["grid"], lw=1.2); ax[1].plot(q["ours_points"], np.array(q["full"])[q["ours_points"]], "o", ms=3.6, color=C["ours"], mec="white", mew=.5)
@@ -28,13 +28,20 @@ def fig1():
 
 
 def fig2():
-    f, ax = plt.subplots(1, 3, figsize=(W, 2.35), gridspec_kw=dict(width_ratios=(1, 1, 1.1), wspace=.42)); a, b, c = ax
-    P = (8, 15, 38); L, O = ([FINAL[f"Forward|{m}"][k]["rmse"][0] for m in P] for k in ("linear", "ours"))
-    for x, l, o in zip(range(3), L, O):
-        a.plot([x, x], [o, l], color=C["grid"], lw=2, zorder=1); a.text(x + .12, l, f"{l:.2f}", va="center"); a.text(x + .12, o, f"{o:.2f}", va="center", fontweight="bold")
-    a.plot(range(3), L, "s", ms=5, color=C["baseline"], label="straight lines"); a.plot(range(3), O, "o", ms=5.5, color=C["ours"], label="ours")
-    a.set_yscale("log"); a.set_yticks([.5, 1, 2, 5, 10, 20], ["0.5", "1", "2", "5", "10", "20"]); a.minorticks_off(); a.set_ylim(.4, 45); a.set_xlim(-.4, 2.65); a.set_xticks(range(3), P)
-    a.set_xlabel("points kept of 150"); a.set_ylabel("curve error, % of range"); a.set_title("a  Final rows", loc="left", fontweight="bold"); a.legend(frameon=False, fontsize=7, loc="upper right", handletextpad=.1, borderpad=0)
+    f, ax = plt.subplots(1, 3, figsize=(W, 2.15), gridspec_kw=dict(width_ratios=(1.15, 1, 1.1), wspace=.62)); a, b, c = ax
+    D, Fi = LAD["development"]["15"], LAD["final"]["15"]; R = ["mean curve", "mean + lines", "straight lines", "cubic spline", "learned, even points", "learned, chosen points"]
+    names = ["mean curve", "mean + straight lines", "straight lines", "cubic spline", "learned, even points", "learned, chosen points"]
+    col = [C["muted"], C["muted"], C["baseline"], C["baseline"], C["ours"], C["ours"]]
+    FIN = {2: Fi["straight_lines"], 4: Fi["other_model_kernel_ridge_even_points"], 5: Fi["final_method_chosen_points"]}
+    h = lambda v: f"{decimal.Decimal(str(v)).quantize(decimal.Decimal('0.01'), decimal.ROUND_HALF_UP)}"        # 1.325 -> 1.33, as in the text
+    for k, (r, c0) in enumerate(zip(R, col)):
+        a.plot(D[r], -k, "o", ms=5, color=c0, mec="white", mew=.5, zorder=3)
+        if k in FIN: a.plot(FIN[k], -k, "D", ms=4.2, mfc="none", mec=C["ink"], mew=.9, zorder=4)
+        a.text(max(D[r], FIN.get(k, 0)) * 1.2, -k, h(D[r]) + (f"  ({h(FIN[k])})" if k in FIN else ""), va="center", ha="left", fontsize=6.5, fontweight="bold" if k == 5 else "normal")
+    a.plot([], [], "o", ms=5, color=C["muted"], label="development rows"); a.plot([], [], "D", ms=4.2, mfc="none", mec=C["ink"], mew=.9, label="final rows, one map")
+    a.set_xscale("log"); a.set_xticks([1, 2, 5, 10], ["1", "2", "5", "10"]); a.minorticks_off(); a.set_xlim(.8, 40); a.set_yticks([-k for k in range(6)], names, fontsize=6.3); a.set_ylim(-5.6, .7)
+    a.grid(axis="y", visible=False); a.tick_params(axis="y", length=0); a.set_xlabel("curve error, % of range, 15 points"); a.legend(frameon=False, fontsize=6, loc="upper left", bbox_to_anchor=(0, 1.0), handletextpad=.1, borderpad=0, labelspacing=.25)
+    a.set_title("a  Baseline ladder", loc="left", fontweight="bold", x=-.62)
     n = new_material(); lin = NEW["cluster 0->1"]["linear"]["rmse"]
     b.axhline(lin, color=C["baseline"], lw=1.6); b.text(3.5, lin + .3, f"straight lines {lin:.2f}", ha="right", color=C["ink"], fontsize=7)
     b.plot(range(4), n, color=C["ours"], lw=1, ls=":", zorder=1)
