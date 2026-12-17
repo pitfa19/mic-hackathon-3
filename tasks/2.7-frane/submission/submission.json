@@ -1,0 +1,63 @@
+{
+  "problem_number": "2.7",
+  "title": "Simulate AFM scanning",
+  "description": "",
+  "modality_tags": [
+    "SPM/AFM",
+    "Digital Twin",
+    "Student team"
+  ],
+  "keywords": [
+    "atomic force microscopy",
+    "digital twin",
+    "contact mode",
+    "tapping mode",
+    "amplitude modulation",
+    "force microscopy simulation",
+    "feedback",
+    "tip convolution",
+    "simulation only"
+  ],
+  "links": {
+    "repo": "",
+    "video": "",
+    "paper": ""
+  },
+  "results_commit": "d52b07d",
+  "headline": {
+    "metric": "written known-answer checks and formula predictions passed, of 25 (higher is better; simulation only, no real instrument)",
+    "baseline": 0,
+    "ours": 19,
+    "cases": "Simulation only. 25 items written before each run: 6 tapping checks, 9 contact trends, 8 tapping trends, contact spot checks, page-vs-Python agreement. 19 pass, 6 FAIL: tapping energy check (0.0126 vs 0.001 nN nm at 256 steps; passes at 1024 steps post hoc), attractive/repulsive classification (94.3% vs 95%), gain slope on a real image (-0.42 vs -0.7 to -1.3), tapping force plateau, a wrong phase-vs-stiffness prediction, adhesion trend. The 14 Dec baseline twin (contact mode only, 120 lines) had no written checks, hence 0.",
+    "scorer": "our own scripts, solutions/frane/reproduce.py (summary in results/summary_pass_fail.json); not an organizer score. The twin does not diagnose scans: two diagnosis tests failed (68.8% vs 80% needed; 76.1% vs 85% needed)",
+    "diagnosis_failed_twice": {
+      "one_scan": {
+        "correct": 68.8,
+        "needed": 80.0,
+        "nothing_wrong_left_alone": 30.0,
+        "needed2": 90.0,
+        "cases": 240
+      },
+      "two_scans_new_surfaces": {
+        "acceptable": 76.1,
+        "needed": 85.0,
+        "nothing_wrong_not_blamed": 43.0,
+        "needed2": 90.0,
+        "cases": 180
+      }
+    }
+  },
+  "prior_work": [
+    "Contact-mode baseline twin (120 lines, no tapping, no checks): shared/physics-b/BASELINE.md and tasks/2.7-frane/baseline/src/t27_afm_twin.py (moved into the repo 16 Dec; run on 14-15 Dec before the 16:30 start)",
+    "Earlier swarm replay of force correction (archive/swarm/karla-reports/reviews/22.md, before 16:30 CET on 15 Dec): 0/30 paired simulations passed both criteria; scored against another simulated loop, not the true surface",
+    "New after 15 Dec 16:30 CET: the new contact and tapping twin (afm_twin/ and its C kernels), all known-answer checks and trends, the offline page, the notebook, both diagnosis tests (failed), the comparison with published results"
+  ],
+  "credits": [
+    "Software: NumPy, SciPy, Matplotlib; Node.js only for the page-agreement test. Simulation only: no dataset and no pretrained model was used",
+    "Published results compared against (opened and read): R. Garcia and A. San Paulo, Phys. Rev. B 60, 4961 (1999); O. Sahin, arXiv:0712.2833; J. S. Villarrubia, J. Res. Natl. Inst. Stand. Technol. 102, 425 (1997), PMC4882144; B. Orun et al., arXiv:1204.3013 (reporting Albrecht et al., J. Appl. Phys. 69, 668 (1991)); Cleveland et al., Appl. Phys. Lett. 72, 2613 (1998) known only as cited by Sahin"
+  ],
+  "ai_tools": [
+    "Claude Code (Anthropic Claude models): designed and wrote the twin, checks, page, notebook, diagnosis tests and the paper facts"
+  ],
+  "status": "draft"
+}

@@ -1,0 +1,100 @@
+% Two pages maximum. Numbers come from ../submission.json and the task RESULTS.md only.
+% Agents fill figures, tables, lists, links and references. \owner{} slots are prose the task owner writes.
+\documentclass[10pt]{article}
+\usepackage{mic3}
+\title{Simulate AFM scanning (simulation only)}
+\author{Fabijan Pitlović, Frane TODO, Lovro TODO}
+\micTask{2.7}
+\micTeam{TODO team name}
+\micRepo{@@REPO@@}
+\micVideo{@@VIDEO@@}
+\begin{document}
+\maketitle
+
+% facts (Summary, 2-3 sentences, also the form description of at most 500 characters):
+%  - EVERYTHING IS SIMULATION; nothing was tested on a real instrument. Say so. The diagnosis of a bad scan from its images FAILED TWICE; do not present it as a result.
+%  - We built a runnable AFM twin in contact mode (Hertz contact, adhesion, feedback with piezo and delay, tip shape, drift) and tapping mode (driven cantilever, DMT force, lock-in amplitude and phase, amplitude feedback) with a small Python API, an offline page with sliders and a live force needle, an executed notebook and unit tests.
+%  - 25 written items (checks and formula predictions written before the runs): 19 pass, 6 fail (list in the Results table). Source: solutions/frane/results/summary_pass_fail.json; one command: uv run reproduce.py (about 2 min).
+\noindent\textbf{Summary.} \owner{problem, approach and headline result in 2--3 sentences (state simulation only); reuse as the form's 500-character description}
+
+\section{Problem}
+% facts:
+%  - Challenge 2.7: openly available programmable AFM twins are rarer than electron-microscopy ones; build a twin that predicts how the signal changes with sample or scan settings (tapping or contact; probe motion and forces, PID feedback, stiffness, adhesion; bandwidth and drift optional); runnable, Python API, show a parameter's effect (problems.md section 2.7, contact Boris Slautin).
+%  - Not scored by an official number. Our own earlier replay (swarm, 14-15 Dec) scored force correction against another simulated loop, not the true surface; 0/30 pairs passed; see RESULTS.md.
+%  - Existing work: coupled sample and instrument twin by the contact's group (arXiv 2607.05758, read by the research agent only as abstract/page); we did not build on it.
+\owner{what the microscope gives, why a twin must show cause and effect, and why a second twin needs written checks}
+
+\section{Approach}
+% facts (solutions/frane/README.md, afm_twin/):
+%  - Contact: Hertz force with constant adhesion, cantilever deflection lag, deflection noise, z piezo (2nd order) with delay, PI feedback, sphere-and-cone tip (geometric dilation), drift in x/y/z. C kernel with a slow pure-Python fallback.
+%  - Tapping: point-mass cantilever (k 3 N/m, f0 70 kHz, Q 120, A0 20 nm by default), van der Waals plus Hertz/DMT, optional contact viscosity, RK4 time stepping, lock-in amplitude/phase, amplitude feedback.
+%  - Checks first: known answers (resonance curve, phase far from the surface, energy balance, mean force = k mean x, time step), then one setting at a time against a formula written before the run (lag = slope x speed / gain, stability limit from a Nyquist calculation, edge width from the sphere profile, ring-up time 2Q/omega0, drift ramp).
+%  - Offline page: contact physics runs in the page (JavaScript port, agrees with Python to 1e-13), tapping tab shows 8 stored images; force needle with a limit.
+\owner{the twin in plain steps and the check-first method, matching Fig.~1}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1.pdf}
+  % facts: simulation only. Same synthetic sample (500 nm, nanoparticles and a 5 nm terrace), tip radius 10 nm. (a)(b) contact: height and per-pixel peak force (setpoint 2 nN). (c)(d) tapping: height and phase, setpoint ratio 0.8.
+  \caption{\owner{one-sentence caption} Simulation only.}
+\end{figure*}
+
+\section{Results}
+\begin{table}[h]
+  \centering\footnotesize\setlength{\tabcolsep}{2.4pt}
+  \begin{tabular}{@{}p{3.15cm}p{2.0cm}p{2.7cm}@{}}
+    \toprule
+    Item (written before the run) & Prediction & Simulated \\
+    \midrule
+    Contact and tapping lag, 27 runs & slope $\times$ speed / gain & within $3\times10^{-5}$ \\
+    Loop stability limit, 12 cases & Nyquist formula & within 1.5\,\% \\
+    Edge width, tip 10--100 nm & sphere profile & 2.6\,\% / 27\,\% \\
+    Ring-up time, 3 Q values & $2Q/\omega_0$ & within $3\times10^{-5}$ \\
+    Page vs Python & equal & $10^{-13}$ \\
+    \textcolor{negative}{Tapping energy check, 256 steps} & loss $<0.001$ & \textcolor{negative}{0.0126} (0.0009 at 1024) \\
+    \textcolor{negative}{Attractive/repulsive branches} & 95\,\% agree & \textcolor{negative}{94.3\,\%} \\
+    \textcolor{negative}{Gain slope on a real image} & $-1.3$ to $-0.7$ & \textcolor{negative}{$-0.42$} \\
+    \textcolor{negative}{Tapping force vs setpoint} & monotone & \textcolor{negative}{plateau} \\
+    \textcolor{negative}{Tapping phase vs stiffness} & falls & \textcolor{negative}{flat (wrong)} \\
+    \textcolor{negative}{Force vs adhesion} & rises & \textcolor{negative}{leaves contact} \\
+    \textcolor{negative}{Diagnosis, one scan} & $\geq$80\,\% & \textcolor{negative}{68.8\,\%} \\
+    \textcolor{negative}{Diagnosis, two scans} & $\geq$85\,\% & \textcolor{negative}{76.1\,\%} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Simulation only. 25 written items, 19 pass, 6 fail (red); the two diagnosis tests failed too and are not part of the 25. Baseline: the 14 Dec contact-only twin (@@BASELINE@@) had no written checks. Scorer: our scripts (\texttt{reproduce.py}); not an organizer score.}
+\end{table}
+% facts (results/*.json; solutions/frane/README.md has the full table):
+%  - Wins (all simulation): contact lag within 2e-7 (18 runs), tapping lag 3e-5 (9 runs), stability limit within 1.5 % at 7 stiffnesses and 5 loads, edge width 2.6 % contact / 27 % tapping (limit 30 %), ring-up 3e-5, drift ramp exact, page equals Python 1e-13 (a port check, not physics).
+%  - LOSSES, state plainly: tapping energy check with no loss 0.0126 vs 0.001 nN nm at 256 steps per period (post hoc 0.0037, 0.0009, 0.0002 at 512, 1024, 2048; the phase relation itself held to 0.001); branch classification 94.3 % vs 95 % (the 6 misses touch the surface with a net attractive force; post hoc force-based rule 106/106); hysteresis at A0 5 nm 0.145 vs 0.2; gain slope -0.42; force plateau at 3.7 nN; phase-vs-stiffness prediction wrong (energy balance fixes sin(phase)=A/A0); adhesion trend left contact.
+%  - Against published results (Garcia and San Paulo 1999): matches contact onset at A0 60 nm (0.975 vs 0.97 of A0), does NOT reproduce steplike transitions at 10 and 30 nm (twin: continuous). Sahin: attractive regime can contain intermittent contact, as in our 6 misses.
+%  - Diagnosis: one scan 68.8 % (80 needed), nothing wrong left alone 30 % (90); two scans on new surface types 76.1 % (85), 43 % (90), probe over force limit 6.1 % (5). Smooth surfaces read as a blunt tip. With the true cause the same advice would have cut height error (log ratio -1.03), so the advice works and the diagnosis does not.
+\owner{what the numbers mean, including every red row and where the twin disagrees with the literature}
+
+\begin{figure*}[!b]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2.pdf}
+  % facts: simulation only. (a) lag error on a ramp, simulated against slope x speed / gain: 18 contact runs and 9 tapping runs on the dashed identity line. (b) loop stability limit, simulated by bisection against the Nyquist calculation: 7 stiffnesses, 5 loads (setpoint, adhesion). (c) the one prediction I got wrong: with no energy loss the tapping phase does not fall with sample stiffness (flat at 53 deg) while the peak force rises 2.1 to 4.4 nN.
+  \caption{\owner{one-sentence caption} Simulation only.}
+\end{figure*}
+
+\section{Limits and next steps}
+% facts:
+%  - Simulation only; instrument constants (piezo, delay, noise), tip and sample values are assumed round numbers; point-mass first mode only; adhesion has no hysteresis; synthetic surfaces; no real scan.
+%  - Diagnosis from the images failed twice; the twin makes no such claim.
+%  - The one test that would settle the physics: compare simulated and measured amplitude-distance and phase-distance curves on one real cantilever and sample (Garcia and San Paulo show what to look for: steplike or smooth transitions).
+%  - Only with a new written rule and fresh cases: whether an extra scan can separate a blunt tip from a round surface.
+\owner{the honest limits and the one test that would settle them}
+
+\section{Disclosure and attribution}
+\begin{itemize}
+  \item \textbf{Before the official start (15 Dec, 16:30 CET):} a contact-only baseline twin (120 lines, no tapping, no checks, \texttt{physics-b}) and an earlier swarm replay of force correction (0/30 pairs passed). Everything else here is new, including both diagnosis tests.
+  \item \textbf{External code, data and models:} NumPy, SciPy, Matplotlib; no dataset, no pretrained model. Published results compared against, all opened and read: \cite{garcia1999,sahin2007,villarrubia1997,orun2012} (Cleveland et al., Appl.\ Phys.\ Lett.\ 72, 2613 (1998) only as cited by \cite{sahin2007}; Albrecht et al., J.\ Appl.\ Phys.\ 69, 668 (1991) only as reported in \cite{orun2012}).
+  \item \textbf{AI tools:} Claude Code (Anthropic Claude models) wrote the twin, checks, page, notebook, diagnosis tests and the facts for this paper.
+\end{itemize}
+
+\micLinks
+\small
+\nocite{mic3}
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}
