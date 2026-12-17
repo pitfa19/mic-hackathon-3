@@ -10,7 +10,7 @@ Correct scan drift, track individual defects and extract current versus voltage 
 
 **Local evidence** · Assignment gave the lowest repeat error on 45 shared trace pairs at 0.09021 nA, versus 0.10058 for discovery and 0.10302 for tracking.
 
-In blind simulations, tracking retained all 11 moved sites and separated all 11 visibly different replacements. Both methods joined all three indistinguishable replacements. Tracking scored 0.9460 pair F1 against a 0.9810 target. Physical identity remains unresolved. The return scan favored tracking after refitting.
+On 50 blind synthetic movies the planned three-way vote scored 0.95304 pair F1. Geometry plus drift scored 0.95979 against 0.94727 for the prior tracker. It kept 42 of 42 moves and joined 2 of 42 replacements. All methods missed 0.981. Physical identity remains unresolved.
 
 Last review [29](../../archive/swarm/karla-reports/reviews/29.md) · blocked or inconclusive.
 
@@ -24,7 +24,7 @@ The first field contains 82 scans, two at each of 41 voltages from −2 to +2 V.
 
 ## Reproduction
 
-Run python3 check.py in solutions/validation and solutions/tracking. Open solutions/tracking/evidence.html for current curves. The blind inputs remain on the mini.
+Run python3 validation/verify_tables.py in solutions/identity for the new synthetic comparison. Run python3 check.py in solutions/validation and solutions/tracking for earlier results and open solutions/tracking/evidence.html for current curves.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.24 /absolute/new/folder`. External inputs are separate.
 
