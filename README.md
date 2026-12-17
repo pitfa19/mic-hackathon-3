@@ -2,9 +2,9 @@
 
 [Team split](TEAM.md) · [Fabijan](team/FABIJAN.md) · [Frane](team/FRANE.md) · [Lovro](team/LOVRO.md) · [Source guide](SOURCES.md) · [Original brief](shared/brief/problems.md)
 
-![Team 3 done, 2 in progress, 27 reviewed, 7 open, 21 waiting. Fabijan 3 done, 0 in progress, 8 reviewed, 2 open, 7 waiting. Frane 0 done, 2 in progress, 8 reviewed, 3 open, 7 waiting. Lovro 0 done, 0 in progress, 11 reviewed, 2 open, 7 waiting](team/progress.svg)
+![Team 3 done, 3 in progress, 27 reviewed, 6 open, 21 waiting. Fabijan 3 done, 0 in progress, 8 reviewed, 2 open, 7 waiting. Frane 0 done, 3 in progress, 8 reviewed, 2 open, 7 waiting. Lovro 0 done, 0 in progress, 11 reviewed, 2 open, 7 waiting](team/progress.svg)
 
-**In progress** · Frane [1.14](tasks/1.14-frane/), [2.10](tasks/2.10-frane/)
+**In progress** · Frane [1.14](tasks/1.14-frane/), [2.10](tasks/2.10-frane/), [3.19](tasks/3.19-frane/)
 
 **Done** · Fabijan [1.20](tasks/1.20-fabijan/), [1.24](tasks/1.24-fabijan/), [1.25](tasks/1.25-fabijan/)
 
@@ -114,7 +114,7 @@ Archived local checks reached a gain or a reproducible negative on **30 distinct
 | [3.16 Locate the AFM tip](tasks/3.16-frane/) | Frane | Deferred | [Blocked](tasks/3.16-frane/RESULTS.md) | P2 · high | Synthetic grid search averaged 0.409 model units over 100 trials with 36 contacts each. |
 | [3.17 Navigate vertical AFM surfaces](tasks/3.17-frane/) | Frane | Deferred | [Blocked](tasks/3.17-frane/RESULTS.md) | P2 · high | Synthetic wall with 300 points and 583 triangles yielded 0.00125 model-unit wall error. |
 | [3.18 AtomFab fabrication policy](tasks/3.18-lovro/) | Lovro | Paused | [Preliminary](tasks/3.18-lovro/RESULTS.md) | P0 · medium | Lovro’s fenced hexagon 176/200 vs graph planner 166/200 and greedy 136/200 on paired simulations |
-| [3.19 When to stop SEM imaging](tasks/3.19-frane/) | Frane | Paused | [Preliminary](tasks/3.19-frane/RESULTS.md) | P0 · medium | Frane’s rule accepted 10/12. Error 1.68 percentage points, zero wrong accepts, 3.91M cost per region. |
+| [3.19 When to stop SEM imaging](tasks/3.19-frane/) | Frane | In progress | [Preliminary](tasks/3.19-frane/RESULTS.md) | P0 · medium | On 124 unused BSE pairs of the same 12 regions: frozen rule cuts error from 5.12 to 3.32 pp at 75% answered (cost 5.11 vs 12.26 M us for always slow; beats random p=0.037), but 18% wrong accepts (17/93) FAILS our 5% safety limit (12/17 at 5 kV). Earlier 12-region Helios NanoLab 10 kV check: 1.68 pp, 10/12 answered, 0 wrong of 10. |
 | [3.20 Reliable holographic phase measurements](tasks/3.20-fabijan/) | Fabijan | Paused | [Negative](tasks/3.20-fabijan/RESULTS.md) | P2 · high | Gradient policy accepted 0/6 synthetic scenes. Vacuum error rose from 0.00930 to 0.02293 rad. |
 | [3.21 TwinLitho dose optimization](tasks/3.21-lovro/) | Lovro | Paused | [Replayed gain](tasks/3.21-lovro/RESULTS.md) | P0 · medium | Nominal overlap 0.3198 to 0.9922 on 12 layouts in replay. Lovro reports 0.993 on his branch. |
 | [3.22 Browser-based virtual TEM agent](tasks/3.22-fabijan/) | Fabijan | Paused | [Preliminary](tasks/3.22-fabijan/RESULTS.md) | P1 · medium | Mini recorded 9/10 automated successes, including 9/9 revised starts in one UCF scenario |

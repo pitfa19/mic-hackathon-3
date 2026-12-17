@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-Frane’s rule accepted 10/12. Error 1.68 percentage points, zero wrong accepts, 3.91M cost per region.
+On 124 unused BSE pairs of the same 12 regions: frozen rule cuts error from 5.12 to 3.32 pp at 75% answered (cost 5.11 vs 12.26 M us for always slow; beats random p=0.037), but 18% wrong accepts (17/93) FAILS our 5% safety limit (12/17 at 5 kV). Earlier 12-region Helios NanoLab 10 kV check: 1.68 pp, 10/12 answered, 0 wrong of 10.
 
-Always low scored 2.40 points with one wrong accept. Always high scored 1.62 at 10.91M cost and full coverage. Models excluded the test specimen, but the decision rule was chosen after seeing errors. One region drives much of the benefit.
+All 774 image/mask pairs in Zenodo 21931379 share 12 masks of the same 12 regions (3 states of one HCCI alloy), so this tests new microscopes, voltages and detectors, NOT new samples. Frozen rule passed coverage (75%, CI 54-94%) and beat equal-cost random (4.78 pp, diff -1.46 pp, CI -2.88 to -0.34, region-exchange p=0.037; within-state -1.24 pp), at under half the cost of always slow (5.11 vs 12.26 M us, always slow MAE 2.83 pp, 17% wrong). Safety FAILED: 17 of 93 accepted (18%, CI 9-29%) exceeded 5 pp error (16/17 accepted straight from quick image; 12/17 at 5 kV; 8/17 on VEGA3). Post-hoc, excluding 5 kV and VEGA3 left 2/44 wrong (5%, 1.82 pp). Familiarity (S7) barely hit AUC 0.71 for quick error above 3 pp (p=0.008), fell to 0.62 without the 3 regions that inspired it (disagreement 0.81), scored 0.60 for errors above 5 pp, missed 5 kV, and failed to help the rule (version F unchanged; version C cut coverage to 60%, raised cost 32% and wrong share to 20%). Reference masks were not systematically too wide (mean -2.82 pp, 2/12 positive). Exploratory SE (128 pairs): 1.58 pp, 69% answered, 3/88 wrong; InLens (105 pairs): 3.48 pp, 11/71 wrong. Earlier 12-region Helios NanoLab 10 kV check (next to this): 1.68 pp state-avg, 10/12 accepted, 0 wrong, cost 3.91 vs 10.91 M us (starter baselines 14.26-20.97 pp).
 
 Last review [02](../../archive/swarm/karla-reports/reviews/02.md) · blocked or inconclusive.
 
@@ -12,11 +12,17 @@ Last review [02](../../archive/swarm/karla-reports/reviews/02.md) · blocked or 
 
 [Solutions](../../tasks/3.19-frane/solutions) · [Research](../../tasks/3.19-frane/research) · [Frane](../../tasks/3.19-frane/solutions/frane) · [dl4em notes](../../shared/dl4em/BASELINE.md)
 
-- [shared/dl4em/BASELINE.md](../../shared/dl4em/BASELINE.md)
 - [tasks/3.19-frane/solutions/frane/README.md](../../tasks/3.19-frane/solutions/frane/README.md)
+- [tasks/3.19-frane/solutions/frane/reproduce.py](../../tasks/3.19-frane/solutions/frane/reproduce.py)
+- [tasks/3.19-frane/solutions/frane/full_test/PLAN.md](../../tasks/3.19-frane/solutions/frane/full_test/PLAN.md)
+- [tasks/3.19-frane/solutions/frane/full_test/PLAN_sha1.txt](../../tasks/3.19-frane/solutions/frane/full_test/PLAN_sha1.txt)
+- [tasks/3.19-frane/solutions/frane/full_test/results/summary.json](../../tasks/3.19-frane/solutions/frane/full_test/results/summary.json)
+- [tasks/3.19-frane/solutions/frane/full_test/results/per_image.json](../../tasks/3.19-frane/solutions/frane/full_test/results/per_image.json)
+- [tasks/3.19-frane/solutions/frane/full_test/results/maskdiag.json](../../tasks/3.19-frane/solutions/frane/full_test/results/maskdiag.json)
 - [tasks/3.19-frane/solutions/frane/policy.py](../../tasks/3.19-frane/solutions/frane/policy.py)
 - [tasks/3.19-frane/solutions/frane/policy.json](../../tasks/3.19-frane/solutions/frane/policy.json)
 - [tasks/3.19-frane/solutions/frane/roi_results.csv](../../tasks/3.19-frane/solutions/frane/roi_results.csv)
+- [shared/dl4em/BASELINE.md](../../shared/dl4em/BASELINE.md)
 - [archive/swarm/results.jsonl](../../archive/swarm/results.jsonl)
 - [tasks/3.19-frane/research/experiments/3.19-r2.md](../../tasks/3.19-frane/research/experiments/3.19-r2.md)
 
