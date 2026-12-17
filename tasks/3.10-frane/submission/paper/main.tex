@@ -1,0 +1,104 @@
+% Two pages maximum. Numbers come from ../submission.json and solutions/frane/results (rebuilt by `python3 reproduce.py`).
+% Agents fill figures, tables, lists, links and references. The red slots are prose the task owner writes.
+\documentclass[10pt]{article}
+\usepackage{mic3}
+\title{Detect probe wear during scanning (simulated damage)}
+\author{Fabijan Pitlović, Frane TODO, Lovro TODO}
+\micTask{3.10}
+\micTeam{TODO team name}
+\micRepo{@@REPO@@}
+\micVideo{@@VIDEO@@}
+\begin{document}
+\maketitle
+
+% facts (Summary, 2-3 sentences, also the form description of at most 500 characters):
+%  - ALL TIP DAMAGE IS SIMULATED (the organisers' simulator). Nothing was tested on a real tip crash. Say so in the first sentence.
+%  - The alarm reads an AFM scan one line at a time (trace and retrace) and never looks at a later line: a small causal network trained only on simulated scans, one threshold set before scoring.
+%  - Scored once on the 50 public validation scans, after code and weights were frozen: 35 of 40 damaged scans caught (2 early, 3 missed), mean delay 74.5 lines [34.6, 124.5], median 3 [3, 24.5]; 1 of 10 clean scans alarmed. Organisers' baseline on the same scans: 16 of 40, mean 283.2, median 184.
+%  - Wording to use: "clearly better than the organisers' baseline (35 vs 16 of 40, mean delay 74.5 vs 283.2 lines); about level with the best public entry we found (33 of 40, their own number, not rerun, p = 0.76)". Never "ahead".
+%  - Two limits belong in the summary: the median of 3 lines needs an abrupt onset (10-line onset: 18.5, 50-line: 42), and one glitch line on a clean scan raises a false alarm in 53 % of 120 new simulated scans (64 of 120).
+%  - Source: solutions/frane/results/final_scores.json, baseline.json, robustness_records.json; one command: python3 reproduce.py
+\noindent\textbf{Summary.} \owner{problem, approach and headline result in 2--3 sentences (say simulated damage); reuse as the form's 500-character description}
+
+\section{Problem}
+% facts:
+%  - A tip can break, go blunt or pick up debris during a scan. The challenge (3.10, Auburn) wants an online alarm that uses as few lines after the onset as possible, while at most 5 % of clean scans alarm. A scan is 1024 lines of trace and retrace height, at 1 or 5 nm per pixel.
+%  - Score: mean and median lines from the true onset to the alarm. An alarm before the onset (early) or none (missed) costs the rest of the scan. Also scored: damage type (macro-F1 over 5 classes) and tip radius error (nm).
+%  - Four damage types, all made by the organisers' dilation simulator (tip model of Villarrubia 1997): gradual blunting, abrupt fracture, double tip, debris pickup. 150 public training scans, 50 public validation scans (10 per type), 50 hidden test scans.
+%  - Hard part: the surface is unknown, so a change of the tip must be told apart from a change of the surface. An alarm rule that is too nervous alarms on clean scans; one that is too careful waits hundreds of lines.
+%  - Organisers' baseline (their detector, their scorer, validation): 16 of 40 caught, 1 early, 23 missed, mean 283.2, median 184, macro-F1 0.25.
+\owner{what the microscope gives, what the organisers score, why it is hard}
+
+\section{Approach}
+% facts (src/linenet.py, src/detector.py, results/freeze.json, PLAN_V2.md in the work folder):
+%  - Alarm = a causal convolutional network on the raw lines plus a recurrent unit (GRU) with a memory of earlier lines. Per line it sees 9 channels: height change since the previous line (two channels), change along the line, trace minus retrace, height relative to the line median, line noise level, pixel-size flag. Every filter reaches back only 0, d and 2d lines (d = 1 up to 32). Output: probability that the tip has changed by now. The first 48 lines never alarm.
+%  - Trained only on about 74,000 simulated scans (organisers' simulator, plus our own rough, DNA-like and drifting surfaces), with the onset at a random line and fresh noise each time. Damage type and tip radius come from three small separate models.
+%  - One improvement round, planned in writing before it was run: version 1 (127 hand-made numbers per line) against version 2 (this network) on 320 damaged and 320 clean NEW simulated scans: mean delay 65.1 against 147.7 lines (difference -82.6 [-104.2, -61.5]), caught 283 against 227. A stress test then showed alarms on 24.5 % of rough and 28 % of drifting clean scans, so one amended retraining followed (plan written before; one checkpoint picked from several on simulated development sets).
+%  - Threshold: official rule = at most 2 of the 40 public clean scans alarm (tau 0.5036). Strict variant = at most 38 of 1,000 NEW simulated clean scans alarm (tau 0.4377, exact upper 95 % limit 4.95 %). Both fixed in code before the final run; both reported.
+%  - Order: plan, development on simulated and training scans, gate, calibration, freeze (SHA-256), causality audit, one final scoring of the 50 validation scans.
+%  - Causality was checked three ways: cutting a scan at a line and filling the rest with garbage leaves the earlier scores bit-identical; passing 300 instead of 1024 lines changes nothing; streaming and whole-scan network agree to 2e-7. Tests: solutions/frane/tests.
+\owner{the method in plain steps, matching Fig.~1}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.99\textwidth]{figures/fig1.pdf}
+  % facts: simulation only, our own runs of the organisers' simulator on an analytic surface (beads, 1 nm per pixel). The five scans are the FIRST scans of the robustness sample (scan 1 of 160 damaged, scan 0 of 120 clean), not picked. Panels 1-3 are the same fracture scan with the tip change in 1, 10 or 50 lines; the alarm comes 3 lines after an abrupt change and does not come in this scan when the change is spread over 10 or 50 lines. Panels 4-5: a clean scan, then the same scan with a 2 nm step on 300 pixels of one line (both channels), which raises an alarm on that line.
+  \caption{\owner{one-sentence caption} Simulation only. Our own simulator runs, first scans of the sample (not picked). Left to right: the same fracture with the tip change in 1, 10 and 50 lines, then a clean scan without and with one 2\,nm glitch line. Dashed: true change, line: alarm, grey line: alarm limit.}
+\end{figure*}
+
+\section{Results}
+\begin{table}[t]
+  \centering\footnotesize\setlength{\tabcolsep}{3pt}
+  \input{figures/table1.tex}
+  \caption{Simulated damage. 50 public validation scans (40 damaged, 10 clean), scored once after the freeze with the organisers' scorer, which also ran the baseline. Official rule: at most 2 of 40 public clean scans alarm; strict: at most 38 of 1,000 new simulated clean scans. \textsuperscript{*}Self-reported, same rule, not rerun. Ours: mean 74.5 [34.6, 124.5], median 3 [3, 24.5] (95\,\% bootstrap). Mean difference to the baseline $-208.7$ [$-282.0$, $-142.1$]. 35 vs 33 of 40: Fisher $p=0.76$.}
+\end{table}
+% facts (final_scores.json, baseline.json, report.py; out/tables.md after python3 reproduce.py):
+%  - Plain reading: clearly better than the organisers' baseline (35 vs 16 of 40; paired mean-delay difference -208.7 [-282.0, -142.1] lines; Fisher p = 1.7e-5). About level with uegn/hackathon-project (33 of 40, their own number, not rerun; Fisher p = 0.76; our mean-delay interval contains their 112.7). Their median delay is a little lower (2.5 against our 3). AIxiaolong275 (26 of 40, p = 0.034 unpaired, no correction) has the better tip radius error (6.0 nm against our 7.2 nm [4.9, 10.1]). Never write "ahead".
+%  - By damage type on validation (10 each): blunting 9 caught, mean 96, median 99; fracture 9, 24, 3; double tip 8, 130, 3; debris 9, 48, 3. Macro-F1 0.82 [0.69, 0.92] (baseline 0.25). Radius error 7.2 nm [4.9, 10.1] (baseline 12.1). On 320 new simulated scans double tips are the weakest type: 75 % caught against 93 % for each other type.
+%  - Where the alarms are: 40 public clean scans (30 train + 10 validation): official rule 2 alarms, both on outside images: SimuScan 2 of 4, afMLevel 0 of 2, analytic surfaces 0 of 34. Strict limit: 3 of 40. Real DNA (afMLevel) public training scans: 3 of 8 caught, mean delay 325; the 3 validation DNA scans: all caught. SimuScan damaged scans, validation and training: 6 of 10 caught.
+%  - Validation scans 0-19 (used in older repo work): 11 of 14 caught, 1 of 6 clean scans alarmed; scans 20-49: 24 of 26, 0 of 4. The first group is the harder one: leakage would give the opposite.
+%  - ROBUSTNESS TABLE (Table 2), made AFTER the final result, on new simulated scans (seeds 970000 and up) and public training scans only, detector, weights and thresholds frozen; plan written before in ROBUSTNESS_PLAN.md. Checks passed first: our fast scan generator equals the organisers' simulate_scan (difference 0), whole-scan network equals streaming (2e-7).
+%    Onset speed (120 abrupt-type scans = fracture, double tip, debris; the same scans in each row): caught 108, 90, 89 of 120 for a change in 1, 10, 50 lines; mean delay 63, 153, 170; median 3, 18.5, 42 (95 % intervals: median 3 [3, 3], 18.5 [13.5, 32.0], 42 [31.0, 53.5]). All 160 scans: median 3, 24.5, 42. Delay within 5 lines: 98 scans at 1 line, 22 at 10, 3 at 50. Double tip suffers most: median 3, 145.5, 199.5 and caught 31, 22, 21 of 40; debris median 3, 13, 31; fracture 3, 18.5, 29; gradual blunting unchanged (43, 39 of 40). Still, every row is better than the baseline's mean of 283 on validation (different scans, so only a rough comparison).
+%    SAY PLAINLY: a median of 3 lines needs an abrupt onset (the network looks at 3 lines); one glitch line on a clean scan often raises a false alarm. A 2 nm step on 300 pixels of one line alarms 64 of 120 clean simulated scans (53 %, 95 % interval 44 to 62 %; strict threshold 70 of 120) and 14 of 30 public clean training scans. The independent review found the same on smaller samples (21 of 30 simulated, 13 of 30 public). Smaller glitches too: 0.5 nm 42 of 120 (35 %), 1 nm 55 (46 %), 5 nm 80 (67 %). Control without change: 2 of 120.
+%    Holds: slow height drift (0.02 nm per line) 2 of 120, slow sideways drift (0.15 pixel per line) 2 of 120, rough procedural textures 3 of 120 (strict: 4, 5, 6 of 120; the 5 % target is within the interval for rough textures at the strict limit: 5.0 % [1.9, 10.6]). Rough textures come from the same generator family the network was trained on, so this is not an out-of-family test. Damaged flat surface: 0 of 120 alarms (and 0 of 120 clean flat): without features there is nothing to see.
+%  - Public training clean scans (30, streamed through the network like the organisers' harness): 1 alarm at the official threshold and 2 at the strict one, equal to the final run's saved results. With one 2 nm glitch line: 14 of 30 (47 %) and 15 of 30. Small sample.
+\owner{what the numbers mean, including where the method loses}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.99\textwidth]{figures/fig2.pdf}
+  \caption{Simulated damage. (a) Final validation result, scored once; mean | median delay in lines; \textsuperscript{*}self-reported, not rerun. (b)--(c) Made after the final result on new simulated scans, detector frozen: delay of the 120 abrupt-type damaged scans against how fast the tip changes, and clean scans with an alarm (official threshold; exact 95\,\% intervals~\cite{clopper1934}).}
+\end{figure*}
+
+\begin{table}[t]
+  \centering\footnotesize\setlength{\tabcolsep}{3pt}
+  \input{figures/table2.tex}
+  \caption{Robustness, made \emph{after the final result}. New simulated scans (seeds from 970000), frozen detector. Same 120 abrupt-type scans in each damaged row; glitch = a step on 300 pixels of one line. Intervals: \texttt{out/tables.md}.}
+\end{table}
+
+\section{Limits and next steps}
+% facts (README.md of solutions/frane; REVIEW notes):
+%  - Simulated damage only. The 40 damaged validation scans have simulated tip changes, one simulator, abrupt changes at one line for three of four types. Nothing says how the alarm does on a real tip crash.
+%  - 50 scans are few: 1 false alarm in 10 clean scans fits a true rate anywhere from 0.3 % to 44.5 % (95 % interval). The 5 % promise (38 of 1,000, upper limit 4.95 %) holds for the average mix of the organisers' analytic surfaces only. Strict-threshold alarm rates on new simulated clean scans: circular fibres 7.8 %, linear fibres 5.4 %, bacteria 6.6 %, rough textures 7.0 % (14 of 200), sideways drift 7.5 % (9 of 120); on outside images 2 of 6 public clean scans.
+%  - Weak on real-image surfaces: real DNA (afMLevel) training scans 3 of 8 caught; both official alarms among the 40 public clean scans are on outside images (2 of 6; 0 of 34 on analytic surfaces).
+%  - Weakest damage type: double tips (75 % caught on 320 new simulated scans, 8 of 10 on validation; slow or spread-out onsets lose most of them: 21 of 40 at a 50-line onset).
+%  - Not a clean test: 20 of the 50 validation scans were used in older repo work (the baseline was scored on them; labels read). The detector never saw them before the final run. One checkpoint was picked from several (netC, netD at step 1500, netE, averages) on simulated development sets; public training scans (4 looks) entered the keep-or-drop rule between version 1 and version 2. The final run was done once; its first attempt crashed before any scan was opened (a missing package).
+%  - Whether training on the organisers' simulator is allowed is an open question to them (draft not sent). It decides whether this entry is eligible. Also open: whether mean or median delay decides the ranking.
+%  - Surface reconstruction after the onset was not scored again for version 2 (the first version: 3.0 nm surface error on simulated scans, 10.7 nm tip radius there). Validation radius error 7.2 nm covers 20 scans with blunting or fracture.
+%  - A 90-degree rescan was tried in the simulator only: no gain, and the 48 extra lines raised the delay. Not used.
+%  - Next steps that settle it: test on real clean scans with spikes and on real tip damage (the validation scans are used up); train with glitch lines and slow onsets and test on new simulated scans only; ask the organisers the two questions above.
+\owner{the honest limits and the one test that would settle them}
+
+\section{Disclosure and attribution}
+\begin{itemize}
+  \item \textbf{Before the official start (15 Dec, 16:30 CET):} the organisers' baseline run on the first 20 validation scans and a review of that work (labels read; variants with zero clean alarms caught 1 of 14 events), so 20 of the 50 validation scans were used in older repo work. New since: the detector, its training and calibration, one gate, one amendment, one final scoring and the robustness table. One checkpoint was picked from several; public training scans took part in that choice.
+  \item \textbf{External:} the organisers' challenge package (simulator, scorer, baseline, 250 scans)~\cite{challenge310}, tip dilation as in~\cite{villarrubia1997}; outside images from afMLevel~\cite{afmlevel,pyne2021,diggines2024} (CC BY 4.0) and SimuScan (licence not stated); public entries only by their own reported numbers~\cite{uegn,aixiaolong}. NumPy~\cite{harris2020}, SciPy~\cite{virtanen2020}, PyTorch~\cite{paszke2019}, Matplotlib. Weights trained by us; no pretrained model.
+  \item \textbf{AI tools:} Claude Code (Anthropic Claude models) built version 2, the single final scoring, the robustness table and this package; an independent Claude review checked numbers and causality; version 1 came from an earlier agent session (tool to be named by the owner).
+\end{itemize}
+
+\micLinks
+\footnotesize
+\nocite{mic3}
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}

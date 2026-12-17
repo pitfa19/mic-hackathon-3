@@ -24,7 +24,7 @@ def style():
     matplotlib.rcParams.update({
         "font.family": "sans-serif", "font.sans-serif": ["Helvetica Neue", "Helvetica", "Arial", "DejaVu Sans"], "font.size": 7,
         "axes.titlesize": 7.5, "axes.labelsize": 7, "axes.edgecolor": C["ink"], "axes.labelcolor": C["ink"], "axes.spines.top": False,
-        "axes.spines.right": False, "xtick.color": C["muted"], "ytick.color": C["muted"], "text.color": C["ink"], "axes.linewidth": 0.6,
+        "axes.spines.right": False, "axes.grid": False, "xtick.color": C["muted"], "ytick.color": C["muted"], "text.color": C["ink"], "axes.linewidth": 0.6,
         "xtick.major.width": 0.5, "ytick.major.width": 0.5, "xtick.major.size": 2.5, "ytick.major.size": 2.5, "pdf.fonttype": 42,
         "figure.facecolor": "white", "axes.facecolor": "white", "savefig.dpi": 300, "savefig.bbox": "tight",
     })
@@ -39,7 +39,7 @@ def example_panels():
 def fig1(res_dir=report.RES):
     z = np.load(Path(res_dir) / "example_scans.npz")
     tau = float(z["tau_official"])
-    fig = plt.figure(figsize=(PAGE, 2.75))
+    fig = plt.figure(figsize=(PAGE, 2.2))
     gs = fig.add_gridspec(1, 10, width_ratios=[1, .5] * 5, wspace=.12, left=.04, right=.995, top=.86, bottom=.08)
     for k, (title, key, damaged, glitch) in enumerate(example_panels()):
         im, p = z[f"{key}_image"].astype(float), z[f"{key}_p"]
@@ -88,7 +88,7 @@ def fig1(res_dir=report.RES):
 
 def fig2(N):
     R = N["robustness"]
-    fig = plt.figure(figsize=(PAGE, 2.5))
+    fig = plt.figure(figsize=(PAGE, 2.15))
     ax = [fig.add_axes([.125, .17, .20, .64]), fig.add_axes([.435, .17, .15, .64]), fig.add_axes([.765, .17, .225, .64])]
     # (a) caught / early / missed
     a = ax[0]

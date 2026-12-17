@@ -33,7 +33,7 @@ def setup(swarm):
     import torch
     torch.set_num_threads(1)
     from detector import WARMUP, _models
-    from linenet import channels
+    from linenet import Stream, channels
     import simfast
     from sim_dataset import CLASSES, EXTRA_SURFACE_KINDS, SURFACE_KINDS, generate_any_surface
     from simulator.tips import sample_tip_schedule, tip_schedule
@@ -51,6 +51,18 @@ def alarm_scores(tr, rt, pitch):
         s = net(torch.from_numpy(c)[None])[0, :, 0].numpy().astype(np.float64)
     p = 1 / (1 + np.exp(-np.clip(s, -60.0, 60.0) / 2.0))
     p[:WARMUP] = 0.0
+    return p
+
+
+def alarm_scores_stream(tr, rt, pitch):
+    """Same scores, fed line by line through the streaming network (the form the organisers' harness uses).
+    Used for the public training scans: the official threshold sits one float above the second-highest clean peak
+    there, so a 1e-7 difference between the two forms would flip a borderline scan."""
+    g = _G
+    st = g["Stream"](g["net"], pitch)
+    logit = np.array([float(st.step(tr[y], rt[y])[0]) for y in range(tr.shape[0])])
+    p = 1 / (1 + np.exp(-np.clip(logit, -60.0, 60.0) / 2.0))
+    p[:g["WARMUP"]] = 0.0
     return p
 
 
@@ -191,9 +203,9 @@ def task_pub(i):
     j = clean[i]
     pitch = meta[j]["pitch"]
     tr0, rt0 = np.array(x[j, 0], np.float32), np.array(x[j, 1], np.float32)
-    recs = [record("E_none", i, alarm_scores(tr0, rt0, pitch), cls=0, onset=-1, kind=meta[j].get("source", "public"), pitch=pitch)]
+    recs = [record("E_none", i, alarm_scores_stream(tr0, rt0, pitch), cls=0, onset=-1, kind=meta[j].get("source", "public"), pitch=pitch)]
     tr, rt = perturb(tr0, rt0, "glitch", np.random.default_rng([SEED0 + 5000 + i, 12345]), 2.0)
-    recs.append(record("E_glitch2nm", i, alarm_scores(tr, rt, pitch), cls=0, onset=-1, kind=meta[j].get("source", "public"), pitch=pitch))
+    recs.append(record("E_glitch2nm", i, alarm_scores_stream(tr, rt, pitch), cls=0, onset=-1, kind=meta[j].get("source", "public"), pitch=pitch))
     return recs
 
 

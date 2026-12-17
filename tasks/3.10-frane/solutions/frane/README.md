@@ -54,7 +54,7 @@ for trace_row, retrace_row in scan_lines:                # in scan order
 
 ## Rebuild every number and figure
 
-`python3 reproduce.py` reads only `results/` (compact saved results, no scans) and writes `out/numbers.json`, `out/tables.md` and `out/figures/`. It prints 18 checks: our recomputation against the values the original runs wrote down (35/2/3, means and intervals, baseline 16/1/23, calibration 38 of 1,000, gate result, per-source counts, robustness sizes). Exit code 1 on any mismatch.
+`python3 reproduce.py` reads only `results/` (compact saved results, no scans) and writes `out/numbers.json`, `out/tables.md` and `out/figures/`. It prints 19 checks: our recomputation against the values the original runs wrote down (35/2/3, means and intervals, baseline 16/1/23, calibration 38 of 1,000, gate result, per-source counts, robustness sizes). Exit code 1 on any mismatch.
 
 It does **not** rerun the validation scoring. That ran once, after the freeze, and never again.
 

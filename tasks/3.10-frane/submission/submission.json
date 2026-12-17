@@ -1,0 +1,73 @@
+{
+  "problem_number": "3.10",
+  "title": "Detect probe wear during scanning",
+  "description": "",
+  "modality_tags": [
+    "SPM/AFM",
+    "Digital Twin",
+    "Student team"
+  ],
+  "keywords": [
+    "atomic force microscopy",
+    "tip wear",
+    "tip degradation",
+    "online change detection",
+    "streaming detector",
+    "false-alarm control",
+    "causal neural network",
+    "simulation-trained"
+  ],
+  "links": {
+    "repo": "",
+    "video": "",
+    "paper": ""
+  },
+  "results_commit": "249f07a",
+  "headline": {
+    "metric": "damaged validation scans caught of 40 when at most 2 of the 40 public clean scans may alarm (higher is better); damage is simulated",
+    "baseline": 16,
+    "ours": 35,
+    "cases": "50 public validation scans (40 damaged, 10 clean), simulated tip damage, scored once after the freeze of code and weights (SHA-256 in solutions/frane/results/freeze.json)",
+    "scorer": "the organisers' evaluation harness (score.py, their calibrate rule and latency definition); the baseline is their BaselineDetector run by us with the same scorer on the same scans",
+    "mean_delay_lines": {
+      "ours": 74.45,
+      "baseline": 283.175,
+      "paired_diff": "-208.7 [-282.0, -142.1] lines",
+      "ours_interval": "[34.6, 124.5]"
+    },
+    "median_delay_lines": {
+      "ours": 3.0,
+      "baseline": 184.0,
+      "ours_interval": "[3.0, 24.5]"
+    },
+    "early_missed": {
+      "ours": "2 early, 3 missed",
+      "baseline": "1 early, 23 missed"
+    },
+    "clean_validation_alarms": "1 of 10 (95 % interval 0.3 to 44.5 %) for both thresholds",
+    "public_clean_alarms": "2 of 40 at the organisers' rule, 3 of 40 at our strict limit; both official alarms on outside images (2 of 6; 0 of 34 on analytic surfaces)",
+    "wording": "clearly better than the organisers' baseline (35 vs 16 of 40, mean delay 74.5 vs 283.2 lines); about level with the best public entry we found (33 of 40, their own number, not rerun, Fisher p = 0.76). Never 'ahead'.",
+    "public_entries_self_reported": {
+      "uegn/hackathon-project": "33 caught, 1 early, 6 missed, mean 112.7, median 2.5",
+      "AIxiaolong275 detector v6": "26 caught, 2 early, 12 missed, mean 200.25, median 168.5"
+    },
+    "robustness_after_the_final_result": "solutions/frane/results/robustness_records.json (new simulated scans seeds 970000+, 30 public training scans); table in out/tables.md after python3 reproduce.py; plan in solutions/frane/ROBUSTNESS_PLAN.md"
+  },
+  "prior_work": [
+    "14-15 Dec, before the 15 Dec 16:30 Zagreb start: the organisers' baseline detector run on the first 20 validation scans (tasks/3.10-frane/baseline/scripts/wear.py, shared/active-b/BASELINE.md section 3.10: 7 valid, 7 missed, 1 false alarm in 6 clean scans, mean 308.6 lines) and swarm review 33 (archive/swarm/karla-reports/reviews/33.md): so 20 of the 50 validation scans were used in older repo work, and the file manifest_val.json (labels) was read then. Variants of that radius rule with zero clean alarms detected 1 of 14 events.",
+    "New since 15 Dec 16:30 (17 Dec): the whole detector in solutions/frane: causal line network trained on about 74,000 simulated scans, three small type and radius models, thresholds from the public clean scans and from 1,000 new simulated clean scans, one gate (version 1 against version 2, 320 + 320 new simulated scans), one amendment after a stress test on simulated rough and drifting scans, one final scoring of the 50 validation scans, and the robustness table made after that result.",
+    "Choices before the freeze that the reader should know: one checkpoint was picked from several (netC, netD at step 1500, netE and averages) on simulated development sets, and public training scans (4 looks) entered the keep-or-drop rule between version 1 and version 2. The validation scan images were not looked at before the single final run, and nothing in the detector, weights or thresholds changed after it."
+  ],
+  "credits": [
+    "Challenge 3.10 package of the organisers (Auburn University, lead Mohtadin Hashemi): digital-twin simulator, evaluation harness (score.py), baseline detector, 150 training and 50 validation scans, and the rules used here. Not copied into our public repo.",
+    "Outside images inside the public scans: afMLevel (Heath-AFM-Lab/afMLevel-data on Hugging Face, doi 10.57967/hf/11026, CC BY 4.0; primary data Pyne et al. 2021, Nature Communications 12, 1053, doi 10.1038/s41467-021-21243-y, and Whittle et al. 2024, doi 10.1039/D4CP01795A) and SimuScan v0.1.0 (named in the organisers' spec, licence not stated in the package). No outside image is shown or stored in our repo.",
+    "Methods cited: Villarrubia 1997 (tip dilation, J. Res. NIST 102, 425), Clopper and Pearson 1934 (exact binomial interval).",
+    "Public entries compared by their own reported numbers, not rerun: github.com/uegn/hackathon-project (no licence found) and github.com/AIxiaolong275/mic-hackathon-3-310-spm-tip-degradation (MIT). No code was copied from either.",
+    "Software: Python, NumPy, SciPy, PyTorch, Matplotlib. Weights were trained by us from scratch; no pretrained model."
+  ],
+  "ai_tools": [
+    "Claude Code (Anthropic Claude models): version 2 of the detector, its training, calibration, the single final scoring, the robustness table and this package. Version 1 and the first plan were written by an earlier agent session whose tool is not named in the notes (the task owner to confirm).",
+    "An independent Claude review (17 Dec) checked numbers, causality and shortcut risks without scoring the validation scans again."
+  ],
+  "status": "draft"
+}

@@ -52,7 +52,9 @@ def checks(N):
         out += [("robustness: 120 abrupt-type scans at 1-line onset, median delay 3", a0["median"] == 3 and a0["n"] == 120),
                 ("robustness: every cell has at least 100 scans (except the 30 public clean scans)",
                  all(v["n"] >= 100 for k, v in R["clean"]["official"].items() if not k.startswith("E_")) and R["damaged"]["official"]["A0"]["all"]["n"] >= 100),
-                ("robustness: tau values equal the frozen ones", R["tau"] == {"official": 0.5036087936832458, "strict": 0.4376822103164105})]
+                ("robustness: tau values equal the frozen ones", R["tau"] == {"official": 0.5036087936832458, "strict": 0.4376822103164105}),
+                ("robustness: the 30 public training clean scans alarm 1 (official) and 2 (strict) times, as in the final run's saved results",
+                 (R["clean"]["official"]["E_none"]["k"], R["clean"]["strict"]["E_none"]["k"]) == (N["official"]["train"]["clean_alarms"]["k"], N["strict"]["train"]["clean_alarms"]["k"]) == (1, 2))]
     return out
 
 
