@@ -20,7 +20,7 @@ The RFI notebook transforms the lower-resolution volume before projecting three 
 
 ## Data and access
 
-One pair is on Fabijan’s laptop under registration/data. High ts_007 is 552×552×68 at 11 Å and medium ts_014 is 1122×1122×150 at 40 Å. Both file sizes equal their header dimensions. Publisher checksums cover the archives only, so the extracted members are unchecked against them. The other 13 high volumes are absent.
+One pair is on Fabijan’s laptop under registration/data. High ts_007 is 552×552×68 at 11 Å and medium ts_014 is 1122×1122×150 at 40 Å. Both file sizes equal their header dimensions. Publisher checksums cover the archives only, so the extracted members are unchecked against them. The other 13 high volumes were absent from the laptop check. On Karla, the medium and high archives passed publisher MD5 checks at 23,231,356,370 and 41,101,255,760 bytes. The archive check did not inspect individual volumes.
 
 ## Reproduction
 
@@ -32,7 +32,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 1. Confirm the scorer’s exact bands and exclude their full resampling footprint from fitting.
 2. Fit a physical-scale transform for ts_007 inside the complete ts_014 volume and compare it with a displaced control.
-3. Fetch the remaining high volumes within the storage cap and report each one separately.
+3. Check the verified archives against the expected member list before evaluating individual volumes within the storage cap.
 
 ## Delivery requirements
 

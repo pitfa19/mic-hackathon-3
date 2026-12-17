@@ -24,6 +24,7 @@ Last review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or 
 - [tasks/1.6-fabijan/research/zou47-audit-0333.json](../../tasks/1.6-fabijan/research/zou47-audit-0333.json)
 - [tasks/1.6-fabijan/research/zou47-audit-0413.json](../../tasks/1.6-fabijan/research/zou47-audit-0413.json)
 - [tasks/1.6-fabijan/research/zou47-audit-0517.json](../../tasks/1.6-fabijan/research/zou47-audit-0517.json)
+- [tasks/1.6-fabijan/research/zou47-audit-0604.json](../../tasks/1.6-fabijan/research/zou47-audit-0604.json)
 
 ## Independent checks
 
