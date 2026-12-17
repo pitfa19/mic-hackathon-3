@@ -73,3 +73,8 @@ tasks/*/data/local/
 !tasks/*/submission/paper/figures/*.png
 tasks/*/submission/video/build/
 tasks/*/submission/video/clips/
+
+# 3.13 package: licence texts and the checksum list have no tracked extension.
+!tasks/3.13-frane/solutions/frane/SHA256SUMS
+!tasks/3.13-frane/solutions/frane/third_party/
+!tasks/3.13-frane/solutions/frane/third_party/**

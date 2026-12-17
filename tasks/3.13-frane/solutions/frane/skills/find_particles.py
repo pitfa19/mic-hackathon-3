@@ -1,4 +1,6 @@
 # SKILL
+# Changed after the first AI-written version, by an agent under human direction (17 Dec 2026): cubes above ~35 nm show
+# only a broken outline, which is now closed and counted as one particle (hollow); needle size comes from the volume.
 import time
 import numpy as np
 from scipy import ndimage as ndi
@@ -27,7 +29,8 @@ ANGLE = -96.26         # deg, repeatable image rotation; checked by two stage mo
 WIDTHS = (2, 3, 4, 6, 8, 11, 15)
 ASP_CUT = 2.2
 BODY_BIAS = 0.8        # nm, outline of compact bodies at this defocus is too large
-NEEDLE_SCALE = 1.06    # measured / true equivalent diameter of needles
+NEEDLE_VOL = 1.12      # needles: equivalent diameter (by volume) = NEEDLE_VOL * (1.5 w^2 L)^(1/3)
+OUTLINE = 0.96         # true / measured size of cubes seen as outlines
 NEEDLE_MIN = 15.0      # nm, measured; smaller bars are rims of larger particles
 
 
@@ -305,6 +308,50 @@ def join(B, px):
     return B
 
 
+def hollow(G, lv, px):
+    """Thin cubes show only their outline, broken into pieces: close it, take the enclosed square.
+    Rows: x, y, area, L, w, angle of the whole cube (pixels)."""
+    r = 3
+    yy, xx = np.mgrid[-r:r + 1, -r:r + 1]
+    m = G > 0.7 * lv
+    c = ndi.binary_dilation(m, yy * yy + xx * xx <= r * r + 1)
+    c = ndi.distance_transform_edt(c) > r                # closing
+    lab, cnt = ndi.label(~(c | m))
+    area = np.bincount(lab.ravel(), minlength=cnt + 1)
+    n, out, HOL = G.shape[0], [], ndi.find_objects(lab)
+    for i in np.nonzero((area >= (10.0 / px) ** 2) & (area <= (110.0 / px) ** 2))[0]:
+        if i == 0:
+            continue
+        sy, sx = HOL[i - 1]
+        p = 12
+        if min(sy.start, sx.start) < p or max(sy.stop, sx.stop) > n - p:
+            continue
+        w = np.s_[sy.start - p:sy.stop + p, sx.start - p:sx.stop + p]
+        h = lab[w] == i
+        q = shape(h)
+        if q[6] < 0.85 or q[3] / q[4] > 1.4:
+            continue
+        g = G[w]
+        d = ndi.distance_transform_edt(~h)
+        k = np.rint(d).astype(int)
+        prof = ndi.mean(g, k, np.arange(1, 11))          # grey level outwards from the enclosed area
+        j = int(np.argmax(prof[:7]))
+        low = np.nonzero(prof[j:] < 0)[0]                # bright fringe outside the outline
+        if prof[j] < 0.8 * lv or not len(low):
+            continue
+        t = j + int(low[0])                              # last dark distance
+        t = t + (prof[t - 1] / (prof[t - 1] - prof[t]) if t > 0 and prof[t - 1] > prof[t] else 0.0)
+        band = (d > 0) & (d <= t + 0.5)
+        gy, gx = np.nonzero(band)
+        a = (np.arctan2(gy - q[1], gx - q[0]) * 8 / np.pi).astype(int) % 16
+        top = ndi.maximum(g[band], a, np.arange(16))
+        if (top > lv).mean() < 0.8:
+            continue
+        s = OUTLINE * (np.sqrt(q[2]) + 2 * t)
+        out.append([q[0] + w[1].start, q[1] + w[0].start, s * s, s * np.sqrt(q[3] / q[4]), s / np.sqrt(q[3] / q[4]), q[5]])
+    return out
+
+
 def segment(A, px, M, t_max=70.0):
     t0 = time.time()
     n = A.shape[0]
@@ -392,10 +439,24 @@ def segment(A, px, M, t_max=70.0):
         ring = np.median([G[yy - r, xx], G[yy + r, xx], G[yy, xx - r], G[yy, xx + r]])
         if ring < 0.35 * hi:
             cores.append([x, y, q[2], q[3], q[4], q[5]])
+    # cubes seen as outlines replace the pieces of their outline
     P = np.array(rnd + bars + cores, float).reshape(-1, 6)
+    sq = np.array(hollow(G, lv, px), float).reshape(-1, 6)
+    if len(sq) and len(P):
+        tr = cKDTree(P[:, :2])
+        gone = np.zeros(len(P), bool)
+        for x, y, ar, L, w, th in sq:
+            s = np.sqrt(ar)
+            for j in tr.query_ball_point([x, y], 0.75 * s):
+                d = P[j, :2] - (x, y)
+                u = max(abs(d[0] * np.cos(th) + d[1] * np.sin(th)), abs(-d[0] * np.sin(th) + d[1] * np.cos(th)))
+                whole = P[j, 2] > 0.5 * ar
+                gone[j] |= whole or (0.25 * s < u < 0.5 * s + 2 and P[j, 2] < 0.5 * ar)
+        P = P[~gone]
+    P = np.vstack([P, sq])
     info = ("sd %.4f lv %.4f roots %d simple %d split %d round %d (rejected %d) bars %d>%d>%d "
-            "rim-dropped %d cores %d" % (sd, lv, int((area[1:] >= amin).sum()), simple, split,
-                                         len(rnd), weak, nb, nj, len(bars), dropped, len(cores)))
+            "rim-dropped %d cores %d outlines %d" % (sd, lv, int((area[1:] >= amin).sum()), simple, split,
+                                         len(rnd), weak, nb, nj, len(bars), dropped, len(cores), len(sq)))
     return P, info
 
 
@@ -494,7 +555,7 @@ def run(microscope, size_nm, aspect):
     L, w = P[:, 3] * px, P[:, 4] * px
     asp = L / w
     isn = asp >= ASP_CUT
-    deq = np.where(isn, raw_deq / NEEDLE_SCALE, raw_deq - BODY_BIAS)
+    deq = np.where(isn, NEEDLE_VOL * np.cbrt(1.5 * w * w * L), raw_deq - BODY_BIAS)
     # the population is bimodal (compact bodies 1, needles 3 and more)
     av = np.where(isn, np.maximum(asp, 3.0), 1.0)
     box = (np.abs(off) <= HALF).all(1)
