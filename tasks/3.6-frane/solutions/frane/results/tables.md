@@ -1,4 +1,4 @@
-# Tables (recomputed from data/, simulation only)
+# Tables (recomputed from saved/, simulation only)
 
 ## 1. Main comparison at 60 s of simulated microscope time, 27 test recipes (training recipes not used for tuning)
 

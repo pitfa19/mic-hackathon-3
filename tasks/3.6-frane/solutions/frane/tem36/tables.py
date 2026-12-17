@@ -1,4 +1,4 @@
-"""Every table of the package, recomputed from the small saved files in data/. No simulator, no organiser data.
+"""Every table of the package, recomputed from the small saved files in saved/. No simulator, no organiser data.
 
 Error = 1-Wasserstein distance between the estimated and the true diameter distribution, in nm (lower is better).
 `DEV` are the 6 development recipes used to set the agent's constants; the other 27 training recipes are the "test recipes".
@@ -121,7 +121,7 @@ def markdown():
     L = []
     p = lambda s="": L.append(s)
     g = lambda d: f"{d['gain']:.3f} ± {d['se']:.3f}"
-    p("# Tables (recomputed from data/, simulation only)\n")
+    p("# Tables (recomputed from saved/, simulation only)\n")
     p("## 1. Main comparison at 60 s of simulated microscope time, 27 test recipes (training recipes not used for tuning)\n")
     p("| Estimate | mean error (nm) | own images better by (± standard error) | 95 % range | better / worse |\n|---|---:|---:|---|---:|")
     p(f"| **Own images + log (version 1)** | **{_fmt(M['own']['mean'])}** | | | |")

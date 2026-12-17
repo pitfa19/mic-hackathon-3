@@ -1,0 +1,15 @@
+{
+ "specimen": "S22",
+ "seed": 4022,
+ "tmax": 60.0,
+ "current_A": 1.8858492272144326e-09,
+ "current_constant": true,
+ "dose_rate_e_per_m2_s": 1.6651914932770316e+21,
+ "dose_rate_e_per_A2_s": 16.651914932770318,
+ "rate_constant": true,
+ "spot_area_um2": 7.068583470577145,
+ "images": 120,
+ "stops": 15,
+ "max_rel_error_model_vs_dose_max_all_images": 0.0006402774387284094,
+ "model": "dose at the beam centre = rate x seconds of beam-on at that stage position (beam blanked while the stage moves)"
+}

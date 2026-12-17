@@ -1,6 +1,6 @@
 """The 33 training recipes as the habits the estimate learns from: log line, group parameters, walls, bundle parameters.
 
-Two sources, same result: the organiser's folder of `.toml` files (`train_dir`), or `data/train_recipes.json`, a small table of
+Two sources, same result: the organiser's folder of `.toml` files (`train_dir`), or `saved/train_recipes.json`, a small table of
 those numbers that ships with this package (so the estimate runs without the organiser's data). Only numbers are used; the
 microscope images come from the simulator, which reads the recipes itself.
 """

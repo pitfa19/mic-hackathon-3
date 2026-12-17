@@ -8,7 +8,7 @@ import hashlib, pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent                      # solutions/frane
 FROZEN = HERE / "frozen"
-DATA = ROOT / "data"
+DATA = ROOT / "saved"
 for p in (FROZEN / "v2", FROZEN):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))

@@ -8,7 +8,7 @@ simulator, which has to load the whole recipe to draw them; it runs in a separat
 `frozen/safe_scope.py` (images and stage moves; no truth, no faults, no specimen exchange; image shift capped at 1 um). Nothing else of
 a recipe is opened, and no file is written next to the recipes. The scorer's truth is never touched.
 
-Estimates use the habits learned from the 33 TRAINING recipes (the table that ships in data/train_recipes.json, or `--train DIR` to read
+Estimates use the habits learned from the 33 TRAINING recipes (the table that ships in saved/train_recipes.json, or `--train DIR` to read
 the organiser's train/*.toml instead; the numbers are the same). Version 1 is the frozen agent's estimate (primary); version 2 is the
 post-hoc variant that tolerates a wrong 0.85 rule.
 

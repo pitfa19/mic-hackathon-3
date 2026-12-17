@@ -1,7 +1,7 @@
-"""How the small saved files in data/ were made from the raw run folders. Needs the original working folder of the runs
+"""How the small saved files in saved/ were made from the raw run folders. Needs the original working folder of the runs
 (not in the repository: about 2.5 GB of simulator images), so it is documentation and is not part of reproduce.py.
 
-    python3 scripts/pack_saved.py MINI36_DIR            # writes data/ next to this script's parent
+    python3 scripts/pack_saved.py MINI36_DIR            # writes saved/ next to this script's parent
 
 Only numbers are kept: run logs without the line-strength arrays, the fits, the estimates and the scorer's outputs.
 No image and no recipe file is copied, except for the one development example (`example_S12.npz`, a survey crop and one close-up).
@@ -10,7 +10,7 @@ import gzip, json, pathlib, shutil, sys
 import numpy as np
 
 SRC = pathlib.Path(sys.argv[1]).resolve()
-OUT = pathlib.Path(__file__).resolve().parent.parent / "data"
+OUT = pathlib.Path(__file__).resolve().parent.parent / "saved"
 OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(SRC))
 R = lambda x: round(float(x), 2)

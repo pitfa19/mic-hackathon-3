@@ -18,7 +18,7 @@ import measure_all
 
 
 def record_from_dir(out, name):
-    """Same layout as the saved run records (data/runs_*.json.gz)."""
+    """Same layout as the saved run records (saved/runs_*.json.gz)."""
     out = pathlib.Path(out); J = json.loads((out / f"{name}.json").read_text()); F = json.loads((out / f"{name}.fits.json").read_text())
     S = [dict(stop=r["stop"], stage=r["stage"], t=r["t"], lines=[dict(xy=l["xy"], length=l["length"]) for l in r["lines"]]) for r in J["log"] if r["kind"] == "survey"]
     C = [dict(stop=r["stop"], line=r["line"], t=r["t"], px=r["px"]) for r in J["log"] if r["kind"] == "close"]

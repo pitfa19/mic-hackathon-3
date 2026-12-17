@@ -1,4 +1,4 @@
-"""The four figures, drawn from data/ (no simulator). Panel functions take an axis so the paper can compose them.
+"""The four figures, drawn from saved/ (no simulator). Panel functions take an axis so the paper can compose them.
 
 (a) how the agent works, on real simulated images: survey, found lines, close-up, fit
 (b) error against microscope time, with the log rule and the controls
@@ -70,7 +70,7 @@ def fig_how(path, ex=None, fit=None):
 
 
 # ---------------------------------------------------------------------------------------------------------- (b) error against time
-def panel_time(ax, labels=True):
+def panel_time(ax, labels=True, title=None):
     T = tables.time_curve(); t = T["times"]; own = np.array(T["own"]); se = np.array(T["own_se"])
     ax.fill_between(t, own - se, own + se, color=PAL["ours"], alpha=.15, lw=0)
     ax.plot(t, T["nearest"], "-o", color=PAL["highlight"], ms=3, label="images of another specimen (nearest catalyst) + log")
@@ -80,17 +80,17 @@ def panel_time(ax, labels=True):
     ax.annotate(f"{own[5]:.2f} nm at 60 s", (60, own[5]), (66, .02 + own[5] + .5), color=PAL["ink"], fontsize=7.5, arrowprops=dict(arrowstyle="-", color=PAL["muted"], lw=.6))
     ax.set(ylim=(0, 3.2), xlim=(-2, 122), xlabel="simulated microscope time per specimen (s)", ylabel="mean error (nm, 1-Wasserstein)")
     ax.legend(frameon=False, fontsize=6.3, loc="upper left", bbox_to_anchor=(0, 1.0)) if labels else None
-    _tag(ax, "(a) error against microscope time, 27 test recipes (band ±1 s.e.)")
+    _tag(ax, title or "(a) error against microscope time, 27 test recipes (band ±1 s.e.)")
 
 
-def panel_each(ax):
+def panel_each(ax, title=None):
     A, _ = tables.step6(); k = tables.K60
     S = sorted(A, key=lambda x: (x["second"], x["rule"])); y = np.arange(len(S)) + np.array([.8 * x["second"] for x in S]); r = np.array([x["rule"] for x in S]); o = np.array([x["curve"]["own"][k] for x in S])
     ax.hlines(y, np.minimum(r, o), np.maximum(r, o), color=PAL["grid"], lw=1.6, zorder=1)
     ax.plot(r, y, "o", color=PAL["baseline"], ms=3.8, label="log only"); ax.plot(o, y, "o", color=PAL["ours"], ms=3.8, label="with 60 s of images")
     ax.set_yticks(y); ax.set_yticklabels([x["name"] for x in S], fontsize=5.5); ax.grid(axis="y", visible=False); ax.set(xlabel="error (nm)", ylim=(-.8, y.max() + 1)); ns = sum(x["second"] for x in S)
     ax.axhline(y[-ns] - .6, color=PAL["muted"], lw=.5, ls=(0, (3, 3))); ax.text(ax.get_xlim()[1], y[-ns] - .3, "hidden second group (above)", ha="right", va="top", fontsize=6, color=PAL["muted"])
-    ax.legend(frameon=False, fontsize=6.3, loc="lower right"); _tag(ax, "(b) each test recipe at 60 s")
+    ax.legend(frameon=False, fontsize=6.3, loc="lower right"); _tag(ax, title or "(b) each test recipe at 60 s")
 
 
 def fig_time(path):
@@ -99,15 +99,15 @@ def fig_time(path):
 
 
 # ---------------------------------------------------------------------------------------------------------- (c) public replay
-def panel_replay(ax, row_font=6):
+def panel_replay(ax, row_font=6, title=None, legend_fs=6.3):
     R = tables.replay(); names = np.array(R["names"]); log = np.array(R["log"]); v1 = np.array(R["v1"]); order = np.argsort(log - v1)         # biggest gain at the top
     y = np.arange(len(names)); lo, hi = log[order], v1[order]; worse = hi > lo
     ax.hlines(y, np.minimum(lo, hi), np.maximum(lo, hi), color=np.where(worse, PAL["negative"], PAL["grid"]), lw=1.8, zorder=1)
-    ax.plot(lo, y, "o", color=PAL["baseline"], ms=3.8, label=f"log rule, mean {R['mean']['log']:.2f} nm"); ax.plot(hi, y, "o", color=PAL["ours"], ms=3.8, label=f"agent (version 1), mean {R['mean']['v1']:.2f} nm")
+    ax.plot(lo, y, "o", color=PAL["baseline"], ms=3.8, label=f"log rule (mean {R['mean']['log']:.2f})"); ax.plot(hi, y, "o", color=PAL["ours"], ms=3.8, label=f"agent (mean {R['mean']['v1']:.2f})")
     lab = [n + (" *" if n in ("S15", "S24") else "") for n in names[order]]; ax.set_yticks(y); ax.set_yticklabels(lab, fontsize=row_font); ax.grid(axis="y", visible=False)
-    ax.set(xlabel="error (nm, 1-Wasserstein)", ylim=(-.8, len(y) - .2)); ax.legend(frameon=False, fontsize=6.3, loc="lower right")
-    ax.text(.99, .45, f"{R['v1_over_log']['better']} better, {R['v1_over_log']['worse']} worse (red)\n* opened by an earlier agent", transform=ax.transAxes, ha="right", fontsize=6.3, color=PAL["muted"])
-    _tag(ax, "(c) public replay, 25 specimens (not blind)")
+    ax.set(xlabel="error (nm, 1-Wasserstein)", ylim=(-.8, len(y) - .2)); ax.legend(frameon=False, fontsize=legend_fs, loc="lower right", bbox_to_anchor=(1.0, .09))
+    ax.text(.99, .40, f"{R['v1_over_log']['better']} better, {R['v1_over_log']['worse']} worse (red)\n* opened by an earlier agent", transform=ax.transAxes, ha="right", fontsize=6.3, color=PAL["muted"])
+    _tag(ax, title or "(c) public replay, 25 specimens (not blind)")
 
 
 def fig_replay(path):

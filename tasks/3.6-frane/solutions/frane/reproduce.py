@@ -1,4 +1,4 @@
-"""One entry command: rebuild every table and figure of task 3.6 from the small saved files in data/. No simulator, no organiser data.
+"""One entry command: rebuild every table and figure of task 3.6 from the small saved files in saved/. No simulator, no organiser data.
 
     python3 reproduce.py                    # about 30 s: tables, length, dose, figures, hash check, two re-estimates from saved measurements
     python3 reproduce.py --recompute-all    # also re-estimates all 25 public-replay specimens (both versions) from the saved measurements, about 3 minutes
@@ -63,7 +63,7 @@ def main():
     ap.add_argument("--out", default=str(HERE / "results")); ap.add_argument("--recompute-all", action="store_true"); ap.add_argument("--no-figures", action="store_true")
     a = ap.parse_args(); out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True); t0 = time.time(); log = []
     P = lambda *s: (print(*s, flush=True), log.append(" ".join(map(str, s))))
-    P("task 3.6 package: simulation only. Rebuilding from data/ (no simulator).")
+    P("task 3.6 package: simulation only. Rebuilding from saved/ (no simulator).")
     H = verify_frozen(); bad = [n for n, ok in H if not ok]; P(f"frozen files byte-identical to their hashes: {len(H) - len(bad)} of {len(H)}" + (f"  DIFFERENT: {bad}" if bad else ""))
     md, d = tables.markdown(); L = length.evaluate(); d["length"] = L
     rows = dose.table(); ds = dose.summary(rows); d["dose"] = ds
@@ -80,19 +80,19 @@ def main():
     for k, lab in (("train", "33 training specimens"), ("eval", "25 public-replay specimens")):
         s = ds[k]; md += f"| {lab}, mean (range) | {s['stops']['mean']:.0f} ({s['stops']['min']:.0f}-{s['stops']['max']:.0f}) | {s['closeups']['mean']:.0f} ({s['closeups']['min']:.0f}-{s['closeups']['max']:.0f}) | {s['beam_on_s']['mean']:.1f} | {s['max_dose']['mean']:.0f} ({s['max_dose']['min']:.0f}-{s['max_dose']['max']:.0f}) | {s['mean_dose']['mean']:.0f} | {s['electrons']['mean'] / 1e10:.1f} |\n"
     md += "\nPer specimen: `dose_per_specimen.csv`. The simulator records the dose; this agent never reads it and has no dose limit, and the task text sets none. I did not check what damage the simulator applies at these doses.\n"
-    (out / "tables.md").write_text(md); (out / "tables.json").write_text(json.dumps(d, indent=1, default=float)); P(f"tables written: {out / 'tables.md'} ({time.time() - t0:.0f} s)")
+    (out / "tables.md").write_text(md); (out / "tables.json").write_text(json.dumps(d, indent=1, default=float)); P(f"tables written: {out.name}/tables.md ({time.time() - t0:.0f} s)")
     if not a.no_figures:
         P("figures:", ", ".join(figs.make_all(out / "figures")), f"({time.time() - t0:.0f} s)")
     bad_claims = 0; lines = ["claim | stated | recomputed from the saved files | status"]
     for lab, stated, got, tol in claims(d, L):
         ok = abs(stated - got) <= tol; bad_claims += not ok; lines.append(f"{lab} | {stated} | {got:.4g} | {'matches' if ok else 'DIFFERENT, use the recomputed number'}")
-    (out / "claims_vs_recomputed.txt").write_text("\n".join(lines) + "\n"); P(f"numbers in the reports against the saved files: {len(lines) - 1 - bad_claims} match, {bad_claims} differ (list: {out / 'claims_vs_recomputed.txt'})")
+    (out / "claims_vs_recomputed.txt").write_text("\n".join(lines) + "\n"); P(f"numbers in the reports against the saved files: {len(lines) - 1 - bad_claims} match, {bad_claims} differ (list: {out.name}/claims_vs_recomputed.txt)")
     for ln in lines[1:]:
         if "DIFFERENT" in ln: P("   ", ln)
     names = [f"S{i}" for i in range(1, 26)] if a.recompute_all else ["S1", "S12"]
     rc = recompute(names, out); worst = max(max(r[2:5]) for r in rc)
     P(f"estimate re-run from saved measurements for {len(rc)} public-replay specimens: largest difference to the saved estimate {worst:.2e} nm ({time.time() - t0:.0f} s)")
-    (out / "recompute_check.txt").write_text("spec tubes max|diff| log, v1, v2 (nm), seconds\n" + "\n".join(f"{r[0]} {r[1]} {r[2]:.2e} {r[3]:.2e} {r[4]:.2e} {r[5]:.1f}" for r in rc) + "\n")
+    (out / "recompute_check.txt").write_text("spec tubes max|diff| log, v1, v2 (nm)\n" + "\n".join(f"{r[0]} {r[1]} {r[2]:.2e} {r[3]:.2e} {r[4]:.2e}" for r in rc) + "\n")
     (out / "results.sha256").write_text(sha_of({k: d[k] for k in ("main", "time", "finding", "replay", "stress", "spread", "length", "dose")}) + "\n")
     (out / "reproduce.log").write_text("\n".join(log) + "\n"); P(f"done in {time.time() - t0:.0f} s. Hash of all numbers: {(out / 'results.sha256').read_text().strip()[:16]}...")
     return 1 if bad or worst > 1e-9 else 0

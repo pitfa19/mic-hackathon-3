@@ -1,0 +1,152 @@
+{
+"S1": {
+"catalyst_nm": 1.38,
+"temperature_C": 998.0,
+"feed": 0.31,
+"time_min": 4.4
+},
+"S2": {
+"catalyst_nm": 5.19,
+"temperature_C": 1075.0,
+"feed": 0.61,
+"time_min": 25.3
+},
+"S3": {
+"catalyst_nm": 3.01,
+"temperature_C": 1061.0,
+"feed": 0.25,
+"time_min": 3.6
+},
+"S4": {
+"catalyst_nm": 3.44,
+"temperature_C": 780.0,
+"feed": 0.24,
+"time_min": 21.6
+},
+"S5": {
+"catalyst_nm": 1.74,
+"temperature_C": 1021.0,
+"feed": 0.33,
+"time_min": 11.9
+},
+"S6": {
+"catalyst_nm": 3.27,
+"temperature_C": 921.0,
+"feed": 0.54,
+"time_min": 7.6
+},
+"S7": {
+"catalyst_nm": 12.34,
+"temperature_C": 996.0,
+"feed": 0.69,
+"time_min": 12.1
+},
+"S8": {
+"catalyst_nm": 9.83,
+"temperature_C": 1090.0,
+"feed": 0.56,
+"time_min": 17.2
+},
+"S9": {
+"catalyst_nm": 13.1,
+"temperature_C": 1072.0,
+"feed": 0.7,
+"time_min": 18.6
+},
+"S10": {
+"catalyst_nm": 2.29,
+"temperature_C": 924.0,
+"feed": 0.51,
+"time_min": 23.9
+},
+"S11": {
+"catalyst_nm": 1.35,
+"temperature_C": 1005.0,
+"feed": 0.41,
+"time_min": 8.5
+},
+"S12": {
+"catalyst_nm": 1.22,
+"temperature_C": 1025.0,
+"feed": 0.52,
+"time_min": 12.9
+},
+"S13": {
+"catalyst_nm": 2.87,
+"temperature_C": 937.0,
+"feed": 0.31,
+"time_min": 25.4
+},
+"S14": {
+"catalyst_nm": 3.48,
+"temperature_C": 1065.0,
+"feed": 0.38,
+"time_min": 19.8
+},
+"S15": {
+"catalyst_nm": 16.05,
+"temperature_C": 1021.0,
+"feed": 0.61,
+"time_min": 13.8
+},
+"S16": {
+"catalyst_nm": 1.43,
+"temperature_C": 1036.0,
+"feed": 0.33,
+"time_min": 5.0
+},
+"S17": {
+"catalyst_nm": 1.47,
+"temperature_C": 961.0,
+"feed": 0.63,
+"time_min": 6.1
+},
+"S18": {
+"catalyst_nm": 1.7,
+"temperature_C": 997.0,
+"feed": 0.49,
+"time_min": 22.3
+},
+"S19": {
+"catalyst_nm": 3.09,
+"temperature_C": 963.0,
+"feed": 0.57,
+"time_min": 18.0
+},
+"S20": {
+"catalyst_nm": 2.94,
+"temperature_C": 920.0,
+"feed": 0.32,
+"time_min": 7.0
+},
+"S21": {
+"catalyst_nm": 2.73,
+"temperature_C": 725.0,
+"feed": 0.49,
+"time_min": 10.6
+},
+"S22": {
+"catalyst_nm": 3.23,
+"temperature_C": 836.0,
+"feed": 0.55,
+"time_min": 9.7
+},
+"S23": {
+"catalyst_nm": 2.47,
+"temperature_C": 665.0,
+"feed": 0.22,
+"time_min": 12.2
+},
+"S24": {
+"catalyst_nm": 16.66,
+"temperature_C": 1020.0,
+"feed": 0.46,
+"time_min": 6.9
+},
+"S25": {
+"catalyst_nm": 10.16,
+"temperature_C": 980.0,
+"feed": 0.29,
+"time_min": 15.1
+}
+}

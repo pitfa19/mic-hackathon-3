@@ -1,6 +1,6 @@
 """Electron dose: read what the simulator itself records while the frozen agent's own loop runs on ONE specimen, and fit the dose model.
 
-    python scripts/dose_check.py --data /path/to/tem_cnt_data --spec S12 --out data/dose_calibration.json
+    python scripts/dose_check.py --data /path/to/tem_cnt_data --spec S12 --out saved/dose_calibration.json
 
 The loop below is the frozen `agent.run` loop, copied step for step, with one addition: after every image it keeps the simulator's
 own dose readout (`obs.current`, `obs.dose_rate`, `obs.dose_here`, `obs.dose_max`, in electrons per square metre). It takes no truth.
@@ -22,7 +22,7 @@ from safe_scope import SafeScope  # noqa: E402
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--data", required=True); ap.add_argument("--spec", default="S12"); ap.add_argument("--seed", type=int, default=None)
-    ap.add_argument("--tmax", type=float, default=60.); ap.add_argument("--out", default="data/dose_calibration.json"); a = ap.parse_args()
+    ap.add_argument("--tmax", type=float, default=60.); ap.add_argument("--out", default="saved/dose_calibration.json"); a = ap.parse_args()
     k = int(a.spec[1:]); seed = a.seed or 2000 + k; scope.use_recipes(pathlib.Path(a.data) / "train")
     rows, rng = [], np.random.default_rng(1)
     keys = ("obs.current", "obs.dose_rate", "obs.dose_here", "obs.dose_max", "obs.dx")

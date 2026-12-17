@@ -1,7 +1,7 @@
 """Electron dose per specimen, computed from a run's saved log and the settings that were fixed in the agent.
 
 Settings (frozen `agent.py`): beam c2 = 21.0 for every image; survey = 4 tiles of 0.25 s at 10,000x; close-up = 0.5 s at 100,000x;
-the beam is blanked while the stage moves. The simulator's own readout on a live run (`scripts/dose_check.py`, `data/dose_calibration.json`)
+the beam is blanked while the stage moves. The simulator's own readout on a live run (`scripts/dose_check.py`, `saved/dose_calibration.json`)
 gives a beam current of 1.886 nA and a dose rate of 16.65 electrons per square angstrom per second at the centre of the illuminated spot
 (about 3 um across, so a 2 x 2 um survey and every close-up of the stop sit inside it). The model "rate x seconds of beam on at that
 stage position" matched the simulator's `obs.dose_max` after every one of 120 images to 0.05 %.

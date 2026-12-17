@@ -1,0 +1,7 @@
+task 3.6 package: simulation only. Rebuilding from saved/ (no simulator).
+frozen files byte-identical to their hashes: 13 of 13
+tables written: results/tables.md (2 s)
+figures: fig_a_how_it_works.png, fig_b_error_vs_time.png, fig_c_public_replay.png, fig_d_rule_wrong.png (5 s)
+numbers in the reports against the saved files: 19 match, 1 differ (list: results/claims_vs_recomputed.txt)
+    27 test recipes, 95 % range upper end (report: 0.56) | 0.56 | 0.5548 | DIFFERENT, use the recomputed number
+estimate re-run from saved measurements for 2 public-replay specimens: largest difference to the saved estimate 0.00e+00 nm (11 s)

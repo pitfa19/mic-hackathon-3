@@ -1,4 +1,4 @@
-"""Saved small files (data/): run records, results, estimates. No simulator needed."""
+"""Saved small files (saved/): run records, results, estimates. No simulator needed."""
 import gzip
 import json
 

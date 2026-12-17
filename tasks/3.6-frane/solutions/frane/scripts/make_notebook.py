@@ -11,7 +11,7 @@ md("""# Task 3.6: an autonomous TEM agent for nanotube diameters (simulation onl
 
 **Everything here is simulated. The agent depends on the reactor-log rule "main diameter = 0.85 x catalyst size"; thin single tubes under 1 nm are mostly missed; one specimen varies by about 0.2 nm between runs; length does not work well enough; the imaging settings were fixed by hand; the limit for version 2 was doubled after a failed first choice. The public replay is not blind.**
 
-This notebook reads only the small files in `data/` (no simulator, no organiser data) and rebuilds the headline tables and the four figures. Error is the 1-Wasserstein distance between the estimated and the true diameter distribution, in nm.""")
+This notebook reads only the small files in `saved/` (no simulator, no organiser data) and rebuilds the headline tables and the four figures. Error is the 1-Wasserstein distance between the estimated and the true diameter distribution, in nm.""")
 code("""
 import numpy as np, matplotlib.pyplot as plt
 from tem36 import figs, tables, saved, recipes, dose, verify_frozen

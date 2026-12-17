@@ -1,0 +1,28 @@
+{
+ "ablate_bundles": "all 33 bundles fitted 0.184 | bundles ignored 0.200 | bundles read as one tube 0.224 | paired change ignored +0.017 +- 0.007, as one tube +0.041 +- 0.018 | bundles/objects 132 1306\nthin (single-walled main group) 13 bundles fitted 0.116 | bundles ignored 0.130 | bundles read as one tube 0.207 | paired change ignored +0.014 +- 0.013, as one tube +0.092 +- 0.041 | bundles/objects 108 504\nthick 20 bundles fitted 0.228 | bundles ignored 0.246 | bundles read as one tube 0.235 | paired change ignored +0.018 +- 0.009, as one tube +0.008 +- 0.007 | bundles/objects 24 802\n",
+ "explore_bias": "S1 frozen 0.652 aware 0.648\nS2 frozen 0.099 aware 0.099\nS3 frozen 1.246 aware 1.246\nS4 frozen 0.172 aware 0.172\nS5 frozen 0.032 aware 0.032\nS6 frozen 0.118 aware 0.118\nS7 frozen 0.016 aware 0.016\nS8 frozen 0.463 aware 0.463\nS9 frozen 0.026 aware 0.026\nS10 frozen 0.325 aware 0.319\nS11 frozen 0.124 aware 0.124\nS12 frozen 0.078 aware 0.069\nS13 frozen 0.106 aware 0.106\nS14 frozen 0.128 aware 0.128\nS15 frozen 0.019 aware 0.019\nS16 frozen 0.071 aware 0.074\nS17 frozen 0.422 aware 0.412\nS18 frozen 0.223 aware 0.219\nS19 frozen 0.129 aware 0.136\nS20 frozen 0.234 aware 0.234\nS21 frozen 0.350 aware 0.349\nS22 frozen 0.034 aware 0.034\nS23 frozen 0.204 aware 0.204\nS24 frozen 0.035 aware 0.037\nS25 frozen 0.004 aware 0.008\nS26 frozen 0.088 aware 0.090\nS27 frozen 0.271 aware 0.271\nS28 frozen 0.036 aware 0.035\nS29 frozen 0.018 aware 0.016\nS30 frozen 0.031 aware 0.031\nS31 frozen 0.044 aware 0.044\nS32 frozen 0.025 aware 0.025\nS33 frozen 0.236 aware 0.236\nmean all33 0.184 -> 0.183, gain 0.001 +- 0.001 curve [1.78544048 4.52588346]\n",
+ "focus_sensitivity": "focus assumed -100 nm off: median |err| 0.029, bias -0.014, within 0.3 nm 100%, worst 0.28\nfocus assumed -30 nm off: median |err| 0.018, bias -0.000, within 0.3 nm 99%, worst 0.32\nfocus assumed +0 nm off: median |err| 0.020, bias -0.000, within 0.3 nm 99%, worst 0.32\nfocus assumed +30 nm off: median |err| 0.027, bias +0.019, within 0.3 nm 99%, worst 0.32\nfocus assumed +100 nm off: median |err| 0.087, bias +0.124, within 0.3 nm 86%, worst 0.43\n",
+ "empty_control": {
+  "S1": {
+   "lines": 0,
+   "loop_accepted": 0,
+   "forced": 96,
+   "invented": 5,
+   "zmax": 10.327901998429894
+  },
+  "S17": {
+   "lines": 0,
+   "loop_accepted": 0,
+   "forced": 96,
+   "invented": 2,
+   "zmax": 12.039310414351483
+  },
+  "S27": {
+   "lines": 0,
+   "loop_accepted": 0,
+   "forced": 96,
+   "invented": 2,
+   "zmax": 13.788471297053269
+  }
+ }
+}
