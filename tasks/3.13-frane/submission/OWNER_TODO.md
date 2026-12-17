@@ -25,7 +25,7 @@ What does **not** change with the rerun: the submitted skills' own numbers (0.94
 
 ## 2. Your list, in order
 
-1. **Team review first.** Send [REVIEW.md](REVIEW.md) to Fabijan and Lovro. Lovro: please read the paragraph about your skills in `solutions/frane/README.md` ("About the teammate's skills") and the table row in the paper.
+1. **Team review first.** Send [REVIEW.md](REVIEW.md) to Fabijan and Lovro. Lovro: please read the paragraph about your skills in `solutions/frane/README.md` ("About the teammate's skills") and the Lovro bullet in the Results facts of `paper/main.tex`.
 2. **Fill in the names.** `shared/submission-kit/team.json`: team name, surnames, emails, affiliations, roles. Then replace the `TODO` names at the top of `paper/main.tex`. (`tools/submission.py check 3.13` fails until this is done.)
 3. **Write the paper text.** Replace each red `\owner{...}` in `paper/main.tex` (6 slots: summary, problem, approach, Fig. 1 caption, results, limits). The facts are in the `% facts` comments above each slot. **Say early: simulator only; three of five skills are the factory's alone; an AI coding agent outside the factory later changed find_particles and rewrote raster_count; a colleague's working recipe was in one work order; three label lines were added by hand.** Use the wording below.
 4. **Write the description** in `submission.json`, field `description`, 500 characters at most.
