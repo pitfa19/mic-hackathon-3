@@ -1,0 +1,27 @@
+{
+  "task": "2.4",
+  "finding": "Independent synthetic replay. The update limit raised error from 0.8833 to 0.8886 prior units against scaling. Both intervals for large-case tail differences included zero.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Synthetic replay",
+      "review": "79",
+      "report_sha256": "eb9228db5ca104f1779381468e52fb9d46cf4af5bdba9527fc6f0fb33d5b3417",
+      "charges": [
+        {
+          "id": 2550,
+          "rc": 0
+        },
+        {
+          "id": 2555,
+          "rc": 0
+        },
+        {
+          "id": 2556,
+          "rc": 0
+        }
+      ],
+      "results": null
+    }
+  ]
+}

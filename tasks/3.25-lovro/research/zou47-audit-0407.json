@@ -1,0 +1,27 @@
+{
+  "task": "3.25",
+  "finding": "Independent synthetic check. Tie breaking raised exact hits from 583 to 620 of 756 versus cautious, with no exits. Four volumes lost hits, violating the per-volume requirement.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Synthetic replay",
+      "review": "72",
+      "report_sha256": "84066a87115b646f608e7550739a3adafdd8c3d28cef17d6fd772e850da1170e",
+      "charges": [
+        {
+          "id": 2312,
+          "rc": 0
+        },
+        {
+          "id": 2335,
+          "rc": 0
+        },
+        {
+          "id": 2381,
+          "rc": 0
+        }
+      ],
+      "results": null
+    }
+  ]
+}

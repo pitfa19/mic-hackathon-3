@@ -8,7 +8,7 @@
   "goal": "Learn compact features that distinguish Ising simulation regimes while remaining stable under rotation and translation.",
   "scoring": "Check classification errors, prediction changes under symmetries and runtime. Compare ordinary cross-validation with transfer to a changed next-neighbor interaction.",
   "best": "Hybrid missed 1/2,400 in ordinary folds but 409/1,800 under shift. Radial missed 170 under shift.",
-  "findings": "Ranking features lost five ordinary hits against raw features. The later correction reduced shifted errors to 311 but still trailed the radial control. Hand-built symmetry does not establish that the model learned it. Independent local replay (synthetic diagnostic). The candidate made eight additional shifted errors. Loss rose from 12.500% to 14.722%. Development replay. With a fresh training draw on previously seen evaluation fields, calibration missed 112 of 360 shifted fields versus 46 for radial features. Unchanged predictions under transformations did not ensure accuracy. Exposed development check. Correction made 137 shifted errors in 360 fields versus 133 for raw and 45 for radial. Retain radial.",
+  "findings": "Ranking features lost five ordinary hits against raw features. The later correction reduced shifted errors to 311 but still trailed the radial control. Hand-built symmetry does not establish that the model learned it. Independent local replay (synthetic diagnostic). The candidate made eight additional shifted errors. Loss rose from 12.500% to 14.722%. Development replay. With a fresh training draw on previously seen evaluation fields, calibration missed 112 of 360 shifted fields versus 46 for radial features. Unchanged predictions under transformations did not ensure accuracy. Exposed development check. Correction made 137 shifted errors in 360 fields versus 133 for raw and 45 for radial. Retain radial. On exposed development fields, standardization canceled the linear correction to within 3.89e-15 across 7,200 values. Both variants missed 97 of 360 shifted fields versus 44 for radial features. All 720 replay images had prior development exposure. Splitting features reduced shifted errors from 44 to 41 of 360 against radial features but increased ordinary errors from eight to 39 of 360. Scaling changed no predictions.",
   "data": "The local generator creates 32 × 32 spin images. Seeds 101–110 were exposed during development. The organizer notebook provides examples without an official score or test roster.",
   "reproduce": "From physics-a run python3 scripts/task26_descriptors.py. Compare the 240-image control with review 18, then read the separate interaction-shift counts in the second experiment.",
   "next": [
@@ -25,6 +25,8 @@
     "tasks/2.6-fabijan/research/experiments/2.6-r2.md",
     "tasks/2.6-fabijan/research/zou47-audit-0235.json",
     "tasks/2.6-fabijan/research/zou47-audit-0257.json",
-    "tasks/2.6-fabijan/research/zou47-audit-0328.json"
+    "tasks/2.6-fabijan/research/zou47-audit-0328.json",
+    "tasks/2.6-fabijan/research/zou47-audit-0401.json",
+    "tasks/2.6-fabijan/research/zou47-audit-0435.json"
   ]
 }

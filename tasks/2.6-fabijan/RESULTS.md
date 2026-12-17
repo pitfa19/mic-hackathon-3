@@ -4,7 +4,7 @@
 
 Hybrid missed 1/2,400 in ordinary folds but 409/1,800 under shift. Radial missed 170 under shift.
 
-Ranking features lost five ordinary hits against raw features. The later correction reduced shifted errors to 311 but still trailed the radial control. Hand-built symmetry does not establish that the model learned it. Independent local replay (synthetic diagnostic). The candidate made eight additional shifted errors. Loss rose from 12.500% to 14.722%. Development replay. With a fresh training draw on previously seen evaluation fields, calibration missed 112 of 360 shifted fields versus 46 for radial features. Unchanged predictions under transformations did not ensure accuracy. Exposed development check. Correction made 137 shifted errors in 360 fields versus 133 for raw and 45 for radial. Retain radial.
+Ranking features lost five ordinary hits against raw features. The later correction reduced shifted errors to 311 but still trailed the radial control. Hand-built symmetry does not establish that the model learned it. Independent local replay (synthetic diagnostic). The candidate made eight additional shifted errors. Loss rose from 12.500% to 14.722%. Development replay. With a fresh training draw on previously seen evaluation fields, calibration missed 112 of 360 shifted fields versus 46 for radial features. Unchanged predictions under transformations did not ensure accuracy. Exposed development check. Correction made 137 shifted errors in 360 fields versus 133 for raw and 45 for radial. Retain radial. On exposed development fields, standardization canceled the linear correction to within 3.89e-15 across 7,200 values. Both variants missed 97 of 360 shifted fields versus 44 for radial features. All 720 replay images had prior development exposure. Splitting features reduced shifted errors from 44 to 41 of 360 against radial features but increased ordinary errors from eight to 39 of 360. Scaling changed no predictions.
 
 Last review [18](../../archive/swarm/karla-reports/reviews/18.md) · negative.
 
@@ -20,6 +20,8 @@ Last review [18](../../archive/swarm/karla-reports/reviews/18.md) · negative.
 - [tasks/2.6-fabijan/research/zou47-audit-0235.json](../../tasks/2.6-fabijan/research/zou47-audit-0235.json)
 - [tasks/2.6-fabijan/research/zou47-audit-0257.json](../../tasks/2.6-fabijan/research/zou47-audit-0257.json)
 - [tasks/2.6-fabijan/research/zou47-audit-0328.json](../../tasks/2.6-fabijan/research/zou47-audit-0328.json)
+- [tasks/2.6-fabijan/research/zou47-audit-0401.json](../../tasks/2.6-fabijan/research/zou47-audit-0401.json)
+- [tasks/2.6-fabijan/research/zou47-audit-0435.json](../../tasks/2.6-fabijan/research/zou47-audit-0435.json)
 
 ## Independent checks
 
