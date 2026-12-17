@@ -1,6 +1,7 @@
 # Five TEM skills: what was tested and what came out (17 Dec 2026)
 
 **The submitted skills are in `skills/`.** They use vendor calls, numpy, scipy and scikit-image, and no language model at run time. Simulator only; nothing was tried on a real microscope.
+<!-- RERUN: this paragraph may change -->
 **They are not purely the factory's output.** `find_particles` was changed and `raster_count` rewritten by a coding agent afterwards. `HISTORY.md` gives the origin of each skill.
 **Sections 1 and 3 were measured on older versions. Only section 2 measures the submitted one.** In section 1, "changed" means find_particles as submitted and raster_count with stored camera axes.
 Score per skill = pass rate / (1 + mean seconds / 300); the total is the mean of five. The computer was shared with other jobs, so pass/fail is reliable and times are approximate.

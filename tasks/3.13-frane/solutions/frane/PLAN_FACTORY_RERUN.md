@@ -1,3 +1,4 @@
+<!-- RERUN: the title says "not started"; this file is the plan only, as written on 17 Dec -->
 # Plan: let the factory make the two changed skills again (not started)
 
 **Question.** Can the factory alone, in one logged run, produce find_particles and raster_count as good as the versions an agent changed by hand? If yes, all five skills are the factory's own.

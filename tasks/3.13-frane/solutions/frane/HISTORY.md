@@ -14,6 +14,7 @@ Sources: the factory's logs (`factory/logs/`) and saved step files, file compari
 
 The agent in the last column was also Claude, working as a coding agent outside the factory loop. On its development seeds (301-324) it could see the true particle positions; the factory saw only counts and scores. Two size factors and one contrast limit were fitted that way.
 
+<!-- RERUN: this paragraph and the last column of the table above may change -->
 **How much came from the automatic factory?** Three of five skills entirely, apart from labels. The outlining method that both other skills use is also the factory's. The factory's five skills alone scored 0.905 (seeds 1-3) and 0.934 (201-210) on a laptop. On seeds 401-420, with both versions run on the same busy computer, the first round of later changes raised raster_count from 0.80 to 0.91 and find_particles from 0.50 to 0.83. That is about +0.09 on the five-skill total. This probably overstates the usual gain: those seeds drew the failing request type unusually often.
 
 **What people decided**, as far as the files show
