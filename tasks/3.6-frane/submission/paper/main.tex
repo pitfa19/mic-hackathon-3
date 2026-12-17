@@ -1,0 +1,99 @@
+% Two pages maximum. Numbers come from ../submission.json and the task RESULTS.md only.
+% Agents fill figures, tables, lists, links and references. \owner{} slots are prose the task owner writes.
+\documentclass[10pt]{article}
+\usepackage{mic3}
+\title{Estimate nanotube diameter distributions (simulation only)}
+\author{Fabijan Pitlović, Frane TODO, Lovro TODO}
+\micTask{3.6}
+\micTeam{TODO team name}
+\micRepo{@@REPO@@}
+\micVideo{@@VIDEO@@}
+\renewcommand{\dbltopfraction}{0.9}
+\begin{document}
+\maketitle
+
+% facts (Summary, 2-3 sentences, also the form description of at most 500 characters):
+%  - EVERYTHING IS SIMULATION (the organizers' TEM simulator); nothing was tested on a microscope. Say so.
+%  - We built an autonomous agent: survey at low magnification, find tube lines, one 0.5 s close-up per line, fit the walls, combine the measured diameters with the specimen's reactor log (line 1 of its recipe) into a diameter distribution, 60 s of simulated microscope time per specimen.
+%  - Headline: public replay on the 25 public evaluation specimens, mean 1-Wasserstein error 0.152 nm against 0.430 nm for the rule that uses the reactor log only; 19 better, 6 worse. NOT BLIND (public recipes; S15 and S24 were opened earlier; without them 0.158 against 0.391). On 27 other training recipes 0.172 against 0.502 nm.
+%  - Say plainly: it depends on the 0.85 rule (main diameter = 0.85 x catalyst size); if that is 10 % off, 0.17 becomes 0.66 nm. Thin lone tubes under 1 nm are mostly missed. One specimen varies by about 0.2 nm between runs. Length does not work well enough. Settings were fixed by hand.
+%  - Electron dose (never reported before): about 40 s of beam on per specimen, largest dose at one position 88 e/A^2 on average (range 25 to 266), about 4.8e11 electrons. Source: solutions/frane/results/tables.md section 8.
+\noindent\textbf{Summary.} \owner{problem, approach and headline result in 2--3 sentences (state simulation only, public replay not blind, depends on the 0.85 rule); reuse as the form's 500-character description}
+
+\section{Problem}
+% facts:
+%  - Challenge 3.6 (Chase Brown, UCF): an agent that chooses TEM imaging conditions and measurements to estimate the diameter distribution (and length) of a carbon-nanotube sample in the shortest time; scored by Wasserstein distance to the truth. The simulator (tem_sim) and 33 training + 25 public evaluation recipes (28 sealed tests) are given; the first line of a recipe is the reactor log (catalyst size, temperature, feed, time), which is what a lab would know.
+%  - Why hard: thin single-walled tubes are faint and most sit in bundles; the log alone already gives the main diameter if you know the rule (0.85 x catalyst, true for all 33 training recipes), so the question is what images add: a hidden second group of tubes (7 of 27 test recipes, 8 of 25 replay specimens) that the log cannot show.
+%  - The scorer has no time term; our "over time" curve (error against simulated microscope seconds) is our own.
+\owner{what the microscope gives, what the organizers score, why it is hard}
+
+\section{Approach}
+% facts (solutions/frane/README.md; tem36/frozen/):
+%  - Loop (frozen before any score): move to a fixed list of stage positions; survey 2 x 2 um (4 tiles of 0.25 s at 10,000x, focus -12 um) so thin tubes show; line finder (matched filter, hole rims thrown out); one 0.5 s close-up per line by image shift at 100,000x, focus -400 nm; wall-by-wall projected-phase fit gives diameter and number of walls; a bundle fit decides one tube or a bundle.
+%  - Estimate: Bayesian weighting of candidate mixtures (main group at 0.85 x catalyst, possible second group), all habits learned from the other 32 training recipes; output 1000 quantiles in score.py's format.
+%  - Controls: log rule only; images of the nearest-catalyst specimen; shared pooled images; own images without the log (table in README). Empty-place control: 0 lines invented in the loop (72 surveys); forced close-ups wrongly accepted 3 %.
+%  - Leak check: the agent sees only images through a wrapper (simulator in its own process, no truth, no faults, shift capped at 1 um); the estimate reads line 1 of the recipe and the measurements; frozen files hashed before scoring (13 files, tested).
+%  - Speed: about 38 tubes or bundles per simulated minute; no settling after a stage move needed at 0.5 s.
+\owner{the method in plain steps, matching Fig.~1}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1.pdf}
+  % facts: simulation only. Real simulated images of development specimen S12 (not one of the 27 test recipes): (1) one survey, 2 x 2 um, hole rims visible as circles; (2) lines found (green), the one chosen for a close-up (orange, red circle); (3) the 0.5 s close-up, 102 nm across, a three-walled tube; (4) the straightened profile and the fitted wall model, 3.40 nm, 3 walls.
+  \caption{\owner{one-sentence caption} Simulation only.}
+\end{figure*}
+
+\section{Results}
+\begin{table}[h]
+  \centering\footnotesize\setlength{\tabcolsep}{2.6pt}
+  \begin{tabular}{@{}p{2.55cm}rrr@{}}
+    \toprule
+    Mean error (nm) $\downarrow$ & Public replay (25) & Without S15, S24 (23) & 27 test recipes \\
+    \midrule
+    Reactor-log rule only (no images) & 0.430 & 0.391 & 0.502 \\
+    \textcolor{ours}{\textbf{Agent, version 1}} & \textcolor{ours}{\textbf{0.152}} & \textcolor{ours}{\textbf{0.158}} & \textcolor{ours}{\textbf{0.172}} \\
+    Agent, version 2 (post hoc) & 0.169 & -- & -- \\
+    \textcolor{negative}{Version 1, rule 10\,\% off} & -- & -- & \textcolor{negative}{0.663} \\
+    Version 2, rule 10\,\% off & -- & -- & 0.428 \\
+    Better / worse than log rule & 19 / 6 & 17 / 6 & 22 / 5 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Simulation only; 1-Wasserstein distance, 60 s of simulated microscope time per specimen, one run. Public replay: organizer's \texttt{score.py}, \textbf{not blind} (public recipes; S15 and S24 opened earlier by an agent). The 27 recipes are training recipes not used for tuning, scored with our 200-point scorer. Baseline: the rule that uses only the reactor log (our zero-image rule, \texttt{estimator.py}). Run-to-run standard deviation of one specimen: 0.20\,nm. Not shown: length (does not work).}
+\end{table}
+% facts (solutions/frane/results/tables.md; README.md):
+%  - Wins: public replay 0.152 vs 0.430 (median 0.089 vs 0.290), gain 0.277 +- 0.083 (95 % 0.12 to 0.44); without S15 and S24 0.158 vs 0.391, gain 0.233 +- 0.078, 17 better 6 worse; without the best three specimens (S15, S1, S9: 49 % of the gain) the gain is 0.162. 27 test recipes: 0.172 vs 0.502, gain 0.330 +- 0.107, 22 better 5 worse. Controls at equal time: nearest-catalyst images 0.958, shared images 2.925, own images without the log 0.551 (images alone no better than the log; the gain is the combination).
+%  - LOSSES, state plainly: S16 (0.607 vs 0.290) and S12 (0.237 vs 0.010) got worse (not investigated); a hidden second group only 0.4 to 0.8 nm wide is missed (S10, S17, S18), and the estimate is too confident there; thin lone tubes under 1 nm mostly missed (6 of 36 under 0.8 nm, 19 of 41 at 0.8 to 1 nm); bundles are measured roughly (median error 0.296 nm, 31 % off by more than 0.5 nm).
+%  - The 0.85 dependence (Fig. 2c): if the constant is 10 % off the agent goes 0.17 -> 0.66 nm (log rule 0.50 -> 0.90); version 2 (rule may be wrong, chance 0.8 that it holds) gives 0.43 there, but costs 0.022 +- 0.009 nm when the rule is right. Version 2 was made after the test result and the review were seen; its first choice rule FAILED (smallest loss 0.024 nm against the wish 0.02) and the limit was doubled to 0.04 nm.
+%  - Run to run: 10 recipes imaged three times, one recipe's error varies with standard deviation 0.20 nm (median 0.12); S21 0.26 to 1.06, S1 0.06 to 0.66; version 1 beats the log rule in 22 of 30 runs; so a single specimen's score means little.
+%  - Length: only 312 of 1179 survey lines (26 %) have both ends in the field; images and log together beat the log alone by 46 +- 30 nm (limit was 2 standard errors): fails. Not a claim.
+%  - Electron dose: model matches the simulator's own readout to 0.05 %; per specimen about 40 s beam on, largest dose at one position 88 e/A^2 on average, 4.8e11 electrons; the agent has no dose limit and the task text sets none.
+\owner{what the numbers mean, including where the agent loses and what happens when the 0.85 rule is wrong}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2.pdf}
+  % facts: simulation only. (a) mean error of the 27 test recipes against simulated microscope time: own images + log (blue, band one standard error) against the log only (grey line), images of the nearest-catalyst specimen (orange) and shared pooled images (red); the stop rule gave no gain over a fixed 60 s. (b) public replay per specimen, log rule (grey) against the agent (blue), red where the agent is worse; stars: S15 and S24 were opened earlier. (c) the 0.85 constant multiplied by 0.8 to 1.2: log rule, version 1 and version 2.
+  \caption{\owner{one-sentence caption} Simulation only.}
+\end{figure*}
+
+\section{Limits and next steps}
+% facts:
+%  - Simulation only: the close-up fit uses the same textbook optics as the simulator; a real microscope would do worse. Imaging settings (magnification, focus, exposure, beam, survey layout) were fixed by hand on development specimens; only close-up targets adapt. Time is simulated microscope time; computing (about 2 minutes per specimen) is not counted.
+%  - The log rule describes the organizers' recipe generator, not nature; its form was chosen after seeing all 33 training recipes. The replay is not blind. One run per specimen.
+%  - The one test that would settle the dependence: specimens whose main diameter does not follow 0.85 x catalyst (another generator or experimental data), scored once; or learn the main diameter from the images (version 2 starts on this and costs a little when the rule holds).
+%  - Open: thin lone tubes under 1 nm (a higher-dose survey may reveal them), length from close-ups instead of survey lines.
+\owner{the honest limits and the one test that would settle them}
+
+\section{Disclosure and attribution}
+\begin{itemize}
+  \item \textbf{Before the official start (15 Dec, 16:30 CET):} the catalyst-size baseline script and earlier zero-image diameter-prior replays and audits (\texttt{tem36\_example.py}, swarm reviews; they used no specimen images; dates of the individual audits not confirmed). Everything else here is new: the imaging agent, tube model, estimate, simulator wrapper, version 2, tests, the public replay and the dose computation.
+  \item \textbf{External code, data and models:} the organizers' simulator \texttt{tem\_sim} and data \texttt{tem\_cnt\_data} \cite{temsim,temdata} (GPL-3.0-or-later; used through their interface; none of their code is copied; their scorer \texttt{score.py} is run, not included; a table of training-recipe parameters derived from their files is in our repository); NumPy, SciPy, Matplotlib.
+  \item \textbf{AI tools:} Claude Code (Anthropic Claude models) designed and wrote the agent, estimates, tests, package and the facts for this paper.
+\end{itemize}
+
+\micLinks
+\small
+\nocite{mic3}
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}

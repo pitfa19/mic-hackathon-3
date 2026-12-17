@@ -1,0 +1,45 @@
+{
+  "problem_number": "3.6",
+  "title": "Estimate nanotube diameter distributions",
+  "description": "",
+  "modality_tags": [
+    "SEM/TEM/STEM",
+    "AI agents",
+    "Student team"
+  ],
+  "keywords": [
+    "transmission electron microscopy",
+    "autonomous microscopy",
+    "carbon nanotubes",
+    "diameter distribution",
+    "Wasserstein distance",
+    "simulation only",
+    "microscope time",
+    "electron dose"
+  ],
+  "links": {
+    "repo": "",
+    "video": "",
+    "paper": ""
+  },
+  "results_commit": "7d8ccff",
+  "headline": {
+    "metric": "mean 1-Wasserstein distance between estimated and true nanotube diameter distribution, nm (lower is better); simulation only; 60 s of simulated microscope time per specimen",
+    "baseline": 0.43,
+    "ours": 0.152,
+    "cases": "Public replay on the 25 public evaluation specimens, one run, NOT blind (the recipes are public; S15 and S24 were opened in full by an earlier agent; without them 0.158 against 0.391 on 23 specimens). 19 specimens better and 6 worse than the baseline. On 27 other training recipes (6 used for tuning excluded) 0.172 against 0.502 nm. The baseline is the rule that uses only the reactor log (first recipe line): main diameter 0.85 x catalyst size; the agent depends on that rule (if its constant is 10 % off the agent's error rises to 0.66 nm on the 27 recipes). Thin lone tubes under 1 nm are mostly missed; one specimen varies by about 0.2 nm between runs; length does not work well enough; imaging settings were fixed by hand; the limit for version 2 was doubled after a failed first choice.",
+    "scorer": "the organiser's score.py (cab-ucf/tem_cnt_data) on the public eval folder, once per estimate file; same scorer for the log-only baseline and the agent. Numbers rebuilt by solutions/frane/reproduce.py; second figure (27 recipes) from our own 200-point scorer, tasks/3.6-frane/solutions/frane/saved/step6.json.gz"
+  },
+  "prior_work": [
+    "Zero-image diameter-prior replays and the reactor-log baseline script (tasks/3.6-frane/baseline/scripts/tem36_example.py, shared/sem-agents/BASELINE.md; run on 14-15 Dec before the 16:30 start) and earlier swarm replays and independent audits (archive/swarm/karla-reports/reviews/11.md, tasks/3.6-frane/research/): these used no images of the specimen; dates of the individual audits not confirmed",
+    "New after 15 Dec 16:30 CET: the whole imaging agent (survey, line finder, close-up fit, bundle fit), the wall-by-wall tube model, the Bayesian estimate, the leak-checked simulator wrapper, version 2, all tests and the public replay, the dose computation, the package"
+  ],
+  "credits": [
+    "Organiser's TEM simulator tem_sim (https://github.com/cab-ucf/tem_sim) and data tem_cnt_data (https://github.com/cab-ucf/tem_cnt_data), GPL-3.0-or-later, used through their Python interface and their files; none of their code is copied (the scorer score.py is run, not included). The small table of training-recipe parameters in solutions/frane/saved/train_recipes.json is derived from their training files",
+    "Software: NumPy, SciPy, Matplotlib. The tube optics follow the textbook model used by the simulator (electron scattering factors cited in the code comments as Peng 1996, not opened by us)"
+  ],
+  "ai_tools": [
+    "Claude Code (Anthropic Claude models): designed and wrote the agent, estimates, tests, package and the facts for this paper"
+  ],
+  "status": "draft"
+}
