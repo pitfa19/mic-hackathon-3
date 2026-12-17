@@ -4,7 +4,7 @@
 
 Mini recorded 9/10 automated successes, including 9/9 revised starts in one UCF scenario
 
-All four deliberate wrong turns reportedly recovered. The fixed 1280 × 800 viewport, persistent indicators and unpinned simulator revision limit transfer. Two exploratory sessions consumed the remaining attempts.
+All four deliberate wrong turns reportedly recovered. The fixed 1280 × 800 viewport, persistent indicators and unpinned simulator revision limit transfer. Two exploratory sessions consumed the remaining attempts. On synthetic screens, 18 pairs of identical histories required opposite actions. A rule using only the current trace must miss at least 18 of 378. The small-text reader improved four of 21 scenario types, but false stops increased from 20 to 40 on the development panel. No safety claim.
 
 Last review [04](../../archive/swarm/karla-reports/reviews/04.md) · blocked or inconclusive.
 
@@ -16,6 +16,7 @@ Last review [04](../../archive/swarm/karla-reports/reviews/04.md) · blocked or 
 - [tasks/3.22-fabijan/baseline/scripts/tem322_probe.py](../../tasks/3.22-fabijan/baseline/scripts/tem322_probe.py)
 - [archive/swarm/karla-reports/Selection.md](../../archive/swarm/karla-reports/Selection.md)
 - [archive/swarm/karla-reports/reviews/04.md](../../archive/swarm/karla-reports/reviews/04.md)
+- [tasks/3.22-fabijan/research/zou47-audit.json](../../tasks/3.22-fabijan/research/zou47-audit.json)
 
 ## Independent checks
 
