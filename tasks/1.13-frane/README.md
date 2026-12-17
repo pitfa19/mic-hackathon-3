@@ -10,7 +10,7 @@ Divide a spatial grid of force curves into regions and estimate how many materia
 
 **Local evidence** · Four clusters, silhouette 0.577 and direction ARI 0.397. Rank scaling reduced both to 0.214 and 0.164.
 
-One-sided clipping also lost on both criteria. A separate two-cluster smoothing experiment reached ARI 0.540 but sacrificed separation. Different cluster counts prevent a direct comparison.
+One-sided clipping also lost on both criteria. A separate two-cluster smoothing experiment reached ARI 0.540 but sacrificed separation. Different cluster counts prevent a direct comparison. Edge weighting improved direction agreement in all six replay blocks. Agreement between directions does not establish material identity.
 
 Last review [04](../../archive/swarm/karla-reports/reviews/04.md) · negative.
 

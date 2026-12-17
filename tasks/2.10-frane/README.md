@@ -10,7 +10,7 @@ Show how temperature changes cause three-axis drift and distort a timed AFM scan
 
 **Local evidence** · Two-lag estimator cut synthetic rescan error from 1.399 to 0.287 nm on power programme B.
 
-The stage warmed another 8.71 K during the power hold. With temperature fixed, the same method worsened error from 2.419 to 3.664 nm on C1 and 2.703 to 4.270 nm on C2. Shared bias removal also failed. On two nonlinear synthetic programs, adaptive correction reduced rescan error from 0.391 to 0.241 nm against the linear control. With a shared 0.05 K offset it reduced error from 0.494 to 0.417 nm. The adaptive method used the known sensor noise level.
+The stage warmed another 8.71 K during the power hold. With temperature fixed, the same method worsened error from 2.419 to 3.664 nm on C1 and 2.703 to 4.270 nm on C2. Shared bias removal also failed. On two nonlinear synthetic programs, adaptive correction reduced rescan error from 0.391 to 0.241 nm against the linear control. With a shared 0.05 K offset it reduced error from 0.494 to 0.417 nm. The adaptive method used the known sensor noise level. Dynamic correction beat both controls across six synthetic programs with and without constant offset. Clean power and clamp errors were 0.252 and 0.288 nm. Time-varying offsets remain untested here.
 
 Last review [37](../../archive/swarm/karla-reports/reviews/37.md) · negative. Earlier gain [15](../../archive/swarm/karla-reports/reviews/15.md) still stands. Credit applies only to the replayed comparison.
 

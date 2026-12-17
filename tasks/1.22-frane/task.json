@@ -8,7 +8,7 @@
   "goal": "Combine surface and chemical images to rank useful sites for a slower follow-up measurement.",
   "scoring": "The brass proxy measures zinc variation in 40 selected tiles relative to all 380. The full brief also requires geometry checks against AFM and uncertainty on all three samples.",
   "best": "Brass only, top-40 enrichment 1.294× → 1.376×. Polymer and wire are unevaluated.",
-  "findings": "The mixture model improved the selected set but lowered rank correlation from 0.2093 to 0.1638. A 10.0585 µm landmark discrepancy remains unresolved. Metadata alone cannot validate alignment. On 12 synthetic fields, site selection regret averaged 0.000242 against 0.000518 for clipping. The candidate won only six fields against clipping. No measured rasters were available.",
+  "findings": "The mixture model improved the selected set but lowered rank correlation from 0.2093 to 0.1638. A 10.0585 µm landmark discrepancy remains unresolved. Metadata alone cannot validate alignment. On 12 synthetic fields, site selection regret averaged 0.000242 against 0.000518 for clipping. The candidate won only six fields against clipping. No measured rasters were available. On the synthetic bias challenge, loop correction had 3.02 times the regret of simple line subtraction. Line subtraction itself raised clean-field height error from 0.0169 to 0.1912.",
   "data": "The measured files for brass, polymer and wire are on Fabijan’s laptop under data-access-b/dl_qd. They cover the 21 required measurements by category. The exact path list from Karla was unavailable for a line-by-line match. The Karla cache held sidecar files only, which caused the earlier stop. Independent landmarks are still missing.",
   "reproduce": "An extracted brass package under data-access-b/dl_qd/unz enables `python3 scripts/rank22.py` from data-access-b. Compare against the recorded mixture-model row in swarm/results.jsonl. Polymer and wire sit under dl_qd/unz2 and have no ranking run yet.",
   "next": [
@@ -23,6 +23,7 @@
     "tasks/1.22-frane/solutions/scripts/rank22_p9.py",
     "archive/swarm/results.jsonl",
     "tasks/1.22-frane/research/experiments/1.22-r2.md",
-    "tasks/1.22-frane/research/zou47-audit-0158.json"
+    "tasks/1.22-frane/research/zou47-audit-0158.json",
+    "tasks/1.22-frane/research/zou47-audit-0224.json"
   ]
 }

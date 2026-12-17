@@ -4,7 +4,7 @@
 
 Verified timing agreement within two samples rose from 55.50% to 59.82% on one scan.
 
-The linear change-point fit reduced the mean gap from 3.25 to 2.74 samples. With the same shuffle seed its advantage above chance grew only 0.14 percentage points. A constant detector could agree perfectly. A later fit dropped to 55.51%.
+The linear change-point fit reduced the mean gap from 3.25 to 2.74 samples. With the same shuffle seed its advantage above chance grew only 0.14 percentage points. A constant detector could agree perfectly. A later fit dropped to 55.51%. Synthetic onset error improved in four additional strata. Both measured consistency checks failed. The paired gap grew in every block.
 
 Last review [08](../../archive/swarm/karla-reports/reviews/08.md) · local gain. Credit applies only to the replayed comparison.
 
@@ -17,6 +17,7 @@ Last review [08](../../archive/swarm/karla-reports/reviews/08.md) · local gain.
 - [tasks/1.15-frane/solutions/p13_t115_changepoint.py](../../tasks/1.15-frane/solutions/p13_t115_changepoint.py)
 - [archive/swarm/karla-reports/reviews/08.md](../../archive/swarm/karla-reports/reviews/08.md)
 - [tasks/1.15-frane/research/experiments/1.15-r2.md](../../tasks/1.15-frane/research/experiments/1.15-r2.md)
+- [tasks/1.15-frane/research/zou47-audit-0224.json](../../tasks/1.15-frane/research/zou47-audit-0224.json)
 
 ## Independent checks
 

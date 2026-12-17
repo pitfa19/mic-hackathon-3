@@ -10,7 +10,7 @@ Read unfamiliar control panels and complete tasks on three virtual microscope in
 
 **Local evidence** · Level 1 replay 0.1735 single click vs 0.1367 fixed repeat
 
-Repeating a click undid successful valve actions. A single click matched the conditional policy on binary outcomes in eight clicks versus thirteen. Frane’s development oracle reads the page structure and cannot establish a screenshot score. In offline synthetic cases, retrying after delay reduced failure from 50.0% to 37.2%. Clicks rose from 0.75 to 1.15 and duplicate deliveries reached 5%. The replay reused the same grid, limiting independence.
+Repeating a click undid successful valve actions. A single click matched the conditional policy on binary outcomes in eight clicks versus thirteen. Frane’s development oracle reads the page structure and cannot establish a screenshot score. In offline synthetic cases, retrying after delay reduced failure from 50.0% to 37.2%. Clicks rose from 0.75 to 1.15 and duplicate deliveries reached 5%. The replay reused the same grid, limiting independence. On 4,800 synthetic scripts the new rule avoided 118 settled failures but lost 40 verified successes versus double checking. Keep the control.
 
 Last review [02](../../archive/swarm/karla-reports/reviews/02.md) · local gain. Credit applies only to the replayed comparison.
 

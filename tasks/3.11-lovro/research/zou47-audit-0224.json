@@ -1,0 +1,111 @@
+{
+  "task": "3.11",
+  "finding": "The corrected scorer measures orientation against the optical axis. Exact alignment earns full orientation credit. The factor at 3 mrad is 0.70 with no step there. Separate the ten historical practice runs with unverified scorer versions from corrected runs. Spot-centre error is a different metric.",
+  "evidence": [
+    {
+      "scope": "Organizer interface check only. No official attempt.",
+      "url": "https://github.com/christophys/MLM3_Challenges/blob/22869598d4662abd09d95ef509d1f6e68bbcf054/mlm3/zone_axis.py",
+      "blob": "d93ce169880fa716b382d722fa7dce1b950bca8a",
+      "unit_fixture": "Cubic lattice, identity stage. No twin. Legacy scorer blob separate.",
+      "legacy": "39c3ef1b872c8c2e6b7dad0d996510441318d3dc",
+      "checks": [
+        {
+          "input_mrad": 0,
+          "rounded": false,
+          "observed_mrad": 0.0,
+          "orientation_factor": 1.0
+        },
+        {
+          "input_mrad": 0,
+          "rounded": true,
+          "observed_mrad": 0.0,
+          "orientation_factor": 1.0
+        },
+        {
+          "input_mrad": 0.001,
+          "rounded": false,
+          "observed_mrad": 0.0010000000000000002,
+          "orientation_factor": 0.9999
+        },
+        {
+          "input_mrad": 0.001,
+          "rounded": true,
+          "observed_mrad": 0.0,
+          "orientation_factor": 1.0
+        },
+        {
+          "input_mrad": 2.9,
+          "rounded": false,
+          "observed_mrad": 2.9,
+          "orientation_factor": 0.71
+        },
+        {
+          "input_mrad": 2.9,
+          "rounded": true,
+          "observed_mrad": 2.8999918703743552,
+          "orientation_factor": 0.7100008129625645
+        },
+        {
+          "input_mrad": 2.999,
+          "rounded": false,
+          "observed_mrad": 2.9989999999999997,
+          "orientation_factor": 0.7001000000000001
+        },
+        {
+          "input_mrad": 2.999,
+          "rounded": true,
+          "observed_mrad": 2.9999910000486003,
+          "orientation_factor": 0.7000008999951399
+        },
+        {
+          "input_mrad": 3,
+          "rounded": false,
+          "observed_mrad": 2.9999999999999996,
+          "orientation_factor": 0.7000000000000001
+        },
+        {
+          "input_mrad": 3,
+          "rounded": true,
+          "observed_mrad": 2.9999910000486003,
+          "orientation_factor": 0.7000008999951399
+        },
+        {
+          "input_mrad": 3.001,
+          "rounded": false,
+          "observed_mrad": 3.001,
+          "orientation_factor": 0.6999
+        },
+        {
+          "input_mrad": 3.001,
+          "rounded": true,
+          "observed_mrad": 2.9999910000486003,
+          "orientation_factor": 0.7000008999951399
+        },
+        {
+          "input_mrad": 3.1,
+          "rounded": false,
+          "observed_mrad": 3.0999999999999996,
+          "orientation_factor": 0.6900000000000001
+        },
+        {
+          "input_mrad": 3.1,
+          "rounded": true,
+          "observed_mrad": 3.099990069723924,
+          "orientation_factor": 0.6900009930276076
+        },
+        {
+          "input_mrad": 10,
+          "rounded": false,
+          "observed_mrad": 10.0,
+          "orientation_factor": 0.0
+        },
+        {
+          "input_mrad": 10,
+          "rounded": true,
+          "observed_mrad": 10.000166661666489,
+          "orientation_factor": 0.0
+        }
+      ]
+    }
+  ]
+}

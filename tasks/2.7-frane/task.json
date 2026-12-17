@@ -8,7 +8,7 @@
   "goal": "Build a Python model showing how probe shape, feedback and scan settings change an AFM height image.",
   "scoring": "No official scalar. The local comparison requires both low height error and limited peak force overshoot on matched synthetic scans.",
   "best": "0/30 paired simulations passed both criteria. Correcting force worsened height error on 29 pairs.",
-  "findings": "The correction lowered mean peak excess from 0.933 to 0.911 nN but raised mean height error from 0.034 to 0.059 nm. Each of ten seeds contributes three related observations. On four new synthetic surfaces, previous-row feedback reduced height error from 0.1250 to 0.0663 nm against equal-gain feedback. Mean peak force excess rose from 0.2404 to 0.2471 nN. The blend gave 0.0670 nm and 0.2391 nN.",
+  "findings": "The correction lowered mean peak excess from 0.933 to 0.911 nN but raised mean height error from 0.034 to 0.059 nm. Each of ten seeds contributes three related observations. On four new synthetic surfaces, previous-row feedback reduced height error from 0.1250 to 0.0663 nm against equal-gain feedback. Mean peak force excess rose from 0.2404 to 0.2471 nN. The blend gave 0.0670 nm and 0.2391 nN. On nine synthetic surfaces, memory reduced height error from 0.09285 to 0.05041 nm versus slope. Two tilt settings increased peak force.",
   "data": "The contact-mode simulator generates synthetic height and stiffness arrays locally. Its feedback gains and material response lack independent physical calibration.",
   "reproduce": "From physics-b run python3 src/t27_afm_twin.py for nominal, blunt, fast and high-force examples. The later paired test uses a different reference, detailed in the second experiment.",
   "next": [
@@ -22,6 +22,7 @@
     "tasks/2.7-frane/baseline/src/t27_afm_twin.py",
     "archive/swarm/karla-reports/reviews/22.md",
     "tasks/2.7-frane/research/experiments/2.7-r2.md",
-    "tasks/2.7-frane/research/zou47-replay.json"
+    "tasks/2.7-frane/research/zou47-replay.json",
+    "tasks/2.7-frane/research/zou47-audit-0224.json"
   ]
 }

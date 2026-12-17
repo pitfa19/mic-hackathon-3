@@ -8,7 +8,7 @@
   "goal": "Compare researcher-led and agent-led development of steel phase segmentation models.",
   "scoring": "Use identical DP800 splits and one starting model. Measure segmentation overlap, phase fraction error, time, human effort and model usage across B0 to B3.",
   "best": "Proxy split, Otsu test overlap 0.700. Small U-Net validation overlap 0.812 at epoch 10.",
-  "findings": "The measurements cover different splits. Training stopped at epoch 11 with no U-Net test score. The four development strategies have no matched comparison. On the 20 public proxy validation images, the Otsu threshold scored 0.633 mean overlap against 0.391 for the synthetic winner. Mean absolute phase fraction error was 5.88 versus 21.17 percentage points. Retain Otsu for this proxy. Synthetic replay reduced overlap loss from 0.263 to 0.103. The earlier public proxy run used a fixed centre of 31.5 pixels on 512-pixel images. That result cannot settle transfer. Keep Otsu pending a corrected comparison.",
+  "findings": "The measurements cover different splits. Training stopped at epoch 11 with no U-Net test score. The four development strategies have no matched comparison. On the 20 public proxy validation images, the Otsu threshold scored 0.633 mean overlap against 0.391 for the synthetic winner. Mean absolute phase fraction error was 5.88 versus 21.17 percentage points. Retain Otsu for this proxy. Synthetic replay reduced overlap loss from 0.263 to 0.103. The earlier public proxy run used a fixed centre of 31.5 pixels on 512-pixel images. That result cannot settle transfer. Keep Otsu pending a corrected comparison. On public training proxy panel C, the centering repair raised overlap from 0.62502 to 0.66775 but increased fraction error by 0.0313 percentage points. Panel B also missed the guard. Prior polarity selection included C. Keep Otsu.",
   "data": "Karla verified the public archive against its published MD5. The 164 public training pairs form a frozen proxy split of 144 training and 20 validation pairs. The seven testing pairs stayed unopened during recovery. The archive split lists 131 training and 33 validation examples. The official 143/20/7 membership remains unavailable.",
   "reproduce": "The t121_b0.py baseline and archive listing document the proxy. The original comparison cannot be reconstructed without the official split and ignore labels.",
   "next": [
@@ -27,6 +27,7 @@
     "tools/public_inputs.json",
     "tools/verify_input.py",
     "tasks/1.21-fabijan/research/zou47-replay.json",
-    "tasks/1.21-fabijan/research/zou47-audit-0158.json"
+    "tasks/1.21-fabijan/research/zou47-audit-0158.json",
+    "tasks/1.21-fabijan/research/zou47-audit-0224.json"
   ]
 }

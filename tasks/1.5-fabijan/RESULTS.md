@@ -4,7 +4,7 @@
 
 Static curvature led at 108.19 RMSE vs 116.89 with early timing features on 420 optical pixels.
 
-Adding timing features hurt overall despite 216 individual wins. The final spatial block drove the largest loss. The historical positive fit used a shift chosen across the whole field and interpolated targets. In a separate test, affine registration lowered synthetic error from 45.03 to 39.81 but raised final-strip RMSE from 80.88 to 86.30 on 70 previously exposed optical centers. This exceeded the 5% regression limit. Keep the bandwise reference for this comparison.
+Adding timing features hurt overall despite 216 individual wins. The final spatial block drove the largest loss. The historical positive fit used a shift chosen across the whole field and interpolated targets. In a separate test, affine registration lowered synthetic error from 45.03 to 39.81 but raised final-strip RMSE from 80.88 to 86.30 on 70 previously exposed optical centers. This exceeded the 5% regression limit. Keep the bandwise reference for this comparison. Local alignment reduced synthetic error from 38.046 to 31.818 against bandwise alignment across 24 scenes. Error increased 1.51% on hidden edge jumps. This comparison does not change the measured optical baseline.
 
 Last review [26](../../archive/swarm/karla-reports/reviews/26.md) · negative.
 
@@ -21,6 +21,7 @@ Last review [26](../../archive/swarm/karla-reports/reviews/26.md) · negative.
 - [tools/public_inputs.json](../../tools/public_inputs.json)
 - [tools/verify_input.py](../../tools/verify_input.py)
 - [tasks/1.5-fabijan/research/zou47-reconstruction.json](../../tasks/1.5-fabijan/research/zou47-reconstruction.json)
+- [tasks/1.5-fabijan/research/zou47-audit-0224.json](../../tasks/1.5-fabijan/research/zou47-audit-0224.json)
 
 ## Independent checks
 
