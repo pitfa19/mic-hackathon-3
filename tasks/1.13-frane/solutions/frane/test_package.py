@@ -22,5 +22,9 @@ class Package(unittest.TestCase):
         T = json.loads((HERE / "v2/results/tables.json").read_text()); a = T["newmaps_all"]; readme = (HERE / "README.md").read_text()
         for needle in ("7 of 10", "9 of 10", "5 of 7", "144", f"{a['v1']['confident_wrong']} to {a['v2']['confident_wrong']}", "0.959"):
             self.assertIn(needle, readme)
+    def test_wording_after_the_judge(self):
+        readme = (HERE / "README.md").read_text(); self.assertNotIn("Segment any map", readme)
+        self.assertIn("only run on SBS-PS", readme); self.assertIn("even and odd rows of one scan", readme); self.assertIn("not calibrated", readme)
+        src = (HERE / "frozen/data_io.py").read_text(); self.assertEqual(src.count('pass_mode="evenodd",\n        meta=dict(path=str(path), k_N_m'), 1)    # force-volume files: even/odd rows of one scan
 if __name__ == "__main__":
     unittest.main()
