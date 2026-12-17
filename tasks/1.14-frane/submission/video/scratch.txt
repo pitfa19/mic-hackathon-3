@@ -1,0 +1,12 @@
+title | Task 1.14. Reconstruct sparse force curves.
+problem | One pixel gives one force curve. The tip comes down, touches, sticks, and lets go. 150 numbers every time.
+sparse | Keep 15 points and join them with straight lines. The error is 12 percent here.
+learn | Step one. Learn from full curves. The computer sorts them into 8 groups.
+choose | Step two. Choose 15 moments to measure. The same moments for every curve.
+rebuild | Step three. Rebuild the other 135 points. The error on this curve is 1.1 percent.
+maps | Does the adhesion map survive? Left is the full map. Right is how far off each pixel is.
+result | The final test. 2500 curves, scored once. Curve error falls from 7.21 to 1.07 percent. Adhesion from 4.94 to 0.53. Peak is a tie.
+loss | Where it loses. On a material it has never seen, the learned version gives 10.79 percent. Straight lines give 4.02.
+second | A second dataset. With 50 full curves from the new map, it wins on 12 of 12 maps.
+limits | It saves data, not scan time. It needs full curves first. 15 points are too few for stiffness.
+end | Code, paper and data.

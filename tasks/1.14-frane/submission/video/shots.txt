@@ -1,3 +1,13 @@
 title
-# one clip per line, relative to this folder
+clips/problem.mp4
+clips/sparse.mp4
+clips/learn.mp4
+clips/choose.mp4
+clips/rebuild.mp4
+clips/maps.mp4
+clips/result.mp4
+clips/loss.mp4
+clips/second.mp4
+# an extra test goes here: one clip in scenes.py, one line here
+clips/limits.mp4
 end

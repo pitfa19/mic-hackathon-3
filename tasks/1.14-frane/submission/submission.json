@@ -3,24 +3,61 @@
   "title": "Reconstruct sparse force curves",
   "description": "",
   "modality_tags": [
+    "SPM/AFM",
     "Student team"
   ],
-  "keywords": [],
+  "keywords": [
+    "atomic force microscopy",
+    "force curves",
+    "WaveMode",
+    "sparse sampling",
+    "curve reconstruction",
+    "Gaussian mixture",
+    "adhesion"
+  ],
   "links": {
     "repo": "",
     "video": "",
     "paper": ""
   },
-  "results_commit": "",
+  "results_commit": "3767b45",
   "headline": {
-    "metric": "",
-    "baseline": null,
-    "ours": null,
-    "cases": "",
-    "scorer": ""
+    "metric": "median curve error, RMSE in % of each curve's range, 15 of 150 points (lower is better)",
+    "baseline": 7.21,
+    "ours": 1.07,
+    "cases": "2,500 real Forward curves, rows 75-99 of one SBS-PS map, scored once after the method was fixed. Same sample, probe and scan as the training rows",
+    "scorer": "our own scorer, solutions/frane/common/score114.py, used for both methods. Not an organizer score",
+    "adhesion": {
+      "baseline": 4.94,
+      "ours": 0.53,
+      "unit": "% of range"
+    },
+    "peak": {
+      "baseline": 0.12,
+      "ours": 0.13,
+      "unit": "% of range",
+      "verdict": "tie"
+    },
+    "new_material_without_new_curves": {
+      "baseline": 4.02,
+      "learned_simple_version": 10.79,
+      "verdict": "loss. Measured with a simpler learned version on development rows"
+    }
   },
-  "prior_work": [],
-  "credits": [],
-  "ai_tools": [],
+  "prior_work": [
+    "Data access notes and the straight-line and cubic baselines for 1.14 (14 to 15 Dec, shared/nanosurf/BASELINE.md, t114_reconstruct.py)",
+    "A first learned version in p13_t114_pod.py, committed 15 Dec 15:53: one Gaussian with evenly spaced or data-chosen points. On the same map it already reached about 1.5 % curve error at 15 points but had a worse peak than straight lines",
+    "That older script had already scored rows 50-99 and the whole map, so the final rows 75-99 are not completely fresh"
+  ],
+  "credits": [
+    "Example map SBS-PS_example_data.nhf and file reader from the nanosurf 2.0.7 Python package, Nanosurf AG, MIT licence, https://pypi.org/project/nanosurf/",
+    "Second dataset: Haartsen, Wille, Jasper, Zandvliet, Aprojanz and Bampoulis, 4TU.ResearchData 2025, https://doi.org/10.4121/9d5817d4-b63f-42e9-a97b-678285d6f56d, CC BY-NC-SA 4.0 (non-commercial, share alike). Not redistributed",
+    "Ideas we build on: data-driven sensor placement (Manohar et al. 2018) and Gaussian mixture reconstruction (Yu, Sapiro and Mallat 2012)",
+    "Software: NumPy, SciPy, h5py, Matplotlib, FFmpeg. No pretrained model was used"
+  ],
+  "ai_tools": [
+    "Claude Code (Anthropic Claude models): several agents wrote the code, ran the experiments and checked each other's results",
+    "Claude Code with Claude Opus 5.5: packaging, figures, tables and the video draft"
+  ],
   "status": "draft"
 }

@@ -15,6 +15,7 @@ rd = lambda v, n=2: np.round(np.asarray(v, float), n).tolist(); o = {"curves": {
 for nm, sel in (("sticky", adh > np.median(adh)), ("less sticky", adh <= np.median(adh))):
     j = typical(np.flatnonzero(sel), E["ours"]["rmse"]); o["curves"][nm] = dict(curve=j, row=int(r[j]), full=rd(F[j]), ours_points=pos[j].tolist(), even_points=u.tolist(), linear=rd(R["linear"][j]), ours=rd(R["ours"][j]),
         error_linear=round(float(E["linear"]["rmse"][j]), 2), error_ours=round(float(E["ours"]["rmse"][j]), 2))
+o["sample_curves"] = rd(F[np.linspace(37, len(F) - 1, 36).astype(int)], 1)          # evenly picked over the map, not selected
 o["adhesion_map_nN"] = {"full": rd(adh.reshape(70, 100), 1), "linear": rd(-R["linear"].min(1).reshape(70, 100), 1), "ours": rd(-R["ours"].min(1).reshape(70, 100), 1)}
 # the loss: the SIMPLE learned version (one Gaussian, even points) trained on one material, tested on the other, as in new_material/stress.py
 import lib as D

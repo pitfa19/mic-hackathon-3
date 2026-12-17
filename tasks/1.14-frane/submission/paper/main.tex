@@ -11,45 +11,91 @@
 \begin{document}
 \maketitle
 
+% facts (Summary, 2-3 sentences, also the form description of at most 500 characters):
+%  - An AFM force curve here has 150 samples. We keep 15 and rebuild the rest with a model learned from full curves.
+%  - 2,500 final curves, scored once: curve error 7.21 % (straight lines) -> 1.07 % (ours); adhesion error 4.94 % -> 0.53 %; peak force is a tie (0.12 and 0.13 %).
+%  - It loses on a new material without new full curves: 4.02 % straight lines, 10.79 % a simpler learned version.
+%  - Source: solutions/frane/final/locked.txt, results/new_material.json
 \noindent\textbf{Summary.} \owner{problem, approach and headline result in 2--3 sentences; reuse as the form's 500-character description}
 
 \section{Problem}
+% facts:
+%  - The organizers (Nanosurf) ask: can fewer points per force curve plus ML give similar or good enough results? Wanted: rebuilt curves, data size, reconstruction error, accuracy of a measured property.
+%  - WaveMode records one full force curve at every pixel. Our map: 100 x 100 pixels, 150 samples per curve, two scan directions, a polymer blend (SBS-PS).
+%  - Hard part 1: 15 even points give only a few samples on the narrow peak and adhesion dip.
+%  - Hard part 2: the free tip rings after it lets go, about one wave per 7 samples. Points 11 samples apart cannot follow that, so straight lines cut through it (Fig. 1c).
+%  - Related work: force curves were compressed after full measurement (chang2023), sensor positions were learned from data (manohar2018), sparse AFM images were rebuilt (harris2025).
+%    Allowed wording: "we found no earlier work that rebuilds force curves from fewer points in a brief search". Do not write "first".
 \owner{what the microscope gives, what the organizers score, why it is hard}
 
 \section{Approach}
+% facts (a/a.py):
+%  - Step 1: take full curves from part of the map (7,000 curves, rows 0-69).
+%  - Step 2: sort them softly into 8 groups. For each group store the mean curve and how the samples move together (a mixture of Gaussians). This is statistics, not a neural network.
+%  - Step 3: choose 15 sample times, the same for every curve, that leave the least uncertainty about the curve, its maximum and its minimum. One of them is always sample 74, near the peak.
+%  - Step 4: for a new curve, use only its 15 values to judge which groups fit, then fill in the other 135 samples. The 15 measured values stay exactly as measured.
+%  - Hidden samples never reach the method. All choices were made on rows 0-69.
+%  - Most of the gain is the model, the chosen points add less (rows 0-69, even points: 1.33 %, chosen points: 1.06 %, straight lines: 5.70 %).
 \owner{the method in plain steps, matching Fig.~1}
 
-\begin{figure}[!htb]
+\begin{figure*}[t]
   \centering
-  % \includegraphics[width=\columnwidth]{figures/fig1.pdf}
-  \fbox{\parbox[c][3.5cm][c]{0.9\columnwidth}{\centering\color{muted}Fig.~1: method or data, from figures/}}
-  \caption{\owner{one-sentence caption}}
-\end{figure}
+  \includegraphics[width=\textwidth]{figures/fig1.pdf}
+  % facts: all curves are real, rows 0-69. The example is the curve with the median error in the less sticky half, so it is typical, not the best. 12.0 and 1.1 % are its own errors.
+  \caption{\owner{one-sentence caption} Real curves from development rows. The example has the median error of the less sticky half.}
+\end{figure*}
 
 \section{Results}
-% Same scorer, same split, same seeds for every row. Name the conditions under the table.
 \begin{table}[h]
-  \centering\small
-  \begin{tabular}{@{}lrr@{}}
+  \centering\small\setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}llrrrrrr@{}}
     \toprule
-    Method & Metric $\downarrow$ & Cases \\
+    & & \multicolumn{2}{c}{Curve} & \multicolumn{2}{c}{Adhesion} & \multicolumn{2}{c}{Peak} \\
+    Scan & Points & lines & \textcolor{ours}{ours} & lines & \textcolor{ours}{ours} & lines & \textcolor{ours}{ours} \\
     \midrule
-    Baseline (@@BASELINE@@) & -- & -- \\
-    \textcolor{ours}{\textbf{Ours}} & -- & -- \\
+    Forward  &  8 & 15.94 & \textbf{1.52} & 6.02 & \textbf{0.74} & 22.34 & \textbf{0.13} \\
+    Forward  & 15 & 7.21  & \textbf{1.07} & 4.94 & \textbf{0.53} & 0.12 & 0.13 \\
+    Forward  & 38 & 3.80  & \textbf{0.63} & 1.26 & \textbf{0.00} & 0.63 & \textbf{0.00} \\
+    Backward & 15 & 6.18  & \textbf{1.07} & 6.15 & \textbf{0.45} & 0.10 & 0.11 \\
+    \midrule
+    \multicolumn{2}{@{}l}{New material, 15\textsuperscript{*}} & \textbf{4.02} & \textcolor{negative}{10.79} & \textbf{1.86} & \textcolor{negative}{16.94} & 0.29 & 0.24 \\
     \bottomrule
   \end{tabular}
-  \caption{Conditions: scorer, split, seeds, hardware.}
+  \caption{Median error in \% of each curve's range, straight lines through even points against ours (lower is better). Rows 75--99, 2,500 curves per scan, scored once with our own scorer, trained on 7,000 Forward curves. 0.00 means the extreme point itself was measured on more than half of the curves. \textsuperscript{*}Development rows, a simpler learned version trained without the tested material.}
+  % To add a result later (constant offset, third dataset): one more row above \bottomrule.
 \end{table}
+% facts:
+%  - 15 of 150 points: curve error about 6.7 times smaller, adhesion error about 9 times smaller. Better in all 5 row blocks, both scan directions.
+%  - Peak force at 15 points is a tie: even points happen to include sample 74, where most peaks sit.
+%  - If the instrument only allows even points, another model (kernel ridge regression, b/b.py) gives 1.28 % at 15 points.
+%  - Good enough for what (simpler learned version, even points, rows 0-69): at 15 points the sticky/non-sticky map agrees 0.99 with the full map (straight lines 0.97). Stiff/soft agrees only 0.77, and 0.90 at 38 points. So 15 points are enough for adhesion and peak, not for stiffness.
+%  - THE LOSS (Fig. 2b): trained on one material and used on another, 10.79 % against 4.02 % for straight lines. Full curves of the new material repair it: 50 give 3.17 %, 200 give 2.55 %.
+%  - Second dataset (Fig. 2c): 12 Bruker maps of another polymer. With 50 full curves of the new map, curve error was smaller on 12 of 12 maps: about 7 times on 9 development maps, about 5.5 times on 3 final maps. With older maps only it was worse than straight lines on 3 of 12. These runs also use the simpler version.
+%  - Data size (simpler version): 32 bytes instead of 302 per curve, 9.4 times less. For a 10,000-curve map with 500 full curves and the model: 444 kB instead of 3,000 kB, 6.8 times less.
 \owner{what the numbers mean, including where the method loses}
 
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2.pdf}
+  \caption{(a) Final rows. (b) Trained on the less sticky material, tested on the sticky one (development rows): without new full curves the learned version loses. (c) Twelve Bruker maps, learned from older maps only or with 50 full curves of the new map. Below the dashed line: final maps, scored once. (b) and (c) use a simpler version with even points.}
+\end{figure*}
+
 \section{Limits and next steps}
+% facts:
+%  - It saves data, not scan time: the file gives no sign that fewer stored points make the scan faster. We dropped points in software, the instrument was not tested.
+%  - It needs full calibration curves first, about 500 for the simpler version. Final version at 15 points: 200 curves 1.25 %, 1,000 curves 1.12 %, 5,000 curves 1.06 %.
+%  - If everything is measured anyway, ordinary compression of full curves is smaller at the same error.
+%  - A warning signal catches 94 % of the failures but raises a false alarm in 60 % of the good cases (development maps), 70 % on the final maps.
+%  - The final rows come from the same sample, probe and scan, and older simpler methods had already been scored on them.
+%  - A constant force offset and a time shift of several samples also break the simpler version.
+%  - The final version was not tested on a new material. The one test that would settle it: a new sample with 0, 50 and 200 full curves, recorded with fewer points on the real instrument.
 \owner{the honest limits and the one test that would settle them}
 
 \section{Disclosure and attribution}
 \begin{itemize}
-  \item \textbf{Before the official start (15 Dec, 16:30 CET):} @@PRIOR@@
-  \item \textbf{External code, data and models:} @@CREDITS@@
-  \item \textbf{AI tools:} @@AITOOLS@@
+  \item \textbf{Before the official start (15 Dec, 16:30 CET):} straight-line and cubic baselines, and a first learned version (one Gaussian, data-chosen points) that already reached about 1.5\,\% curve error at 15 points on this map, with a worse peak than straight lines. Those tests included the final rows, so they are not completely fresh. New since then: the mixture model, points chosen for peak and adhesion, the even-point model, the stress tests and the second dataset.
+  \item \textbf{External code, data and models:} example map and file reader from the nanosurf 2.0.7 package, MIT~\cite{nanosurf}; second dataset by Haartsen et al., CC BY-NC-SA 4.0, not redistributed~\cite{haartsen2025}; ideas from sensor placement~\cite{manohar2018} and Gaussian mixture reconstruction~\cite{yu2012}. Related: compressing full PeakForce curves~\cite{chang2023}, rebuilding sparse AFM images~\cite{harris2025}. NumPy, SciPy, h5py, Matplotlib. No pretrained models.
+  \item \textbf{AI tools:} Claude Code (Anthropic Claude models) wrote the code, ran the experiments and prepared the figures and tables.
 \end{itemize}
 
 \micLinks
