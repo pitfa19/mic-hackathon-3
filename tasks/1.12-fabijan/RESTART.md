@@ -1,6 +1,6 @@
 # Task 1.12 · Score silicon AFM scan quality
 
-Draft for launch approval. Proposed host is Karla. Worker selection is Claude Fable 5.2 High via the Claude API (promo) Agent SDK provider, Fast requested. Work offline on saved measurements.
+Approved worker brief. Run on Karla. Worker selection is Claude Fable 5.2 High via the Claude API (promo) Agent SDK provider, Fast requested. Work offline on saved measurements.
 
 ## Objective
 

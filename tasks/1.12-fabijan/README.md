@@ -28,9 +28,11 @@ From solutions/silicon run python3 -B check_review.py for the saved comparison. 
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.12 /absolute/new/folder`. External inputs are separate.
 
-## Next decision
+## Next tests after restart
 
-1. Review the draft offline restart brief for Karla with Fable 5.2 High Fast on promo credits. Use all 40 silicon scans and all recorded channels. Launch is pending.
+1. Score all 40 silicon scans offline on Karla using the recorded channels in both directions. Compare against the frozen topography-only baseline.
+2. Attempt all 35 repeat pairs and show private coverage, a convincing repeat, an ambiguous pair and the blur-plus-noise counterexample.
+3. Deliver per-scan quality scores and confidence, repeat evidence and replay commands. Document possible wear separately.
 
 ## Delivery requirements
 
