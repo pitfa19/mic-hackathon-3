@@ -1,6 +1,6 @@
 # Task 1.2 · Fill the Gaps
 
-Proposed worker brief for Fabijan’s review. Run on Karla using Claude Fable 5.2 High, the Claude API (promo) Agent SDK provider and Fast mode. The organizer’s objective is to reconstruct missing measurements faithfully, estimate their uncertainty and determine which lines to measure in the next frame.
+Approved worker brief. Run on Karla using Claude Fable 5.2 High, the Claude API (promo) Agent SDK provider and Fast mode. The organizer’s objective is to reconstruct missing measurements faithfully, estimate their uncertainty and determine which lines to measure in the next frame.
 
 ## Inputs
 
@@ -17,4 +17,4 @@ Use the complete organizer SICM release at /home/fpitlovic/Documents/mic-hackath
 
 Show real examples of a missing band and a damaged patch, plus a short moving sequence with the chosen rows overlaid. Show the original, observed values and mask, reconstruction, uncertainty and actual error on a shared scale where applicable. Include a case where interpolation wins if observed, and an initial quality-versus-scan-cost curve for fixed and adaptive sampling. Identify the acquisition, mask and measured fraction for each example.
 
-Deliver runnable reconstruction and scheduling software, replay instructions, results and figures. Proposed completion is an independently reproducible end-to-end comparison on the organizer archive. Fabijan will decide whether a reproducible adaptive advantage is additionally required.
+Deliver runnable reconstruction and scheduling software, replay instructions, results and figures. Completion is an independently reproducible end-to-end comparison on the organizer archive showing when adaptive scanning helps, by how much, and where fixed scanning works better. A reproducible negative result also satisfies this criterion.
