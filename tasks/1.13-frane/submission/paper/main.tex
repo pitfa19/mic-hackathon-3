@@ -1,0 +1,124 @@
+% Two pages maximum. Numbers come from ../submission.json and the task RESULTS.md only.
+% Agents fill figures, tables, lists, links and references. The red slots are prose the task owner writes.
+\documentclass[10pt]{article}
+\usepackage{mic3}
+\title{Segment force spectroscopy maps}
+\author{Fabijan Pitlović, Frane TODO, Lovro TODO}
+\micTask{1.13}
+\micTeam{TODO team name}
+\micRepo{@@REPO@@}
+\micVideo{@@VIDEO@@}
+\renewcommand{\dbltopfraction}{.9}\renewcommand{\textfraction}{.1}
+\begin{document}
+\maketitle
+
+% facts (Summary, 2-3 sentences, also the form description of at most 500 characters):
+%  - We segment a map of AFM force curves into regions and estimate how many mechanically different materials it holds, with a range and "not sure".
+%  - THE HONEST HEADLINE: 10 real force-volume maps with a known recipe, 7 independent samples (maps of one pair share one area). Ours names the right count on 7 maps (5 of 7 samples). The trivial rule "Otsu on adhesion, always answer 2" is right on 9 maps (6 of 7), because 9 of the 10 true counts are 2.
+%  - What failed: all 3 misses are block copolymers (PS-b-PMMA and dPS-b-PMMA), answered "1, confident". Where we are better: the one-spot control map and simulated one-material maps, which "always 2" cannot answer.
+%  - Truth is the recipe, not a measured label. No organizer score. We did not capture data on a real AFM; one Nanosurf file only (SBS-PS, 2 regions, pass agreement 0.865).
+%  - Our simulator builds each material from exactly the quantities the method measures, so passing it (8 of 8 locked, 119 of 120 fresh) is weak evidence.
+%  - Post-hoc "not sure, 1-2" rule (thresholds set after seeing one locked map): on 144 new simulated maps confident-and-wrong answers fall 25 to 11, but all 20 of 20 correct one-material maps with a thickness gradient become "not sure".
+%  - Source: solutions/frane/README.md, v2/results/tables.md, tables.json
+\noindent\textbf{Summary.} \owner{problem, approach and headline result in 2--3 sentences; reuse as the form's 500-character description}
+
+\section{Problem}
+% facts:
+%  - Organizers (Nanosurf, brief 1.13): capture WaveMode / spectroscopy data, write a script that segments the data into regions and estimates how many different materials appear. Expected: script, map of regions, estimated number of materials. Several polymer blends and probes, ideally measured on a real AFM.
+%  - We did NOT measure on a real AFM. Data: the SBS-PS example map of the nanosurf package (MIT); force-volume maps of PS-LDPE and block copolymers (Wagner et al., Zenodo 15326266, CC BY-NC-ND, numbers only); PeakForce maps (Haartsen et al., 4TU, descriptive numbers only).
+%  - Hard: the count is of mechanical populations, not chemistry. Block copolymers have two glassy blocks with similar modulus and tip-sized domains, so one block can look like one material; thickness, tip wear and scan drift can fake or hide a second region.
+%  - Related work: choosing a number of clusters has classic rules, Otsu threshold (otsu1979), silhouette (rousseeuw1987), BIC (schwarz1978), gap statistic (tibshirani2001), compared here. We did not search the AFM segmentation literature; say "we did not survey the AFM literature". Do not write "first".
+\owner{what the microscope gives, what the organizers ask, why the count is hard}
+
+\section{Approach}
+% facts (frozen/segment.py, methods.py, features.py; written and frozen by Codex before the locked test):
+%  - Per curve: adhesion, contact stiffness, adhesion work, dissipation, ringing, curve shape (PCA). Two passes of the same area are aligned.
+%  - Features are smoothed with an edge-preserving filter. Candidate partitions k = 2..6 are built and each is VERIFIED: the two passes must agree (pass ARI), regions must be spatially coherent and separable (Dice, neighbour agreement, effect size d), and not explained by slope or row drift (R^2). The largest verified k is the answer; the range and "confident" or "not sure" come from agreement of strict, nominal and lenient settings.
+%  - Output: region map, boundary uncertainty map, count with range. Shuffled pixels return "1, spatially incoherent".
+%  - Locked test: 20 maps scored once, never again. All new work (baseline table, post-hoc rule, 144 new maps) used the frozen code unchanged (hash checked).
+%  - Version 2 (post-hoc): if the verdict is 1 and the 2-region candidate has pass-ARI >= 0.55, Dice >= 0.70, neighbour agreement >= 0.60, d >= 1.8 and slope and row-drift R^2 < 0.3, say "not sure, 1-2". Thresholds set after seeing the locked map FV_Fig1_dPS.
+\owner{the method in plain steps, matching Fig.~1}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1.pdf}
+  % facts: real data, the Nanosurf example SBS-PS (MIT licence), 100 x 100 pixels, 150 samples per curve. a: height, b: estimated 2 regions (55.1 % and 44.9 %), c: boundary uncertainty, 1 % of pixels above 0.5, along the borders and the first column. No label map exists for this file, the agreement with height is visual only. No picture of any Zenodo or 4TU map is shown, by licence.
+  \caption{\owner{one-sentence caption} Real map, Nanosurf example SBS-PS: height, estimated regions and boundary uncertainty. Pass agreement 0.865.}
+\end{figure*}
+
+\section{Results}
+\begin{table}[h]
+  \centering\small\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Method & Maps right (of 10) & Samples right (of 7) \\
+    \midrule
+    \textcolor{ours}{Ours (locked)} & 7 & 5 \\
+    \textbf{Otsu, always 2} & \textbf{9} & \textbf{6} \\
+    Pass agreement & 7 & 4 \\
+    Silhouette & 6 & 3 \\
+    Resample stability & 5 & 3 \\
+    Gap statistic & 1 & 0 \\
+    BIC & 0 & 0 \\
+    Old 4 clusters & 0 & 0 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Material count on 10 real maps with a known recipe (7 independent samples). Truth is the recipe, not a label. Ours is confidently right on 6 maps; the 3 misses are block copolymers called ``1, confident'' (Fig2 pair, one sample, and Fig1 dPS). Own tables, not an organizer score.}
+\end{table}
+\begin{table}[h]
+  \centering\small\setlength{\tabcolsep}{2.6pt}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    New simulated maps (right/unsure/wrong) & Locked & Version 2 \\
+    \midrule
+    Contrast 12\,\% (20)         & 3/4/\textcolor{negative}{13} & 3/17/0 \\
+    Contrast 30\,\% (20)         & 9/7/4 & 9/7/4 \\
+    Tip wear (20)                & 2/16/2 & 2/16/2 \\
+    Soft borders (20)            & 8/10/2 & 8/11/1 \\
+    Gradient, 2--3 materials (20) & 14/2/4 & 14/2/4 \\
+    One material, gradient (20)  & 20/0/0 & \textcolor{negative}{0/20/0} \\
+    Standard, new seeds (24)     & 24/0/0 & 24/0/0 \\
+    \midrule
+    \textbf{All 144}             & \textbf{80/39/25} & \textbf{60/73/11} \\
+    \bottomrule
+  \end{tabular}
+  \caption{New simulated maps (frozen code, new seeds, 144 maps of which 44 have one material): right and committed, not sure, confident and wrong. Version 2 is post-hoc (thresholds set after seeing a locked map). Our simulator builds materials from the measured features.}
+\end{table}
+% facts:
+%  - Table 1: 9 of 10 true counts are 2, so "always 2" is hard to beat; real-map counting is a weak test. Our edge: the one-spot control (always 2 says 2) and simulated one-material maps. 6 of 10 maps confidently right; FV_Fig5_dPS counts as right but its range is 1-4 (no information).
+%  - All misses are PS-b-PMMA / dPS-b-PMMA: Fig2 1730 and 1492 share one area (one sample), Fig1 dPS. The k=2 candidate for Fig1 dPS has pass ARI 0.64, Dice 0.79, neighbour agreement 0.78, d 1.95, close to the accepted PS-LDPE scan; only the valley test rejects it. "Confident 1" is not evidence for 1: the confidence comes from three settings that share the same failing gate.
+%  - Simulations: locked 8 of 8 exact, 3 of 3 nulls = 1, median ARI 0.909 (the first report said 0.998, wrong); 120 fresh maps 119 of 120; development 8 of 8. Circular simulator. Harder simulators, 10 maps each (reviewer's generator): soft borders 8 exact, gradient 9, tip wear 4, contrast 30 % 8, contrast 12 % only 2 exact with 6 confident wrong. Otsu/silhouette/BIC/gap exact on 12 %: 5/5/4/3.
+%  - Table 2 and Fig. 2: version 2 cuts confident-wrong 25 to 11, mostly 12 % contrast (13 to 0). Price: 20 of 20 correct one-material gradient maps become "not sure"; 11 confident wrong remain (the rule only acts on verdict 1); 6 of its "not sure 1-2" answers sit on 3-material maps (truth outside). On the locked real maps it changes only Fig1 dPS (and PF_S15, truth unknown). A trade, not an improvement.
+%  - SBS-PS: 2 regions, range 2-2, pass ARI 0.865. Cross-scan ARI 0.959 on the development pair FigS5 m01/p01 (same area, two scans; numbers only; the review said 0.97, this is the recomputed value).
+\owner{what the numbers mean, including where the method loses}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2.pdf}
+  % facts: bars are shares of maps. Top: the 10 real maps (locked 6 right, 1 unsure, 3 confident wrong; version 2: 6, 2, 2). Then the 144 new simulated maps by type. Orange = not sure but the truth lies outside the range (3-material maps called 1-2).
+  \caption{Locked answer (top bar) against the post-hoc version 2 (bottom bar): right, not sure, or confident and wrong. Counts are written in the bars; one-material gradient maps lose all 20 right answers under version 2.}
+\end{figure*}
+
+\section{Limits and next steps}
+% facts:
+%  - Real maps are a weak test: 10 maps, 7 samples, 9 of 10 truths equal 2; truth is the recipe. No capture on a real AFM, one Nanosurf file only, one probe family; segment.py ran on SBS-PS only; no own data.
+%  - Real "repeat passes" are even and odd rows of one scan, so they measure smoothness, not an independent repeat. Real maps are cut to 128 x 128.
+%  - Block copolymers: "confident 1" three times. Contrast 12 %: confident wrong 13 of 20; tip wear mostly an honest "not sure" but median ARI 0.
+%  - Version 2 is post-hoc and costs the correct answer on gradient maps; it does not touch confident wrong answers other than "1".
+%  - 2 is the chemical answer for block copolymers, not the mechanical one, so "1" or "1-2" can be legitimate; "confident 1" is not.
+%  - One test that would settle it: a second Nanosurf sample with a known recipe, and Bruker AFM-IR channels as independent chemical truth (not tried; numbers only, licence).
+\owner{the honest limits and the one test that would settle them}
+
+\section{Disclosure and attribution}
+\begin{itemize}
+  \item \textbf{Before the official start (15 Dec, 16:30 CET):} the 14 Dec baseline for this task (four $k$-means clusters on the SBS-PS map, scored by silhouette and scan-direction agreement) and earlier swarm experiments on that one map. The segmentation code and its locked test were made on 17 Dec.
+  \item \textbf{External code, data and models:} example map and file reader from the nanosurf 2.0.7 package, MIT~\cite{nanosurf}; block-copolymer and PS-LDPE force-volume maps by Wagner et al., CC BY-NC-ND 4.0, numbers only, nothing of the data or pictures shown~\cite{wagner2025}; PeakForce maps by Haartsen et al., CC BY-NC-SA 4.0, descriptive numbers only~\cite{haartsen2025}; baselines after \cite{otsu1979,rousseeuw1987,schwarz1978,tibshirani2001}, scored with the adjusted Rand index~\cite{hubert1985}. No pretrained model.
+  \item \textbf{AI tools:} OpenAI Codex wrote and froze the first version of the code and ran the locked test; Claude Code (Anthropic Claude models) did the review fixes, the baseline table, the new-map test, figures and package.
+\end{itemize}
+
+\micLinks
+\small
+\nocite{mic3}
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}

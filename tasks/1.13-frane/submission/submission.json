@@ -1,0 +1,86 @@
+{
+  "problem_number": "1.13",
+  "title": "Segment force spectroscopy maps",
+  "description": "",
+  "modality_tags": [
+    "SPM/AFM",
+    "Student team"
+  ],
+  "keywords": [
+    "atomic force microscopy",
+    "force spectroscopy",
+    "WaveMode",
+    "segmentation",
+    "polymer blends",
+    "number of materials",
+    "uncertainty"
+  ],
+  "links": {
+    "repo": "",
+    "video": "",
+    "paper": ""
+  },
+  "results_commit": "3a29eb4",
+  "headline": {
+    "metric": "materials counted right on real maps with a known recipe (higher is better)",
+    "baseline": 9,
+    "ours": 7,
+    "cases": "10 real force-volume maps (Zenodo 15326266 and the Nanosurf example), 7 independent samples because maps of one pair share one area. Ours right on 7 of 10 maps and 5 of 7 samples, 6 of 10 maps confidently. The baseline, Otsu on adhesion with the answer always 2, is right on 9 of 10 and 6 of 7, because 9 of the 10 true counts are 2. All 3 misses are block copolymers (PS-b-PMMA, dPS-b-PMMA) answered 'confident 1'. Truth is the recipe, not a measured label",
+    "scorer": "our own tables, solutions/frane/v2/tables.py, rebuilt from saved result files. Not an organizer score. Locked scoring of 20 maps was run once and is not repeated",
+    "locked_simulations": {
+      "multi_material_exact": "8 of 8",
+      "nulls_one": "3 of 3",
+      "note": "circular: the simulator builds each material from the quantities the method measures"
+    },
+    "new_simulated_maps_144": {
+      "locked_right_unsure_confident_wrong": [
+        80,
+        39,
+        25
+      ],
+      "version2_post_hoc_right_unsure_confident_wrong": [
+        60,
+        73,
+        11
+      ],
+      "verdict": "post-hoc rule trades: confident wrong 25 to 11, but all 20 of 20 correct one-material thickness-gradient maps become 'not sure'. Thresholds were set after seeing one locked map"
+    },
+    "hard_review_simulators_10_each": {
+      "contrast_12_percent": {
+        "exact": 2,
+        "confident_wrong": 6
+      },
+      "tip_wear": {
+        "exact": 4
+      },
+      "verdict": "loses on low contrast"
+    },
+    "sbs_ps": {
+      "regions": 2,
+      "range": [
+        2,
+        2
+      ],
+      "pass_ari": 0.865,
+      "uncertain_pixels_above_0.5": 0.01
+    },
+    "cross_scan_ari_development_pair": 0.959
+  },
+  "prior_work": [
+    "The 14 Dec baseline for 1.13 (shared/nanosurf/BASELINE.md, t113_segment.py): four k-means clusters on one SBS-PS map, scored by silhouette and scan-direction agreement",
+    "Earlier swarm experiments on 1.13 (archive/swarm, p13_t113_stability.py, research notes 1.13 r1 to r3): stability and boundary-adaptation tests, all on that one map",
+    "The segmentation code itself was written and its locked test was run on 17 Dec, after the official start; development, fixes and this package were made on 17 Dec"
+  ],
+  "credits": [
+    "Example map SBS-PS_example_data.nhf and file reader from the nanosurf 2.0.7 Python package, Nanosurf AG, MIT licence, https://pypi.org/project/nanosurf/",
+    "Force-volume maps of block copolymers and PS-LDPE: Wagner, Hu, Hu, Phillips, Wang, Pittenger, Fali, Li, Mathurin, Dazzi, Su and De Wolf, Zenodo 2025, https://doi.org/10.5281/zenodo.15326266, CC BY-NC-ND 4.0 (non-commercial, no derivatives). Numbers only, no data, label maps or pictures of it. Related paper: https://doi.org/10.1021/acsnano.5c04015",
+    "PeakForce maps: Haartsen, Wille, Jasper, Zandvliet, Aprojanz and Bampoulis, 4TU.ResearchData 2025, https://doi.org/10.4121/9d5817d4-b63f-42e9-a97b-678285d6f56d, CC BY-NC-SA 4.0. Descriptive numbers only, not redistributed",
+    "Methods used as baselines: Otsu thresholding, k-means with silhouette, Gaussian-mixture BIC, gap statistic, resample stability, adjusted Rand index",
+    "Software: NumPy, SciPy, scikit-learn, h5py, Matplotlib. No pretrained model was used"
+  ],
+  "ai_tools": [
+    "OpenAI Codex wrote and froze the first version of the segmentation code and ran the locked test",
+    "Claude Code (Anthropic Claude models): independent review, the baseline table, the post-hoc rule and its test on new simulated maps, figures, the package and the paper skeleton"
+  ],
+  "status": "draft"
+}
