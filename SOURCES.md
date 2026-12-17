@@ -16,7 +16,7 @@ This copies the current task files and shared helpers into a separate working di
 
 ## Coverage limits
 
-56 tasks have their own tracked Python, shell or notebook files. Tasks 3.15 to 3.17 share [one baseline](shared/nanosurf/t315_317_smoke.py). [2.5](tasks/2.5-fabijan/) has reports and a data description, but the original scorer and implementation are absent. The legacy copy tool excludes 1.26 and 2.11. Their score checks use archived summaries. Some original references point to missing diagrams, notebooks, notices and external specifications. These are marked in the relevant notes.
+58 tasks have their own tracked Python, shell or notebook files, including two table checks. Tasks 3.15 to 3.17 share [one baseline](shared/nanosurf/t315_317_smoke.py). [2.5](tasks/2.5-fabijan/) has reports and a data description, but the original scorer and implementation are absent. The legacy copy tool excludes 1.26 and 2.11. Their score checks use archived summaries. Some original references point to missing diagrams, notebooks, notices and external specifications. These are marked in the relevant notes.
 
 ## What the archive contains
 

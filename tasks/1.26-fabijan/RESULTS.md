@@ -10,8 +10,10 @@ No independent review in this snapshot.
 
 ## Sources for this handover
 
-[Archived comparison](../../archive/held/gyms-data/RESULTS-211-126.md)
+[Results](../../tasks/1.26-fabijan/results) · [Archived comparison](../../archive/held/gyms-data/RESULTS-211-126.md)
 
 - [archive/held/gyms-data/RESULTS-211-126.md](../../archive/held/gyms-data/RESULTS-211-126.md)
+- [tasks/1.26-fabijan/results/score-check/reported.md](../../tasks/1.26-fabijan/results/score-check/reported.md)
+- [tasks/1.26-fabijan/results/score-check/check.py](../../tasks/1.26-fabijan/results/score-check/check.py)
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

@@ -6,7 +6,7 @@
 
 Check the reported simulation scores and label agreement separately.
 
-[Archived comparison](../../archive/held/gyms-data/RESULTS-211-126.md)
+[Results](../../tasks/1.26-fabijan/results) · [Archived comparison](../../archive/held/gyms-data/RESULTS-211-126.md)
 
 **Local evidence** · 15 December report. Simulated macro F1 rose from 0.85475 to 0.93849. Agreement across wells rose from 0.66941 to 0.77671.
 
@@ -24,11 +24,11 @@ Printed aggregate scores from the 15 December report only.
 
 ## Reproduction
 
-In the archived report, compare each four-class mean and the reported change with the rounded entries in its row.
+From the repository root run `python3 -B tasks/1.26-fabijan/results/score-check/check.py`. Run `test_check.py` in the same folder for regression checks. Both use the printed table only.
 
 ## Next decision
 
-1. Verify all three rows with rounding bounds and retain the negative comparison.
+1. Check the rounding assumptions independently before citing the reported gain. Keep the negative comparison visible.
 
 ## Delivery requirements
 

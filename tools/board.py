@@ -455,7 +455,7 @@ def sources(tasks, refs):
            "External checkouts, omitted datasets, environments, absolute machine paths and services still need separate setup. "
            "Historical command text records the old environment. The compatibility copy is for the original migrated files. New code should use task-local, configurable paths. Keep large files outside Git. No restart, external access or submission is authorized by these notes.", "",
            "## Coverage limits", "",
-           "56 tasks have their own tracked Python, shell or notebook files. Tasks 3.15 to 3.17 share "
+           "58 tasks have their own tracked Python, shell or notebook files, including two table checks. Tasks 3.15 to 3.17 share "
            "[one baseline](shared/nanosurf/t315_317_smoke.py). [2.5](tasks/2.5/) has reports and a data description, "
            "but the original scorer and implementation are absent. The legacy copy tool excludes 1.26 and 2.11. Their score checks use archived summaries. "
            "Some original references point to missing diagrams, notebooks, notices and external specifications. "

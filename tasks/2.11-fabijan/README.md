@@ -6,7 +6,7 @@
 
 Check the reported exact-match comparisons across three example movies.
 
-[Archived comparison](../../archive/held/gyms-data/RESULTS-211-126.md)
+[Results](../../tasks/2.11-fabijan/results) · [Archived comparison](../../archive/held/gyms-data/RESULTS-211-126.md)
 
 **Local evidence** · 15 December report. Pooled exact match rose from 0.37375 to 0.46674 against the refitted rolling control, a gain of 9.30 percentage points.
 
@@ -24,11 +24,11 @@ Printed aggregate scores from the 15 December report only. The table omits indiv
 
 ## Reproduction
 
-Compare the printed pooled scores and changes against the rolling row. Per-movie means alone cannot reconstruct the pooled score.
+From the repository root run `python3 -B tasks/2.11-fabijan/results/score-check/check.py`. Run `test_check.py` in the same folder for regression checks. Both use the printed table only.
 
 ## Next decision
 
-1. Verify the reported changes and distinguish the pooled comparison from the in-sample control.
+1. Check whether the four rows can share a single set of weights within rounding. The original weights remain unavailable.
 
 ## Delivery requirements
 

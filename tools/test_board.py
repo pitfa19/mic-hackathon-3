@@ -69,6 +69,14 @@ class HandoverTests(unittest.TestCase):
             self.assertNotEqual(self.tasks[t]["evidence"], "held")
             self.assertNotIn("tools/prepare.py", self.pages[f"tasks/{board.FOLDERS[t]}/README.md"])
 
+    def test_reported_tables_match_the_archive(self):
+        archive = (board.ROOT / "archive/held/gyms-data/RESULTS-211-126.md").read_text()
+        for task, count in (("1.26", 3), ("2.11", 4)):
+            folder = board.ROOT / "tasks" / board.FOLDERS[task] / "results/score-check"
+            table = (folder / "reported.md").read_text().split("\n\n", 1)[1]
+            self.assertEqual(len(table.splitlines()), count + 2)
+            self.assertIn(table, archive)
+
     def test_dashboard_accounts_for_all_assignments(self):
         rows = board.progress_rows(self.tasks, self.refs)
         svg = ElementTree.fromstring(self.pages["team/progress.svg"])
