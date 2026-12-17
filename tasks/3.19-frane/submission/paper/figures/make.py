@@ -111,29 +111,32 @@ a = np.where(u, r_hi, r_lo) <= 5.0
 bad = a & (np.where(u, e_hi, e_lo) > 5.0)
 
 fig = plt.figure(figsize=(S.PAPER_WIDTH_IN["page"], 2.55))
-A = fig.add_axes([0.16, 0.19, 0.45, 0.67])
+A = fig.add_axes([0.21, 0.19, 0.40, 0.67])
 B = fig.add_axes([0.70, 0.19, 0.28, 0.67])
 
+import csv
+pooled = {r["policy"]: r for r in csv.DictReader((RES / "per_specimen_macro.csv").open()) if r["specimen"] == "POOLED_124"}
 rows = [
-    ("Always quick", "low"),
-    ("Random, same cost", "rnd"),
+    ("Always quick", "quick"),
+    ("Random, same slow count", "random_same_slow_count"),
+    ("Slow at 5 kV (post-hoc)", "slow_at_5kV_posthoc"),
     ("Current rule", "rule"),
     ("Rule + fam. (C)", "C"),
-    ("Always slow", "high"),
+    ("Always slow", "slow"),
 ]
 for j, (name, key) in enumerate(rows):
     y = len(rows) - 1 - j
-    if key == "rnd":
-        rr = S_prim["rule"]
-        w = rr["random_all"]["rand_wrong"] / rr["n_acc"]
-        lo = hi = None
-        mae, cov, cost = rr["random_all"]["rand_mae"], rr["point"]["cov"], rr["point"]["cost"]
-    else:
-        rr = S_prim[key]
-        w = rr["point"]["wshare"]
+    lo = hi = None
+    if key == "C":
+        rr = S_prim["C"]
+        w, mae, cov, cost = rr["point"]["wshare"], rr["point"]["mae"], rr["point"]["cov"], rr["point"]["cost"]
         lo, hi = rr["ci"]["wshare"]
-        mae, cov, cost = rr["point"]["mae"], rr["point"]["cov"], rr["point"]["cost"]
-    bar_col = P["ours"] if key == "rule" else P["baseline"]
+    else:
+        r = pooled[key]
+        w, mae, cov, cost = float(r["wrong_of_accepted_pct"]) / 100, float(r["mae_pp"]), float(r["coverage_pct"]) / 100, float(r["cost_M_us"])
+        if key in ("quick", "rule", "slow"):
+            lo, hi = S_prim[{"quick": "low", "rule": "rule", "slow": "high"}[key]]["ci"]["wshare"]
+    bar_col = P["ours"] if key == "rule" else (P["highlight"] if key == "slow_at_5kV_posthoc" else P["baseline"])
     A.barh(y, 100 * w, height=0.52, color=bar_col)
     if lo is not None:
         A.plot([100 * lo, 100 * hi], [y, y], color=P["ink"], lw=1.1)
@@ -143,18 +146,18 @@ for j, (name, key) in enumerate(rows):
     A.text(53.0, y, f"{mae:.1f}", ha="center", va="center", fontsize=7.0,
            fontweight="bold" if key == "rule" else "normal")
     A.text(62.0, y, f"{100*cov:.0f}%", ha="center", va="center", fontsize=7.0)
-    A.text(71.0, y, f"{cost:.1f}", ha="center", va="center", fontsize=7.0)
+    A.text(71.0, y, f"{cost:.2f}", ha="center", va="center", fontsize=7.0)
 
 for x_pos, hdr in [(43.5, "Wrong"), (53.0, "MAE\n(pp)"), (62.0, "Ans."), (71.0, "Cost\n(M us)")]:
-    A.text(x_pos, 4.65, hdr, ha="center", va="center", fontsize=6.4, color=P["muted"])
+    A.text(x_pos, 5.65, hdr, ha="center", va="center", fontsize=6.4, color=P["muted"])
 
-A.axvline(5, color=P["negative"], lw=1.1, ls="--", ymax=0.90)
+A.axvline(5, color=P["negative"], lw=1.1, ls="--", ymax=0.92)
 A.text(6.0, -0.52, "5% limit", color=P["negative"], fontsize=6.5, va="center", fontweight="bold")
 A.set_yticks(range(len(rows)), [r[0] for r in rows][::-1], fontsize=7.0, color=P["ink"])
 A.set_xticks([0, 10, 20, 30])
-A.set_xlim(0, 76); A.set_ylim(-0.72, 5.05)
+A.set_xlim(0, 76); A.set_ylim(-0.72, 6.05)
 A.set_xlabel("Wrong accepts (>5 pp, %), 95% CI over 12 regions", fontsize=7.0)
-A.set_title("(a) 124 unused BSE pairs: beats random, fails 5% safety", fontsize=7.6, pad=6)
+A.set_title("(a) 124 unused BSE pairs: 5% safety limit failed", fontsize=7.6, pad=6)
 A.grid(False)
 for sp in ("top", "right", "left"):
     A.spines[sp].set_visible(False)
