@@ -1,0 +1,27 @@
+{
+  "task": "2.4",
+  "finding": "Synthetic replay. Halving the radius repeated 67 of 68 proposal measurements. Mean error rose from 0.966599 to 0.972653 versus scaling. The large-case 95th percentile also regressed.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Independent synthetic TEM replay",
+      "review": "92",
+      "report_sha256": "d563cc39dafab15b3bd3c680d58257d350b91c359fa35f3a24c506087b0baf09",
+      "charges": [
+        {
+          "id": 2918,
+          "rc": 0
+        },
+        {
+          "id": 2938,
+          "rc": 0
+        },
+        {
+          "id": 2972,
+          "rc": 0
+        }
+      ],
+      "results": null
+    }
+  ]
+}

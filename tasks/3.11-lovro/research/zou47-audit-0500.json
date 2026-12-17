@@ -1,0 +1,27 @@
+{
+  "task": "3.11",
+  "finding": "Synthetic replay. One of 144 groups explained the entire angular gain over disjoint spot fitting.",
+  "evidence": [
+    {
+      "ledger": "added",
+      "scope": "Independent synthetic TEM replay",
+      "review": "92",
+      "report_sha256": "d563cc39dafab15b3bd3c680d58257d350b91c359fa35f3a24c506087b0baf09",
+      "charges": [
+        {
+          "id": 2925,
+          "rc": 0
+        },
+        {
+          "id": 2948,
+          "rc": 0
+        },
+        {
+          "id": 2980,
+          "rc": 0
+        }
+      ],
+      "results": null
+    }
+  ]
+}
