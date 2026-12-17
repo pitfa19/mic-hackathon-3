@@ -10,7 +10,7 @@ Find corresponding regions in cryogenic X-ray and electron tomograms and align t
 
 **Local evidence** · 2/3 planar slabs matched by both magnitude and displaced controls. No verified 3D registration.
 
-The original missed all three and the orientation method chose slab 11 every time. A displaced control can retrieve the correct identity with the wrong location, so the apparent gain is inconclusive.
+The original missed all three and the orientation method chose slab 11 every time. A displaced control can retrieve the correct identity with the wrong location, so the apparent gain is inconclusive. On 56 synthetic translations, mean landmark error fell from 0.795 to 0.066 voxels with local orientation matching. Removing one influential volume reduced the gain from 12.09× to 8.62×. A shortened method achieved 6.88× on a separate panel. Physical alignment remains unverified.
 
 Last review [06](../../archive/swarm/karla-reports/reviews/06.md) · blocked or inconclusive.
 

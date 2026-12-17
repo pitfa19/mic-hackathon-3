@@ -10,7 +10,7 @@ Correct scan drift, track individual defects and extract current versus voltage 
 
 **Local evidence** · Assignment gave the lowest repeat error on 45 shared trace pairs at 0.09021 nA, versus 0.10058 for discovery and 0.10302 for tracking.
 
-On 50 blind synthetic movies the planned three-way vote scored 0.95304 pair F1. Geometry plus drift scored 0.95979 against 0.94727 for the prior tracker. It kept 42 of 42 moves and joined 2 of 42 replacements. All methods missed 0.981. Physical identity remains unresolved.
+On 50 blind synthetic movies the planned three-way vote scored 0.95304 pair F1. Geometry plus drift scored 0.95979 against 0.94727 for the prior tracker. It kept 42 of 42 moves and joined 2 of 42 replacements. All methods missed 0.981. Physical identity remains unresolved. In a separate replay on 1,280 synthetic groups, rejecting unstable links reduced weighted loss from 0.36083 to 0.32916. Recall fell from 99.45% to 99.04%. It still linked 11,427 of 11,520 indistinguishable replacements.
 
 Last review [29](../../archive/swarm/karla-reports/reviews/29.md) · blocked or inconclusive.
 

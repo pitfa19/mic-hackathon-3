@@ -10,7 +10,7 @@ Align optical and atomic force measurements to predict a fine-scale photolumines
 
 **Local evidence** · Static curvature led at 108.19 RMSE vs 116.89 with early timing features on 420 optical pixels.
 
-Adding timing features hurt overall despite 216 individual wins. The final spatial block drove the largest loss. The historical positive fit used a shift chosen across the whole field and interpolated targets.
+Adding timing features hurt overall despite 216 individual wins. The final spatial block drove the largest loss. The historical positive fit used a shift chosen across the whole field and interpolated targets. In a separate test, affine registration lowered synthetic error from 45.03 to 39.81 but raised final-strip RMSE from 80.88 to 86.30 on 70 previously exposed optical centers. This exceeded the 5% regression limit. Keep the bandwise reference for this comparison.
 
 Last review [26](../../archive/swarm/karla-reports/reviews/26.md) · negative.
 
@@ -20,7 +20,7 @@ Use root mean squared error on measured optical pixels after spatial separation.
 
 ## Data and access
 
-UW record 24968106 totals 15.28 GB. The timing array was recovered. Karla verified wrinkle705_00.h5 at 13,968,325,110 bytes against the published MD5 and checked its HDF5 signature. No new optical score.
+UW record 24968106 totals 15.28 GB. The timing array was recovered. Karla verified wrinkle705_00.h5 at 13,968,325,110 bytes against the published MD5 and checked its HDF5 signature. The final-strip comparison used previously cached optical and static measurements. The recovered HDF5 file supplied no new score.
 
 ## Reproduction
 
@@ -30,7 +30,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Check the channel definitions and axis order before deriving any additional predictors.
+1. Obtain an independent displacement estimate at the final edge before extrapolating its motion.
 2. Compare timing features against curvature with shifts fitted separately inside each training fold.
 3. Test the worst block against a timing-shuffled control and report interval coverage after optical blurring.
 
