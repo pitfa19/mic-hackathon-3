@@ -42,3 +42,11 @@ Whatever comes out is reported, including the unflattering rows. No detector cha
 ## Checks before the numbers count
 - The fast path (the network run on whole scans) equals the streaming detector on 3 scans per cell family.
 - The fast scan generator equals the organisers' `simulate_scan` on 4 scans.
+
+---
+# Notes added after the runs (the plan above is unchanged)
+
+- **Checks.** The plan said "3 scans per cell family". The check ran 6 scans, one of each family (damaged, clean, glitch, rough, flat, plus a second damaged one): generator equal to the organisers' `simulate_scan` (difference 0 on 4 scans), whole-scan network equal to the streaming form (largest difference 2.6e-7). `results/robustness_checks.json`.
+- **One deviation.** The 30 public training clean scans (cells E) were first scored in the whole-scan form and gave 2 of 30 alarms at the official threshold, but the final run saved 1 of 30. The official threshold lies one float above the second-highest clean peak there, so a 1e-7 difference between the two forms flipped one scan. The cells E were rerun through the streaming network (the form the harness uses): 1 of 30 at the official and 2 of 30 at the strict threshold, equal to the saved results. All other 1,710 records were identical in both runs.
+- **Findings, against the rules fixed above.** Median delay of the 120 abrupt-type scans at the 10-line onset: 18.5 (above 10): confirmed. Alarms after one 2 nm glitch line: 64 of 120 = 53 % (above 10 %): confirmed. Slow height drift 2 of 120, slow sideways drift 2 of 120, rough textures 3 of 120 (all at most 10 %): hold at the official threshold; at the strict threshold rough textures reach 6 of 120 (5.0 %), still within 10 %.
+- No detector, weight or threshold was changed.
