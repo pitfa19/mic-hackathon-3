@@ -30,9 +30,9 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Next tests after restart
 
-1. Confirm restart scope, compute and completion criterion with Fabijan.
-2. Organizer priority is the 14 high-to-medium placements. The verified IsoNet pair of archives covers that priority.
-3. Report per-volume transforms, similarity, reliability and aligned views if the experimental restart is approved.
+1. Review the Karla restart brief for Astra 6.2 High Fast, using all four organizer archives.
+2. On launch, fetch the two missing archives and prioritize the 14 real high-to-medium placements using the available IsoNet volumes.
+3. Report transforms, registered views and reliability for all attempts. Document unresolved cases.
 
 ## Delivery requirements
 

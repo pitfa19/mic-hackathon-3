@@ -12,6 +12,7 @@ Last review [05](../../archive/swarm/karla-reports/reviews/05.md) · blocked or 
 
 [Solutions](../../tasks/1.6-fabijan/solutions) · [Data](../../tasks/1.6-fabijan/data) · [Research](../../tasks/1.6-fabijan/research) · [registration notes](../../shared/registration/BASELINE.md) · [Shared registration](../../shared/registration/scripts/rfi_match.py)
 
+- [tasks/1.6-fabijan/RESTART.md](../../tasks/1.6-fabijan/RESTART.md)
 - [shared/registration/BASELINE.md](../../shared/registration/BASELINE.md)
 - [shared/registration/scripts/rfi_match.py](../../shared/registration/scripts/rfi_match.py)
 - [archive/swarm/karla-reports/reviews/05.md](../../archive/swarm/karla-reports/reviews/05.md)

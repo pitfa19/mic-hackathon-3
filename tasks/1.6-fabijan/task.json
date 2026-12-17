@@ -12,12 +12,13 @@
   "data": "The organizer lists one low, one medium and 14 high reconstructions in two families. Karla holds the IsoNet medium and high archives, 64.33 GB combined, previously verified against publisher checksums. The full IsoNet low and WARP archives were not located in the Karla project inventory. The medium grid is 1122 by 1122 by 150 at 40 angstroms. The 14 high grids are 552 by 552 by 68 at 11 angstroms.",
   "reproduce": "The historical projection test uses python3 scripts/rfi_match.py 1.6 from registration with local MRC files. It cannot reproduce the full 3D scorer. The complete medium volume is under data/et_med_full and a truncated 33-plane copy under data/et_med. Average each error series in research/public-1217/evidence.json separately for validation and holdout.",
   "next": [
-    "Confirm restart scope, compute and completion criterion with Fabijan.",
-    "Organizer priority is the 14 high-to-medium placements. The verified IsoNet pair of archives covers that priority.",
-    "Report per-volume transforms, similarity, reliability and aligned views if the experimental restart is approved."
+    "Review the Karla restart brief for Astra 6.2 High Fast, using all four organizer archives.",
+    "On launch, fetch the two missing archives and prioritize the 14 real high-to-medium placements using the available IsoNet volumes.",
+    "Report transforms, registered views and reliability for all attempts. Document unresolved cases."
   ],
   "submission": "Supply transforms, aligned images or volumes, per-pair quality and reliability estimates. Disclose dependence on the common medium.",
   "sources": [
+    "tasks/1.6-fabijan/RESTART.md",
     "shared/registration/BASELINE.md",
     "shared/registration/scripts/rfi_match.py",
     "archive/swarm/karla-reports/reviews/05.md",
