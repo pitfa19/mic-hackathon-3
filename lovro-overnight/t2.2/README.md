@@ -1,6 +1,10 @@
 # 2.2 Graphene interaction model: pixel scale and Si matching (17 Dec 2026)
 
-**Status: in progress.** Done: next tests 1 (pixel scale) and 2 (Si matching across radii). Open: test 3, motion prediction vs persistence on identical links; no force law is claimed.
+**Status: done for the three listed tests.**
+
+* Done: tests 1 (pixel scale), 2 (Si matching across radii) and 3 (motion vs persistence on identical links).
+* Result: the frame-to-frame motion **can't** identify a force law (section 3). The one physical measurement that survives is the static Si–C bond (section 4).
+* No force law is claimed.
 
 This covers the board decision ("reconcile the nominal pixel scale with observed carbon pair distances") and next
 test 2 (lost and unmatched Si sites across matching radii).
@@ -73,9 +77,85 @@ over all 49 frame pairs. There are 14–29 Si per frame (median 19).
   doesn't fix it: beyond ~0.7 Å it starts linking neighbouring sites. Si tracking needs labels that persist (e.g.
   intensity-based Si classification across frames) before any Si–C force law can be tested.
 
+## 3. Motion predictions vs persistence on identical links (`motion_test.py`, `field_test.py`)
+
+**Setup:**
+* **Links:** mutual nearest neighbours between consecutive frames within 0.7 Å (half a bond), any species.
+* **Same links for all:** every predictor is scored on exactly the same 754–1,116 links per frame pair.
+* **Fit and score:** parameters are fitted on frames 0–39 and scored on 40–49. The board metrics are the median
+  per-frame error and the pooled Si error.
+
+| predictor of x(t+1) | median per-frame error | pooled Si error (n = 71) |
+|---|---:|---:|
+| persistence, x(t) | 0.473 Å | **0.433 Å** |
+| + global drift of the previous pair | 0.469 Å | 0.454 Å |
+| + harmonic spring toward the centroid of the 3 neighbours (k = 0.17, fitted) | 0.469 Å | 0.454 Å |
+
+* **The spring model is a real physical model.** In ideal graphene every atom sits at the centroid of its three
+  neighbours, so pulling an atom toward that centroid is a valence-spring restoring force.
+* **It adds nothing over drift.** It beats persistence in 5 of 9 test frames and drift in 6 of 9, which is chance
+  level. On Si it is worse than persistence.
+
+**Why nothing beats persistence: the motion is a random smooth field, not atoms moving about their sites.**
+
+* **Neighbours move together.** Displacement correlation, with global drift removed:
+
+  | pair distance | correlation |
+  |---|---:|
+  | 0–2 Å | 0.60 |
+  | 2–4 Å | 0.50 |
+  | 4–8 Å | 0.35 |
+  | 8–16 Å | 0.20 |
+  | 16–32 Å | 0.05 |
+  | 32–64 Å | ≈ 0 |
+
+  An 8 Å neighbour-average field explains 38 % of the variance in a typical frame (21–68 %). That is a non-rigid
+  scan or drift distortion with a correlation length of about 10 Å.
+* **It's unpredictable from the previous frame.** Consecutive displacements have a lag-1 correlation of −0.04.
+  * Pure localization noise would give −0.5.
+  * A restoring force or a persistent drift would give a clearly non-zero value.
+* **It's unbounded.** The mean squared displacement grows linearly with lag:
+
+  | lag (frames) | 1 | 2 | 3 | 5 | 10 | 20 |
+  |---|---:|---:|---:|---:|---:|---:|
+  | MSD (Å²) | 0.14 | 0.22 | 0.30 | 0.48 | 0.91 | 2.0 |
+
+  Atoms vibrating about lattice sites would plateau instead.
+* **Conclusion:** the frame-to-frame signal is a random-walk distortion field. One-step prediction can't beat
+  persistence, and a force law can't be fitted to it. The fitted k = 0.17 is what you get from regression toward the
+  neighbour mean. It doesn't measure a stiffness.
+* This explains the long history of near-ties on the board: every "gain" was smaller than this field's frame-to-frame
+  variance.
+
+## 4. Static Si–C bond (`sic_bond.py`)
+
+* **Method:** compare each Si's bonded neighbour distance with the median C–C bond within 6 Å in the same frame.
+  * The ratio doesn't depend on the pixel calibration.
+  * Si–Si pairs and edges are skipped. 610 Si observations over 50 frames qualify.
+
+| Si site | n | Si–C / local C–C | Si–C at C–C = 1.42 Å |
+|---|---:|---:|---:|
+| 3-fold | 304 | 1.078 | **1.53 Å** |
+| 4-fold | 28 | 1.091 | 1.55 Å |
+| all bonded (IQR 1.03–1.15) | 610 | 1.087 | — |
+
+* **What it shows:** the projected Si–C bond is about 8 % longer than C–C. That's physically sensible: Si is larger
+  than C.
+  * The image is a projection, so the measured value is the in-plane component.
+  * If the 3D Si–C bond is 1.7–1.8 Å (typical calculated values for substitutional Si in graphene), the Si sits
+    roughly 0.7–0.95 Å out of the plane.
+  * That is an inference, not a measurement.
+* **2-fold sites:** 275 observations are 2-fold. These are Si at edges, next to vacancies, or with a missed neighbour,
+  and they're excluded from the 3- and 4-fold rows.
+* This is the one interaction-level quantity the data support directly. A pair potential fitted to g(r) would
+  reproduce these bond lengths, and nothing more, unless independent dynamics are available.
+
 ## Reproduce
 
 ```bash
 ../.venv/bin/python pixel_scale.py    # ~20 s, writes scale.json
 ../.venv/bin/python si_matching.py    # ~2 s, writes si_matching.json (needs scale.json)
+../.venv/bin/python motion_test.py    # ~5 s, motion.json
+../.venv/bin/python field_test.py     # ~20 s, field.json
+../.venv/bin/python sic_bond.py       # ~5 s, sic_bond.json
 ```

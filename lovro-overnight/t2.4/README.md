@@ -102,3 +102,73 @@ four-shot ridge itself still isn't available, so its own table can't be produced
   * a design that separates z from gain, e.g. lens steps at two probe heights.
 * **Machine note:** late in the night, memory pressure slowed each 185-image model evaluation from 53 s to ~15 min,
   which limited how far this could go. Only seed 211 was run; seeds 212–220 were not attempted.
+
+## Fourth attempt (17 Dec): the four-shot ridge rebuilt, and its family table (`ridge24.py`)
+
+**The board decision is answered:**
+* the ridge was rebuilt from its documented method (`research/methods/2.4.md`, review 06);
+* it was run on all ten practice columns (seeds 211–220) with the official `score`;
+* the per-family errors are tabulated below.
+
+**Rebuild, as documented:**
+* a bank of 64 clipped-Gaussian designs (±2 prior units, RNG 741185) on the public `NominalModel`;
+* shots: specimen out, image deflector upper x = 0.1, then lower x = 0.1, at bin 16 and 0.01 s;
+* features: log centroid lengths, both directions, their difference modulo π, both log radii; standardized;
+* ridge with penalty 0.04 × 64, clipped to ±2;
+* four shots on the column = two passes, averaged;
+* sd = residual RMS on the bank, clipped to [0.15, 1].
+
+The archived code isn't saved, so this is a rebuild, not a byte replay. Run time is 2 minutes for all ten seeds.
+
+**Score: mean 0.426 over the ten seeds,** against the documented 0.431 for the ridge and 0.410 for nominal.
+
+| seed | 211 | 212 | 213 | 214 | 215 | 216 | 217 | 218 | 219 | 220 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| total | 0.456 | 0.446 | 0.435 | 0.440 | 0.408 | 0.426 | 0.388 | 0.410 | 0.455 | 0.398 |
+
+**Largest normalized errors by parameter family** (rebuilt ridge, 10 columns):
+
+| family | n | mean \|error\| / prior σ | max | accuracy | interval | worst parameter (mean \|e\|/σ) |
+|---|---:|---:|---:|---:|---:|---|
+| z position | 60 | **0.83** | **2.64** | 0.351 | 0.506 | projector lens 1 (1.17) |
+| rotation | 20 | **0.87** | 1.62 | **0.247** | 0.521 | image deflector upper (0.89) |
+| half-width | 40 | 0.79 | 2.09 | 0.355 | 0.523 | intermediate lens (1.10) |
+| lens gain | 40 | 0.68 | 1.70 | 0.387 | 0.532 | projector lens 2 (0.82) |
+| deflector gain | 20 | 0.62 | 1.83 | 0.483 | 0.541 | image deflector lower (0.83) |
+
+* **Every family sits at 0.6–0.9 prior σ.** That's barely better than nominal (about 0.8 σ, by the scorer's
+  definition). Two deflector shots carry too little information for 18 parameters, so the ridge mostly shrinks
+  toward nominal.
+* **Z positions have the largest single errors**, up to 2.6 σ, with projector lens 1 the worst.
+* **Rotations have the lowest accuracy** (0.25). Their error is spread evenly rather than concentrated.
+* **Comparison with the MAP fit (`solve24f.py`, seed 211):** the families invert.
+  * The MAP fit pins the rotations exactly and gets the deflector gains to 0.8 σ.
+  * Its errors concentrate in the z / lens-gain valley (1.9 σ and 1.0 σ).
+  * So the two estimators fail on different families. Taking the rotations from the MAP fit and the rest from the ridge
+    would be the natural combination.
+
+**A richer regression design doesn't help (`ridge24b.py`, negative).**
+
+* **Setup:**
+  * 9 shots: undeflected; both image deflectors in x and in y; each hidden lens stepped to 1.02 excitation.
+  * 27 features and a bank of 512 designs.
+  * Model chosen by 5-fold CV on the bank only: linear or quadratic ridge, λ grid.
+  * Run time 76 min, slowed by other jobs on the machine.
+* **CV picked linear ridge with bank accuracy 0.378.** The quadratic features were no better (0.376).
+* **On seeds 211–220: mean 0.4215, below the four-shot ridge's 0.4264.**
+
+  | family | four-shot ridge, mean \|e\|/σ | 9-shot design, mean \|e\|/σ |
+  |---|---:|---:|
+  | lens gain | 0.68 | **0.60** |
+  | half-width | 0.79 | 0.74 |
+  | z position | 0.83 | 0.82 |
+  | deflector gain | 0.62 | 0.73 |
+  | rotation | 0.87 | 0.90 |
+
+  The lens-step shots help the gains a little, but every other family stays at prior level.
+* **Conclusion for 2.4:** at bin 16, a linear map from a few centroid shots to 18 parameters is near its ceiling
+  (about 0.43).
+  * The full-image MAP fit has more information. At the truth its residual is at the noise floor.
+  * But it gets trapped in the z / lens-gain valley.
+  * The open route is to make that fit converge: multi-start on the surrogate, started from the ridge estimate. More
+    regression shots won't do it.

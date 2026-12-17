@@ -1,6 +1,9 @@
 # 2.8 Training-only development split, grouped by formula family (17 Dec 2026)
 
-**Status: in progress.** Done: next test 1 (formula-grouped dev split). Open: test 2 (an answer-reading scorer on the dev ids) and test 3 (formula-constrained retrieval vs learned ranker on this split); the test-formula overlap check belongs to the scorer role.
+**Status: done for the three listed tests.**
+
+* Done: test 1 (split), test 2 (dev scorer) and test 3 (method comparison on the split), plus an image-measured lattice.
+* Open: the check of whether the test formulas occur in train, which belongs to the scorer role. The 352 test images haven't been predicted.
 
 This answers the board decision for 2.8: "Build a training-only development split grouped by formula so no structure
 family crosses the split."
@@ -71,6 +74,65 @@ family crosses the split."
 3. Next test 2, a scorer that alone reads answer columns, can use `dev_split.json` directly. It reads `answer` only
    for the dev ids.
 
+## Test 2: the dev scorer (`dev_score.py`)
+
+* **The only script that reads `answer`, and only for dev ids.** The prediction scripts load the dev rows without
+  the answer column, and assert that it's absent.
+* **Same metrics as the team's `p8_stem.py`:** its own `rmsd` function (imported unchanged from `p8_stem_ref.py`, a
+  copy of `tasks/2.8-lovro/solutions/p8_stem.py`) and its lattice-a MAE.
+  * The rmsd is species-constrained and periodic, after an optimal translation.
+  * A case passes when RMSD < 0.1 Å, counted over **all** 638 dev rows. A species mismatch or a missing prediction
+    counts as a failure.
+* **Paired comparison:** per-query pass differences between methods, with a 95 % bootstrap interval.
+
+## Test 3: retrieval methods on the formula-family split (`dev_predict.py`)
+
+* **Same methods and settings as `p8_stem.py`:**
+  * the gallery and the ExtraTrees ranker are trained on the 2,517 train-split rows only;
+  * predictions are frozen to `dev_predictions.json` before scoring.
+
+| method | lattice-a MAE | comparable | median RMSD | pass < 0.1 Å |
+|---|---:|---:|---:|---:|
+| FFT nearest neighbour (unconstrained) | 0.175 Å | 0 / 638 | — | 0 (0 %) |
+| fusion: same formula pattern + element substitution | 0.128 Å | 620 | 0.220 Å | 155 (24.3 %) |
+| learned ranker (+ its lattice rescale) | 0.149 Å | 614 | 0.238 Å | 172 (27.0 %) |
+| fusion + image lattice (below) | **0.117 Å** | 620 | 0.219 Å | 161 (25.2 %) |
+| ranker + image lattice | 0.145 Å | 614 | 0.236 Å | **173 (27.1 %)** |
+
+Paired differences in passes:
+
+| comparison | difference | 95 % interval | verdict |
+|---|---:|---|---|
+| ranker − fusion | +17 (42 vs 25 one-sided wins) | [1, 33] | barely above zero |
+| fusion + lattice − fusion | +6 (6 vs 0) | [2, 11] | small, consistent gain |
+| ranker + lattice − ranker | +1 | [−2, 5] | no gain |
+| ranker + lattice − fusion + lattice | +12 | [−4, 28] | not resolved |
+
+* **The FFT nearest neighbour never returns the right elements.** It can't on this split, because no dev element set
+  exists in train. Earlier splits shared formulas, so their FFT and template numbers overstate generalisation to new
+  chemistries.
+* **The learned ranker is not clearly better than the plain formula-pattern retrieval** once the lattice is measured.
+  Its edge over fusion (+17) is marginal without the lattice and isn't resolved with it (+12, interval includes 0).
+* **About three quarters of dev cases fail at any lattice.** The median RMSD is 0.22 Å, so the retrieved templates'
+  atomic arrangement (fractional coordinates, including the buckling along z that the projection doesn't show) is
+  the limit, not the lattice length.
+
+## Image-measured lattice (`lattice_from_image.py`)
+
+* **All c2db STEM images share one pixel size:** 0.0502 Å/px, a 12.85 Å field of view on 256 px. On training
+  hexagonal cells the image period gives 0.0502 Å/px with an interquartile range of 0.0499–0.0505.
+* **So each image gives its own absolute in-plane lattice:**
+  * the two shortest full-height autocorrelation peaks, refined to sub-pixel, × 0.0502 Å/px;
+  * used when their shape agrees with the template and the length is within 15 % of the template's.
+* **Training-only accuracy:** usable on 50 % of rows, with median |a error| 0.020 Å and 71 % under 0.03 Å.
+  * For comparison, the retrieved template's own a has a median error of about 0.1 Å.
+  * The fixed pixel size also means a model could read the lattice straight from pixels. Any learned method should
+    use this rather than template a.
+* **A first FFT version failed.** At this pixel size the lattice peaks lie only 3–8 bins from the centre, 15 % per
+  bin. `scale_fix.py` keeps that attempt for the record; its ratios were always 1.
+* **Effect on dev:** the lattice MAE drops (fusion 0.128 → 0.117 Å) and passes rise by +6. Pass rates stay
+  dominated by atomic-arrangement errors.
+
 ## Reproduce
 
 ```bash
@@ -83,6 +145,10 @@ shasum -a 256 ../ext/c2db-stem/train.parquet
 
 ```bash
 ../.venv/bin/python make_split.py
+```
+
+```bash
+../.venv/bin/python dev_predict.py && ../.venv/bin/python lattice_from_image.py && ../.venv/bin/python dev_score.py dev_predictions_lattice.json
 ```
 
 The hash should start with `f42c8853`. `make_split.py` needs pandas and pyarrow, and takes about 2 s.
