@@ -1,6 +1,6 @@
 # /// script
 # requires-python = "==3.12.*"
-# dependencies = ["nanosurf==2.0.7", "numpy==2.5.5", "scipy==1.18.1", "h5py==3.16.0"]
+# dependencies = ["nanosurf==2.0.7", "numpy>=2.3,<2.6", "scipy==1.18.1", "h5py==3.16.0"]
 # ///
 """How many bytes does the final method (a/a.py, 8-part mixture, 15 points) need as a stored model?
 Development rows 0-69 only (7,000 Forward curves). Nothing is scored on rows 75-99.

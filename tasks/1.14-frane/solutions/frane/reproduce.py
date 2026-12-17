@@ -1,6 +1,6 @@
 # /// script
 # requires-python = "==3.12.*"
-# dependencies = ["nanosurf==2.0.7", "numpy==2.5.5", "scipy==1.18.1", "h5py==3.16.0"]
+# dependencies = ["nanosurf==2.0.7", "numpy>=2.3,<2.6", "scipy==1.18.1", "h5py==3.16.0"]
 # ///
 """Rebuild force curves from a few points and score them. One command, public data only:
 

@@ -6,7 +6,7 @@
 
 | Task | Owner | State | Evidence history | Priority / effort | Next decision |
 |---|---|---|---|---|---|
-| [1.14 Reconstruct sparse force curves](../tasks/1.14-frane/) | Frane | In progress | [Replayed gain](../tasks/1.14-frane/RESULTS.md) | P0 · medium | Frane writes the paper text, description and narration listed in submission/OWNER_TODO.md. The draft video is out of date and was not re-rendered, see OWNER_TODO.md. |
+| [1.14 Reconstruct sparse force curves](../tasks/1.14-frane/) | Frane | In progress | [Replayed gain](../tasks/1.14-frane/RESULTS.md) | P0 · medium | Frane writes the paper text, description and narration listed in submission/OWNER_TODO.md (the draft video is out of date). |
 | [2.10 Simulate thermal drift in AFM](../tasks/2.10-frane/) | Frane | In progress | [Replayed gain](../tasks/2.10-frane/RESULTS.md) | P0 · medium | Frane writes the paper prose, description and narration listed in submission/OWNER_TODO.md. |
 | [3.6 Estimate nanotube diameter distributions](../tasks/3.6-frane/) | Frane | In progress | [Replayed gain](../tasks/3.6-frane/RESULTS.md) | P0 · medium | Frane writes the paper prose and description (submission/OWNER_TODO.md). |
 | [3.13 Reusable microscopy skills](../tasks/3.13-frane/) | Frane | In progress | [Replayed gain](../tasks/3.13-frane/RESULTS.md) | P0 · medium | Separate missed particle detections from counting errors. |

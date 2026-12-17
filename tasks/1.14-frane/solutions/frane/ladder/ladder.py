@@ -1,6 +1,6 @@
 # /// script
 # requires-python = "==3.12.*"
-# dependencies = ["nanosurf==2.0.7", "numpy==2.5.5", "scipy==1.18.1", "h5py==3.16.0"]
+# dependencies = ["nanosurf==2.0.7", "numpy>=2.3,<2.6", "scipy==1.18.1", "h5py==3.16.0"]
 # ///
 """Baseline ladder on the DEVELOPMENT rows 0-69 only (Forward scan, 7 tests of 10 rows, 5-row gap).
 Every rung is scored on the same curves with the same scorer. Rows 75-99 are never loaded here.

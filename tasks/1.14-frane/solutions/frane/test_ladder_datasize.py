@@ -147,5 +147,34 @@ class Documents(unittest.TestCase):
         self.assertIn("3,020 kB", tex); self.assertIn("1,660 kB", tex); self.assertIn("320 kB", tex)
 
 
+class JudgeFixes(unittest.TestCase):
+    """Fixes after the strict judge: operating point first, software subsampling stated, final method on the new-material split, numpy range."""
+    def test_final_method_new_material_numbers(self):
+        d = J("results/new_material_final.json"); m = d["mean_of_draws"]
+        self.assertEqual([round(m[k]["lin"]["rmse"], 2) for k in ("+0", "+50", "+200")], [4.02] * 3)
+        self.assertEqual([round(m[k]["final"]["rmse"], 2) for k in ("+0", "+50", "+200")], [9.93, 1.50, 1.21])
+        self.assertEqual(d["points"], 15); self.assertTrue(all(v["n_test_curves"] > 3000 for v in d["runs"].values()))
+        readme = (ROOT / "README.md").read_text()
+        for n in ("9.93", "1.50", "1.21", "4.02"): self.assertIn(n, readme)
+        self.assertTrue((ROOT / "new_material/PLAN_FINAL_METHOD.md").exists())
+
+    def test_readme_leads_with_operating_point_and_states_software(self):
+        readme = (ROOT / "README.md").read_text(); head = readme.split("## Which rows the numbers come from")[0]
+        self.assertIn("done in software", head); self.assertIn("451 kB", head); self.assertIn("667 kB", head); self.assertIn("larger than lossless", head)
+        self.assertNotIn("full curves of the same kind", readme)
+
+    def test_numpy_is_a_tested_range(self):
+        for p in ("requirements.txt", "reproduce.py", "ladder/ladder.py", "datasize/model_bytes.py", "second_dataset/reproduce.py", "new_material/final_method_test.py"):
+            tx = (ROOT / p).read_text(); self.assertNotIn("numpy==", tx, p); self.assertIn("numpy>=2.3,<2.6", tx, p)
+
+    @unittest.skipUnless((SUB / "submission.json").exists(), "paper and owner notes are not part of the public export")
+    def test_documents_lead_with_operating_point(self):
+        task = json.loads((TASK / "task.json").read_text()); sj = json.loads((SUB / "submission.json").read_text())
+        self.assertTrue(task["best"].index("451 to 667 kB") < task["best"].index("7.21%")); self.assertIn("bigger than lossless", task["best"])
+        self.assertIn("software", task["best"]); self.assertIn("lead_useful_operating_point", sj["headline"])
+        paper = (SUB / "paper/main.tex").read_text().split("\\section{Problem}")[0]; self.assertIn("IN SOFTWARE", paper); self.assertIn("LEAD WITH THE USEFUL OPERATING POINT", paper)
+        self.assertEqual(sj["headline"]["new_material_final_method_extra_test_after_final_result"]["final_method_0_full_curves"], 9.93)
+
+
 if __name__ == "__main__":
     unittest.main()

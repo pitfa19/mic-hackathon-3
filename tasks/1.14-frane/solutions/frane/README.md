@@ -1,12 +1,27 @@
 # 1.14 · Rebuild AFM force curves from a few points
 
-An AFM force curve here has 150 samples. We keep 15 of them and rebuild the rest with a model learned from full curves of the same kind.
+An AFM force curve here has 150 samples. We keep 15 of them and rebuild the rest with a model learned from **full curves measured first**: 7,000 curves of the same map in the headline test. For another material it only works with new full curves of that material (see "Where it loses"). **The reduced sampling is done in software**: every curve was measured in full and we hide 135 of its 150 samples. No instrument recorded fewer points, and whether an instrument can do that is not tested.
 
 ```sh
 uv run reproduce.py
 ```
 
 This needs [uv](https://docs.astral.sh/uv/) and nothing else. The data is the SBS-PS example map inside the `nanosurf` 2.0.7 Python package (MIT licence), so it arrives with the install. The first run downloads many packages, including Qt, and took about 2 minutes here. Later runs take about 15 seconds. Without uv: `pip install -r requirements.txt`, then `python reproduce.py` (Python 3.12).
+
+## What it gives: the useful operating point and the headline
+
+One map of 10,000 curves, 15 of 150 points, every byte counted (calibration curves, model, kept values; details in "Data size" below). Median curve error in % of each curve's range.
+
+| | Calibration curves | Size | Against lossless 1,660 kB | Curve error | Rows |
+|---|---:|---:|---:|---:|---|
+| Straight lines | 0 | 320 kB | 5.2 times smaller | 5.70 | development |
+| **Final method, small calibration set** | **200** | **451 kB** | **3.7 times smaller** | **1.25** | development |
+| **Final method** | **1,000** | **667 kB** | **2.5 times smaller** | **1.12** | development |
+| Final method, the headline model | 7,000 | 2,287 kB | **0.73, larger than lossless** | **1.07** (straight lines 7.21 on the same rows) | final rows 75-99, scored once |
+
+- The useful point is **200 to 1,000 calibration curves**: 451 to 667 kB against 1,660 kB for ordinary lossless compression of all curves, at 1.25 to 1.12 % curve error (straight lines: 5.70 %). These two errors are **development-row numbers** (rows 0-69, mean of 5 random draws of the calibration curves), not final-row numbers.
+- The headline 7.21 to 1.07 % on the final rows comes from the model trained with 7,000 calibration curves. **That model is bigger than lossless compression for a map of 10,000 curves** (2,287 against 1,660 kB). Straight lines need no calibration curves.
+- Same map, neighbouring rows, not independent cases (see the box below).
 
 ## Which rows the numbers come from
 
@@ -87,10 +102,24 @@ One map of 10,000 curves, 15 of 150 points. A learned method must first measure 
 | Stiff/soft map agreement with the full map, 15 points (1 = identical) | 0.00 | 0.77 | [results/measurements.json](results/measurements.json) |
 | The same, 38 points | | 0.90 | same file |
 
-The four numeric rows use a **simpler learned version** (one Gaussian, even points) on development rows. The final version was not run in these tests. The "new material" test splits the two materials of the same map. The learned version was trained on the less sticky one and tested on the sticky one.
+The first four numeric rows use a **simpler learned version** (one Gaussian, even points) on development rows. The final method was added afterwards, in the extra test below. The "new material" test splits the two materials of the same map. The learned version was trained on the less sticky one and tested on the sticky one.
 
-- It saves data, not scan time. The file gives no sign that fewer stored points make the scan faster.
-- It needs full calibration curves first, and they count: see the data size table. With the calibration curves of the headline model counted, the total is larger than ordinary lossless compression of all curves.
+### Extra test, after the final result: the final method on the new material
+
+Added after the final run, on **development rows only** (rows 75-99 not read, `final/check.py` not run), same test as the row above (15 points, 2-means split of the curve shapes, trained on the less sticky material, tested on the sticky one, 5 tests of 14 rows). Plan written first: [new_material/PLAN_FINAL_METHOD.md](new_material/PLAN_FINAL_METHOD.md). Script [new_material/final_method_test.py](new_material/final_method_test.py) (24 s), saved [new_material/final_method_test.txt](new_material/final_method_test.txt) and [results/new_material_final.json](results/new_material_final.json). Median curve error in %:
+
+| Full curves of the new material added | Straight lines | Simpler version (earlier) | **Final method** | Final method, adhesion (lines 1.86) |
+|---:|---:|---:|---:|---:|
+| 0 | **4.02** | 10.79 | 9.93 (**loses**) | 1.93 |
+| 50 | 4.02 | 3.17 | **1.50** (draws 1.51, 1.51, 1.47) | 0.47 to 0.66 |
+| 200 | 4.02 | 2.55 | **1.21** (draws 1.20, 1.17, 1.24) | 0.40 to 0.46 |
+
+- Without new full curves the final method loses to straight lines as the simpler version did (9.93 against 4.02 %, peak error 0.85 against 0.29 %). With 50 full curves it beats them and also the simpler version.
+- The "new material" is the second cluster of **the same map**, found by splitting the curve shapes. The added 50 or 200 curves are taken from training rows next to the test rows. This is not a test on another sample, probe or instrument, and the three draws are random draws of those curves, not independent materials.
+- The second and third dataset tests still use the simpler version (the final method there is exploratory, third dataset table).
+
+- It saves data, not scan time. The file gives no sign that fewer stored points make the scan faster. The reduced sampling is done in software, no instrument measured fewer points.
+- It needs full calibration curves first, and they count: see the data size table. A new material needs new full curves too (50 are enough in the same-map test). With the calibration curves of the headline model counted, the total is larger than ordinary lossless compression of all curves.
 - If all samples are already measured, ordinary compression of full curves is smaller than the headline model with its calibration curves ([datasize.txt](datasize/datasize.txt), [measurements/cost.txt](measurements/cost.txt)).
 - A constant force offset breaks both the simpler and the final version. At 15 points this can be repaired, see the next section.
 - A time shift also hurts. One sample nearly doubles the error of the final version (1.06 to about 2 %, development rows). The offset repair does not help here ([offset/shift_15.txt](offset/shift_15.txt)).
@@ -188,7 +217,7 @@ uv run --python 3.12 --with-requirements requirements.txt third_dataset/score3.p
 | `b/` | the other model with even points, also unchanged |
 | `common/` | data reader and scorer |
 | `final/` | the one-time final check and its saved output. `check.py` refuses to run twice |
-| `new_material/` | stress tests of the simpler version: new material, shifts, offsets, noise |
+| `new_material/` | stress tests of the simpler version: new material, shifts, offsets, noise; `final_method_test.py` and `PLAN_FINAL_METHOD.md`: the extra test of the final method after the final result |
 | `measurements/` | peak, adhesion, stiffness and data size |
 | `second_dataset/` | reader and tests for the Bruker maps. Only the folder paths were changed after the final run |
 | `offset/` | constant offset and time shift tests, with plan and saved output |

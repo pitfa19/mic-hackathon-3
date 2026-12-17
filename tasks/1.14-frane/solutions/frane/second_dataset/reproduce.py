@@ -1,6 +1,6 @@
 # /// script
 # requires-python = "==3.12.*"
-# dependencies = ["numpy==2.5.5", "scipy==1.18.1"]
+# dependencies = ["numpy>=2.3,<2.6", "scipy==1.18.1"]
 # ///
 """Second dataset: 12 Bruker PeakForce maps from 4TU (CC BY-NC-SA 4.0). Straight lines against two learned versions.
 
