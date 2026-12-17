@@ -12,7 +12,7 @@
   "data": "The organizer supplies PZT time series CC, DD and HH, a PFM analysis notebook, renderings and acquisition information. Zenodo lists three downloadable archives of approximately 62, 61 and 176 MB. All three ZIP directories contain native IBW files. Verify their measured channels and timestamps on intake. The task Slack contained a participant’s phase-field work.",
   "reproduce": "From physics-a with data21 and the matching metadata restored, run python3 scripts/task21_pfm.py data21 repo21/pfm_series_metadata.csv. Review 23 documents the separate forecasting test.",
   "next": [
-    "Authorized for wave 2 on Karla with personal Codex Astra 6.2 High Fast. Await the prior wave and an idle host.",
+    "CPU worker running on Karla with personal Codex Astra 6.2 High Fast. Return the first review in the approved brief.",
     "Recover CC, DD and HH native IBW series and calibrate displacement and time.",
     "Measure wall motion against reference drift and compare physical explanations across series."
   ],
@@ -31,5 +31,6 @@
     "tasks/2.1-fabijan/research/zou47-audit-0517.json",
     "tasks/2.1-fabijan/research/zou47-audit-0604.json",
     "tasks/2.1-fabijan/research/zou47-audit-0652.json"
-  ]
+  ],
+  "progress": "working"
 }
