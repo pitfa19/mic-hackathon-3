@@ -26,5 +26,6 @@
     "archive/swarm/results.jsonl",
     "archive/swarm/karla-reports/reviews/01.md",
     "tasks/3.13-frane/solutions/frane/skills/result.json"
-  ]
+  ],
+  "progress": "working"
 }
