@@ -4,7 +4,7 @@
 
 | Task | Owner | State | Evidence history | Priority / effort | Best local evidence or blocker |
 |---|---|---|---|---|---|
-| [1.1 Aspirin diffraction indexing](../tasks/1.1-fabijan/) | Fabijan | Paused | [Baseline](../tasks/1.1-fabijan/RESULTS.md) | P2 · high | 663/664 frames had at least 20 candidate spots on the laptop. Indexing remains untested. |
+| [1.1 Aspirin diffraction indexing](../tasks/1.1-fabijan/) | Fabijan | In progress | [Preliminary](../tasks/1.1-fabijan/RESULTS.md) | P2 · high | Karla processed 664 experimental frames and exported 1,361 provisional reflections from 59 frames. Structure recovery remains open. |
 | [1.2 Fill missing scan lines](../tasks/1.2-fabijan/) | Fabijan | Paused | [Replayed gain](../tasks/1.2-fabijan/RESULTS.md) | P0 · medium | 25% missing rows, 41.31 → 41.71 dB on 24 SICM frames. Texture fidelity fell. |
 | [1.3 Predict microscopy patch choices](../tasks/1.3-lovro/) | Lovro | Paused | [Replayed gain](../tasks/1.3-lovro/RESULTS.md) | P0 · medium | Chronological GPT choices, 57/210 → 81/210 correct (27.1% → 38.6%). |
 | [1.4 Molecular structure from AFM](../tasks/1.4-frane/) | Frane | In progress | [Baseline](../tasks/1.4-frane/RESULTS.md) | P2 · high | Nearest slice identified the right stack for 56/57 queries vs 50/57. Molecular accuracy unknown. |

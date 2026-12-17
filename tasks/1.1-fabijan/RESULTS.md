@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-663/664 frames had at least 20 candidate spots on the laptop. Indexing remains untested.
+Karla processed 664 experimental frames and exported 1,361 provisional reflections from 59 frames. Structure recovery remains open.
 
-The detector found 127,788 spots. That says little about whether each frame has the correct axis assignment. The detector also checks saturation at 255 on 32-bit images. On 144 distinguishable synthetic frames the selected aspect fit made eight mistakes, least squares made 49 and the penalized switch made four. The switch also made fewer mistakes on the earlier two panels. Original diffraction frames remain unavailable. Independent local replay (synthetic diagnostic). Indexing errors fell from 81 to 54, but aligned distortion still regressed. Independent synthetic check. Shared calibration made 13 errors in 480 distinguishable synthetic frames against 46 for disk fitting. All 96 ambiguous frames retained half loss. Independent synthetic check. Partial pooling made 91 wrong choices in 1,920 frame conditions, against 247 for full sharing and 332 for separate disk fits. At zero drift full sharing won by one. Independent synthetic check. Partial pooling made 163 branch errors across 1,912 distinguishable conditions, versus 328 for disk and 391 for full pooling. At the largest calibration jump it made 33 errors near the boundary versus 21 for disk. Independent synthetic replay. Detecting calibration jumps cut wrong branches from 189 to 119 of 1,916 compared with partial pooling. The paired reduction was 3.65 percentage points, with a 95% interval of 2.47 to 4.91. Eighteen individual cases regressed. Independent synthetic replay. Two changes reduced errors from 227 to 114 in 1,916 distinguishable observations. The no-change control rose from 11 to 12 errors in 479, failing the frozen requirement. Synthetic replay. Switch made 370 errors against 515 for partial and 358 for unconditional two. All 58 replay checks passed. Earlier directional vetoes stand. In 3,346 distinguishable synthetic observations, fitting a separate final calibration made 308 errors versus 489 for partial and 300 for two. Three placebo checks and two independent-direction checks failed.
+In the earlier run, 46 of the 59 provisional frames admitted an alternative axis assignment under a changed detector model. The team calibration rule excluded all 59 from the confidence-filtered table. Earlier peak counts, synthetic targets and confidence cutoffs document prior experiments only.
 
 Last review [34](../../archive/swarm/karla-reports/reviews/34.md) · blocked or inconclusive.
 
@@ -12,6 +12,7 @@ Last review [34](../../archive/swarm/karla-reports/reviews/34.md) · blocked or 
 
 [Baseline](../../tasks/1.1-fabijan/baseline) · [Data](../../tasks/1.1-fabijan/data) · [Research](../../tasks/1.1-fabijan/research) · [data-access-a notes](../../shared/data-access-a/BASELINE.md)
 
+- [tasks/1.1-fabijan/RESTART.md](../../tasks/1.1-fabijan/RESTART.md)
 - [shared/data-access-a/BASELINE.md](../../shared/data-access-a/BASELINE.md)
 - [tasks/1.1-fabijan/baseline/peaks11.py](../../tasks/1.1-fabijan/baseline/peaks11.py)
 - [tasks/1.1-fabijan/data/d11/data/AspirinData/datainfo.txt](../../tasks/1.1-fabijan/data/d11/data/AspirinData/datainfo.txt)
