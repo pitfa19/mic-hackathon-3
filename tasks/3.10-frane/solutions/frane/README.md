@@ -42,6 +42,20 @@ python3 run_alarm.py FOLDER --tau strict --save-p p_traces/       # the stricter
 
 The organisers' gated `.afmr` containers are read by their own harness. To run the **full** detector (alarm, damage type, tip radius, surface) inside it, use `organiser_adapter.py` (usage in the file). That needs their `evaluation` package, which we do not copy.
 
+### Organisers' blind test (50 scans, no labels)
+
+`results/blind_test_predictions.csv` holds our predictions for the blinded test released on 16 Dec: **39 of 50 scans flagged**. It was made in one run on 17 Dec with the organisers' own `blind_submit.py`, the frozen detector and the official threshold; nothing was changed afterwards. We have no labels, so **we do not know the score**. To make the same file, unzip the blind-test package and run, inside it:
+
+```bash
+P=/path/to/this/folder
+python3 -m venv .venv && . .venv/bin/activate      # Python 3.12
+pip install -r $P/requirements.txt cryptography==48.0.1
+PYTHONPATH=$P:$P/src:code python code/evaluation/blind_submit.py --detector organiser_adapter:TipWearDetector \
+    --manifest data/blind_test/manifest.json --scans data/blind_test --out predictions.csv --tau 0.5036087936832458
+```
+
+CPU only. The 50 scans took 4 minutes on an Apple laptop; add `--limit 2` for a quick try.
+
 In Python:
 
 ```python
