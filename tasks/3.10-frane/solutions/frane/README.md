@@ -81,7 +81,7 @@ A small convolutional network looks at each new line (trace and retrace, three l
 - No organiser scan is stored here. Per-scan results keep only the scan id, class, onset, alarm line and source label. The figures use scans from our own runs of the organisers' simulator on analytic surfaces (and our own procedural textures), not the organisers' distributed images. The organisers' package has no stated licence for copying its code or images, so none of it is copied.
 - Outside images in the public scans come from afMLevel (CC BY 4.0; Pyne et al. 2021, Whittle et al. 2024) and SimuScan; they are credited in the paper.
 - Public entries (uegn/hackathon-project, AIxiaolong275 detector v6) are cited with their own self-reported numbers and were not rerun.
-- Disclosure and tools are listed in the paper (`submission/paper/main.tex`) and in `submission/submission.json`.
+- Disclosure, credits and tools are listed in the paper (`paper.pdf` in the public repo).
 
 ## Checks done on this package
 
