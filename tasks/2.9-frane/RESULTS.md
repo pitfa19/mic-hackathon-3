@@ -4,7 +4,7 @@
 
 Frane’s model predicts MoSe₂ medians of 605 K at 10 ms and 536 K at 300 µs, both at 9.2 mW.
 
-The fitted model predicts a paired median reduction of 62 K. Temperature ranges overlap and the continuous-wave reference was used for fitting. The initial steady-state estimates alone cannot distinguish pulse widths.
+The fitted model predicts a paired median reduction of 62 K. Temperature ranges overlap and the continuous-wave reference was used for fitting. The initial steady-state estimates alone cannot distinguish pulse widths. The numerical comparison reversed across synthetic panels. The logarithmic interface rule had lower relative error on three mild replay contrasts, 0.000127 versus 0.000597 for the split rule. The split rule won on the earlier panel. No general winner emerged.
 
 Last review [30](../../archive/swarm/karla-reports/reviews/30.md) · blocked or inconclusive.
 
@@ -18,6 +18,7 @@ Last review [30](../../archive/swarm/karla-reports/reviews/30.md) · blocked or 
 - [tasks/2.9-frane/solutions/frane/heat.py](../../tasks/2.9-frane/solutions/frane/heat.py)
 - [shared/physics-b/BASELINE.md](../../shared/physics-b/BASELINE.md)
 - [tasks/2.9-frane/research/experiments/2.9-r2.md](../../tasks/2.9-frane/research/experiments/2.9-r2.md)
+- [tasks/2.9-frane/research/zou47-replay.json](../../tasks/2.9-frane/research/zou47-replay.json)
 
 ## Independent checks
 

@@ -6,11 +6,11 @@
 
 Compare researcher-led and agent-led development of steel phase segmentation models.
 
-[Baseline](../../tasks/1.21-fabijan/baseline) · [llm-ml notes](../../shared/llm-ml/BASELINE.md)
+[Baseline](../../tasks/1.21-fabijan/baseline) · [Research](../../tasks/1.21-fabijan/research) · [llm-ml notes](../../shared/llm-ml/BASELINE.md)
 
 **Local evidence** · Proxy split, Otsu test overlap 0.700. Small U-Net validation overlap 0.812 at epoch 10.
 
-The measurements cover different splits. Training stopped at epoch 11 with no U-Net test score. The four development strategies have no matched comparison.
+The measurements cover different splits. Training stopped at epoch 11 with no U-Net test score. The four development strategies have no matched comparison. On the 20 public proxy validation images, the Otsu threshold scored 0.633 mean overlap against 0.391 for the synthetic winner. Mean absolute phase fraction error was 5.88 versus 21.17 percentage points. Retain Otsu for this proxy.
 
 No independent review in this snapshot.
 

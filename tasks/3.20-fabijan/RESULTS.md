@@ -4,7 +4,7 @@
 
 Gradient policy accepted 0/6 synthetic scenes. Vacuum error rose from 0.00930 to 0.02293 rad.
 
-Gradient disagreement picked the same two weak fringes as the simpler rule. Rejecting everything gives no usable measurements. The separate vacuum diagnostic favored the zero predictor over spatial prediction. On 96 synthetic groups with bias bounded by 0.08 rad, interval loss fell from 0.25963 to 0.21889. Worst bounded coverage was 95.34%. With the stress condition included, loss rose from 0.41668 to 0.47854. Under stress alone, coverage fell from 24.43% to 3.50%. The bias bound needs independent support.
+Gradient disagreement picked the same two weak fringes as the simpler rule. Rejecting everything gives no usable measurements. The separate vacuum diagnostic favored the zero predictor over spatial prediction. On 96 synthetic groups with bias bounded by 0.08 rad, interval loss fell from 0.25963 to 0.21889. Worst bounded coverage was 95.34%. With the stress condition included, loss rose from 0.41668 to 0.47854. Under stress alone, coverage fell from 24.43% to 3.50%. The bias bound needs independent support. A second replay on 960 synthetic groups reduced interval loss from 0.26150 to 0.22230 under the same bounded model. Pooled coverage was 97.03%, but one high-visibility frame among seven weak frames gave 93.13% at the bias and noise limits. The two leading methods differed in interval width while their phase and gradient errors matched to numerical precision.
 
 Last review [24](../../archive/swarm/karla-reports/reviews/24.md) · negative.
 
@@ -20,6 +20,7 @@ Last review [24](../../archive/swarm/karla-reports/reviews/24.md) · negative.
 - [tools/public_inputs.json](../../tools/public_inputs.json)
 - [tools/verify_input.py](../../tools/verify_input.py)
 - [tasks/3.20-fabijan/research/zou47-audit.json](../../tasks/3.20-fabijan/research/zou47-audit.json)
+- [tasks/3.20-fabijan/research/zou47-replay.json](../../tasks/3.20-fabijan/research/zou47-replay.json)
 
 ## Independent checks
 
