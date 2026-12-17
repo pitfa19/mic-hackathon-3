@@ -1,0 +1,112 @@
+{
+ "team": "graz",
+ "level": "L1",
+ "seed": 211,
+ "acquisitions": 130.81,
+ "estimates": {
+  "diffraction_lens": {
+   "gain": [
+    1.1192364578975484,
+    0.015181514486212267
+   ],
+   "half_width_mm": [
+    4.54684867371303,
+    0.06351191816405781
+   ],
+   "z_mm": [
+    1062.2156969065697,
+    0.2121171330911379
+   ]
+  },
+  "image_deflector_lower": {
+   "gain_mT_per_unit": [
+    0.10796358367769307,
+    0.002474560524759059
+   ],
+   "rotation_deg": [
+    -1.3037805083092548,
+    0.0475472743029936
+   ],
+   "z_mm": [
+    994.8883214281207,
+    1.1910200033766798
+   ]
+  },
+  "image_deflector_upper": {
+   "gain_mT_per_unit": [
+    0.11032058388697918,
+    0.0023321727208666402
+   ],
+   "rotation_deg": [
+    -7.490603618984823,
+    0.02496834921948886
+   ],
+   "z_mm": [
+    953.0867178770766,
+    1.9775895807322672
+   ]
+  },
+  "intermediate_lens": {
+   "gain": [
+    1.0243637023521486,
+    0.036462900034297634
+   ],
+   "half_width_mm": [
+    5.80403128825986,
+    0.20539586969465812
+   ],
+   "z_mm": [
+    1148.5476156634895,
+    1.2861372570501934
+   ]
+  },
+  "projector_lens_1": {
+   "gain": [
+    0.9711494207954956,
+    0.016378146370002383
+   ],
+   "half_width_mm": [
+    5.8931711874613,
+    0.10321667383600472
+   ],
+   "z_mm": [
+    1200.0579786002884,
+    2.0
+   ]
+  },
+  "projector_lens_2": {
+   "gain": [
+    0.9513404641084526,
+    0.024581840030770876
+   ],
+   "half_width_mm": [
+    5.409008952010677,
+    0.1429346678558071
+   ],
+   "z_mm": [
+    1281.368572562133,
+    1.0376244269985093
+   ]
+  }
+ },
+ "identifiability": {
+  "diffraction_lens.gain": "coarse",
+  "diffraction_lens.half_width_mm": "well",
+  "diffraction_lens.z_mm": "well",
+  "image_deflector_lower.gain_mT_per_unit": "coarse",
+  "image_deflector_lower.rotation_deg": "well",
+  "image_deflector_lower.z_mm": "coarse",
+  "image_deflector_upper.gain_mT_per_unit": "coarse",
+  "image_deflector_upper.rotation_deg": "well",
+  "image_deflector_upper.z_mm": "coarse",
+  "intermediate_lens.gain": "coarse",
+  "intermediate_lens.half_width_mm": "coarse",
+  "intermediate_lens.z_mm": "coarse",
+  "projector_lens_1.gain": "coarse",
+  "projector_lens_1.half_width_mm": "well",
+  "projector_lens_1.z_mm": "not",
+  "projector_lens_2.gain": "coarse",
+  "projector_lens_2.half_width_mm": "well",
+  "projector_lens_2.z_mm": "coarse"
+ }
+}

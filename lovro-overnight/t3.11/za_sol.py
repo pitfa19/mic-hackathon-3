@@ -89,6 +89,16 @@ def calibrate_stage(m, step, n=1024, t=0.5):
     move_xy(m, xy0)
     return np.column_stack(cols), px
 
+def calibrate_image_shift(m, step=60e-9, n=1024, t=0.5):
+    """image displacement (pixels, (row, col)) per unit of image shift in x and y: 2x2 J"""
+    d = m.optics.deflectors; is0 = d.image_shift; im0, px = shot(m, n, t); cols = []
+    for k in range(2):
+        v = np.zeros(2); v[k] = step
+        d.image_shift = Point(is0.x + v[0], is0.y + v[1]); im1, _ = shot(m, n, t)
+        s, _ = xshift(im0, im1); cols.append(s / step)
+    d.image_shift = is0
+    return np.column_stack(cols), px
+
 def centre_on(m, J, target_px, shape):
     d = np.array(target_px, float) - (np.array(shape) - 1) / 2.0
     move_xy(m, stage_xy(m) + np.linalg.solve(J, -d))
@@ -347,19 +357,22 @@ def beam_search(m, nb, step_nm=25.0, rmax_nm=75.0, spread=0.001, wide=True):
     pts.sort(key=lambda p: math.hypot(*p))
     m.optics.intensity = I0 + spread
     best = None
-    wide = [(i * 35.0, j * 35.0) for i in range(-6, 7) for j in range(-6, 7) if rmax_nm < math.hypot(i, j) * 35.0 <= 210.0]
-    wide.sort(key=lambda p: math.hypot(*p))
-    for k, p in enumerate(pts + wide):
+    ring = [(i * 35.0, j * 35.0) for i in range(-6, 7) for j in range(-6, 7) if rmax_nm < math.hypot(i, j) * 35.0 <= 210.0]
+    ring.sort(key=lambda p: math.hypot(*p))
+    # a crystal far from any zone (random orientation) may excite only one or two discs: one disc counts (requiring two
+    # lost the centred 8 nm Au particle on seed 33 and aligned a neighbour)
+    for k, p in enumerate(pts + ring):
         if k == len(pts) and (best[0][0] or not wide): break   # the wide ring only if the near search found nothing
-        go(p); r = measure_quick(nb); key = (r['ndisc'] >= 3, r['frac'])
+        go(p); r = measure_quick(nb); key = (r['ndisc'] >= 1, r['frac'])
         if best is None or key > best[0]: best = (key, np.array(p, float))
         if r['ndisc'] >= 4 and r['frac'] > 0.005: break
     m.optics.intensity = I0
     if not best[0][0]:
-        go((0, 0)); log('beam search: no crystal within 210 nm'); return False
+        go((0, 0)); log('beam search: no crystal within %.0f nm' % (210.0 if wide else rmax_nm)); return False
     c = best[1]
     for st in (12.0, 6.0, 3.0):
-        cand = [c + np.array([i, j]) * st for i in (-1, 0, 1) for j in (-1, 0, 1)]
+        lim = (210.0 if wide else rmax_nm) + 5.0
+        cand = [q for q in (c + np.array([i, j]) * st for i in (-1, 0, 1) for j in (-1, 0, 1)) if np.hypot(*q) <= lim]
         sc = []
         for q in cand:
             go(q); sc.append(measure_quick(nb)['frac'])
@@ -367,22 +380,61 @@ def beam_search(m, nb, step_nm=25.0, rmax_nm=75.0, spread=0.001, wide=True):
     go(c); log('beam search: crystal at %s nm from the screen centre' % np.round(c, 1))
     return True
 
-def coarse_search(m, nb, span_deg=3.0, step_deg=1.0, centre=None):
-    """tilt grid around centre: the tilt with the most diffraction (many ZOLZ discs excited) is near a zone"""
+class BeamTracker:
+    """keeps the crossover on a small crystal while the stage tilts. The particle drifts with tilt (residual height
+    error, tilt-axis offsets) roughly linearly in (sin a, sin b): the beam offset is predicted from a least-squares
+    fit over the tilts seen so far, and re-found with a small beam-shift search when the discs vanish"""
+    def __init__(self, m, nb):
+        self.m, self.nb = m, nb; d = m.optics.deflectors
+        self.bs0 = np.array([d.beam_shift.x, d.beam_shift.y]); self.t0 = tilts(m)
+        self.pts = [(np.zeros(2), np.zeros(2))]            # (sin-tilt offsets, beam offset nm)
+    def _go(self, off):
+        v = self.bs0 + off * 1e-9; self.m.optics.deflectors.beam_shift = Point(float(v[0]), float(v[1]))
+    def predict(self, t):
+        x = np.sin(t) - np.sin(self.t0)
+        if len(self.pts) < 4: return min(self.pts, key=lambda p: np.hypot(*(p[0] - x)))[1].copy()
+        X = np.array([np.r_[p[0], 1.0] for p in self.pts]); Y = np.array([p[1] for p in self.pts])
+        w = np.exp(-np.hypot(*(X[:, :2] - x).T) / 0.05)     # local weighting (0.05 ~ 3 deg)
+        A, *_ = np.linalg.lstsq(X * w[:, None], Y * w[:, None], rcond=None)
+        return np.r_[x, 1.0] @ A
+    def measure(self):
+        t = tilts(self.m); off = self.predict(t); self._go(off); r = measure_quick(self.nb)
+        if r['ndisc'] < 1:
+            best = (r['frac'], off, r)
+            for st in (10.0, 5.0):
+                c = best[1]
+                for di in (-1, 0, 1):
+                    for dj in (-1, 0, 1):
+                        if di == dj == 0: continue
+                        o = c + np.array([di, dj]) * st; self._go(o); q = measure_quick(self.nb)
+                        if (q['ndisc'] >= 1, q['frac']) > (best[2]['ndisc'] >= 1, best[0]): best = (q['frac'], o, q)
+            off, r = best[1], best[2]; self._go(off)
+        if r['ndisc'] >= 1: self.pts.append((np.sin(t) - np.sin(self.t0), off))
+        r['off'] = off
+        return r
+
+def coarse_search(m, nb, span_deg=3.0, step_deg=1.0, centre=None, smooth=0.7, tracker=None):
+    """tilt grid around centre: the diffracted fraction (ZOLZ discs excited / transmitted) peaks near a zone. The map is
+    smoothed over ~one grid step: single noisy frames (thin random crystals) do not win. With a tracker the beam
+    follows the particle as it drifts with tilt."""
     t0 = tilts(m) if centre is None else np.array(centre)
-    ax = np.arange(-span_deg, span_deg + 1e-9, step_deg)
-    best = None
-    for da in ax:
-        for db in (ax if int(round((da + span_deg) / step_deg)) % 2 == 0 else ax[::-1]):     # serpentine
-            tilt_to(m, t0[0] + math.radians(da), t0[1] + math.radians(db))
-            r = measure_quick(nb)
-            key = (r['ndisc'], r['frac'])
-            if best is None or key > best[0]: best = (key, tilts(m))
-    if best[0][0] < 3:                       # nothing diffracts: keep the start tilt
-        tilt_to(m, *t0); log('coarse: no diffraction anywhere (best %s)' % (best[0],)); return None
-    tilt_to(m, *best[1])
-    log('coarse: best %s at (%.2f, %.2f) deg' % (best[0], *np.degrees(best[1])))
-    return best[1]
+    ax = np.arange(-span_deg, span_deg + 1e-9, step_deg); n = len(ax)
+    F = np.zeros((n, n)); T = np.zeros((n, n, 2)); ok = np.zeros((n, n), bool); O = np.zeros((n, n, 2))
+    for i, da in enumerate(ax):
+        for j in (range(n) if i % 2 == 0 else range(n - 1, -1, -1)):                    # serpentine
+            tilt_to(m, t0[0] + math.radians(da), t0[1] + math.radians(ax[j]))
+            r = tracker.measure() if tracker else measure_quick(nb)
+            if tracker: O[i, j] = r['off']
+            ok[i, j] = r['ndisc'] >= 3; F[i, j] = r['frac'] if ok[i, j] else 0.0; T[i, j] = tilts(m)
+    if not ok.any():                        # nothing diffracts: keep the start tilt
+        tilt_to(m, *t0); log('coarse: no diffraction anywhere'); return None
+    G = ndi.gaussian_filter(F, smooth, mode='nearest') if smooth else F
+    i, j = np.unravel_index(np.argmax(np.where(ok, G, -1)), G.shape)
+    tilt_to(m, *T[i, j])
+    if tracker: tracker._go(tracker.predict(T[i, j]))
+    log('coarse %.1f/%.2f deg: best frac %.4f (smoothed %.4f) at (%.2f, %.2f) deg%s' % (span_deg, step_deg, F[i, j], G[i, j],
+        *np.degrees(T[i, j]), '' if not tracker else ', beam offset %s nm (%d tracked)' % (np.round(tracker.predict(T[i, j]), 1), len(tracker.pts))))
+    return T[i, j]
 
 def measure_quick(nb):
     import nbdlib as N
@@ -398,31 +450,37 @@ TILT_RESPONSE = np.array([[0.0, 0.81], [-0.915, -0.14]])
 
 FAR_MRAD = 20.0
 
-def fine_align(m, nb, max_iter=8, tol_px=4.0, truth=None):
-    """Newton on the Laue-circle centre: C(alpha, beta) -> 0 (C already corrected by the net origin o)"""
+def fine_align(m, nb, max_iter=10, tol_px=4.0, truth=None):
+    """Newton on the Laue-circle centre C(alpha, beta) -> 0 (C already corrected by the net origin o), with a trust
+    region: a step that makes |C| much worse (weak pattern, mis-indexed net) is taken back and the radius halved"""
     K = 1.0 / LAMBDA_NM / nb.kpx
     J = K * TILT_RESPONSE
     r = measure(nb)
     if r['C'] is None: return False
-    o_ref = r['o']; best = (np.hypot(*r['C']), tilts(m)); lim = math.radians(1.0); t_start = tilts(m)
     if np.hypot(*r['C']) > FAR_MRAD * 1e-3 * K:          # Laue circle nearly a line: the fit is not trusted
         log('  far fit (%.1f mrad): not used' % (np.hypot(*r['C']) / K * 1e3)); return 'far'
+    o_ref = r['o']; cur = (r, tilts(m)); lim = math.radians(1.0); rejects = 0
     for it in range(max_iter):
-        step = -np.linalg.solve(J, r['C'])
+        rc, tc = cur
+        cn = np.hypot(*rc['C'])
+        if cn < tol_px: break
+        step = -np.linalg.solve(J, rc['C'])
         if np.hypot(*step) > lim: step *= lim / np.hypot(*step)
-        log('  it %d: C %s (%.1f mrad) -> step (%.3f, %.3f) deg%s' % (it, np.round(r['C'], 1), np.hypot(*r['C']) / K * 1e3,
-            *np.degrees(step), '' if truth is None else ' | truth %.1f mrad' % truth()))
-        if np.hypot(*r['C']) < tol_px: break
-        lim = max(2.0 * np.hypot(*step), math.radians(0.1))
-        tilt_to(m, *(tilts(m) + step))
+        tilt_to(m, *(tc + step))
+        r = None
         for _ in range(2):                              # a fit with a different net origin indexed the wrong lattice
-            r = measure(nb)
-            if r['C'] is not None and np.hypot(*(r['o'] - o_ref)) < 8: break
+            q = measure(nb)
+            if q['C'] is not None and np.hypot(*(q['o'] - o_ref)) < 8: r = q; break
+        good = r is not None and np.hypot(*r['C']) < max(1.5 * cn, cn + 40.0)
+        log('  it %d: C %s (%.1f mrad), step (%.3f, %.3f) deg -> %s%s' % (it, np.round(rc['C'], 1), cn / K * 1e3, *np.degrees(step),
+            'no fit' if r is None else '%.1f mrad' % (np.hypot(*r['C']) / K * 1e3), '' if good else ' rejected'))
+        if good:
+            cur = (r, tilts(m)); lim = max(2.0 * np.hypot(*step), math.radians(0.1))
         else:
-            log('  inconsistent lattice: back to the best tilt'); tilt_to(m, *best[1]); return False
-        if np.hypot(*r['C']) < best[0]: best = (np.hypot(*r['C']), tilts(m))
-    if r['C'] is None or np.hypot(*r['C']) > best[0] + tol_px:
-        tilt_to(m, *best[1])
+            tilt_to(m, *tc); lim = 0.5 * np.hypot(*step); rejects += 1
+            if rejects >= 3 or lim < math.radians(0.02): break
+    tilt_to(m, *cur[1])
+    log('  fine: |C| %.1f mrad' % (np.hypot(*cur[0]['C']) / K * 1e3))
     return True
 
 # ------------------------------------------------------------------ imaging safety, focus, HRTEM
@@ -455,7 +513,7 @@ def safe_shot(m, n, rate, fill=0.25, tmax=4.0):
     t = float(np.clip(fill * FULL_WELL / max(rate, 1.0), 0.01, tmax))
     return shot(m, n, t)
 
-def edge_blobs(im, px, size_nm=14.0):
+def edge_blobs(im, px, size_nm=14.0, z_min=6.0):
     """particles at high magnification show as Fresnel outlines, not dark blobs: local gradient energy, smoothed
     over the particle size; [(row, col, strength)] strongest first"""
     f = max(1, int(round(0.5e-9 / px))); n0 = (im.shape[0] // f) * f
@@ -464,30 +522,53 @@ def edge_blobs(im, px, size_nm=14.0):
     g = ndi.gaussian_gradient_magnitude(sm, 1.0) ** 2
     e = ndi.gaussian_filter(g, 0.35 * size_nm * 1e-9 / p)
     z = (e - np.median(e)) / (1.4826 * np.median(np.abs(e - np.median(e))) + 1e-12)
-    mx = (z == ndi.maximum_filter(z, int(size_nm * 1e-9 / p) | 1)) & (z > 6)
+    mx = (z == ndi.maximum_filter(z, int(size_nm * 1e-9 / p) | 1)) & (z > z_min)
     out = [(int(r * f + f // 2), int(c * f + f // 2), float(z[r, c])) for r, c in zip(*np.nonzero(mx))]
     return sorted(out, key=lambda t: -t[2])
 
-def centre_high(m, mags=(245000,), df=-1e-6, max_nm=40.0):
-    """final centring at high magnification. Tilting at the eucentric height keeps the particle within ~20 nm, so only
-    a blob within max_nm of the centre is taken (a larger jump would be a neighbouring particle)."""
+REF_VIEW = (94000, -3e-6, 4.0)               # magnification, defocus, exposure of the reference frame (as the centring)
+
+def reference_view(m):
+    mag, df, t = REF_VIEW; set_mag(m, mag); m.optics.focusing.tem.defocus = df
+    im, px = shot(m, 1024, t); return im
+
+def restore_view(m, ref, max_px=150):
+    """register the current view against the reference taken before tilting and move it back with image shift: the
+    particle under the beam is then where it was when the beam found it, near the centre"""
+    mag, df, t = REF_VIEW; set_mag(m, mag); m.optics.focusing.tem.defocus = df
+    im, px = shot(m, 1024, t); sft, q = xshift(ref, im)
+    nm = np.hypot(*sft) * px * 1e9
+    if np.hypot(*sft) > max_px or nm < 2.0:
+        log('view: shift %.1f nm (peak %.3f), not corrected' % (nm, q)); return
+    J, _ = calibrate_image_shift(m, t=t)
+    v = np.linalg.solve(J, -sft); d = m.optics.deflectors; i0 = d.image_shift
+    d.image_shift = Point(i0.x + float(v[0]), i0.y + float(v[1]))
+    log('view: shifted back by %.1f nm (peak %.3f)' % (nm, q))
+
+def centre_high(m, mags=(245000,), df=-1e-6, max_nm=25.0):
+    """final centring at high magnification with the image shift (exact, no stage backlash). Tilting at the eucentric
+    height keeps the particle within ~20 nm, so only a blob within max_nm of the centre is taken (a larger jump would
+    be a neighbouring particle). A crystal on its zone axis has little contrast without an objective aperture (a faint
+    ring), so the threshold is low; with no blob near the centre nothing moves."""
+    defl = m.optics.deflectors
     for mag in mags:
         set_mag(m, mag); m.optics.focusing.tem.defocus = df
         rate = safe_imaging(m)
         t = float(np.clip(0.25 * FULL_WELL / max(rate, 1.0) * 16, 0.05, 4.0))       # 1024-px frames bin 4x4
         J = None
-        for rep in range(2):
-            im, px = shot(m, 1024, t); P = edge_blobs(im, px)
+        for rep in range(3):
+            im, px = shot(m, 1024, t); P = edge_blobs(im, px, z_min=4.0)
             c = (np.array(im.shape) - 1) / 2
-            P = [p for p in P[:10] if math.hypot(p[0] - c[0], p[1] - c[1]) * px * 1e9 < max_nm]
+            P = [p for p in P[:30] if math.hypot(p[0] - c[0], p[1] - c[1]) * px * 1e9 < max_nm]
             if not P:
                 log('  %d x: no particle within %.0f nm of the centre' % (mag, max_nm)); break
             best = min(P, key=lambda p: (p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2)
             off = math.hypot(best[0] - c[0], best[1] - c[1]) * px * 1e9
             log('  %d x: particle %.1f nm from centre' % (mag, off))
-            if off < 3.0: break
-            if J is None: J, _ = calibrate_stage(m, step=100e-9 * 94000 / mag, t=t)
-            centre_on(m, J, best[:2], im.shape)
+            if off < 2.0: break
+            if J is None: J, _ = calibrate_image_shift(m, t=t)
+            v = np.linalg.solve(J, -(np.array(best[:2], float) - c))
+            i0 = defl.image_shift; defl.image_shift = Point(i0.x + float(v[0]), i0.y + float(v[1]))
 
 def autofocus(m):
     sp = importlib.util.spec_from_file_location('af', HERE / 'tem_autofocus.py')
@@ -510,25 +591,33 @@ RANDOM_ORIENTATION = ('Au_on_holey_carbon', 'FeOx_core_shell', 'MgO_Au_ZnO_powde
 def run(microscope, sample: str, out_dir: str) -> dict:
     m = microscope; T0 = time.time(); LOG.clear()
     m.optics.projector_mode = ProjectorMode.IMAGING
+    m.optics.deflectors.image_shift = Point(0.0, 0.0)
     m.specimen.stage.absolute_move(StagePosition(z=0.0, a=0.0, b=0.0))
     e = eucentric(m); log('eucentric z %.2f um (%.0f s)' % (e['z_m'] * 1e6, time.time() - T0))
     spot0, int0 = m.optics.spot_size_index, m.optics.intensity
     if not centre_particle(m):
         log('no particle found')
+    ref = reference_view(m)                 # the centred view, to undo tilt-induced image drift at the end
     I0, b, Jnm = acquire_beam(m, 94000); log('crossover I %.3f (%.0f s)' % (I0, time.time() - T0))
     ok = beam_to_image_centre(m, I0)
     nb = NBD(m)
     # with the beam on the image centre the centred particle is within ~40 nm; further out it is another particle
     beam_search(m, nb, rmax_nm=40.0 if ok else 75.0, wide=not ok)
-    span = 6.0 if sample in RANDOM_ORIENTATION else 3.0
-    c = coarse_search(m, nb, span_deg=span, step_deg=1.0)
+    if sample in RANDOM_ORIENTATION:        # nearest zone (index <= 3) of a random crystal: up to ~8 deg away
+        tr = BeamTracker(m, nb)
+        c = coarse_search(m, nb, span_deg=9.0, step_deg=1.5, tracker=tr)
+        if c is not None: c = coarse_search(m, nb, span_deg=1.0, step_deg=0.5, centre=c, smooth=0.5, tracker=tr)
+    else:                                   # faceted cubes lie within a few degrees of [001]
+        c = coarse_search(m, nb, span_deg=3.0, step_deg=1.0)
     if c is not None:
         if fine_align(m, nb) in ('far', False):
-            coarse_search(m, nb, span_deg=0.75, step_deg=0.25, centre=c)
+            coarse_search(m, nb, span_deg=0.75, step_deg=0.25, centre=c, smooth=0.5,
+                          tracker=tr if sample in RANDOM_ORIENTATION else None)
             fine_align(m, nb)
     log('zone axis: tilt (%.3f, %.3f) deg (%.0f s)' % (*np.degrees(tilts(m)), time.time() - T0))
     nb.restore()
     m.optics.spot_size_index = spot0; m.optics.intensity = int0
+    restore_view(m, ref)
     centre_high(m)
     # at the eucentric height the objective readout 0 is the Gaussian focus (checked: within 1 nm), so Scherzer
     # defocus is set directly; a contrast autofocus on a crystal is biased by diffraction contrast (up to 350 nm)

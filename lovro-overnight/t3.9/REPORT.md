@@ -206,3 +206,40 @@ Recommended rewrite of Finding 1, as three separate claims:
 * (c) camera length doesn't set the detector angles.
 
 The equal-column 8.21% check from review 32 belongs with (a)/(b) as a within-image test.
+
+## Equal-column controls at moved positions (`python probe5.py`, 17 Dec, protocol fixed in the script header)
+
+TEM-view has no stage shift (`stage_um` is read-only), so columns are moved instead by changing the field of view
+(5.00 / 5.05 / 5.10 / 5.20 nm, 224 px). Each change puts every column on a different pixel phase and a different
+place in the frame.
+* "Equal columns" = the brightest column family: local maxima above 50 % of the frame maximum, ≥ 6 px from the edge.
+* Integrated intensity = a 0.06 nm disc minus the 5th-percentile background.
+* Control limit: 5 %.
+
+| SrTiO₃ [001], HAADF | 5.00 nm | 5.05 | 5.10 | 5.20 |
+|---|---|---|---|---|
+| columns | 156 | 156 | 156 | 156 |
+| integrated: CV / max−min | 0.90 % / 3.97 % | 0.80 / 4.05 | 0.86 / 4.08 | 0.85 / 3.99 |
+| peak value: CV / max−min | 1.23 % / 5.31 % | 1.09 / 5.47 | 1.18 / 5.57 | 1.19 / 5.69 |
+| gradient across field (integrated), x / y | 0.0 / 0.0 % | 0.0 / −0.01 | 0.0 / 0.08 | 0.0 / −0.35 |
+| left − right half (integrated) | 0.0 % | 0.0 | 0.0 | 0.0 |
+
+* **SrTiO₃ passes the 5 % control with integrated intensity** (max−min ≤ 4.1 %).
+* The **peak value slightly fails it** (5.3–5.7 %). The difference is pixel sampling: a column's peak depends on
+  where it falls between pixels. Integrating over the column removes about a quarter of the spread. Under
+  integration, equal columns don't depend on where they sit.
+* There is **no position dependence:** the left/right difference is 0.0 %, and the field gradients are ≤ 0.35 %.
+* **10 nm and 40 nm give bit-identical numbers,** an independent confirmation of Finding 1(b): SrTiO₃ HAADF ignores
+  thickness.
+* So within-image contrast of equal SrTiO₃ columns is consistent to about 1 % CV. An 8.21 % equal-column
+  difference, as review 32 reports, is not reproduced here with integrated intensities. With peak values and a few
+  columns it is within reach of pixel-phase sampling plus selection.
+
+**Si [110]: inconclusive under this protocol.**
+* The rule picks 41–47 maxima with CV 15 % and max−min ≈ 100 %. The 0.136 nm dumbbells (6 px) are partly merged by
+  the 7 px window, so the "brightest family" mixes whole dumbbells, single atoms and bridges.
+* The field gradients change sign with the field of view (−7 % at 5.00 nm, +10 % at 5.10 nm). This shows selection
+  and sampling effects, not a fixed position artefact.
+* A dumbbell-aware column finder is needed before Si can be judged; it was not tuned here, to keep the protocol fixed.
+
+Raw numbers: `f_equal.json`.

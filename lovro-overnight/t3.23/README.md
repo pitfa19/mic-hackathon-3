@@ -53,6 +53,46 @@ Progress on the hardest cached cases (height RMS, nm):
 | + circle fit to edge balls (trimmed) | 90 | 178 | 134 | 1187 |
 | + RANSAC arc + tin-coverage guard (final) | 92 | 178 | 142 | 121 |
 
+## Sphere fitting vs focus selection on identical frames (`ablate.py`, task test 1, 17 Dec)
+
+**Setup:**
+* One acquisition per task and seed with the final tool, so the frames and the instrument time are identical. The
+  final scores reproduce `eval_final_*.log` exactly (S2-a 0.435, S2-b 0.518).
+* Three height maps from that one stack:
+  * **sphere**: plane plus resting-sphere relief, as submitted;
+  * **dff**: depth from focus, window 31 with Gaussian peak interpolation;
+  * **plane**: the fitted substrate plane alone.
+* Three per-pixel focus (WD) maps:
+  * **nearest**: the frame nearest the sphere height, as submitted;
+  * **sharp**: the per-pixel sharpest frame, from the fusion step;
+  * **dffnear**: the frame nearest the DFF height.
+* All 9 pairs are scored with the official `score_s2` on the same session.
+
+Means over seeds 1–5:
+
+| height map | focus map | S2-a score | S2-b score | height RMS (a / b) | in-focus (a / b) |
+|---|---|---:|---:|---:|---:|
+| **sphere** | **nearest (submitted)** | **0.435** | **0.518** | 131 / 91 nm | 0.999 / 0.999 |
+| sphere | sharp | 0.409 | 0.479 | 131 / 91 | 0.937 / 0.921 |
+| sphere | dffnear | 0.426 | 0.495 | 131 / 91 | 0.977 / 0.952 |
+| dff | nearest | 0.117 | 0.159 | 772 / 680 | 0.999 / 0.999 |
+| dff | sharp | 0.110 | 0.149 | 772 / 680 | 0.937 / 0.921 |
+| plane | nearest | 0.088 | 0.114 | 1206 / 1102 | 0.999 / 0.999 |
+
+**The two parts separate cleanly, and the sphere fit carries almost all of the gain:**
+* **Height (sphere fitting): ×3.3–3.7.** With the same frames and focus choice, swapping DFF heights for the sphere
+  model raises S2-a from 0.117 to 0.435 and S2-b from 0.159 to 0.518. The RMS falls from 680–772 nm to 91–131 nm.
+  DFF is only modestly better than a bare plane.
+* **Focus selection: +6–8 %.** With the same sphere heights, choosing each pixel's frame from the model height
+  instead of the sharpest frame lifts in-focus from 0.92–0.94 to 0.999. The score goes from 0.409 to 0.435 (S2-a)
+  and from 0.479 to 0.518 (S2-b).
+  * The per-pixel sharpest frame misses on flat, textureless substrate and at ball rims (worst seed 0.88).
+  * The model height is never wrong by more than the depth of field.
+* **The two effects multiply, as the score formula says** (score ∝ in-focus × 1/(1 + RMS/100 nm)). So the part to
+  improve next is the height RMS: the field-edge slivers and stacked balls listed under failure modes.
+* The same focus ranking holds with DFF heights (nearest > dffnear > sharp). Better focus selection can't rescue
+  bad heights.
+
 ## Failure modes
 
 * A ball whose visible part is a sliver in a corner, merged with a neighbour (S2-a/3: 30×40 px of a ball with a 7.5 µm top),
@@ -70,6 +110,7 @@ Progress on the hardest cached cases (height RMS, nm):
 cd t3.23 && source ../.venv/bin/activate
 python eval_s2.py S2-a,S2-b 1,2,3,4,5        # final tool, official scorer
 python baseline.py S2-a,S2-b,S2-c,S2-d 1     # the example notebook's stack
+python ablate.py S2-a,S2-b 1,2,3,4,5         # height x focus ablation on identical frames (~25 min)
 python collect.py S2-a 5 3 1.0 && python figure.py   # cached practice stacks (truth) and the figure
 ```
 The depth of field passed to the tool comes from the column model (`TwinColumn`), as in the example notebook. It is a

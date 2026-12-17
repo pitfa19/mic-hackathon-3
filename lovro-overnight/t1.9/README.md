@@ -96,3 +96,50 @@ What this shows:
 * **Dose is not what limits the score.** 50 e/px scores as well as 200, and 1000 e/px is the worst dose for every
   fitter in s1. The losses are a few large failures (the alias near focus and the −155 nm alias), not noise. A
   fitter change should target those failure cases, not low-dose precision.
+
+## Offline validation of all 92 prediction rows (`validate_predictions.py`)
+
+The script uses no truth: it checks `predictions.csv` against the kit's `cases.csv` and the stated ranges and units.
+* **Coverage:** 92 rows (60 CTF, 32 diffraction), exactly the kit's cases, none duplicated or extra. Columns are
+  `case, defocus_nm, astigmatism_nm, astigmatism_deg, specimen, a_A`.
+* **Units:**
+  * All CTF defocus values are negative (underfocus) and in nm.
+  * Astigmatism is 0–40 nm, and the axis is in [0, 180)°.
+  * Every diffraction row names au, si or sto with a_A in Å, within 0.02 Å of that specimen's textbook lattice
+    parameter.
+  * No row fills the other part's fields.
+* **Parser round trip:** with the predictions used as truth, the official `score_analysis.py` returns exactly 100 for
+  CTF, diffraction and total. Every row is read as intended.
+* **One flag:** `ctf-007` predicts −154.8 nm, just outside the stated −150…−20 nm range.
+  * This is probably not the "−155 nm alias" seen on the synthetic sets. That alias came from near-focus cases at
+    1000 e/px; this case is at 50 e/px.
+  * Both independent fitters land at the range edge: ours −155.9 nm (−154.8 after the bias correction), the
+    reference −150.8 nm (2.5 nm astigmatism).
+  * If the truth respects the stated range, clamping this row to −150.0 nm can only reduce its defocus error (now
+    ≥ 4.8 nm, against a 5 nm tolerance).
+  * The submitted file is left unchanged: that is a decision for the team.
+  * The organizer score stays unknown; nothing here estimates it.
+
+```bash
+python3 validate_predictions.py      # exit code 0 = no problems
+```
+
+## Part B by geometry: does anything depend on gold? (task record, next test 2)
+
+The record's test 2 concerns the team baseline's quadratic peak refinement (`c3_local.py`), whose diffraction gain came
+mostly from one noise-free Au pattern. The submitted Part B is different: template matching with nothing tuned per
+geometry or per specimen. The relevant check for it is whether any specimen or geometry is marginal on the 32
+organizer cases. No truth is used: "margin" is the correlation gap to the second-best specimen, and the lattice
+deviation is from the textbook value.
+
+| specimen | camera lengths (mm) | cases | weakest margin | largest \|a − textbook\| |
+|---|---|---|---|---|
+| au | 600, 800, 1000, 1500, 2000 | 10 | 0.046 (600 mm) | 0.0046 Å |
+| si | 600, 800, 1500, 2000 | 10 | 0.075 (600 mm) | 0.0077 Å |
+| sto | 600, 800, 1000, 1500, 2000 | 12 | 0.307 (600 mm) | 0.0020 Å |
+
+* All 32 cases are unambiguous.
+* The shortest camera length (600 mm, fewest spots) is the weakest geometry for every specimen. Gold is not special.
+* Every lattice value is well inside the 0.02 Å tolerance band around textbook.
+* If the organizer truth uses the textbook lattice parameters, each diffraction case would score ≥ 99; that is an
+  assumption, not a score.

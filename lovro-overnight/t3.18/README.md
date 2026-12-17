@@ -124,6 +124,50 @@ generalise, and 13× more training does not help. Planning on the published dyna
   use posterior means. The hybrid MD check never rejected a swap here, so the learned `p_md` term had no effect on these targets.
 * Synthetic exposure units have no conversion to beam dwell; this is a property of the Gym, not of the planner.
 
+## Paired per-trial comparison and learning ablation (`paired.py`)
+
+Same 500 starts and stochastic streams per target (fast backend, evaluation seed 20261216, training 1,536 steps,
+seed 17). Exact builds use an exact McNemar test on the discordant pairs. Exposure is the paired difference
+(risk planner − other) per trial, with a bootstrap 95 % interval. Raw numbers are in
+`paired_fenced_hexagon-hexagon-trimer-double_ring-islands-periodic_trimer_500_seed20261216.json`.
+
+**1. Exposure and damage vs. the built-in graph planner**
+
+| Target | Exact (risk / graph) | Discordant (risk only / graph only), p | Damaged | Δ exposure per trial | Δ exposure, both exact |
+|---|---|---|---|---|---|
+| fenced hexagon | 428 / 414 | 27 / 13, **p = 0.039** | 72 / 86 | **+0.48** [+0.24, +0.74] | +0.50 [+0.27, +0.75] |
+| trimer | 478 / 470 | 10 / 2, **p = 0.039** | 22 / 30 | −0.23 [−0.50, +0.04] | −0.22 [−0.49, +0.06] |
+| hexagon | 457 / 454 | 3 / 0, p = 0.25 | 43 / 46 | −0.05 [−0.22, +0.13] | −0.08 [−0.25, +0.11] |
+| joined rings | 444 / 444 | 0 / 0 | 56 / 56 | +0.02 [−0.05, +0.09] | |
+| two islands, periodic trimer | identical on all 500 trials | | | 0 | |
+
+* On the fenced hexagon the planner buys its 14 extra builds with about half an exposure unit per trial: it detours
+  around the fence, so it takes more, cheaper hops.
+* On the trimer it is better and no more expensive.
+* Where the targets offer no risky shortcut, all sensible controllers give the same actions.
+* Against greedy and dose-aware, the planner wins exact builds on every target with risk (p < 10⁻⁴). On the bigger
+  targets it uses less exposure than greedy (−2.3 hexagon, −6.3 joined rings).
+
+**2. What the learning contributes**
+
+Training saw **0 MD rejections** in every bin on every target (e.g. fenced hexagon 0/436, 0/261, 0/169), so the
+learned p_md ≈ 0.1 %.
+
+| Target | Trained vs p_md = 0 (planning on the published table only) | Trained vs untrained (prior p_md = 2.5 %) |
+|---|---|---|
+| fenced hexagon | identical on 500/500 trials | 428 vs 419 exact (14 / 5 discordant, p = 0.064); +0.41 exposure |
+| hexagon | 457 = 457, 492/500 identical (tie-breaks), Δ exposure +0.03 | 457 = 457 |
+| trimer, joined rings, islands, periodic trimer | identical | identical |
+
+So **planning alone gives the whole result**. The learned rejection rate only replaces the uninformed 2.5 % prior with
+"no rejections here", which is worth +9 exact builds on the fenced hexagon (borderline significant) and nothing
+elsewhere. Task test 3 (a reward-trained agent under the same cap) is the starter Q-learner table above: 1,536 and
+20,000 steps both stay far below the planner.
+
+```bash
+python paired.py fenced_hexagon,hexagon,trimer,double_ring,islands,periodic_trimer 500 fast 1536 20261216   # ~1 min
+```
+
 ## Reproduce
 
 ```bash
