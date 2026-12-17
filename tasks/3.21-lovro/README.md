@@ -2,7 +2,7 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L913-L937) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · [Lovro](../../team/LOVRO.md) · P0 · medium effort · Replayed gain
+**Done** · [Lovro](../../team/LOVRO.md) · P0 · medium effort · Replayed gain
 
 Optimize a virtual exposure map so that the developed pattern matches a target shape.
 
