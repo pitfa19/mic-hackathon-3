@@ -1,0 +1,10 @@
+Task 2.10. Simulate thermal drift in AFM. Everything here is simulation.
+In Run 1, the heated stage stays flat within 0.02 kelvin during the hold. Yet the holder, head and steel frame keep warming, so drift continues 87, 50 and 182 nanometers in X, Y and Z over the first ten minutes.
+Watch the simulated 512 second scan. The stage temperature stays fixed at 15 kelvin above room, yet the pillars bend sideways by up to 86 nanometers as the hidden parts expand.
+Why did the old two-lag method fail on temperature holds? Fitted on one constant-power run, error was 3.66 and 4.27 nanometers on holds C1 and C2. A second power run did not help. Adding one temperature run cut error to 0.29 and 0.38 nanometers.
+Our approach models six linked parts and builds a slow-lag sensor bank: four holder sensors plus six slow echoes from 10 seconds to 2 hours, fitted on three calibration runs, with optional 64 second feature re-visits.
+On a simulated test instrument, unwarping with four sensors alone aligns the bent pillars back onto their true positions.
+Across 40 random simulated instruments and 160 early temperature holds scored once, 3D drift error drops from 108 nanometers uncorrected to 6.3 nanometers with sensors only, versus 24.2 for old two-lag, and 1.9 nanometers with live re-visits.
+Where it loses. An uncalibrated nominal twin gives 207 nanometers, worse than doing nothing. And 15 minutes into a hold, 10 of 160 cases worsen, and a straight line between end re-visits beats sensors alone.
+Key limits. Everything is simulation with assumed parameters. It needs three calibration runs per instrument, omits piezo creep and contact slip, and claims H2 and H6 failed.
+Code, paper and data.

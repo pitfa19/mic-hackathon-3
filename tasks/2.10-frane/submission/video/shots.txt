@@ -1,3 +1,10 @@
 title
-# one clip per line, relative to this folder
+clips/problem.mp4
+clips/bending.mp4
+clips/diagnosis.mp4
+clips/approach.mp4
+clips/unwarp.mp4
+clips/result.mp4
+clips/losses.mp4
+clips/limits.mp4
 end
