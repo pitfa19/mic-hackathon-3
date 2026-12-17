@@ -2,9 +2,9 @@
 
 [Task](README.md) · [Board](../../README.md) · [Source guide](../../SOURCES.md)
 
-15 December report. Pooled exact match rose from 0.37375 to 0.46674 against the refitted rolling control, a gain of 9.30 percentage points.
+Independent replay confirmed all four printed pooled changes. Row 03 gained 9.299 percentage points over the refitted rolling control (reported as 9.30), or 9.095 points with equal movie weights.
 
-The archived table gives pooled exact match 0.37375 for the refitted control and 0.46674 for the comparison, a gain of 9.30 percentage points. Unequal weights can fit the rounded rows. Per-movie denominators and independent physical validation are missing. The run host for the original table is unverified.
+Row 03 beats the rolling control on each of the three movies. With movie weights of 90%, 5% and 5%, row 02 leads row 03 by 0.60325 percentage points. Two integer allocations of the 1,109,999 positions reproduce every printed exact-match rate and change. The original per-movie counts and sampling uncertainty remain unresolved.
 
 No independent review in this snapshot.
 

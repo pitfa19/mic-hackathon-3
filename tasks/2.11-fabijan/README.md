@@ -2,15 +2,15 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L581-L591) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
-**In progress** · [Fabijan](../../team/FABIJAN.md) · P2 · low effort · Preliminary
+**Done** · [Fabijan](../../team/FABIJAN.md) · P2 · low effort · Preliminary
 
 Check the reported exact-match comparisons across three example movies.
 
 [Results](../../tasks/2.11-fabijan/results) · [Archived comparison](../../archive/held/gyms-data/RESULTS-211-126.md)
 
-**Local evidence** · 15 December report. Pooled exact match rose from 0.37375 to 0.46674 against the refitted rolling control, a gain of 9.30 percentage points.
+**Local evidence** · Independent replay confirmed all four printed pooled changes. Row 03 gained 9.299 percentage points over the refitted rolling control (reported as 9.30), or 9.095 points with equal movie weights.
 
-The archived table gives pooled exact match 0.37375 for the refitted control and 0.46674 for the comparison, a gain of 9.30 percentage points. Unequal weights can fit the rounded rows. Per-movie denominators and independent physical validation are missing. The run host for the original table is unverified.
+Row 03 beats the rolling control on each of the three movies. With movie weights of 90%, 5% and 5%, row 02 leads row 03 by 0.60325 percentage points. Two integer allocations of the 1,109,999 positions reproduce every printed exact-match rate and change. The original per-movie counts and sampling uncertainty remain unresolved.
 
 No independent review in this snapshot.
 
@@ -24,13 +24,11 @@ The organizer’s scientific task concerns single-bond kinetics from particle di
 
 ## Reproduction
 
-From the repository root run `python3 -B tasks/2.11-fabijan/results/score-check/check.py`. Run `test_check.py` in the same folder for regression checks. Both use the printed table only.
+In the Karla pooled-arithmetic-audit project, see reporting/REPORT.md, reporting/replay_check.py and reporting/reviewer/REVIEW.md. The Karla snapshot lacked the historical checker. The new checker used the preserved printed table. Hillclimb verified four of four rows twice. The reviewer passed three replay runs and both implementations passed seven arithmetic fixtures. The earlier repository checker remains linked below.
 
-## Next tests after restart
+## Next decision
 
-1. Worker acknowledged on Karla with personal Codex Astra 6.2 High Fast. Return the first review in the approved brief.
-2. Replay the printed movie table and pooled exact-match arithmetic.
-3. Show the role of missing denominators and compatible weights in the published comparison.
+1. The private aggregate audit is ready for owner review. The organizer’s mechanistic question remains open.
 
 ## Delivery requirements
 
