@@ -1,0 +1,4 @@
+interface:
+  display_name: "MIC3 Submission Form"
+  short_description: "Check MIC3 links and prepare an owner submission"
+  default_prompt: "Use $mic3-form to check the challenge package and prepare an owner-only Tally handoff without submitting."
