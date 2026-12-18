@@ -1,6 +1,6 @@
 # 1.8 · Rank segmentation quality
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L139-L158) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L139-L158) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
 **Done** · [Fabijan](../../team/FABIJAN.md) · P0 · medium effort · Replayed gain
 
@@ -23,6 +23,8 @@ Evaluate proofread first-choice accuracy on the public SEM set. On 3D cases with
 Karla holds the extracted 169-image SEM dataset with four masks per image, index CSVs and public key. The organizers hold a further 169 SEM cases for judging. Both 3D archives are on Karla. Vesicle cryoET has 47 volumes, 376 predictions and five references. Placenta CT has 20 volumes, 200 predictions and two references. See the input audit for paths and verification.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-1-8) · [Submission checklist](../../SUBMISSION.md)
 
 In the Karla followup-297bee64-volume-mask-ranking project, follow REPLAY.md. REPORT.md records all three datasets and FIRST_REVIEW.md explains the original inversion. Exported ranks for all 1,252 masks survived two order shuffles and 12 original Hillclimb checks reproduced.
 

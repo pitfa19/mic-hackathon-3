@@ -1,6 +1,6 @@
 # 3.23 · SEM all-in-focus surfaces and 3D models
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L945-L963) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L945-L963) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Done** · [Lovro](../../team/LOVRO.md) · P1 · high effort · Replayed gain
 
@@ -23,6 +23,8 @@ S2 multiplies focus fraction by penalties for height error and time, using scale
 The GeminiSEM simulator generates seeded tin, paper and tilted specimens. Lovro’s t3.23 branch documents the tin implementation and aggregate results.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-3-23) · [Submission checklist](../../SUBMISSION.md)
 
 Compare the five seed-3 S2 rows and separate S3 reference rows in review 07. Check Lovro’s t3.23 README against eval_s2.py. Full matched per-run logs are missing from main.
 

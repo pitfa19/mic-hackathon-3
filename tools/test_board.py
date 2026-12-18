@@ -26,9 +26,22 @@ class HandoverTests(unittest.TestCase):
         pattern = r"(?m)^\| \[(\d+\.\d+) [^\]]+\]\((?:\.\./)?tasks/\1/\) \| "
         expected = Counter(self.tasks.keys())
         self.assertEqual(len(expected), 62)
-        self.assertEqual(Counter(re.findall(pattern, self.pages["README.md"])), expected)
+        self.assertEqual(Counter(re.findall(pattern, self.pages["tasks/README.md"])), expected)
         lists = "\n".join(s for p, s in self.pages.items() if p.startswith("team/"))
         self.assertEqual(Counter(re.findall(pattern, lists)), expected)
+
+    def test_audit_and_delivery_coverage(self):
+        audit = (board.ROOT / "REPRODUCIBILITY.md").read_text()
+        guide = (board.ROOT / "SUBMISSION.md").read_text()
+        anchors = re.findall(r'<a id="task-([0-9]+-[0-9]+)">', audit)
+        self.assertEqual(Counter(anchors), Counter(t.replace(".", "-") for t in self.tasks))
+        listed = re.findall(r"(?m)^\| \[(\d+\.\d+)\]\(tasks/\1/\)", guide)
+        self.assertEqual(Counter(listed), Counter(t for t, x in self.tasks.items() if x["owner"] == "Fabijan"))
+        for t in self.tasks:
+            self.assertIn(f"REPRODUCIBILITY.md#task-{t.replace('.', '-')}", self.pages[f"tasks/{t}/README.md"])
+        for link in re.findall(r"\]\(([^)]+)\)", audit + guide):
+            if not link.startswith("https://"):
+                self.assertTrue((board.ROOT / link.split("#")[0]).exists(), link)
 
     def test_reassignment_moves_worklist_once(self):
         edited = copy.deepcopy(self.tasks)

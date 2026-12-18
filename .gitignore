@@ -37,6 +37,9 @@ cache/
 **/repo/
 **/repo_rfi/
 **/repo_uw/
+# External UW checkout and raw photoluminescence inputs in the legacy workspace.
+/recon-a/up/uw/
+/recon-a/data15/
 **/t23/
 **/tem_cnt_data/
 **/tem_sim/
@@ -65,7 +68,8 @@ tasks/*/solutions/frane/logs/*.out
 tasks/*/data/local/
 
 # Submission packages (skill mic3-submission). Sources, figures and the paper PDF are tracked.
-# Rendered video, clips and audio stay local and go to YouTube.
+# Keep contact data and rendered media local.
+/shared/submission-kit/team.local.json
 !*.tex
 !*.bib
 !*.sty

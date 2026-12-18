@@ -1,6 +1,6 @@
 # 3.15 · Faster WaveMode imaging
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L822-L834) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L822-L834) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Deferred** · [Frane](../../team/FRANE.md) · P2 · high effort · Preliminary
 
@@ -23,6 +23,8 @@ Compare acquisition time subject to agreed limits for trace versus retrace disag
 Nanosurf opened nine real polymer maps on 17 December. A matched series at different speeds is still missing.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-3-15) · [Submission checklist](../../SUBMISSION.md)
 
 Inspect the four speed rows in nanosurf/BASELINE.md against the tracker in t315_317_smoke.py. The model uses arbitrary units.
 

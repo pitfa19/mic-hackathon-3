@@ -1,6 +1,6 @@
 # 2.7 · Simulate AFM scanning
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L537-L545) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L537-L545) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Paused** · [Frane](../../team/FRANE.md) · P1 · medium effort · Negative
 
@@ -23,6 +23,8 @@ No official scalar. The local comparison requires both low height error and limi
 The contact-mode simulator generates synthetic height and stiffness arrays locally. Its feedback gains and material response lack independent physical calibration.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-2-7) · [Submission checklist](../../SUBMISSION.md)
 
 From physics-b run python3 src/t27_afm_twin.py for nominal, blunt, fast and high-force examples. The later paired test uses a different reference, detailed in the second experiment.
 

@@ -1,6 +1,6 @@
 # 3.19 · When to stop SEM imaging
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L881-L895) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L881-L895) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **In progress** · [Frane](../../team/FRANE.md) · P0 · medium effort · Preliminary
 
@@ -23,6 +23,8 @@ Measure absolute error on accepted regions within each specimen and average equa
 The compact set has 48 views of 12 regions across three specimens, about 290 MiB. Frane’s stored predictions support a local policy replay. Karla’s staging check alone provides no score.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-3-19) · [Submission checklist](../../SUBMISSION.md)
 
 Run python3 research/stability_1217.py inside this task for the single-view comparison. The archived sequential policy is a separate comparison with abstentions.
 

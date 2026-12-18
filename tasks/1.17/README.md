@@ -1,6 +1,6 @@
 # 1.17 · Segment grains in oxide films
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L278-L291) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L278-L291) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Paused** · [Frane](../../team/FRANE.md) · P2 · high effort · Negative
 
@@ -23,6 +23,8 @@ No official numeric score or reference outlines are available. The local test me
 The release lists 36 Park TIFFs across HZO, HfO₂ and ZrO₂. It supplies surface potential in place of deflection and lacks processing labels and independent outlines.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-1-17) · [Submission checklist](../../SUBMISSION.md)
 
 Use park.py to read calibrated values from tag 50434. The seg117.py loader contains a machine-specific import path that needs local resolution. Review 28 records the matched masks and scale tests.
 

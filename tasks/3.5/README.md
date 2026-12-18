@@ -1,6 +1,6 @@
 # 3.5 · Map tip and surface interaction energy
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L673-L686) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L673-L686) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Paused** · [Frane](../../team/FRANE.md) · P2 · high effort · Baseline
 
@@ -23,6 +23,8 @@ Compare energy accuracy, uncertainty and acquisition time. Historical interpolat
 The 286 MB CoPc HDF5 file is on Fabijan’s laptop and passed integrity checks. Filter 32000 is the LZF codec bundled with h5py. One 40×40×64 chunk of each map read cleanly with stock h5py 3.16.0 and no plugin. Karla also verified the 286,240,479-byte file against the pinned SHA256.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-3-5) · [Submission checklist](../../SUBMISSION.md)
 
 Run python3 research/public-1217/equal.py COPC_HDF5 with Python 3.11 or newer, h5py, NumPy and SciPy. Compare full-grid, common missing and integrated contrast errors. For the shifted-grid check run python3 research/public-1217/review.py COPC_HDF5 1 5 9.
 

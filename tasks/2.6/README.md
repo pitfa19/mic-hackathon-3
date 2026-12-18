@@ -1,6 +1,6 @@
 # 2.6 · Learn symmetry-aware image features
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L522-L535) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L522-L535) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
 **Done** · [Fabijan](../../team/FABIJAN.md) · P1 · medium effort · Preliminary
 
@@ -23,6 +23,8 @@ Check classification errors, prediction changes under symmetries and runtime. Co
 Both organizer notebooks were recovered, including the spatiotemporal extension. The signed-diagonal interaction simulations used a local extension to the organizer generator. All reported evaluations were private replays.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-2-6) · [Submission checklist](../../SUBMISSION.md)
 
 In the Karla physical-regime-descriptors project, follow run/README.md. The final report is run/REPORT.md and the matched-image review is run/results/FIRST_REVIEW.md. Independent implementations reproduced all 688 checked image decisions. Hillclimb returned identical scores on repeat runs.
 

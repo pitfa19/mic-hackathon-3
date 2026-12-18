@@ -1,6 +1,6 @@
 # 1.11 · Lung basement membrane segmentation
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L186-L203) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L186-L203) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Reserved** · [Frane](../../team/FRANE.md) · P2 · high effort · Held
 
@@ -23,6 +23,8 @@ Frane reports Dice for mask overlap and clDice for centerline agreement across e
 The tracked outputs contain nine TEM mask evaluations and one external labelled SBF-SEM case. Frane owns the work and controls the run artifacts.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-1-11) · [Submission checklist](../../SUBMISSION.md)
 
 Read the mean and per-image entries in ens_all.json and the external test in final_measurements.json. Leave training and data handling with Frane.
 

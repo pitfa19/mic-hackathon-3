@@ -1,6 +1,6 @@
 # 3.10 · Detect probe wear during scanning
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L743-L761) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L743-L761) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **In progress** · [Frane](../../team/FRANE.md) · P1 · high effort · Negative
 
@@ -23,6 +23,8 @@ Minimize mean and median lines after onset. Early or missed alarms pay the remai
 The Auburn development archive supplied public trace and retrace scans. No untouched validation scans remain. Grading images stay excluded.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-3-10) · [Submission checklist](../../SUBMISSION.md)
 
 Compare the counts in review 33 with the penalty definition in wear.py. The original run used the first 20 validation entries in manifest order. Reusing these entries would only reproduce the development result.
 

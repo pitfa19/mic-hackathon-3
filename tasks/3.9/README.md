@@ -1,6 +1,6 @@
 # 3.9 · Audit TEM-view physics
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L731-L741) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L731-L741) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Done** · [Lovro](../../team/LOVRO.md) · P1 · medium effort · Negative
 
@@ -23,6 +23,8 @@ An expert jury assesses significance, evidence and reproducibility. The defocus 
 The offline TEM-view revision 54f8bba and organizer kit supplied synthetic images in arbitrary units. Independent physical calibration is absent.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-3-9) · [Submission checklist](../../SUBMISSION.md)
 
 Review 32 records the defocus sweep. The second experiment lists the matched uniform and variable-thickness contrasts. Compare the equal-column control first, then inspect the position sensitivity bound in the third report. For the split table run solutions/lovro/probe4.py with the TEM-view kit.
 

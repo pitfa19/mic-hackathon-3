@@ -1,6 +1,6 @@
 # 1.21 · Compare agent designs for steel segmentation
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L353-L366) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L353-L366) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
 **Done** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Preliminary
 
@@ -23,6 +23,8 @@ Compare overlap, phase fraction error, time, human effort and model usage on com
 The SKKU brief asks for reproducible phase maps and ferrite and martensite area fractions from SEM. Its prepared DP800 benchmark has 143 training, 20 validation and seven internal-test pairs. The public Zenodo ZIP has 164 training pairs and seven testing pairs. Its own list splits the 164 into 131 and 33. The task-channel history supplied no official prepared membership. A participant’s results link cannot establish that membership.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-1-21) · [Submission checklist](../../SUBMISSION.md)
 
 On Slavica verify steel-1.21-slavica.tar.gz with its SHA-256 file in steel-phase-segmentation. A clean extraction reproduced all 54 frozen B0 and B2 maps. Follow wave1/slavica/REPORT.md and the bundled replay commands.
 

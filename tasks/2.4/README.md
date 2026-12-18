@@ -1,6 +1,6 @@
 # 2.4 · Recover microscope column geometry
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L494-L506) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L494-L506) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Paused** · [Lovro](../../team/LOVRO.md) · P1 · high effort · Replayed gain
 
@@ -23,6 +23,8 @@ Combine 60% accuracy normalized by prior uncertainty with 40% interval score. Th
 Ten exposed L1 columns cover 18 parameters each. The tracked seed-3 nominal and fitted predictions are historical examples. Secret seeds and higher levels are untested here.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-2-4) · [Submission checklist](../../SUBMISSION.md)
 
 With the matching MLM3 kit, run python3 -m mlm3.column_oracle.score ../baselines/titan_l1_submission.json from MLM3_Challenges to reproduce the nominal seed-3 score of 0.412. Review 06 covers the ten-column comparison.
 

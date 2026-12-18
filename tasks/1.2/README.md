@@ -1,6 +1,6 @@
 # 1.2 · Fill missing scan lines
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L16-L34) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L16-L34) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
 **Done** · [Fabijan](../../team/FABIJAN.md) · P0 · medium effort · Replayed gain
 
@@ -23,6 +23,8 @@ Measure error, peak signal-to-noise ratio (PSNR), structural similarity and corr
 Karla holds the complete organizer release, 590 image entries in Zenodo 24306933. Use the organizer starter kit and its masks. Group related acquisitions across splits and identify duplicates. RESTART.md records the archive path and checksum.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-1-2) · [Submission checklist](../../SUBMISSION.md)
 
 In the Karla sicm-fill-the-gaps project, follow README.md and review/final/REVIEW.md. runs/final/compare_heldout_a_b.txt reports exact agreement between two runs on 23,072 replay rows and 8,712 static rows. The archived 590-image baseline reproduced at 37.88 dB.
 

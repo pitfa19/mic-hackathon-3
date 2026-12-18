@@ -1,6 +1,6 @@
 # 1.10 · Sample, instrument or beam?
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L173-L184) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L173-L184) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Done** · [Lovro](../../team/LOVRO.md) · P0 · medium effort · Replayed gain
 
@@ -23,6 +23,8 @@ Average the three-class macro-F1 across all cases and the same metric on graphen
 The TEM-view challenge 05 kit contains 90 simulated series, about 9 MB. Only 30 are labelled, with 14 contested series from two specimen groups. The other 60 labels are withheld.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-1-10) · [Submission checklist](../../SUBMISSION.md)
 
 Use the external kit with temview/scripts/c5_probe.py on the labelled subset. Compare the two confusion matrices to review 10. The exact Guard implementation is absent from the tracked reports. For the paired table and leave-one-out run solutions/lovro/classify.py, then compare_rules.py.
 

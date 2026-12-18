@@ -1,6 +1,6 @@
 # 2.3 · Match graphene cascades
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L478-L492) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L478-L492) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
 **Done** · [Fabijan](../../team/FABIJAN.md) · P0 · medium effort · Replayed gain
 
@@ -23,6 +23,8 @@ Weight easy, medium and hard near hits by 1, 2 and 3. The pinned scorer accepts 
 Cascade Hunters supplies 86 theoretical templates, QMC references, an open IPT simulator, 60 public development cases, 240 unlabelled pseudo-experiments and three published experimental comparisons. Wong and Oh refer to the same device. The host confirmed the prize task includes both pseudo-experiments and real data.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-2-3) · [Submission checklist](../../SUBMISSION.md)
 
 In the Karla graphene-spectra project follow run/README.md. Independent replay reproduced all 240 rows of run/results/predictions.csv including uncertainties, byte for byte. See run/results/replay_receipt.json and run/REPORT.md.
 

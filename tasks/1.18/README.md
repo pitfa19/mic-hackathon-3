@@ -1,6 +1,6 @@
 # 1.18 · Check atomic measurements after denoising
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L293-L307) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L293-L307) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
 **Done** · [Fabijan](../../team/FABIJAN.md) · P2 · medium effort · Preliminary
 
@@ -23,6 +23,8 @@ Use the same finder on raw and enhanced images. The organizer scorer matches coo
 All eight Zenodo files passed published size and MD5 checks. The Wei HDF5 matched the organizer-audited SHA-256, with ten corrected importer exclusions and 94 retained views in 64 groups. The MDF catalogue size and checksum still differ.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-1-18) · [Submission checklist](../../SUBMISSION.md)
 
 In the private Karla followup-297bee64-denoising-false-columns directory see README.md, REPORT.md, FIRST_REVIEW.md and results/per-acquisition-replay.csv. Fresh inference reproduced coordinates, ranks and counts on all 6,104 images. A separate recount verified the matched-workload comparison. Earlier image-confidence results are in trustworthy-atoms.
 

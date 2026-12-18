@@ -1,6 +1,6 @@
 # 3.6 · Estimate nanotube diameter distributions
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L688-L703) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L688-L703) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **In progress** · [Frane](../../team/FRANE.md) · P0 · medium effort · Replayed gain
 
@@ -23,6 +23,8 @@ The scorer averages Wasserstein distance, the mean gap between matched diameter 
 The local TEM kit lists 33 training and 25 public evaluation recipes, plus 28 sealed tests. The estimator may use only the first reactor-log line and permitted observations.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-3-6) · [Submission checklist](../../SUBMISSION.md)
 
 Run python3 research/reactor_1217.py KIT NEW_DIRECTORY --check-training inside this task with the local tem_cnt_data kit. The untouched score.py evaluates both archives. Only the reactor header enters prediction.
 

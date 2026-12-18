@@ -1,6 +1,6 @@
 # 1.6 · Align multiscale tomograms
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L98-L116) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L98-L116) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
 **Done** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Preliminary
 
@@ -23,6 +23,8 @@ The RFI notebook transforms the lower-resolution volume before projecting three 
 All four organizer archives on Karla passed the publisher MD5 checks, including the low and WARP releases. The high-to-medium results and cross-reconstruction checks cover all 14 high volumes.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-1-6) · [Submission checklist](../../SUBMISSION.md)
 
 In the private Karla followup-297bee64-tomogram-placement project see METHODS.md for physical conventions and replay, results.csv for the 14 scans, and FIRST_REVIEW.md for the TS006 alternatives. The multiscale-registration project retains the original bundle.
 

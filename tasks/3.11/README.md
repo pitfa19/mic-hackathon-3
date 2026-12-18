@@ -1,6 +1,6 @@
 # 3.11 · Find nanoparticles and align a zone axis
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L763-L777) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L763-L777) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Paused** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Preliminary
 
@@ -23,6 +23,8 @@ Average eight specimen scores. Detection, saved images, tilt, focus and camera e
 The MLM3 simulator lists eight specimens and requires about 16 GB for high-resolution frames. The original example took 525 seconds per evaluation.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-3-11) · [Submission checklist](../../SUBMISSION.md)
 
 With the twin running, solutions/lovro/t_batch.py takes sample:seed pairs and appends to logs/batch.jsonl. ana_factors.py rebuilds FACTORS.md, and za_mini.py lists the method in seven steps. A fresh simulator run requires separate approval.
 

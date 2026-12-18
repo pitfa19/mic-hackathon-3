@@ -1,6 +1,6 @@
 # 1.13 · Segment force spectroscopy maps
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L220-L232) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L220-L232) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **In progress** · [Frane](../../team/FRANE.md) · P1 · medium effort · Negative
 
@@ -23,6 +23,8 @@ Compare cluster separation by silhouette and agreement between scan directions b
 The Nanosurf package example contains one 100 × 100 SBS-PS raster with 150 samples per curve in both directions. The original polymer folder and material labels are unavailable.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-1-13) · [Submission checklist](../../SUBMISSION.md)
 
 From nanosurf with the package example installed, run python3 t113_segment.py. For the reviewed comparison keep four clusters, seed 0, ten starts and the same 4,000 forward sites.
 

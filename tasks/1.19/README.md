@@ -1,6 +1,6 @@
 # 1.19 · TileBac membrane image assessment
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L309-L336) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L309-L336) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
 **Done** · [Fabijan](../../team/FABIJAN.md) · P2 · unknown effort · Preliminary
 
@@ -23,6 +23,8 @@ Report gap locations, counts, lengths and continuity, with per-image overlays. R
 All 16,743 release paths passed checksum verification on Karla, including 44 model checkpoints. Six checkpoints were run. The 52 benchmark quadrants cover three fields and the additional 290 cover 16 other fields. Training and validation quadrants in the survey provide descriptive evidence. Flagella were outside the approved scope.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-1-19) · [Submission checklist](../../SUBMISSION.md)
 
 On Karla use REPLAY.md in tilebac-membranes. REPORT.md gives counts, traced lengths, exclusions and uncertainties. review/independent/report.md documents the fourth-field replay. Run artifacts and scan-derived overlays remain private on Karla.
 

@@ -1,6 +1,6 @@
 # 2.5 · Fast TEM image simulation
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L508-L520) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L508-L520) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
 **Done** · [Fabijan](../../team/FABIJAN.md) · P0 · high effort · Replayed gain
 
@@ -23,6 +23,8 @@ The 17-specimen score combines particle and crystal resolution, film spectrum an
 Slavica retained, hashed and decoded all 13,600 listed NeXus patches across 17 specimen types. Fresh downloads matched all 2,064 cached files. The organizer advertised 54,400 patches. The live roster lacked the other 40,800 and contained no secondary-track pairs.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-2-5) · [Submission checklist](../../SUBMISSION.md)
 
 In the Slavica atomic-tem-generation project, open runs/20261217T184636Z/REPORT.md, generator.zip, metrics/comparison.csv and source/intake.csv under the same run. Independent reconstruction from the original files reproduced all 510 frozen outputs. Hillclimb confirmed both replay scores.
 

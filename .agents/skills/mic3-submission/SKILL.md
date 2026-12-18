@@ -12,7 +12,7 @@ Every submitted task ships the same **package**, built the same way, so three pe
 | Part | Form field | Standard |
 |---|---|---|
 | Mini-paper | Documentation link | LaTeX, shared `mic3.sty`, 2 pages maximum, PDF hosted in the task's public repo. Skill `mic3-paper`. |
-| Video | Video Pitch link | AlphaXiv-style animated explainer with the owner's own voice, about 2:00, hard cap 3:00, YouTube unlisted. Skill `mic3-video`. |
+| Video | Video Pitch link | AlphaXiv-style animated explainer with the owner's own voice, about 2:00, hard cap 3:00, YouTube unlisted or a viewable Google Drive file. Skill `mic3-video`. |
 | Code | Code Repository link | One public repo per task, linked at a specific commit, README that reproduces the headline number. Section "Code lane" below. |
 | Form | everything else | Filled by the task owner from `python3 tools/submission.py form <id>`. |
 
@@ -25,7 +25,7 @@ Organizer rules, from the live form (https://tally.so/r/rD64k2) and https://kali
 
 ## Who does what
 
-The **task owner** (the `owner` field in `tasks/<id>/task.json`) decides to submit, writes all prose (`\owner{}` slots, the 500-character description, the narration), records the voice, says yes before anything goes public, uploads to YouTube and presses submit on the form.
+The **task owner** (the `owner` field in `tasks/<id>/task.json`) decides to submit, writes all prose (`\owner{}` slots, the 500-character description, the narration), records the voice, says yes before anything goes public, uploads the approved video and presses submit on the form.
 
 The **agent** builds everything else: numbers, figures, tables, animations, cards, references, disclosure and credit lists, the public repo export, and the checks. Where prose belongs, the agent leaves the facts the owner needs beside the slot.
 
@@ -50,11 +50,11 @@ These bind every number in the paper, video, README and form.
    - Code lane: below, writes the public repo.
 4. **Owner pass.** The owner writes the prose slots, the description and the narration, and records the voice. The agent rebuilds the PDF and the video afterwards.
 5. **Gate.** `python3 tools/submission.py check <id>` prints `READY`. Each line it prints is one gap. Done only on `READY`.
-6. **Submit.** The owner pastes `python3 tools/submission.py form <id>` into the form. Then set `"status": "submitted"` in `submission.json`, run `python3 tools/board.py --set <id> done`, and commit both.
+6. **Submit.** Keep contact details only in ignored `shared/submission-kit/team.local.json`, copied from the team template. The owner pastes `python3 tools/submission.py form <id>` into the form. Then set `"status": "submitted"` in `submission.json`, run `python3 tools/board.py --set <id> done`, and commit both.
 
 ## Code lane
 
-The working repo stays private. Each submitted task gets its own public repo, created only after the owner says yes: `gh repo create pitfa19/mic3-<id>-<short-slug> --public`.
+The working repository is public. Keep drafts and restricted inputs outside it. See [the submission guide](../../../SUBMISSION.md) for signed-out checks. Each submitted task gets its own public repo, created only after the owner says yes: `gh repo create pitfa19/mic3-<id>-<short-slug> --public`.
 
 Export into it:
 - the code that produces the headline number, with its environment file (`requirements.txt` or `pyproject.toml`);

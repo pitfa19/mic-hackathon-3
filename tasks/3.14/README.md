@@ -1,6 +1,6 @@
 # 3.14 · Novelty or imaging artifact
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L810-L820) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L810-L820) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Deferred** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Negative
 
@@ -23,6 +23,8 @@ No organizer labels, split or scorer are documented. Report class recall and end
 Four mexpsimu presets contain spectra without independent physical novelty labels.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-3-14) · [Submission checklist](../../SUBMISSION.md)
 
 Compare the ten-seed strength sweep in active-a/BASELINE.md with baseline_314.py and the four-preset report. Physical accuracy cannot be reconstructed.
 

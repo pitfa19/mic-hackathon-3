@@ -1,6 +1,6 @@
 # 2.10 · Simulate thermal drift in AFM
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L566-L579) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L566-L579) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **In progress** · [Frane](../../team/FRANE.md) · P0 · medium effort · Replayed gain
 
@@ -23,6 +23,8 @@ No official scalar. Compare residual height error in a simulated rescan under a 
 The simulator generates a reference surface, timed raster and four sensor traces. Programme A fits the estimator. B changes heater power. C1 and C2 exercise actual temperature plateaus.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-2-10) · [Submission checklist](../../SUBMISSION.md)
 
 From physics-b run python3 src/t210_thermal_drift.py for the original A/B comparison. Review 15 gives the two-lag fit and the separate constant-temperature comparison.
 

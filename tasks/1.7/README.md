@@ -1,6 +1,6 @@
 # 1.7 · Align X-ray and electron volumes
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L118-L137) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L118-L137) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
 **Done** · [Fabijan](../../team/FABIJAN.md) · P1 · high effort · Negative
 
@@ -23,6 +23,8 @@ The RFI starter applies a 3D transform, then compares projected central depth ba
 All six organizer ZIPs from Zenodo 25072419, 25104872 and 25104929 are present on Karla. The public cache contains the three X-ray volumes, three X-ray mosaics and three electron search maps. All three of those ZIPs matched the publisher MD5 and passed a fresh ZIP integrity check. Slabs 10, 11 and 15 contain 10, 23 and 18 electron volume entries. Their current file sizes match the earlier verified transfer receipts. See data/karla-inventory.json for the six paths and checks. The old HTTP 403 concerned a download attempt and no longer describes data availability. Position 023 has identical SHA-256 in slabs 11 and 15. Preserve both archive entries and flag its physical slab assignment as unresolved.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-1-7) · [Submission checklist](../../SUBMISSION.md)
 
 Follow REPLAY.md in the cross-modal-registration project on Karla. The final audit checked 251 proposal and control scores on both grids, all transforms and 50 registered views. Frozen score tables and the audit receipt are linked in the evidence record.
 

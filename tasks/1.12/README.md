@@ -1,6 +1,6 @@
 # 1.12 · Grade silicon AFM scans
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L205-L218) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L205-L218) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
 **Done** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Preliminary
 
@@ -23,6 +23,8 @@ Assess whether a quality score rewards reproducible silicon surface detail and p
 The official Google Drive listing and the two Karla raw directories matched on all 40 filenames and byte lengths, totaling 902,502,480 bytes. Albert, Clara and Diana have eight scans each and Bob has 16. The 500 × 500 WaveMode scans cover 1 µm square in both directions. Use item_name and scanner offsets within session to identify repeats. The meanings of the series names and probe history are unconfirmed. Fabijan sent the separate public-figure permission request on 17 December at 13:22 CET. No reply was located in the checked FER Outlook thread.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-1-12) · [Submission checklist](../../SUBMISSION.md)
 
 On Karla use restart/README.md in silicon-scan-quality and results/REPORT.md for all-scan scores, 35 pair records, 880 usable signal records, exposure and verifier details. The first review and scan-derived images are private.
 

@@ -1,6 +1,6 @@
 # 2.2 · Graphene interaction model
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L462-L476) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L462-L476) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Done** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Negative
 
@@ -23,6 +23,8 @@ Compare median per-frame displacement error and pooled silicon error on frames 4
 One 50-frame STEM movie has coordinates and carbon or silicon labels. Physical pixel calibration and independent trajectories remain uncertain.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-2-2) · [Submission checklist](../../SUBMISSION.md)
 
 From physics-a run python3 scripts/task22_graphene_ff.py data22/3DStack13-1-coord.npy with the supplied coordinate array. This reproduces the pair-density fit. Review 17 covers the separate motion test.
 

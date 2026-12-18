@@ -1,6 +1,6 @@
 # 3.24 · SEM resolution, sampling and dose
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L965-L977) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L965-L977) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Done** · [Lovro](../../team/LOVRO.md) · P0 · low effort · Replayed gain
 
@@ -23,6 +23,8 @@ Passing images score 1 / (1 + simulated seconds / 60). Failures score zero. Prob
 GeminiSEM S1 practice conditions cover 2, 4 and 10 nm targets. Review 07 covers seeds 3 and 71–80. Lovro reports seeds 1–12.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-3-24) · [Submission checklist](../../SUBMISSION.md)
 
 Use review 07 for the independent single-estimate comparison. In Lovro’s t3.24 branch compare the three task groups in eval_S1-a_S1-b_S1-c.json, retaining failures in the denominator.
 

@@ -1,6 +1,6 @@
 # 3.16 · Locate the AFM tip
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L836-L848) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L836-L848) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Deferred** · [Frane](../../team/FRANE.md) · P2 · high effort · Preliminary
 
@@ -23,6 +23,8 @@ Report localization error against distance traveled and contact count. Nanometer
 The test used 27 pairs of real silicon scans from Nanosurf at 12 places. Real touch records and paired optical images are still missing.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-3-16) · [Submission checklist](../../SUBMISSION.md)
 
 Check the simulated bump and contact accounting in t315_317_smoke.py against the 100-trial summary in nanosurf/BASELINE.md.
 

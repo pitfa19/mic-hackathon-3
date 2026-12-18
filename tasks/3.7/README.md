@@ -1,6 +1,6 @@
 # 3.7 · Calibrate a simulated TEM instrument
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L705-L716) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L705-L716) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Done** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Baseline
 
@@ -23,6 +23,8 @@ Each parameter earns 100 times the exponential of negative absolute error divide
 The TEM-view kit includes a 0.5 MB mystery dataset. The organizer holds the answer key. No independent experimental series is available for the real-data track.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-3-7) · [Submission checklist](../../SUBMISSION.md)
 
 Review 21 lists synthetic cases and paired scores. The c1_local.py example documents the five self-generated instruments. A local score for the mystery instrument is unavailable.
 

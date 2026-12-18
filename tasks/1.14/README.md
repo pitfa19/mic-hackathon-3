@@ -1,6 +1,6 @@
 # 1.14 · Reconstruct sparse force curves
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L234-L246) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L234-L246) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **In progress** · [Frane](../../team/FRANE.md) · P0 · medium effort · Replayed gain
 
@@ -23,6 +23,8 @@ Compute root mean squared error over all 150 samples divided by each curve’s r
 The nanosurf 2.0.7 package includes one 14.8 MB SBS-PS polymer map. The original multi-probe collection requires access.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-1-14) · [Submission checklist](../../SUBMISSION.md)
 
 From nanosurf with the package installed, run `python3 t114_reconstruct.py` for linear and cubic, then `python3 p13_t114_pod.py --xseg` for the calibrated comparison. Review 04 gives the fixed-grid blend and full table.
 

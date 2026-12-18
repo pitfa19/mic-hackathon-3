@@ -1,6 +1,6 @@
 # 1.3 · Predict microscopy patch choices
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L36-L58) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L36-L58) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Paused** · [Lovro](../../team/LOVRO.md) · P0 · medium effort · Replayed gain
 
@@ -23,6 +23,8 @@ Score top-choice accuracy against 5% chance and report log loss. Predict each ch
 Three GPT and seven simulated traces share one AFM scan and two candidate sequences. The organizer notebook is tracked. No independent scan was tested.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-1-3) · [Submission checklist](../../SUBMISSION.md)
 
 Follow review 10. After 30 observed choices per trace, rebuild history for each next step. Compare baseline B, descriptors H2 and descriptors plus distances H3. The exact chronological runner is outside this checkout.
 

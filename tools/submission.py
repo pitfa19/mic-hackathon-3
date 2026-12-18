@@ -23,9 +23,15 @@ PAGES_MAX = 2
 TAGS = {"SEM/TEM/STEM", "SPM/AFM", "Digital Twin", "AI agents", "Valency MCP", "Claude API credits", "Student team", "Other"}
 LINKS = {
     "repo": r"https://(github\.com|gitlab\.com|colab\.research\.google\.com)/\S+",
-    "video": r"https://(youtu\.be|(www\.)?youtube\.com)/\S+",
+    "video": r"https://(?:(?:youtu\.be|(?:www\.)?youtube\.com)/\S+|drive\.google\.com/file/d/[A-Za-z0-9_-]+/view(?:\?\S+)?)",
     "paper": r"https://\S+",
 }
+
+
+def form_team():
+    """Only the local worksheet and checks read contact details."""
+    local = KIT / "team.local.json"
+    return json.loads((local if local.exists() else KIT / "team.json").read_text())
 
 
 def folder(task):
@@ -100,7 +106,7 @@ def gaps(task):
         out.append(f"modality_tags must be a non-empty subset of {sorted(TAGS)}")
     for key, pattern in LINKS.items():
         if not re.fullmatch(pattern, info.get("links", {}).get(key, "")):
-            out.append(f"links.{key} missing or not a public {key} URL")
+            out.append(f"links.{key} missing or unsupported {key} URL format")
     if not re.fullmatch(r"[0-9a-f]{7,40}", info.get("results_commit", "")):
         out.append("results_commit must name the commit whose numbers the paper and video use")
     head = info.get("headline", {})
@@ -129,15 +135,14 @@ def gaps(task):
             out.append(f"video is {seconds:.0f} s, maximum {VIDEO_MAX_S}")
         if "audio" not in streams:
             out.append("video has no narration track")
-    team = (KIT / "team.json").read_text()
-    if "TODO" in team:
-        out.append("shared/submission-kit/team.json still has TODO fields")
+    if "TODO" in json.dumps(form_team()):
+        out.append("copy shared/submission-kit/team.json to team.local.json and complete it privately")
     return out
 
 
 def form(task):
     info = json.loads((folder(task) / "submission.json").read_text())
-    team = json.loads((KIT / "team.json").read_text())
+    team = form_team()
     rows = [("Project title", info["title"]), ("Problem number", task), ("Brief Project Description", info["description"]),
             ("Modality Tags", ", ".join(info["modality_tags"])), ("Keywords", ", ".join(info["keywords"])),
             ("Code Repository Link", info["links"]["repo"]), ("Video Pitch Link", info["links"]["video"]),
@@ -147,7 +152,7 @@ def form(task):
                                                      ("Role", "role"), ("Participation Site", "site"))]
     for label, value in rows:
         print(f"{label}:\t{value}")
-    print("Integrity Agreement and Public Showcase Consent: the owner ticks both after reading them.")
+    print("Integrity Agreement and Public Showcase Consent: the owner reviews both and chooses consent.")
 
 
 def main(argv=None):

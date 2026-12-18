@@ -1,6 +1,6 @@
 # 1.4 · Molecular structure from AFM
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L60-L81) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L60-L81) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **In progress** · [Frane](../../team/FRANE.md) · P2 · high effort · Baseline
 
@@ -23,6 +23,8 @@ The brief requires molecular identity and connectivity. Local stack retrieval me
 The organizers shared raw scans with height, current and frequency channels. Four compounds come with a known structure, the meteorite samples have none. The data was downloaded on 17 December and stays outside the repo.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-1-4) · [Submission checklist](../../SUBMISSION.md)
 
 With the experimental archive restored under data-access-a/d14/unz, run python3 structure14.py from data-access-a. Compare alternating-slice retrieval with the 50/57 reference in review 31.
 

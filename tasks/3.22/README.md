@@ -1,6 +1,6 @@
 # 3.22 · Browser-based virtual TEM agent
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L939-L943) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L939-L943) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
 **Done** · [Fabijan](../../team/FABIJAN.md) · P1 · medium effort · Preliminary
 
@@ -23,6 +23,8 @@ Verify the live scenario through visible controls, the goal panel and a separate
 The public UCF TEM twin and its normal operator controls are the input. The organizer directs participants to Chase Brown in Slack. The task-specific scenario question had no verified answer. The organizer requests a runnable agent and a short demonstration with visible goal verification.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-3-22) · [Submission checklist](../../SUBMISSION.md)
 
 In the private Karla followup-297bee64-virtual-tem-repeatability directory use RUN.md. REPORT.md, matched.tsv, attempts.tsv and gold-demo.mp4 record the paired outcomes. FIRST_REVIEW.md documents the old panel-reading error, the revised reader and the developmental timeout.
 

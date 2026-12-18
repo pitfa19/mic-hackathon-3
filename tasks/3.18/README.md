@@ -1,6 +1,6 @@
 # 3.18 · AtomFab fabrication policy
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L865-L879) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L865-L879) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Done** · [Lovro](../../team/LOVRO.md) · P0 · medium effort · Preliminary
 
@@ -23,6 +23,8 @@ Compare exact target completion, occupancy, damage, beam exposure and actions on
 AtomFab Gym and the starter notebook use simulated structures. Lovro’s branch contains separate archives for each target.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-3-18) · [Submission checklist](../../SUBMISSION.md)
 
 Check the target and seed in Lovro’s t3.18 README and executed notebooks. For the main branch compare p8_atom.py rows at seed 845319 in swarm/results.jsonl. Keep these 16 trials separate from Lovro’s 200.
 

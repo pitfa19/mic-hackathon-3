@@ -1,6 +1,6 @@
 # 1.23 · Estimate displacement and strain faster
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L384-L399) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L384-L399) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Paused** · [Frane](../../team/FRANE.md) · P1 · high effort · Negative
 
@@ -23,6 +23,8 @@ Compare time per pair and physical error with digital image correlation. Current
 Two reference and loaded pairs, BMP and TIFF, are documented under data-access-b/dl_dic/unz/AI_DIC. Independent displacement fields and acquisition intervals are missing.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-1-23) · [Submission checklist](../../SUBMISSION.md)
 
 From data-access-b use `python3 scripts/strain23.py` with the extracted pairs for the original round-trip test. Review 39 supplies the separate timings including decoding and saving.
 

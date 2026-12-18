@@ -1,6 +1,6 @@
 # 2.11 · Single-bond kinetics
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L581-L591) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L581-L591) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
 **Done** · [Fabijan](../../team/FABIJAN.md) · P2 · low effort · Preliminary
 
@@ -23,6 +23,8 @@ Exact match is the fraction of labelled positions with the correct count. Pooled
 The organizer’s scientific task concerns single-bond kinetics from particle diffusion. Its Zenodo record lists Phage_tracking_kinetics_hackaton.zip (636,623,776 bytes), a separate archive from task 1.26. The numbered Slack channel added no files. The prepared reporting task uses release metadata and the printed table of three example movies.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-2-11) · [Submission checklist](../../SUBMISSION.md)
 
 In the Karla pooled-arithmetic-audit project, see reporting/REPORT.md, reporting/replay_check.py and reporting/reviewer/REVIEW.md. The Karla snapshot lacked the historical checker. The new checker used the preserved printed table. Hillclimb verified four of four rows twice. The reviewer passed three replay runs and both implementations passed seven arithmetic fixtures. The earlier repository checker remains linked below.
 

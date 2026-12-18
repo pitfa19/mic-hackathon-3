@@ -1,6 +1,6 @@
 # 2.9 · Laser pulse heating in TEM
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L555-L564) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L555-L564) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Paused** · [Frane](../../team/FRANE.md) · P1 · medium effort · Preliminary
 
@@ -23,6 +23,8 @@ At 9.2 mW compare 10 ms pulses on both substrates and 300 µs on MoSe₂. Report
 Frane’s curves and annotations are tracked. The separate recovery verified two published movie references but lacked a verified starter archive and authoritative frame-to-power mapping.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-2-9) · [Submission checklist](../../SUBMISSION.md)
 
 Read agents-f1/heat29/results.json and regions.json first. With the verified starter unpacked as starter in a fresh copy of heat29, run python3 heat.py --starter starter --out out --power 9.2 --widths 10 0.3.
 

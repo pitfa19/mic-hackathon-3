@@ -1,6 +1,6 @@
 # 2.8 · Recover crystals from STEM
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L547-L553) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L547-L553) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Done** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Baseline
 
@@ -23,6 +23,8 @@ The earlier local diagnostic measured lattice length error and like-element posi
 Both Parquet files are on Fabijan’s laptop under gyms-data/hf, and the training file matches its recorded SHA256. The release lists 3,155 training and 352 test images. Training IDs carry the chemical formula, which allows grouped splits. The test file includes answers, so only a scorer may read them. Karla verified the 112,712,527-byte training file against its published SHA256. The test file was excluded from this check.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-2-8) · [Submission checklist](../../SUBMISSION.md)
 
 In a fresh private directory run python3 PATH/prep.py TRAIN_PARQUET, python3 PATH/model.py and python3 PATH/score.py in order. PATH is research/public-1217 inside this task. Use only locally generated intermediates.
 

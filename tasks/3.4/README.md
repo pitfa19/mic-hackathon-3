@@ -1,6 +1,6 @@
 # 3.4 · RAINBOT color calibration
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L659-L671) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L659-L671) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Deferred** · [Lovro](../../team/LOVRO.md) · P2 · medium effort · Baseline
 
@@ -23,6 +23,8 @@ Minimize mean CIEDE2000 color difference over 23 non-reference wells per plate. 
 Open since 15 December: 435 real photos, recipes, starter filter and the official scoring code are public, with a portal and a leaderboard. No licence is stated for the photos.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-3-4) · [Submission checklist](../../SUBMISSION.md)
 
 The synthetic example is `python3 rainbot_smoke.py` from active-a. It lacks organizer calibration data.
 

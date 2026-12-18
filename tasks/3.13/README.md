@@ -1,6 +1,6 @@
 # 3.13 · Reusable microscopy skills
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L795-L808) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L795-L808) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **In progress** · [Frane](../../team/FRANE.md) · P0 · medium effort · Replayed gain
 
@@ -23,6 +23,8 @@ The harness divides each skill’s pass rate by 1 + mean seconds / 300 and avera
 MLM3 TEM twin and the five factory313 skills. Development used seeds 101–104. Both evaluation logs are tracked.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-3-13) · [Submission checklist](../../SUBMISSION.md)
 
 Run python3 research/replay_1217.py inside this task for the saved comparison against MLM3_Challenges 22869598. The script does not start the twin.
 

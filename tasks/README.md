@@ -1,6 +1,12 @@
 # Task directory
 
-[Board](../README.md) · [Team](../TEAM.md)
+[Home](../README.md) · [Team](../TEAM.md) · [Reproduction audit](../REPRODUCIBILITY.md)
+
+Open a task for its instructions or the evidence link for its results. Replayed gain refers to a particular archived comparison. A newer result may still be preliminary. P0 to P2 indicate internal priorities, highest first.
+
+<a id="track-1"></a>
+
+## 1 · Data analysis & reconstruction (26)
 
 | Task | Owner | State | Evidence history | Priority / effort | Best local evidence or blocker |
 |---|---|---|---|---|---|
@@ -30,6 +36,13 @@
 | [1.24 Track MoS₂ defects across voltages](../tasks/1.24/) | Fabijan | Done | [Preliminary](../tasks/1.24/RESULTS.md) | P1 · high | All 328 organizer scans were recovered and decoded. Both repeats support 107 of 246 site–bias–sweep measurements. The independent pixel sampler reproduced all 214 released readings. |
 | [1.25 Locate defects from sparse STEM samples](../tasks/1.25/) | Fabijan | Done | [Preliminary](../tasks/1.25/RESULTS.md) | P1 · high | 35% was the first tested sampling fraction where direct U-Net detection cleared the reliability criterion. F1 was 0.9289 (95% interval 0.9226 to 0.9351), versus 0.9264 after reconstruction (0.9192 to 0.9335). |
 | [1.26 Viral attachment](../tasks/1.26/) | Fabijan | Done | [Preliminary](../tasks/1.26/RESULTS.md) | P2 · low | All three published score changes retain their sign at printed precision. Two independent implementations passed Hillclimb verification on all three rows in both runs. |
+
+<a id="track-2"></a>
+
+## 2 · Physics discovery (11)
+
+| Task | Owner | State | Evidence history | Priority / effort | Best local evidence or blocker |
+|---|---|---|---|---|---|
 | [2.1 Ferroelectric domain motion](../tasks/2.1/) | Fabijan | Done | [Negative](../tasks/2.1/RESULTS.md) | P1 · medium | Signed displacement measured on 125 of 197 adjacent pairs across all 200 native frames. Prediction error was 30.58 nm versus 31.98 nm for persistence and 32.91 nm for simple warp. |
 | [2.2 Graphene interaction model](../tasks/2.2/) | Lovro | Done | [Negative](../tasks/2.2/RESULTS.md) | P2 · high | Species-aware prediction lost to no motion, 3.015 vs 2.853 pixels median frame error. |
 | [2.3 Match graphene cascades](../tasks/2.3/) | Fabijan | Done | [Replayed gain](../tasks/2.3/RESULTS.md) | P0 · medium | Replacement public development set, all 60 cases previously exposed. Exact parameter triples: full matcher 60/60, fixed matcher 56/60, nearest template 43/60. Full and fixed tied at 120/120 weighted near hits. Blind predictions cover 240 cases and remain unscored. |
@@ -41,6 +54,13 @@
 | [2.9 Laser pulse heating in TEM](../tasks/2.9/) | Frane | Paused | [Preliminary](../tasks/2.9/RESULTS.md) | P1 · medium | Frane’s model predicts MoSe₂ medians of 605 K at 10 ms and 536 K at 300 µs, both at 9.2 mW. |
 | [2.10 Simulate thermal drift in AFM](../tasks/2.10/) | Frane | In progress | [Replayed gain](../tasks/2.10/RESULTS.md) | P0 · medium | Two-lag estimator cut synthetic rescan error from 1.399 to 0.287 nm on power programme B. |
 | [2.11 Single-bond kinetics](../tasks/2.11/) | Fabijan | Done | [Preliminary](../tasks/2.11/RESULTS.md) | P2 · low | Independent replay confirmed all four printed pooled changes. Row 03 gained 9.299 percentage points over the refitted rolling control (reported as 9.30), or 9.095 points with equal movie weights. |
+
+<a id="track-3"></a>
+
+## 3 · Active experiment (25)
+
+| Task | Owner | State | Evidence history | Priority / effort | Best local evidence or blocker |
+|---|---|---|---|---|---|
 | [3.1 Tune AC-mode AFM imaging](../tasks/3.1/) | Lovro | Deferred | [Baseline](../tasks/3.1/RESULTS.md) | P2 · high | Synthetic tracking error fell from 0.1545 to 0.0344 on 16 lines. No hosted result. |
 | [3.2 Find defects in a simulated SEM](../tasks/3.2/) | Lovro | Slack parked | [Blocked](../tasks/3.2/RESULTS.md) | P2 · high | No practice or scored result yet. Access works since 17 Dec, 10:50. |
 | [3.3 Measure features in a simulated SEM](../tasks/3.3/) | Lovro | Slack parked | [Blocked](../tasks/3.3/RESULTS.md) | P2 · high | 16 measurement prompts documented. No simulator result yet. Access works since 17 Dec, 10:50. |

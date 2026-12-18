@@ -16,7 +16,8 @@ class SubmissionTests(unittest.TestCase):
         task = self.tmp / "tasks/1.20"
         task.mkdir(parents=True)
         shutil.copy(board.ROOT / "tasks/1.20/task.json", task)
-        shutil.copytree(board.ROOT / "shared/submission-kit", self.tmp / "shared/submission-kit")
+        shutil.copytree(board.ROOT / "shared/submission-kit", self.tmp / "shared/submission-kit",
+                        ignore=shutil.ignore_patterns("team.local.json"))
         self.patches = [mock.patch.object(submission, "ROOT", self.tmp),
                         mock.patch.object(submission, "KIT", self.tmp / "shared/submission-kit"),
                         mock.patch.object(board, "FOLDERS", {"1.20": "1.20", "9.9": "9.9"})]
@@ -44,6 +45,25 @@ class SubmissionTests(unittest.TestCase):
     def test_held_tasks_cannot_submit(self):
         with mock.patch.object(board, "HOLD", {"9.9"}), self.assertRaises(ValueError):
             submission.folder("9.9")
+
+    def test_video_links_point_to_a_file(self):
+        pattern = submission.LINKS["video"] + r"\Z"
+        for link in ("https://drive.google.com/file/d/abc-123_X/view?usp=sharing",
+                     "https://youtu.be/example", "https://www.youtube.com/watch?v=example"):
+            self.assertRegex(link, pattern)
+        for link in ("https://drive.google.com/drive/folders/abc",
+                     "https://drive.google.com/file/d//view", "https://drive.google.com.evil/file/d/id/view"):
+            self.assertNotRegex(link, pattern)
+
+    def test_contacts_stay_out_of_scaffold(self):
+        team = submission.form_team()
+        team["members"][0]["name"] = "Private Worksheet Example"
+        (submission.KIT / "team.local.json").write_text(json.dumps(team))
+        submission.new("1.20")
+        self.assertEqual(submission.form_team(), team)
+        for path in submission.folder("1.20").rglob("*"):
+            if path.is_file():
+                self.assertNotIn(b"Private Worksheet Example", path.read_bytes())
 
     def test_description_limit(self):
         submission.new("1.20")

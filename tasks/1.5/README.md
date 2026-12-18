@@ -1,6 +1,6 @@
 # 1.5 · Predict nanoscale light emission
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L83-L96) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L83-L96) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
 **Done** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Preliminary
 
@@ -23,6 +23,8 @@ Use root mean squared error on measured optical pixels after spatial separation.
 Karla holds all 15 organizer files from UW Zenodo 24968106. Use the UW helpers and account for each input. RESTART.md identifies the 13 smaller files, the cached processed frequency traces and the raw HDF5.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-1-5) · [Submission checklist](../../SUBMISSION.md)
 
 Follow review_run.sh and FINDINGS.md in the Karla pl-brightness-review-20261217T1640Z run. From all 15 organizer files, run stages 01–07 followed by 11, 10, 08 and 09. The fresh run matched 167 arrays, seven JSON reports, 12 deliverables and seven figures. run_all.sh alone omits required stages.
 

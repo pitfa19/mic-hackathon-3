@@ -1,6 +1,6 @@
 # 1.26 · Viral attachment
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L435-L443) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L435-L443) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
 **Done** · [Fabijan](../../team/FABIJAN.md) · P2 · low effort · Preliminary
 
@@ -23,6 +23,8 @@ Descriptive only. No official scorer. Macro F1 averages the four class scores eq
 The organizer asks about differences in attachment behavior from tracking data. Zenodo lists SARS2_surface_dynamics_hackathon.zip, about 1.25 GB. The public descriptions disagree on cell-line naming and on the time basis of diffusivity. The task Slack discussion concerned team formation. The inventory establishes source availability, not biological validity.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-1-26) · [Submission checklist](../../SUBMISSION.md)
 
 On Karla, open reporting/REPORT.md in the aggregate-score-audit project for frozen inputs, rounding bounds, fixtures, checker output and replay commands. The earlier repository arithmetic check remains in results/score-check/.
 

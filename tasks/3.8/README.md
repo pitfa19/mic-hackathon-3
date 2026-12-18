@@ -1,6 +1,6 @@
 # 3.8 · Automate TEM focus and probe correction
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L718-L729) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L718-L729) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Done** · [Lovro](../../team/LOVRO.md) · P0 · high effort · Replayed gain
 
@@ -23,6 +23,8 @@ Average TEM and corrector scores on hidden seeds. TEM uses optical phase error w
 The local TEM-view kit and simulator revision 54f8bba supplied practice seeds 1 to 10. Secret evaluation seeds remain unavailable.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-3-8) · [Submission checklist](../../SUBMISSION.md)
 
 Run python3 research/replay-1217/check.py inside this task. To rerun both arms use Advanced-EM TEM-view-hackathon-2026 at 8cc3755, patched TEM-view 54f8bba and evaluate.py with --task tem-focus-stig --seeds 7001-7030 and --task corrector-ronch --seeds 7001-7010 for both baseline_submission.py and solutions/final/submission.py.
 

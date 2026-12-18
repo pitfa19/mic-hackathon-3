@@ -258,7 +258,7 @@ def history(x, ref):
 def task_page(x, ref):
     t = x["id"]
     owner = x["owner"] or "Unassigned"
-    navigation = f"[All tasks](../../README.md) · [Organizer brief]({x['brief']}) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)"
+    navigation = f"[All tasks](../README.md) · [Organizer brief]({x['brief']}) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)"
     if f"tasks/{FOLDERS[t]}/RESTART.md" in x["sources"]:
         navigation += " · [Worker brief](RESTART.md)"
     out = [f"# {t} · {x['title']}", "",
@@ -266,7 +266,7 @@ def task_page(x, ref):
            f"**{state(x)}** · [{owner}](../../team/{owner.upper()}.md) · {x['priority']} · {x['effort']} effort · {STATUS[x['evidence']]}", "",
            x["goal"], "", *([code_links(t, ref), ""] if t not in HOLD else []), f"**Local evidence** · {x['best']}", "", x["findings"], "", review_summary(ref, x), "",
            "## Scoring", "", x["scoring"], "", "## Data and access", "", x["data"], "",
-           "## Reproduction", "", x["reproduce"], ""]
+           "## Reproduction", "", f"[Checkout requirements](../../REPRODUCIBILITY.md#task-{t.replace('.', '-')}) · [Submission checklist](../../SUBMISSION.md)", "", x["reproduce"], ""]
     if t not in HOLD and t not in prepare.HOLD:
         out += ["Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) "
                 f"with `python3 tools/prepare.py {t} /absolute/new/folder`. External inputs are separate.", ""]
@@ -360,40 +360,47 @@ def dashboard(tasks, rows):
     return out
 
 
-def board(tasks, refs, rows):
-    gains = sum(any(v == "+" for _, v in r["review"]) for r in refs.values())
-    latest = sum(bool(r["review"]) and r["review"][-1][1] == "+" for r in refs.values())
-    compared = sum(any(v != "?" for _, v in r["review"]) for r in refs.values())
-    out = ["# Graz MIC Hackathon 3", "",
-           "[Team split](TEAM.md) · [Fabijan](team/FABIJAN.md) · [Frane](team/FRANE.md) · [Lovro](team/LOVRO.md) · [Source guide](SOURCES.md) · [Original brief](shared/brief/problems.md)", "",
-           *dashboard(tasks, rows),
-           "The archived swarm export records the earlier pause. Current task pages carry the latest owner decisions and links to approved restart briefs.", "",
-           "## Workspace", "",
-           "Open [tasks](tasks/) for code, results and research. Folders use the task ID. The team board lists owners. [Shared](shared/) contains cross-task dependencies, "
-           "briefs and family baselines. [Archive](archive/) preserves previous coordination records and independent reviews.", "",
-           "Open a **task** for its goal, scoring rule, inputs, reproduction steps and next decision. "
-           "Open **evidence** for the underlying code, comparisons and independent checks.", "",
-           "## Four results worth checking first", "",
-           "- **[3.8 · TEM focus and corrector](tasks/3.8/)**. The final solution scores 99.95 on the official evaluator over 110 seeds never used for tuning, with the corrector at 100 on all 60. Replay it independently before relying on it.",
-           "- **[3.13 · Reusable skills](tasks/3.13/)**. Frane’s five skills passed 48 of 50 local checks. Compare with Lovro under equal time and seeds. Earlier autofocus stayed faster but lost a pass on extra seeds.",
-           "- **[1.20 · Atomic distances](tasks/1.20/)**. U-Net reduced spacing error by 43% against equally refined Atomap on eight review geometries. Averaging across rows hid most of an isolated 7 pm shift. Use the local fit for that diagnostic.",
-           "- **[3.19 · SEM stopping](tasks/3.19/)**. Frane’s rule accepted 10 of 12 regions with no wrong accepts. The rule was chosen after seeing errors. Test the frozen policy on new specimens.",
-           "", "See the [team view](TEAM.md) for workload and task ownership.",
-           "", "## How to read the results", "",
-           f"Archived local checks reached a gain or a reproducible negative on **{compared} distinct tasks**. "
-           f"**{gains}** had a gain at least once. **{latest}** had a gain in their latest review. "
-           "Later negative tests on [2.4](tasks/2.4/RESULTS.md), [2.5](tasks/2.5/RESULTS.md), [2.10](tasks/2.10/RESULTS.md) and [3.21](tasks/3.21/RESULTS.md) leave earlier gains intact.", "",
-           "**Replayed gain** applies to a specific local comparison. A newer score in the same row may still be preliminary. "
-           "**Preliminary** covers developer results or indirect tests. **Negative** means a tested approach fell short. "
-           "**Baseline** means the starting method only. **Blocked** and **held** identify missing prerequisites and restrictions. "
-           "No row implies an official submission or permission to run.", "",
-           "**P0** is a strong handoff candidate, **P1** a plausible next test and **P2** a lower priority or blocked task. Effort estimates cover the next meaningful step.", "",
-           " · ".join(f"[{name}](#track-{n})" for n, name in enumerate(TRACKS, 1))]
+def board(tasks, rows):
+    out = ["# Machine Learning for Microscopy · Graz 2026", "",
+           f"Our team worked on {len(tasks)} challenges at the third Machine Learning for Microscopy Hackathon. "
+           "We reconstruct and measure microscope images, test physical models and build agents that operate virtual instruments.", "",
+           "[All tasks](tasks/) · [Reproduction audit](REPRODUCIBILITY.md) · [Submission guide](SUBMISSION.md) · [Team](TEAM.md)", "",
+           "## Find a project", ""]
+    for n, name in enumerate(TRACKS, 1):
+        ids = [t for t in tasks if t.startswith(f"{n}.")]
+        out.append(f"- [{name}](tasks/README.md#track-{n}) · {ids[0]} to {ids[-1]}")
+    return out + ["", "Each numbered folder contains the task brief, scoring rule, data requirements and reproduction notes. "
+                  "Its `RESULTS.md` links the evidence. Start with [aspirin diffraction](tasks/1.1/), "
+                  "[graphene spectra](tasks/2.3/) or [virtual microscope control](tasks/3.22/).", "",
+                  "[Fabijan](team/FABIJAN.md) · [Frane](team/FRANE.md) · [Lovro](team/LOVRO.md)", "",
+                  dashboard(tasks, rows)[0], "",
+                  "Progress tracks team work. A completed analysis can have a negative result, depend on external files or still need submission.", "",
+                  "## Reproduce a result", "",
+                  "From the repository root with Python 3.10 or later, try this offline example. It recalculates focus and corrector "
+                  "scores from saved episodes. The final line reports the paired comparison.", "",
+                  "```sh", "python3 -B tasks/3.8/research/replay-1217/check.py", "```", "",
+                  "Check the [task-by-task audit](REPRODUCIBILITY.md) before attempting a full run. "
+                  "Some experiments need separate data, weights, simulator versions or run packages. "
+                  "The [source guide](SOURCES.md) explains older paths and the archive.", "",
+                  "## Submit a challenge", "",
+                  "Send one entry per team per challenge by **18 December 2026, 05:59 Zagreb time**. "
+                  "Include the exact code revision with a README, a one- or two-page PDF and a roughly two-minute video. "
+                  "Google Drive is allowed. Share the individual video file with anyone who has the link as a viewer. "
+                  "Test all three links signed out.", "",
+                  "Open the [form and submission checklist](SUBMISSION.md) for the fields, extra portals and task-specific files. "
+                  "Keep the confirmation ID for each entry.", "",
+                  "[Organizer briefs](shared/brief/problems.md) · [Shared baselines](shared/) · [Editing and checks](TEAM.md#editing-and-checks)"]
+
+
+def directory(tasks):
+    out = ["# Task directory", "", "[Home](../README.md) · [Team](../TEAM.md) · [Reproduction audit](../REPRODUCIBILITY.md)", "",
+           "Open a task for its instructions or the evidence link for its results. "
+           "Replayed gain refers to a particular archived comparison. A newer result may still be preliminary. "
+           "P0 to P2 indicate internal priorities, highest first."]
     for n, name in enumerate(TRACKS, 1):
         group = [x for t, x in tasks.items() if t.startswith(f"{n}.")]
-        out += ["", f'<a id="track-{n}"></a>', "", f"## {n} · {name} ({len(group)})", ""] + table(group)
-    return out + ["", "Update one [task record](tasks/1.2/task.json) and run `python3 tools/board.py`. "
-                  "See [editing and checks](TEAM.md#editing-and-checks)."]
+        out += ["", f'<a id="track-{n}"></a>', "", f"## {n} · {name} ({len(group)})", ""] + table(group, "../")
+    return out
 
 
 def team_pages(tasks):
@@ -507,8 +514,8 @@ def build(tasks=None):
     refs = inventory(tasks)
     pages = team_pages(tasks)
     rows = progress_rows(tasks, refs)
-    pages["README.md"] = board(tasks, refs, rows)
-    pages["tasks/README.md"] = ["# Task directory", "", "[Board](../README.md) · [Team](../TEAM.md)", ""] + table(tasks.values(), "../")
+    pages["README.md"] = board(tasks, rows)
+    pages["tasks/README.md"] = directory(tasks)
     pages["shared/README.md"] = ["# Shared materials", "", "[Source guide](../SOURCES.md) · [Organizer briefs](brief/problems.md) · [Comparable challenges](competition-analogues/mapping_combined.md)", "",
         "These folders contain family baselines, original setup notes and helpers used across tasks. Find each implementation in [tasks](../tasks/).", ""] + [
         f"- [{family}]({family}/) · {ids.replace(' ', ', ')}" for family, ids in INDEX["families"].items()]

@@ -1,6 +1,6 @@
 # 3.2 · Find defects in a simulated SEM
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L618-L636) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L618-L636) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Slack parked** · [Lovro](../../team/LOVRO.md) · P2 · high effort · Blocked
 
@@ -23,6 +23,8 @@ The starter allows 150 actions and 600 simulated seconds per task. Accuracy, tim
 The starter covers four specimens. Our team is registered; joining is described in shared/sem-agents/ACCESS.md.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-3-2) · [Submission checklist](../../SUBMISSION.md)
 
 The baseline and dossier list the nine practice tasks. The repository has no offline equivalent for reproducing a practice episode.
 

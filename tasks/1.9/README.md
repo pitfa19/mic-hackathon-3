@@ -1,6 +1,6 @@
 # 1.9 · TEM focus and diffraction
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L160-L171) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L160-L171) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Done** · [Lovro](../../team/LOVRO.md) · P1 · medium effort · Preliminary
 
@@ -23,6 +23,8 @@ The scorer combines optics and diffraction. Optics tolerances are 5 nm defocus, 
 The 8.6 MB release has 60 optics images and 32 diffraction cases. Organizers retain TRUTH.csv. The local comparison uses 40 optics cases and 24 diffraction patterns with assumed lattice values.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-1-9) · [Submission checklist](../../SUBMISSION.md)
 
 Given saved local outputs, use python3 repo/challenges/03-analysis-ground-truth/score_analysis.py c3_local/predictions.csv c3_local/truth.csv --by-dose c3_local/cases.csv from temview. The external kit and local truth are required. For the by-dose fitter table run solutions/lovro/compare_fitters.py on the saved fits.
 

@@ -1,6 +1,6 @@
 # 3.25 · SEM autofocus and astigmatism
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L979-L991) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L979-L991) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Paused** · [Lovro](../../team/LOVRO.md) · P1 · high effort · Preliminary
 
@@ -23,6 +23,8 @@ Measure exact stops, mean steps and terminal distance under a fixed observation 
 SEM-FASTGym V1.0 totals 25,346 images in a 2.69 GB archive. The replay covers 1,372 frames from volumes 01, 02, 05 and 09 only.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-3-25) · [Submission checklist](../../SUBMISSION.md)
 
 Check the 128 starts per volume in the second experiment against the historical sem_bench.py protocol, seed 0, cap 50 and margin two. The original frames are required for an exact replay.
 

@@ -1,6 +1,6 @@
 # 2.1 · Ferroelectric domain motion
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L447-L460) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L447-L460) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
 **Done** · [Fabijan](../../team/FABIJAN.md) · P1 · medium effort · Negative
 
@@ -23,6 +23,8 @@ Quantify wall motion and its relationship to domain geometry, field history and 
 The organizer supplies PZT time series CC, DD and HH, a PFM analysis notebook, renderings and acquisition information. Zenodo lists three downloadable archives of approximately 62, 61 and 176 MB. All three ZIP directories contain native IBW files. Verify their measured channels and timestamps on intake. The task Slack contained a participant’s phase-field work.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-2-1) · [Submission checklist](../../SUBMISSION.md)
 
 In the Karla ferroelectric-domain-motion project, follow native-run/README.md. A clean CPU rebuild reproduced the scientific tables and figures. The first review and spatial comparison are under native-run/outputs.
 

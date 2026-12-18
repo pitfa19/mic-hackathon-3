@@ -1,6 +1,6 @@
 # 3.20 · Reliable holographic phase measurements
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L897-L911) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L897-L911) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md) · [Worker brief](RESTART.md)
 
 **Done** · [Fabijan](../../team/FABIJAN.md) · P2 · high effort · Preliminary
 
@@ -23,6 +23,8 @@ Compare phase and gradient errors, interval coverage and width, false accepts an
 The public DL4EM starter supplies a simulator with known truth, a Fourier baseline and acquisition replay. The main Zenodo release lists Extracted.zip, GaAs.7z and four vacuum dose/mode archives. Optional YIG and magnetite releases include experimental DM4 files. The task-channel participant results are independent context.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-3-20) · [Submission checklist](../../SUBMISSION.md)
 
 In the Karla holography-acquisition-review project, open run/RESULTS.md and run/Acquisition review.ipynb. Independent replay reproduced 905 simulator stopping decisions and 20 experimental split comparisons. All 18 files from the three releases passed checksum verification.
 

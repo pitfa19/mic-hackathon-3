@@ -1,6 +1,6 @@
 # 3.12 · Screenshot-only microscope control
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L779-L793) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L779-L793) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **In progress** · [Frane](../../team/FRANE.md) · P1 · high effort · Replayed gain
 
@@ -23,6 +23,8 @@ Average task credit across TEM300, TEM200 and SEM placements by level. Parsing c
 MLM3 GUI twins use randomized layouts. Review 02 covers seed 2026 and two placements per interface. Frane’s detector reached 0.9334 mean average precision at 0.5 overlap. Main lacks its weights and a full task score.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-3-12) · [Submission checklist](../../SUBMISSION.md)
 
 Compare the seven Level 1 rows in review 02 on identical GUI placements. The harness uses python3 -m mlm3.gui_agent agent.py with an isolated virtual desktop. The archived replay agent is absent from main.
 

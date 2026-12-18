@@ -1,6 +1,6 @@
 # 1.22 · Rank features across microscopy channels
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L368-L382) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L368-L382) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Paused** · [Frane](../../team/FRANE.md) · P2 · high effort · Preliminary
 
@@ -23,6 +23,8 @@ The brass proxy measures zinc variation in 40 selected tiles relative to all 380
 The measured files for brass, polymer and wire are on Fabijan’s laptop under data-access-b/dl_qd. They cover the 21 required measurements by category. The exact path list from Karla was unavailable for a line-by-line match. The Karla cache held sidecar files only, which caused the earlier stop. Independent landmarks are still missing.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-1-22) · [Submission checklist](../../SUBMISSION.md)
 
 An extracted brass package under data-access-b/dl_qd/unz enables `python3 scripts/rank22.py` from data-access-b. Compare against the recorded mixture-model row in swarm/results.jsonl. Polymer and wire sit under dl_qd/unz2 and have no ranking run yet.
 

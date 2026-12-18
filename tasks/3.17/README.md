@@ -1,6 +1,6 @@
 # 3.17 · Navigate vertical AFM surfaces
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L850-L863) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L850-L863) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Deferred** · [Frane](../../team/FRANE.md) · P2 · high effort · Preliminary
 
@@ -23,6 +23,8 @@ The brief requires operator validation on real position-sensor data. No numeric 
 One real point cloud with a steep wall and two top-view photos arrived by mail on 17 December. They are not in the repo. No operator has checked the plan.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-3-17) · [Submission checklist](../../SUBMISSION.md)
 
 Compare the wall coordinates and chosen triangle in t315_317_smoke.py with the synthetic table in nanosurf/BASELINE.md.
 

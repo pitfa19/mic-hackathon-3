@@ -1,6 +1,6 @@
 # 3.21 · TwinLitho dose optimization
 
-[All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L913-L937) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
+[All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L913-L937) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
 **Done** · [Lovro](../../team/LOVRO.md) · P0 · medium effort · Replayed gain
 
@@ -23,6 +23,8 @@ Measure intersection over union, contour error, missing contours, dose and runti
 TwinLitho supplies synthetic 80 × 80 masks at 0.5 nm per pixel. The original notebook defines the splits and score.
 
 ## Reproduction
+
+[Checkout requirements](../../REPRODUCIBILITY.md#task-3-21) · [Submission checklist](../../SUBMISSION.md)
 
 Check Physics 35 and hinge rows in review 03 against active-a/BASELINE.md. Compare Lovro’s t3.21 results/summary.json by split and calibration cost. The full replay arrays are outside main.
 
