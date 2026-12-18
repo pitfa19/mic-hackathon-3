@@ -8,7 +8,7 @@ Predict lattice dimensions, atom types and fractional coordinates from simulated
 
 [Baseline](../../tasks/2.8-lovro/baseline) · [Solutions](../../tasks/2.8-lovro/solutions) · [Data](../../tasks/2.8-lovro/data) · [Research](../../tasks/2.8-lovro/research) · [gyms-data notes](../../shared/gyms-data/BASELINE.md)
 
-**Local evidence** · Formula-grouped training split, 620 held-out rows. Mean lattice length error fell from 0.438 to 0.373 Å. Tight matches fell from 190 to 94.
+**Local evidence** · Formula-grouped training split, 620 held-out rows. Mean lattice length error fell from 0.438 to 0.373 Å. Tight matches fell from 190 to 94. On Lovro's formula-grouped dev split (638 rows), the learned ranker got 172 tight matches (27.0%) against 155 for formula fusion, +17 with a paired interval of [1, 33].
 
 Composition and image features improved the c axis from 0.811 to 0.490 Å but worsened both in-plane axes. The 0.1 Å test uses mean length error per row. It does not measure atom positions. The split held out 393 formulas with zero overlap. The original scorer selected the candidate as its own control. Explicit control selection corrected this without retraining or changing any recorded method error. This comparison uses question metadata, so image-only performance must be reported separately. See research/public-1217/evidence.json for the prior comparisons and limitations.
 

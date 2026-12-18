@@ -2,13 +2,13 @@
 
 [All tasks](../../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L979-L991) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**In progress** · [Lovro](../../team/LOVRO.md) · P1 · high effort · Preliminary
+**Paused** · [Lovro](../../team/LOVRO.md) · P1 · high effort · Preliminary
 
 Find the expert focus and astigmatism settings in few observations across different specimens.
 
 [Baseline](../../tasks/3.25-lovro/baseline) · [Solutions](../../tasks/3.25-lovro/solutions) · [Data](../../tasks/3.25-lovro/data) · [Research](../../tasks/3.25-lovro/research) · [gyms-data notes](../../shared/gyms-data/BASELINE.md)
 
-**Local evidence** · Whole-frame selection 144/512 vs 138 matched stops, with worse distance. Pretrained 503/512 in sample.
+**Local evidence** · Whole-frame selection 144/512 vs 138 matched stops, with worse distance. Pretrained 503/512 in sample. Lovro reports GP-UCB search stopping exactly at the optimum in 329/512 episodes against 129/512 for hill climbing, on four held-out 7³ volumes. Most failures never visit the optimum.
 
 Whole-frame ranking found every optimum already visited, yet lost on terminal distance. Central ranking scored 113 against the historical hill baseline of 129. The pretrained controller saw all 40 volumes during training. Synthetic autofocus score rose from 0.601 to 0.724 but seven of 28 volumes regressed. Removing the gain adjustment scored 0.780. Keep the control under the frozen rule. Independent local replay (synthetic diagnostic). Cautious focusing gained 28 stops overall but lost eight on one volume. Keep the control. Independent synthetic check. Texture selection reduced hits from 640 to 513 of 756 and introduced two volume exits. Retain the cautious method. Independent synthetic check. Curvature guidance increased hits from 563 to 607 of 756 against cautious search. It regressed on two of 42 volumes despite zero exits. Independent synthetic check. Tie breaking raised exact hits from 583 to 620 of 756 versus cautious, with no exits. Four volumes lost hits, violating the per-volume requirement. Independent synthetic replay. Exact stops rose by 15 against cautious to 574 of 756. One volume regressed. Of 182 misses, 160 never visited the correct position. Boundary checks avoided exits but lost hits on 26 of 42 volumes against cautious search. Neighbor slope gave 530 exact stops versus 597 with cautious. Zero exits did not compensate for fewer stripe visits.
 
