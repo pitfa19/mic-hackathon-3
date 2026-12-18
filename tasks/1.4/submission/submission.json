@@ -1,0 +1,24 @@
+{
+  "problem_number": "1.4",
+  "title": "Ranking Molecular Structures from Simulated AFM Images",
+  "description": "The picture score ranked the correct structure first in 10 of 12 simulations. An energy penalty raised that count to 11, including one poor fit with a misfit of 1.867 above the 0.85 cutoff. These rankings cannot establish confidence or real-scan accuracy.",
+  "modality_tags": [
+    "SPM/AFM",
+    "Student team",
+    "Claude API credits"
+  ],
+  "keywords": [
+    "AFM",
+    "molecular structure",
+    "simulation"
+  ],
+  "links": {
+    "repo": "https://github.com/pitfa19/mic-hackathon-3/tree/812266885083d4838e9f3ba4ec76b5a7655f4aca/tasks/1.4/reproduction",
+    "video": "https://drive.google.com/file/d/1gnUF6ukU753rIgBKK4yvP0yJlz80BZhF/view",
+    "paper": "https://drive.google.com/file/d/1HHdP_KV-kpTdqCv_Gk8CXIrbVq5jyfl0/view"
+  },
+  "results_commit": "812266885083d4838e9f3ba4ec76b5a7655f4aca",
+  "status": "submitted",
+  "submitted_by": "Frane",
+  "submitted_at": "2026-12-18T06:00:34+01:00"
+}
