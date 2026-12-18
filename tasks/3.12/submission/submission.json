@@ -1,0 +1,21 @@
+{
+  "problem_number": "3.12",
+  "title": "Screenshot-only microscope control",
+  "description": "Challenge 3.12: GUI agent that sees only screenshots and acts with mouse and keyboard (no DOM, no API, no LLM at run time). Loop: every control step is act -> look -> compare the read-out with the goal -> correct. Simulation only. The public code replays scores offline from saved results. The detector and controller are unreleased.",
+  "modality_tags": [
+    "SEM/TEM/STEM",
+    "AI agents",
+    "Student team",
+    "Claude API credits"
+  ],
+  "keywords": [],
+  "links": {
+    "repo": "https://github.com/pitfa19/mic-hackathon-3/tree/90cb294c857f33314dc136cde728b26b919ce823/tasks/3.12/reproduction",
+    "video": "https://drive.google.com/file/d/19B_nTK0iU9LtJ8JISjyb5_RBOt-inS4u/view",
+    "paper": "https://drive.google.com/file/d/1DFVH40BpNEWQc2Ipm2bXFrklQp-YXW_s/view"
+  },
+  "results_commit": "90cb294c857f33314dc136cde728b26b919ce823",
+  "status": "submitted",
+  "submitted_by": "Frane",
+  "submitted_at": "2026-12-18T06:00:59.487810+01:00"
+}
