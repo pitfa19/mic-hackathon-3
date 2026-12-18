@@ -1,0 +1,24 @@
+{
+  "problem_number": "3.15",
+  "title": "Predicting Lag and Following Error in Paired AFM Scans",
+  "description": "The simulation missed its agreement limit, so no speed claim is made. A matched series at different speeds is still missing.",
+  "modality_tags": [
+    "SPM/AFM",
+    "Student team",
+    "Claude API credits"
+  ],
+  "keywords": [
+    "AFM",
+    "lag",
+    "following error"
+  ],
+  "links": {
+    "repo": "https://github.com/pitfa19/mic-hackathon-3/tree/90cb294c857f33314dc136cde728b26b919ce823/tasks/3.15/reproduction",
+    "video": "https://drive.google.com/file/d/1qNUHk5WDonwHlaQYSBvnoZcNCnrEjBiy/view",
+    "paper": "https://drive.google.com/file/d/1l-Gko0z2h0X4oCW1aoTOePeEKQydScE2/view"
+  },
+  "results_commit": "90cb294c857f33314dc136cde728b26b919ce823",
+  "status": "submitted",
+  "submitted_by": "Frane",
+  "submitted_at": "2026-12-18T06:03:11.336000+01:00"
+}
