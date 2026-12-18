@@ -2,7 +2,7 @@
 
 [All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L743-L761) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**In progress** · [Frane](../../team/FRANE.md) · P1 · high effort · Negative
+**Done** · [Frane](../../team/FRANE.md) · P1 · high effort · Negative
 
 Detect tip degradation from incoming scan lines while limiting false alarms.
 

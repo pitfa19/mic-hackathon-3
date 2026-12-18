@@ -41,6 +41,7 @@ Check this table and the team tracker before opening Tally. Keep confirmation ID
 | [1.8 · Ranking segmentation masks from disputed pixels](tasks/1.8/submission/submission.json) | Fabijan | 18 Dec 2026, 05:53 | Submitted · do not resubmit |
 | [1.13 · Counting Candidate Phases in AFM Force Maps](tasks/1.13/submission/submission.json) | Frane | 18 Dec 2026, 05:57 | Submitted · do not resubmit |
 | [3.6 · Estimating Carbon Nanotube Diameters](tasks/3.6/submission/submission.json) | Frane | 18 Dec 2026, 05:57 | Submitted · do not resubmit |
+| [3.10 · Detecting AFM Tip Damage During a Scan](tasks/3.10/submission/submission.json) | Frane | 18 Dec 2026, 05:58 | Submitted · do not resubmit |
 
 ## Before opening the form
 

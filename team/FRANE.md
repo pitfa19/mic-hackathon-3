@@ -16,7 +16,7 @@
 | [1.23 Estimate displacement and strain faster](../tasks/1.23/) | Frane | Paused | [Negative](../tasks/1.23/RESULTS.md) | P1 · high | Check subpixel shifts and strain gradients against known synthetic deformations. |
 | [2.7 Simulate AFM scanning](../tasks/2.7/) | Frane | Done | [Negative](../tasks/2.7/RESULTS.md) | P1 · medium | Use identical synthetic surfaces and disturbances for each controller. |
 | [2.9 Laser pulse heating in TEM](../tasks/2.9/) | Frane | Done | [Preliminary](../tasks/2.9/RESULTS.md) | P1 · medium | Verify the exposure table and power assigned to frame 78 in both movies. |
-| [3.10 Detect probe wear during scanning](../tasks/3.10/) | Frane | In progress | [Negative](../tasks/3.10/RESULTS.md) | P1 · high | Separate missed events by wear type and onset visibility using the saved counts. |
+| [3.10 Detect probe wear during scanning](../tasks/3.10/) | Frane | Done | [Negative](../tasks/3.10/RESULTS.md) | P1 · high | Separate missed events by wear type and onset visibility using the saved counts. |
 | [3.12 Screenshot-only microscope control](../tasks/3.12/) | Frane | In progress | [Replayed gain](../tasks/3.12/RESULTS.md) | P1 · high | Separate template source screenshots from evaluation sessions. |
 | [1.4 Molecular structure from AFM](../tasks/1.4/) | Frane | In progress | [Baseline](../tasks/1.4/RESULTS.md) | P2 · high | Develop on PTCDA and TOAT, where the structure is known. |
 | [1.17 Segment grains in oxide films](../tasks/1.17/) | Frane | Paused | [Negative](../tasks/1.17/RESULTS.md) | P2 · high | Obtain independent outlines and confirm the available channel labels. |
