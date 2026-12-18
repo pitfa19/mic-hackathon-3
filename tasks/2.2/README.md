@@ -6,7 +6,7 @@
 
 Test whether local atomic environments explain motion in silicon-doped graphene.
 
-[Baseline](../../tasks/2.2/baseline) · [Research](../../tasks/2.2/research) · [physics-a notes](../../shared/physics-a/BASELINE.md)
+[Baseline](../../tasks/2.2/baseline) · [Solutions](../../tasks/2.2/solutions) · [Research](../../tasks/2.2/research) · [physics-a notes](../../shared/physics-a/BASELINE.md)
 
 **Local evidence** · Species-aware prediction lost to no motion, 3.015 vs 2.853 pixels median frame error.
 

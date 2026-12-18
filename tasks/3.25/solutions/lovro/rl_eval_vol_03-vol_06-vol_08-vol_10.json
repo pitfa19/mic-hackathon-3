@@ -1,0 +1,41 @@
+{
+ "n": 512,
+ "exact": 383,
+ "classes": {
+  "exact": 383,
+  "never_visited:not_at_a_max": 81,
+  "visited_ranked_top": 48
+ },
+ "per_volume": {
+  "vol_03": {
+   "exact": 126,
+   "never_visited:not_at_a_max": 2
+  },
+  "vol_06": {
+   "exact": 122,
+   "never_visited:not_at_a_max": 6
+  },
+  "vol_08": {
+   "exact": 128
+  },
+  "vol_10": {
+   "visited_ranked_top": 48,
+   "never_visited:not_at_a_max": 73,
+   "exact": 7
+  }
+ },
+ "per_volume_exact": {
+  "vol_03": 126,
+  "vol_06": 122,
+  "vol_08": 128,
+  "vol_10": 7
+ },
+ "mean_steps": 21.376953125,
+ "outcomes": {
+  "success": 383,
+  "wrong_stop": 83,
+  "truncated": 45,
+  "left_area": 1
+ },
+ "mean_final_distance": 0.453125
+}

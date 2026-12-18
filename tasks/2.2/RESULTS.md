@@ -10,7 +10,7 @@ Last review [17](../../archive/swarm/karla-reports/reviews/17.md) · negative.
 
 ## Sources for this handover
 
-[Baseline](../../tasks/2.2/baseline) · [Research](../../tasks/2.2/research) · [physics-a notes](../../shared/physics-a/BASELINE.md)
+[Baseline](../../tasks/2.2/baseline) · [Solutions](../../tasks/2.2/solutions) · [Research](../../tasks/2.2/research) · [physics-a notes](../../shared/physics-a/BASELINE.md)
 
 - [shared/physics-a/BASELINE.md](../../shared/physics-a/BASELINE.md)
 - [tasks/2.2/baseline/scripts/task22_graphene_ff.py](../../tasks/2.2/baseline/scripts/task22_graphene_ff.py)

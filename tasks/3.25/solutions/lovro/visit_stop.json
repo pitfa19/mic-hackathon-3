@@ -1,0 +1,779 @@
+{
+ "_lattice": {
+  "vol_01": {
+   "argmax": [
+    0,
+    0,
+    0
+   ],
+   "n_local_max": 29,
+   "local_max": [
+    [
+     -3,
+     -3,
+     -1
+    ],
+    [
+     -3,
+     -3,
+     1
+    ],
+    [
+     -3,
+     -2,
+     -3
+    ],
+    [
+     -3,
+     -2,
+     3
+    ],
+    [
+     -3,
+     2,
+     -3
+    ],
+    [
+     -3,
+     2,
+     3
+    ],
+    [
+     -3,
+     3,
+     -2
+    ],
+    [
+     -3,
+     3,
+     2
+    ],
+    [
+     -2,
+     -2,
+     -1
+    ],
+    [
+     -2,
+     -1,
+     -2
+    ],
+    [
+     -2,
+     -1,
+     2
+    ],
+    [
+     -2,
+     1,
+     -2
+    ],
+    [
+     -2,
+     3,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     -2,
+     -1
+    ],
+    [
+     2,
+     -1,
+     -2
+    ],
+    [
+     2,
+     -1,
+     2
+    ],
+    [
+     2,
+     0,
+     3
+    ],
+    [
+     2,
+     1,
+     -2
+    ],
+    [
+     2,
+     1,
+     2
+    ],
+    [
+     2,
+     2,
+     -1
+    ],
+    [
+     2,
+     2,
+     1
+    ],
+    [
+     3,
+     -3,
+     -2
+    ],
+    [
+     3,
+     -2,
+     -3
+    ],
+    [
+     3,
+     -2,
+     3
+    ],
+    [
+     3,
+     2,
+     -3
+    ],
+    [
+     3,
+     2,
+     3
+    ],
+    [
+     3,
+     3,
+     -2
+    ],
+    [
+     3,
+     3,
+     2
+    ]
+   ]
+  },
+  "vol_02": {
+   "argmax": [
+    0,
+    0,
+    0
+   ],
+   "n_local_max": 32,
+   "local_max": [
+    [
+     -3,
+     -3,
+     -1
+    ],
+    [
+     -3,
+     -3,
+     1
+    ],
+    [
+     -3,
+     -2,
+     -2
+    ],
+    [
+     -3,
+     -2,
+     3
+    ],
+    [
+     -3,
+     -1,
+     -3
+    ],
+    [
+     -3,
+     0,
+     3
+    ],
+    [
+     -3,
+     3,
+     -1
+    ],
+    [
+     -3,
+     3,
+     2
+    ],
+    [
+     -2,
+     -2,
+     0
+    ],
+    [
+     -2,
+     -1,
+     2
+    ],
+    [
+     -2,
+     1,
+     -1
+    ],
+    [
+     -2,
+     1,
+     2
+    ],
+    [
+     -2,
+     2,
+     1
+    ],
+    [
+     -1,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     2,
+     2
+    ],
+    [
+     0,
+     3,
+     -1
+    ],
+    [
+     1,
+     -2,
+     1
+    ],
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     1,
+     1,
+     -1
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     2,
+     -3,
+     -2
+    ],
+    [
+     2,
+     -3,
+     1
+    ],
+    [
+     2,
+     -2,
+     3
+    ],
+    [
+     2,
+     0,
+     3
+    ],
+    [
+     2,
+     2,
+     -2
+    ],
+    [
+     2,
+     2,
+     2
+    ],
+    [
+     2,
+     3,
+     0
+    ],
+    [
+     3,
+     -3,
+     3
+    ],
+    [
+     3,
+     -2,
+     -3
+    ],
+    [
+     3,
+     3,
+     -3
+    ],
+    [
+     3,
+     3,
+     2
+    ]
+   ]
+  },
+  "vol_05": {
+   "argmax": [
+    0,
+    0,
+    0
+   ],
+   "n_local_max": 29,
+   "local_max": [
+    [
+     -3,
+     -3,
+     -2
+    ],
+    [
+     -3,
+     -3,
+     2
+    ],
+    [
+     -3,
+     -2,
+     -3
+    ],
+    [
+     -3,
+     -2,
+     3
+    ],
+    [
+     -3,
+     2,
+     -3
+    ],
+    [
+     -3,
+     2,
+     3
+    ],
+    [
+     -3,
+     3,
+     -2
+    ],
+    [
+     -3,
+     3,
+     2
+    ],
+    [
+     -2,
+     -2,
+     -1
+    ],
+    [
+     -2,
+     -2,
+     2
+    ],
+    [
+     -2,
+     -1,
+     -2
+    ],
+    [
+     -2,
+     0,
+     3
+    ],
+    [
+     -2,
+     1,
+     -2
+    ],
+    [
+     -2,
+     1,
+     2
+    ],
+    [
+     -2,
+     2,
+     -1
+    ],
+    [
+     -2,
+     2,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     -2,
+     -1
+    ],
+    [
+     2,
+     -2,
+     2
+    ],
+    [
+     2,
+     -1,
+     -2
+    ],
+    [
+     2,
+     1,
+     2
+    ],
+    [
+     2,
+     2,
+     0
+    ],
+    [
+     3,
+     -3,
+     -2
+    ],
+    [
+     3,
+     -3,
+     3
+    ],
+    [
+     3,
+     -2,
+     -3
+    ],
+    [
+     3,
+     2,
+     -3
+    ],
+    [
+     3,
+     2,
+     3
+    ],
+    [
+     3,
+     3,
+     -2
+    ],
+    [
+     3,
+     3,
+     2
+    ]
+   ]
+  },
+  "vol_09": {
+   "argmax": [
+    0,
+    0,
+    0
+   ],
+   "n_local_max": 31,
+   "local_max": [
+    [
+     -3,
+     -3,
+     -1
+    ],
+    [
+     -3,
+     -3,
+     3
+    ],
+    [
+     -3,
+     -2,
+     -3
+    ],
+    [
+     -3,
+     -2,
+     0
+    ],
+    [
+     -3,
+     -2,
+     2
+    ],
+    [
+     -3,
+     -1,
+     -1
+    ],
+    [
+     -3,
+     -1,
+     1
+    ],
+    [
+     -3,
+     0,
+     2
+    ],
+    [
+     -3,
+     2,
+     1
+    ],
+    [
+     -3,
+     2,
+     3
+    ],
+    [
+     -2,
+     2,
+     -2
+    ],
+    [
+     -2,
+     3,
+     -3
+    ],
+    [
+     -2,
+     3,
+     3
+    ],
+    [
+     -1,
+     -3,
+     0
+    ],
+    [
+     -1,
+     -2,
+     1
+    ],
+    [
+     -1,
+     -1,
+     3
+    ],
+    [
+     -1,
+     1,
+     3
+    ],
+    [
+     -1,
+     2,
+     0
+    ],
+    [
+     -1,
+     3,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     -3,
+     1
+    ],
+    [
+     1,
+     -2,
+     2
+    ],
+    [
+     1,
+     -1,
+     -2
+    ],
+    [
+     1,
+     0,
+     3
+    ],
+    [
+     1,
+     1,
+     -2
+    ],
+    [
+     1,
+     1,
+     2
+    ],
+    [
+     1,
+     2,
+     -1
+    ],
+    [
+     1,
+     2,
+     1
+    ],
+    [
+     3,
+     -3,
+     1
+    ],
+    [
+     3,
+     -2,
+     -1
+    ],
+    [
+     3,
+     -2,
+     3
+    ]
+   ]
+  }
+ },
+ "hill_climb": {
+  "n": 512,
+  "classes": {
+   "never_visited:false_local_max": 358,
+   "exact": 129,
+   "never_visited:not_at_a_max": 9,
+   "visited_ranked_top": 16
+  },
+  "per_volume": {
+   "vol_01": {
+    "never_visited:false_local_max": 71,
+    "exact": 48,
+    "never_visited:not_at_a_max": 2,
+    "visited_ranked_top": 7
+   },
+   "vol_02": {
+    "never_visited:false_local_max": 108,
+    "exact": 14,
+    "never_visited:not_at_a_max": 5,
+    "visited_ranked_top": 1
+   },
+   "vol_05": {
+    "never_visited:false_local_max": 78,
+    "exact": 41,
+    "visited_ranked_top": 8,
+    "never_visited:not_at_a_max": 1
+   },
+   "vol_09": {
+    "never_visited:false_local_max": 101,
+    "exact": 26,
+    "never_visited:not_at_a_max": 1
+   }
+  },
+  "mean_final_distance": {
+   "never_visited:false_local_max": 5.731843575418995,
+   "exact": 0.0,
+   "never_visited:not_at_a_max": 5.222222222222222,
+   "visited_ranked_top": 0.5625
+  },
+  "mean_steps": 25.697265625,
+  "outcomes": {
+   "wrong_stop": 361,
+   "success": 129,
+   "truncated": 22
+  },
+  "mean_points_acquired": 12.373046875
+ },
+ "coord_scan": {
+  "n": 512,
+  "classes": {
+   "never_visited:false_local_max": 348,
+   "exact": 122,
+   "never_visited:not_at_a_max": 42
+  },
+  "per_volume": {
+   "vol_01": {
+    "never_visited:false_local_max": 72,
+    "exact": 40,
+    "never_visited:not_at_a_max": 16
+   },
+   "vol_02": {
+    "never_visited:false_local_max": 105,
+    "exact": 16,
+    "never_visited:not_at_a_max": 7
+   },
+   "vol_05": {
+    "never_visited:false_local_max": 82,
+    "exact": 35,
+    "never_visited:not_at_a_max": 11
+   },
+   "vol_09": {
+    "never_visited:false_local_max": 89,
+    "never_visited:not_at_a_max": 8,
+    "exact": 31
+   }
+  },
+  "mean_final_distance": {
+   "never_visited:false_local_max": 5.7011494252873565,
+   "exact": 0.0,
+   "never_visited:not_at_a_max": 2.5714285714285716
+  },
+  "mean_steps": 19.69140625,
+  "outcomes": {
+   "wrong_stop": 390,
+   "success": 122
+  },
+  "mean_points_acquired": 18.716796875
+ },
+ "gp_ucb(ell1.5,k2)": {
+  "n": 512,
+  "classes": {
+   "exact": 329,
+   "never_visited:false_local_max": 111,
+   "never_visited:not_at_a_max": 72
+  },
+  "per_volume": {
+   "vol_01": {
+    "exact": 117,
+    "never_visited:false_local_max": 7,
+    "never_visited:not_at_a_max": 4
+   },
+   "vol_02": {
+    "never_visited:false_local_max": 57,
+    "never_visited:not_at_a_max": 24,
+    "exact": 47
+   },
+   "vol_05": {
+    "exact": 103,
+    "never_visited:false_local_max": 17,
+    "never_visited:not_at_a_max": 8
+   },
+   "vol_09": {
+    "never_visited:not_at_a_max": 36,
+    "exact": 62,
+    "never_visited:false_local_max": 30
+   }
+  },
+  "mean_final_distance": {
+   "exact": 0.0,
+   "never_visited:false_local_max": 4.90990990990991,
+   "never_visited:not_at_a_max": 2.8472222222222223
+  },
+  "mean_steps": 17.642578125,
+  "outcomes": {
+   "success": 329,
+   "wrong_stop": 182,
+   "left_area": 1
+  },
+  "mean_points_acquired": 16.73046875
+ }
+}

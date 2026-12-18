@@ -1,0 +1,45 @@
+{
+ "n": 512,
+ "exact": 400,
+ "classes": {
+  "exact": 400,
+  "never_visited:not_at_a_max": 106,
+  "never_visited:false_local_max": 1,
+  "visited_ranked_top": 5
+ },
+ "per_volume": {
+  "vol_20": {
+   "exact": 121,
+   "never_visited:not_at_a_max": 7
+  },
+  "vol_21": {
+   "never_visited:not_at_a_max": 85,
+   "exact": 41,
+   "never_visited:false_local_max": 1,
+   "visited_ranked_top": 1
+  },
+  "vol_22": {
+   "exact": 111,
+   "never_visited:not_at_a_max": 13,
+   "visited_ranked_top": 4
+  },
+  "vol_34": {
+   "exact": 127,
+   "never_visited:not_at_a_max": 1
+  }
+ },
+ "per_volume_exact": {
+  "vol_20": 121,
+  "vol_21": 41,
+  "vol_22": 111,
+  "vol_34": 127
+ },
+ "mean_steps": 23.875,
+ "outcomes": {
+  "success": 400,
+  "wrong_stop": 32,
+  "truncated": 51,
+  "left_area": 29
+ },
+ "mean_final_distance": 1.306640625
+}
