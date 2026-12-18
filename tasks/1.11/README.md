@@ -2,7 +2,7 @@
 
 [All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L186-L203) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Reserved** · [Frane](../../team/FRANE.md) · P2 · high effort · Held
+**Done** · [Frane](../../team/FRANE.md) · P2 · high effort · Held
 
 Segment basement membranes in lung micrographs and quantify thickness, gaps and continuity.
 

@@ -2,7 +2,7 @@
 
 [All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L368-L382) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · [Frane](../../team/FRANE.md) · P2 · high effort · Preliminary
+**Done** · [Frane](../../team/FRANE.md) · P2 · high effort · Preliminary
 
 Combine surface and chemical images to rank useful sites for a slower follow-up measurement.
 

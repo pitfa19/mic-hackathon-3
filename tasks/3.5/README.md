@@ -2,7 +2,7 @@
 
 [All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L673-L686) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Paused** · [Frane](../../team/FRANE.md) · P2 · high effort · Baseline
+**Done** · [Frane](../../team/FRANE.md) · P2 · high effort · Baseline
 
 Separate tip-apex and bulk contributions to a potential energy map from limited simulated measurements.
 

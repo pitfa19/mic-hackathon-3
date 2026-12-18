@@ -19,7 +19,8 @@ GH = "https://github.com/pitfa19/mic-hackathon-3"
 ARCH = "archive/swarm/karla-reports"
 TRACKS = ("Data analysis & reconstruction", "Physics discovery", "Active experiment")
 TEAM = ("Fabijan", "Frane", "Lovro", "Unassigned")
-PROGRESS = {"done": "Done", "working": "In progress"}
+# A manual completion mark records finished local work. Tally confirms delivery.
+PROGRESS = {"done": "Reviewed", "working": "In progress"}
 COLORS = {"Done": "#16af79", "In progress": "#3286f6", "Reviewed": "#9167df",
           "Open": "#91a4ba", "Waiting": "#e9a23b"}
 HOLD = set()
@@ -71,7 +72,18 @@ def activity(t):
     return "Reserved" if t == "1.11" else "Paused"
 
 
+def is_submitted(task):
+    path = ROOT / "tasks" / FOLDERS[task] / "submission" / "submission.json"
+    if not path.is_file():
+        return False
+    entry = json.loads(path.read_text(encoding="utf-8"))
+    return (entry.get("problem_number") == task and entry.get("status") == "submitted"
+            and bool(entry.get("submitted_at")))
+
+
 def state(x):
+    if is_submitted(x["id"]):
+        return "Done"
     return PROGRESS.get(x.get("progress"), activity(x["id"]))
 
 
@@ -309,8 +321,9 @@ def progress_rows(tasks, refs):
     for t, x in tasks.items():
         if not x["owner"]:
             continue
-        if "progress" in x:
-            label = state(x)
+        current = state(x)
+        if current in COLORS:
+            label = current
         elif activity(t) != "Paused" or x["evidence"] in ("held", "blocked"):
             label = "Waiting"
         elif any(v in ("+", "-") for _, v in refs[t]["review"]):
@@ -362,7 +375,7 @@ def dashboard(tasks, rows):
             out += [f"**{label}** · " + " · ".join(groups), ""]
     out += [f"**{sum(rows['Team'].values())} assigned** · [{len(HOLD)} unassigned](team/UNASSIGNED.md) · "
             "[Update progress](TEAM.md#update-progress)", "",
-            "Each segment is one task. Owners mark work in progress or done. Reviewed means an independent local check reached a result. "
+            "Each segment is one task. Done means Tally receipt recorded. Reviewed includes completed local work. "
             "Waiting includes blockers, deferrals and reservations.", ""]
     return out
 
@@ -371,11 +384,8 @@ def confirmed_submissions(tasks):
     links = []
     for task in sorted(tasks, key=number):
         folder = FOLDERS[task]
-        path = ROOT / "tasks" / folder / "submission" / "submission.json"
-        if path.is_file():
-            entry = json.loads(path.read_text())
-            if entry.get("status") == "submitted" and entry.get("submitted_at"):
-                links.append(f"[{task}](tasks/{folder}/submission/submission.json)")
+        if is_submitted(task):
+            links.append(f"[{task}](tasks/{folder}/submission/submission.json)")
     if not links:
         return []
     return ["**Tally submissions confirmed · Do not resubmit** · " + " · ".join(links),
@@ -395,8 +405,9 @@ def board(tasks, rows):
                   "Its `RESULTS.md` links the evidence. Start with [aspirin diffraction](tasks/1.1/), "
                   "[graphene spectra](tasks/2.3/) or [virtual microscope control](tasks/3.22/).", "",
                   "[Fabijan](team/FABIJAN.md) · [Frane](team/FRANE.md) · [Lovro](team/LOVRO.md)", "",
-                  dashboard(tasks, rows)[0], "", *confirmed_submissions(tasks),
-                  "Progress tracks team work. A completed analysis can have a negative result, depend on external files or still need submission.", "",
+                  dashboard(tasks, rows)[0], "",
+                  "**Done** means Tally confirmed receipt and the team logged it here. "
+                  "Reviewed includes completed work with no receipt logged here. The organizers decide eligibility for late entries.", "", *confirmed_submissions(tasks),
                   "## Reproduce a result", "",
                   "Use Python 3.10 or later at the repository root. The first command shows five comparisons. "
                   f"The second checks all 22 of Fabijan’s recorded results and Frane’s {len(FRANE_REPLAYS)} packaged replays offline, "
@@ -435,8 +446,8 @@ def team_pages(tasks):
            "|---|---:|---:|---:|---:|---:|---|"]
     pages = {}
     for person, group in people(tasks):
-        paused = [x for x in group if state(x) in ("Paused", "In progress", "Done")]
-        other = [x for x in group if state(x) not in ("Paused", "In progress", "Done")]
+        paused = [x for x in group if state(x) in ("Paused", "In progress", "Reviewed", "Done")]
+        other = [x for x in group if x not in paused]
         counts = Counter(x["effort"] for x in paused)
         effort = " / ".join(str(counts[k]) for k in ("low", "medium", "high", "unknown"))
         path = f"team/{person.upper()}.md"
@@ -463,7 +474,10 @@ def team_pages(tasks):
         "Run one command from the repo root with your task ID. These examples show the three options for 1.20.", "",
         "```sh", "python3 tools/board.py --set 1.20 working", "python3 tools/board.py --set 1.20 done",
         "python3 tools/board.py --set 1.20 reset", "```", "",
-        "Use **working** when you start and **done** when your work is complete and the handoff is current. "
+        "The board shows **Done** when `submission/submission.json` records the matching problem number, "
+        "`status` of `submitted` and a confirmation time in `submitted_at`. Keep receipt IDs private. "
+        "This takes precedence over earlier work marks and preserves the evidence history.", "",
+        "Use **working** when you start. The **done** command marks local work complete and shows as **Reviewed** until the team logs a Tally receipt. "
         "Use **reset** to clear your mark. Without a mark, blocked, deferred, parked and reserved tasks show as waiting. "
         "An independent positive or negative result counts as reviewed. Remaining tasks are open.", "",
         "Commit the task record and regenerated files together, including `team/progress.svg`. "

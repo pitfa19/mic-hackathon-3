@@ -7,7 +7,7 @@ The initial split assigned 20 tasks per person. Frane retains his reservation on
 | Worklist | Total | In scope | In scope without a recorded blocker | P0 | Deferred, reserved or held | Effort in scope (low / medium / high / unknown) |
 |---|---:|---:|---:|---:|---:|---|
 | [Fabijan](team/FABIJAN.md) | 22 | 22 | 22 | 5 | 0 | 2 / 8 / 10 / 2 |
-| [Frane](team/FRANE.md) | 20 | 16 | 16 | 5 | 4 | 0 / 9 / 7 / 0 |
+| [Frane](team/FRANE.md) | 20 | 20 | 19 | 5 | 0 | 0 / 9 / 11 / 0 |
 | [Lovro](team/LOVRO.md) | 20 | 15 | 15 | 6 | 5 | 1 / 6 / 8 / 0 |
 | [Unassigned](team/UNASSIGNED.md) | 0 | 0 | 0 | 0 | 0 | 0 / 0 / 0 / 0 |
 
@@ -31,7 +31,9 @@ python3 tools/board.py --set 1.20 done
 python3 tools/board.py --set 1.20 reset
 ```
 
-Use **working** when you start and **done** when your work is complete and the handoff is current. Use **reset** to clear your mark. Without a mark, blocked, deferred, parked and reserved tasks show as waiting. An independent positive or negative result counts as reviewed. Remaining tasks are open.
+The board shows **Done** when `submission/submission.json` records the matching problem number, `status` of `submitted` and a confirmation time in `submitted_at`. Keep receipt IDs private. This takes precedence over earlier work marks and preserves the evidence history.
+
+Use **working** when you start. The **done** command marks local work complete and shows as **Reviewed** until the team logs a Tally receipt. Use **reset** to clear your mark. Without a mark, blocked, deferred, parked and reserved tasks show as waiting. An independent positive or negative result counts as reviewed. Remaining tasks are open.
 
 Commit the task record and regenerated files together, including `team/progress.svg`. The shared dashboard reflects changes merged into main. Status edits never start jobs, change evidence or submit results.
 

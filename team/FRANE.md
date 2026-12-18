@@ -20,16 +20,11 @@
 | [3.12 Screenshot-only microscope control](../tasks/3.12/) | Frane | Done | [Replayed gain](../tasks/3.12/RESULTS.md) | P1 · high | Separate template source screenshots from evaluation sessions. |
 | [1.4 Molecular structure from AFM](../tasks/1.4/) | Frane | Done | [Baseline](../tasks/1.4/RESULTS.md) | P2 · high | Develop on PTCDA and TOAT, where the structure is known. |
 | [1.17 Segment grains in oxide films](../tasks/1.17/) | Frane | Done | [Negative](../tasks/1.17/RESULTS.md) | P2 · high | Obtain independent outlines and confirm the available channel labels. |
-| [1.22 Rank features across microscopy channels](../tasks/1.22/) | Frane | Paused | [Preliminary](../tasks/1.22/RESULTS.md) | P2 · high | Resolve the 10.0585 µm brass landmark discrepancy before trusting any alignment. |
-| [3.5 Map tip and surface interaction energy](../tasks/3.5/) | Frane | Paused | [Baseline](../tasks/3.5/RESULTS.md) | P2 · high | Measure the cost of changing height schedules and test on a separate scan with raw, independent measurements. |
-
-## Reserved, deferred or held
-
-| Task | Owner | State | Evidence history | Priority / effort | Next decision |
-|---|---|---|---|---|---|
-| [1.11 Lung basement membrane segmentation](../tasks/1.11/) | Frane | Reserved | [Held](../tasks/1.11/RESULTS.md) | P2 · high | Reserved for Frane. Do not duplicate his runs or report the external morphology measurements as validated. |
-| [3.15 Faster WaveMode imaging](../tasks/3.15/) | Frane | Deferred | [Preliminary](../tasks/3.15/RESULTS.md) | P2 · high | Present the comparison with its limits and the one-minute experiment that would settle it. |
-| [3.16 Locate the AFM tip](../tasks/3.16/) | Frane | Deferred | [Preliminary](../tasks/3.16/RESULTS.md) | P2 · high | Finish the second round with a better prior, then package the result. |
-| [3.17 Navigate vertical AFM surfaces](../tasks/3.17/) | Frane | Deferred | [Preliminary](../tasks/3.17/RESULTS.md) | P2 · high | Ask Nanosurf for permission to show the files, then package the viewer. |
+| [1.22 Rank features across microscopy channels](../tasks/1.22/) | Frane | Done | [Preliminary](../tasks/1.22/RESULTS.md) | P2 · high | Resolve the 10.0585 µm brass landmark discrepancy before trusting any alignment. |
+| [3.5 Map tip and surface interaction energy](../tasks/3.5/) | Frane | Done | [Baseline](../tasks/3.5/RESULTS.md) | P2 · high | Measure the cost of changing height schedules and test on a separate scan with raw, independent measurements. |
+| [1.11 Lung basement membrane segmentation](../tasks/1.11/) | Frane | Done | [Held](../tasks/1.11/RESULTS.md) | P2 · high | Reserved for Frane. Do not duplicate his runs or report the external morphology measurements as validated. |
+| [3.15 Faster WaveMode imaging](../tasks/3.15/) | Frane | Done | [Preliminary](../tasks/3.15/RESULTS.md) | P2 · high | Present the comparison with its limits and the one-minute experiment that would settle it. |
+| [3.16 Locate the AFM tip](../tasks/3.16/) | Frane | Done | [Preliminary](../tasks/3.16/RESULTS.md) | P2 · high | Finish the second round with a better prior, then package the result. |
+| [3.17 Navigate vertical AFM surfaces](../tasks/3.17/) | Frane | Done | [Preliminary](../tasks/3.17/RESULTS.md) | P2 · high | Ask Nanosurf for permission to show the files, then package the viewer. |
 
 <!-- Built by tools/board.py. Edit task.json and regenerate. -->

@@ -1,9 +1,11 @@
 """Offline regression checks for the handovers. Never import experiment code."""
 from collections import Counter
 import copy
+import json
 from pathlib import Path
 import re
 import unittest
+from unittest.mock import patch
 from xml.etree import ElementTree
 
 import board
@@ -104,17 +106,50 @@ class HandoverTests(unittest.TestCase):
             colors = Counter(bar.get("fill") for bar in group.findall("{*}rect"))
             self.assertEqual(colors, Counter({board.COLORS[k]: n for k, n in counts.items()}))
 
-    def test_progress_transitions_and_reset(self):
+    def test_done_matches_confirmation_log_for_every_owner(self):
+        counts = board.progress_rows(self.tasks, self.refs)
+        expected = Counter()
+        for task, row in self.tasks.items():
+            path = f"tasks/{task}/submission/submission.json"
+            record = board.ROOT / path
+            data = json.loads(record.read_text()) if record.is_file() else {}
+            logged = (data.get("problem_number") == task and data.get("status") == "submitted"
+                      and bool(data.get("submitted_at")))
+            self.assertEqual(board.state(row) == "Done", logged, task)
+            self.assertEqual(f"]({path})" in self.pages["README.md"], logged, task)
+            if logged:
+                expected[row["owner"]] += 1
+        for person in board.TEAM[:3]:
+            self.assertEqual(counts[person]["Done"], expected[person])
+        self.assertEqual(counts["Team"]["Done"], sum(expected.values()))
+
+    def test_receipt_overrides_work_marks_without_changing_evidence(self):
+        for t in ("1.11", "1.22", "3.17"):
+            row = self.tasks[t].copy()
+            with patch.object(board, "is_submitted", return_value=True):
+                self.assertEqual(board.state(row), "Done")
+            self.assertEqual(row, self.tasks[t])
+        with patch.object(Path, "is_file", return_value=True):
+            for entry in ({"problem_number": "1.11", "status": "submitted"},
+                          {"problem_number": "1.1", "status": "submitted", "submitted_at": "2026-12-18"},
+                          {"problem_number": "1.11", "status": "draft", "submitted_at": "2026-12-18"}):
+                with patch.object(Path, "read_text", return_value=json.dumps(entry)):
+                    self.assertFalse(board.is_submitted("1.11"))
+
+    @patch.object(board, "is_submitted", return_value=False)
+    def test_progress_transitions_and_reset(self, _submitted):
         tasks = copy.deepcopy(self.tasks)
         row = tasks["1.2"]
         row.pop("progress", None)
         before = board.progress_rows(tasks, self.refs)
-        for value, label in (("working", "In progress"), ("done", "Done")):
+        for value, label in (("working", "In progress"), ("done", "Reviewed")):
             board.set_progress(row, value)
             rows = board.progress_rows(tasks, self.refs)
             for name in ("Team", row["owner"]):
                 self.assertEqual(rows[name], before[name] + Counter({label: 1}) - Counter(Reviewed=1))
-            self.assertIn(f"**{label}**", "\n".join(board.dashboard(tasks, rows)))
+            if value == "working":
+                self.assertIn(f"**{label}**", "\n".join(board.dashboard(tasks, rows)))
+            self.assertEqual(rows["Team"]["Done"], 0)
             self.assertIn(f" | {label} | ", board.table([row])[-1])
         board.set_progress(row, "reset")
         self.assertEqual(board.progress_rows(tasks, self.refs), before)

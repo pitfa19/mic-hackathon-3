@@ -2,7 +2,7 @@
 
 [All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L865-L879) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**Done** · [Lovro](../../team/LOVRO.md) · P0 · medium effort · Preliminary
+**Reviewed** · [Lovro](../../team/LOVRO.md) · P0 · medium effort · Preliminary
 
 Construct a chosen silicon pattern in simulated graphene reliably with low exposure and damage.
 
