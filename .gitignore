@@ -68,6 +68,7 @@ tasks/*/data/local/
 !*.bib
 !*.sty
 !.claude/skills
+!.agents/skills/mic3-explainer/assets/render.cjs
 !tasks/*/submission/paper/main.pdf
 !tasks/*/submission/paper/figures/*.pdf
 !tasks/*/submission/paper/figures/*.png

@@ -5,7 +5,9 @@ description: Build the two-page LaTeX mini-paper for a MIC Hackathon 3 submissio
 
 # MIC Hackathon 3 mini-paper
 
-Load `mic3-submission` first. Its Evidence rules bind every number here, and `submission.json` must be frozen before this lane starts.
+For a private LaTeX preprint, follow [mic3-explainer](../mic3-explainer/SKILL.md) instead.
+
+For the submission package, load `mic3-submission` first. Its Evidence rules bind every number here, and `submission.json` must be frozen before this lane starts.
 
 The paper lives in `tasks/<id>-<owner>/submission/paper/`: `main.tex` from the template, `mic3.sty` (the shared look, a copy of `shared/submission-kit/paper/mic3.sty`), `refs.bib`, `figures/`.
 

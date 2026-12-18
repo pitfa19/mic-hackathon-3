@@ -1,0 +1,75 @@
+\documentclass[10pt]{article}
+% Copy shared/submission-kit/paper/mic3.sty beside main.tex.
+\usepackage{mic3}
+\newcommand{\challenge}{\owner{task ID}}
+\newcommand{\papertitle}{\owner{what changes, in which measurement}}
+\newcommand{\byline}{\owner{confirmed authors and affiliations or private review label}}
+\definecolor{navy}{HTML}{223D58}
+\hypersetup{urlcolor=navy}
+\fancyhead[L]{\footnotesize\color{navy}ML for Microscopy Hackathon 3 \enspace / \enspace Challenge \challenge}
+\fancyhead[R]{\footnotesize\color{navy}Preprint draft \enspace / \enspace \today}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{6pt}{2pt}
+\newenvironment{columntext}{\begin{minipage}[t]{.481\textwidth}\setlength{\parskip}{4pt}\emergencystretch=1em}{\end{minipage}}
+\begin{document}
+\begin{center}
+{\fontsize{20}{22}\selectfont\bfseries \papertitle\par}
+\vspace{4pt}
+{\small\byline\par}
+\end{center}
+\textbf{Abstract.} \owner{question, method, main paired result with denominator and limitation}
+\par{\color{baseline}\rule{\linewidth}{0.45pt}}\par
+
+\begin{columntext}
+\section{Introduction}
+\owner{What is observable? What fails on the running example? Why does that matter?}
+
+\section{Methods}
+\textbf{Data and inputs.} \owner{source citations, units, independent samples, splits and exposure}
+
+\textbf{Baseline.} \owner{what the comparator sees and returns}
+\end{columntext}\hfill
+\begin{columntext}
+\textbf{Method.} \owner{mechanism, intermediate quantity and its meaning}
+
+\textbf{Development.} \owner{learning or calibration, alternatives, how decisions were made}
+
+\textbf{Application.} \owner{operation on one new case with the answer hidden}
+\end{columntext}
+\par\vspace{6pt}
+% Use a matched multi-panel image, e.g. input, operation, output, reference.
+\IfFileExists{figures/method.png}{\includegraphics[width=\linewidth]{figures/method.png}}{\owner{method figure}}
+\par{\small\textbf{Figure 1.} \owner{case ID, scale, what each mark means, worked change and remaining error}\par}
+
+\newpage
+\begin{columntext}
+\textbf{Evaluation.} \owner{test unit, score direction, aggregation, controls, denominators and missing cases}
+
+\section{Results}
+\owner{matched baseline and method, uncertainty where supported, strongest counterexample}
+% Add an ablation or sensitivity result here if measured.
+\end{columntext}\hfill
+\begin{columntext}
+{\small\textbf{Table 1.} \owner{population, units and direction of improvement}\par}
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Case & Baseline & Method\\
+\midrule
+% Generate rows from the same values used in the video.
+\owner{rows} & &\\
+\bottomrule
+\end{tabular*}\par}
+
+\section{Discussion}
+\owner{what the evidence supports, competing explanation, limit and next test}
+
+\textbf{Reproducibility and disclosures.} \owner{entry point, artifact version, prior work, credits and AI assistance}
+
+\section*{References}
+{\footnotesize\owner{numbered references cited in text with direct links to the challenge, data and methods}\par}
+\end{columntext}
+\end{document}

@@ -5,7 +5,9 @@ description: Make the 2-minute AlphaXiv-style explainer video for a MIC Hackatho
 
 # MIC Hackathon 3 explainer video
 
-Load `mic3-submission` first. Its Evidence rules bind every number on screen, and `submission.json` must be frozen before this lane starts.
+For a private black-background method explainer, follow [mic3-explainer](../mic3-explainer/SKILL.md) instead.
+
+For the submission package, load `mic3-submission` first. Its Evidence rules bind every number on screen, and `submission.json` must be frozen before this lane starts.
 
 ## The style
 

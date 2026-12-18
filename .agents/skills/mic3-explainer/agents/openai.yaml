@@ -1,0 +1,4 @@
+interface:
+  display_name: "MIC3 Method Explainer"
+  short_description: "Build a clear LaTeX preprint and narrated method video"
+  default_prompt: "Use $mic3-explainer to turn this MIC3 result into a two-page LaTeX preprint and a video that teaches the same worked example."
