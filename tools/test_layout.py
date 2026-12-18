@@ -25,7 +25,7 @@ class LayoutTests(unittest.TestCase):
             self.assertEqual(path, board.ROOT / new)
             if new.startswith("tasks/"):
                 self.assertIn(new.split("/")[1], board.FOLDERS.values())
-        self.assertEqual(len(names), 2496)
+        self.assertEqual(len(names), 2491)
 
     def test_contributions(self):
         for folder in board.INDEX["lovro_dirs"]:
