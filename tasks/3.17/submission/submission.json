@@ -1,0 +1,24 @@
+{
+  "problem_number": "3.17",
+  "title": "Reconstructing Simulated Walls from Sparse Measurements",
+  "description": "On undercuts the envelope and largest-gap methods had 95.515 and 52.979 nm mean RMSE with 0 and 30 flags. The envelope uses simulation truth. The intended held-out final run was not performed, so there is no final estimate, paired interval, or final coverage claim.",
+  "modality_tags": [
+    "SPM/AFM",
+    "Student team",
+    "Claude API credits"
+  ],
+  "keywords": [
+    "AFM",
+    "sparse measurements",
+    "simulated walls"
+  ],
+  "links": {
+    "repo": "https://github.com/pitfa19/mic-hackathon-3/tree/90cb294c857f33314dc136cde728b26b919ce823/tasks/3.17/reproduction",
+    "video": "https://drive.google.com/file/d/1JicVHUSLp-haKLeHR2mbI7wW_1cKMzPG/view",
+    "paper": "https://drive.google.com/file/d/1OZMfJtKldaayqtoug-5h0GJj6NwKTW8J/view"
+  },
+  "results_commit": "90cb294c857f33314dc136cde728b26b919ce823",
+  "status": "submitted",
+  "submitted_by": "Frane",
+  "submitted_at": "2026-12-18T06:02:30+01:00"
+}

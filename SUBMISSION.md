@@ -46,6 +46,7 @@ Check this table and the team tracker before opening Tally. Keep confirmation ID
 | [1.23 · Fast strain mapping](tasks/1.23/submission/submission.json) | Frane | 18 Dec 2026, 06:00 | Submitted · do not resubmit |
 | [1.4 · Ranking Molecular Structures from Simulated AFM Images](tasks/1.4/submission/submission.json) | Frane | 18 Dec 2026, 06:00 | Submitted · do not resubmit |
 | [3.12 · Screenshot-only microscope control](tasks/3.12/submission/submission.json) | Frane | 18 Dec 2026, 06:00 | Submitted · do not resubmit |
+| [3.17 · Reconstructing Simulated Walls from Sparse Measurements](tasks/3.17/submission/submission.json) | Frane | 18 Dec 2026, 06:02 | Submitted · do not resubmit |
 
 ## Before opening the form
 
