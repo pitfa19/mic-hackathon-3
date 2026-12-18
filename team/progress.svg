@@ -53,13 +53,13 @@
 <rect x="280.71" y="47" width="3.98" height="16" rx="0.95" fill="#16af79"/>
 <rect x="285.45" y="47" width="3.98" height="16" rx="0.95" fill="#16af79"/>
 <rect x="290.19" y="47" width="3.98" height="16" rx="0.95" fill="#16af79"/>
-<text x="440" y="60" text-anchor="middle" class="strong">39</text>
-<rect x="294.94" y="47" width="3.98" height="16" rx="0.95" fill="#3286f6"/>
+<rect x="294.94" y="47" width="3.98" height="16" rx="0.95" fill="#16af79"/>
+<text x="440" y="60" text-anchor="middle" class="strong">40</text>
 <rect x="299.68" y="47" width="3.98" height="16" rx="0.95" fill="#3286f6"/>
 <rect x="304.42" y="47" width="3.98" height="16" rx="0.95" fill="#3286f6"/>
 <rect x="309.16" y="47" width="3.98" height="16" rx="0.95" fill="#3286f6"/>
 <rect x="313.90" y="47" width="3.98" height="16" rx="0.95" fill="#3286f6"/>
-<text x="521" y="60" text-anchor="middle" class="strong">5</text>
+<text x="521" y="60" text-anchor="middle" class="strong">4</text>
 <rect x="318.65" y="47" width="3.98" height="16" rx="0.95" fill="#9167df"/>
 <rect x="323.39" y="47" width="3.98" height="16" rx="0.95" fill="#9167df"/>
 <rect x="328.13" y="47" width="3.98" height="16" rx="0.95" fill="#9167df"/>
@@ -119,13 +119,13 @@
 <rect x="168.80" y="129" width="12.35" height="16" rx="2.94" fill="#16af79"/>
 <rect x="183.50" y="129" width="12.35" height="16" rx="2.94" fill="#16af79"/>
 <rect x="198.20" y="129" width="12.35" height="16" rx="2.94" fill="#16af79"/>
-<text x="440" y="142" text-anchor="middle" class="">7</text>
-<rect x="212.90" y="129" width="12.35" height="16" rx="2.94" fill="#3286f6"/>
+<rect x="212.90" y="129" width="12.35" height="16" rx="2.94" fill="#16af79"/>
+<text x="440" y="142" text-anchor="middle" class="">8</text>
 <rect x="227.60" y="129" width="12.35" height="16" rx="2.94" fill="#3286f6"/>
 <rect x="242.30" y="129" width="12.35" height="16" rx="2.94" fill="#3286f6"/>
 <rect x="257.00" y="129" width="12.35" height="16" rx="2.94" fill="#3286f6"/>
 <rect x="271.70" y="129" width="12.35" height="16" rx="2.94" fill="#3286f6"/>
-<text x="521" y="142" text-anchor="middle" class="">5</text>
+<text x="521" y="142" text-anchor="middle" class="">4</text>
 <rect x="286.40" y="129" width="12.35" height="16" rx="2.94" fill="#9167df"/>
 <text x="602" y="142" text-anchor="middle" class="">1</text>
 <rect x="301.10" y="129" width="12.35" height="16" rx="2.94" fill="#91a4ba"/>

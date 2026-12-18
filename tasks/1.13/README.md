@@ -2,7 +2,7 @@
 
 [All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L220-L232) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**In progress** · [Frane](../../team/FRANE.md) · P1 · medium effort · Negative
+**Done** · [Frane](../../team/FRANE.md) · P1 · medium effort · Negative
 
 Divide a spatial grid of force curves into regions and estimate how many materials are present.
 

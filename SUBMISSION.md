@@ -39,6 +39,7 @@ Check this table and the team tracker before opening Tally. Keep confirmation ID
 | [1.26 · Viral attachment: audit of published aggregate scores](tasks/1.26/submission/submission.json) | Fabijan | 18 Dec 2026, 05:53 | Submitted · do not resubmit |
 | [2.11 · Single-bond kinetics: audit of pooled scores](tasks/2.11/submission/submission.json) | Fabijan | 18 Dec 2026, 05:53 | Submitted · do not resubmit |
 | [1.8 · Ranking segmentation masks from disputed pixels](tasks/1.8/submission/submission.json) | Fabijan | 18 Dec 2026, 05:53 | Submitted · do not resubmit |
+| [1.13 · Counting Candidate Phases in AFM Force Maps](tasks/1.13/submission/submission.json) | Frane | 18 Dec 2026, 05:57 | Submitted · do not resubmit |
 
 ## Before opening the form
 
