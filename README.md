@@ -20,7 +20,7 @@ Progress tracks team work. A completed analysis can have a negative result, depe
 
 ## Reproduce a result
 
-Use Python 3.10 or later at the repository root. The first command shows five comparisons. The second checks all 22 of Fabijan’s recorded results offline. The third replays Lovro’s focus and corrector scores.
+Use Python 3.10 or later at the repository root. The first command shows five comparisons. The second checks all 22 of Fabijan’s recorded results and Frane’s 20 packaged replays offline, with a separate summary for each. `--frane` runs only Frane’s packs. The third replays Lovro’s focus and corrector scores.
 
 ```sh
 python3 -B tools/reproduce.py 1.1 1.8 1.2 2.3 3.22 --details

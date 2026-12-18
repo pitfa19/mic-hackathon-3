@@ -1,2 +1,26 @@
 *.jsonl merge=union
 archive/swarm/NOTES.md merge=union
+
+# Frane replay checks use the exact bytes of recorded evidence.
+tasks/1.4/reproduction/** -text
+tasks/1.11/reproduction/** -text
+tasks/1.13/reproduction/** -text
+tasks/1.14/reproduction/** -text
+tasks/1.15/reproduction/** -text
+tasks/1.17/reproduction/** -text
+tasks/1.22/reproduction/** -text
+tasks/1.23/reproduction/** -text
+tasks/2.7/reproduction/** -text
+tasks/2.9/reproduction/** -text
+tasks/2.10/reproduction/** -text
+tasks/3.5/reproduction/** -text
+tasks/3.6/reproduction/** -text
+tasks/3.10/reproduction/** -text
+tasks/3.12/reproduction/** -text
+tasks/3.13/reproduction/** -text
+tasks/3.15/reproduction/** -text
+tasks/3.16/reproduction/** -text
+tasks/3.17/reproduction/** -text
+tasks/3.19/reproduction/** -text
+tasks/3.13/solutions/frane-release/** -text
+tasks/3.19/solutions/frane-release/** -text

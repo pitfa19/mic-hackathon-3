@@ -14,6 +14,7 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 REPLAYS = json.loads((ROOT / "tools/replays.json").read_text())
+FRANE_REPLAYS = json.loads((ROOT / "tools/frane_replays.json").read_text())
 GH = "https://github.com/pitfa19/mic-hackathon-3"
 ARCH = "archive/swarm/karla-reports"
 TRACKS = ("Data analysis & reconstruction", "Physics discovery", "Active experiment")
@@ -383,7 +384,8 @@ def board(tasks, rows):
                   "Progress tracks team work. A completed analysis can have a negative result, depend on external files or still need submission.", "",
                   "## Reproduce a result", "",
                   "Use Python 3.10 or later at the repository root. The first command shows five comparisons. "
-                  "The second checks all 22 of Fabijan’s recorded results offline. The third replays Lovro’s focus and corrector scores.", "",
+                  f"The second checks all 22 of Fabijan’s recorded results and Frane’s {len(FRANE_REPLAYS)} packaged replays offline, "
+                  "with a separate summary for each. `--frane` runs only Frane’s packs. The third replays Lovro’s focus and corrector scores.", "",
                   "```sh", "python3 -B tools/reproduce.py 1.1 1.8 1.2 2.3 3.22 --details",
                   "python3 -B tools/reproduce.py --all", "python3 -B tasks/3.8/research/replay-1217/check.py", "```", "",
                   "Check the [task-by-task audit](REPRODUCIBILITY.md) before attempting a full run. "

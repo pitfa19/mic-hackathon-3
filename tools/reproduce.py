@@ -12,8 +12,9 @@ from pathlib import Path
 from statistics import mean
 
 if __package__:
-    from . import replay_sources
+    from . import frane_replays, replay_sources
 else:
+    import frane_replays
     import replay_sources
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -203,17 +204,7 @@ def replay(task, sources=None, models=None):
     return scores
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("tasks", nargs="*")
-    parser.add_argument("--all", action="store_true", help="check the 22 recorded comparisons")
-    parser.add_argument("--details", action="store_true", help="also print the recomputed values")
-    parser.add_argument("--sources", type=Path, help="also verify original exports in DIR/<task ID>/")
-    parser.add_argument("--models", type=Path, help="also check frozen model files in DIR/<task ID>/")
-    args = parser.parse_args()
-    if args.all == bool(args.tasks) or set(args.tasks) - MANIFEST.keys():
-        parser.error("choose --all or task IDs from " + ", ".join(MANIFEST))
-    tasks = list(MANIFEST) if args.all else args.tasks
+def run_fabijan(tasks, args):
     failed = 0
     for task in tasks:
         try:
@@ -227,7 +218,53 @@ def main():
                 print(f"  Verified {len(MANIFEST[task]['models'])} model files")
             if args.details:
                 print(json.dumps(scores, ensure_ascii=False))
-    print(f"{len(tasks) - failed}/{len(tasks)} recorded comparisons passed")
+    print(f"{len(tasks) - failed}/{len(tasks)} recorded comparisons passed (Fabijan)")
+    return failed
+
+
+def run_frane(tasks, args):
+    failed = 0
+    for task in tasks:
+        try:
+            output = frane_replays.replay(task)
+        except (OSError, KeyError, frane_replays.PackError) as err:
+            print(f"FAIL {task} {err}", file=sys.stderr)
+            failed += 1
+        else:
+            meta = frane_replays.MANIFEST[task]
+            print(f"PASS {task} {meta['scope']} ({len(meta['files'])} anchored files)")
+            if args.details:
+                print(output.rstrip())
+    print(f"{len(tasks) - failed}/{len(tasks)} packaged replays passed (Frane)")
+    return failed
+
+
+def main():
+    frane = frane_replays.MANIFEST
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("tasks", nargs="*")
+    parser.add_argument("--all", action="store_true",
+                        help=f"check Fabijan's {len(MANIFEST)} recorded comparisons and Frane's {len(frane)} packaged replays")
+    parser.add_argument("--frane", action="store_true", help=f"run Frane's {len(frane)} packaged replays")
+    parser.add_argument("--details", action="store_true", help="also print the recomputed values")
+    parser.add_argument("--sources", type=Path,
+                        help="also verify original exports in DIR/<task ID>/ (Fabijan's comparisons only)")
+    parser.add_argument("--models", type=Path,
+                        help="also check frozen model files in DIR/<task ID>/ (Fabijan's comparisons only)")
+    args = parser.parse_args()
+    unknown = set(args.tasks) - MANIFEST.keys() - frane.keys()
+    if args.all + args.frane + bool(args.tasks) != 1 or unknown:
+        parser.error("choose --all, --frane or task IDs from " + ", ".join([*MANIFEST, *frane]))
+    fabijan_tasks = list(MANIFEST) if args.all else [t for t in args.tasks if t in MANIFEST]
+    frane_tasks = list(frane) if args.all or args.frane else [t for t in args.tasks if t in frane]
+    if frane_tasks and (args.sources or args.models):
+        print("NOTE --sources and --models apply to Fabijan's comparisons only; "
+              "Frane's packs check their own anchored files", file=sys.stderr)
+    failed = 0
+    if fabijan_tasks:
+        failed += run_fabijan(fabijan_tasks, args)
+    if frane_tasks:
+        failed += run_frane(frane_tasks, args)
     return int(bool(failed))
 
 

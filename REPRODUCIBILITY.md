@@ -11,12 +11,13 @@ Use Python 3.10 or later in the repository root with assertions enabled. These c
 ```sh
 python3 -B tools/reproduce.py 1.1 1.8 1.2 2.3 3.22 --details
 python3 -B tools/reproduce.py --all
+python3 -B tools/reproduce.py --frane
 python3 -B tools/board.py --check
 python3 -B -m unittest discover -s tools
 python3 -B tasks/3.8/research/replay-1217/check.py
 ```
 
-The first command prints the five priority comparisons. The full check should report **22/22 recorded comparisons passed**. It verifies the evidence hashes and recalculates scores or decisions for Fabijan’s tasks. Task 3.8 is a separate episode replay, with equal-task means near 46.87 and 99.93.
+The first command prints the five priority comparisons. The full check should report **22/22 recorded comparisons passed**. It verifies the evidence hashes and recalculates scores or decisions for Fabijan’s tasks. It then reports Frane’s packaged replays on a separate line, **20/20 packaged replays passed (Frane)**. `--frane` runs only those. Task 3.8 is a separate episode replay, with equal-task means near 46.87 and 99.93.
 
 - [1.1 Aspirin](tasks/1.1/reproduction/) checks 64 paired seed rows. The raw runner and the three-way comparison are separate steps.
 - [1.8 Mask ranking](tasks/1.8/reproduction/) checks 169 SEM cases and seven labeled volumes.
@@ -25,6 +26,8 @@ The first command prints the five priority comparisons. The full check should re
 - [3.22 Virtual TEM](tasks/3.22/reproduction/) separates endpoints, automatic review and the supplemental frame check.
 
 A passing check establishes agreement with the saved evidence for that comparison. It cannot certify the underlying measurements, independence of the test set or a leaderboard score. The [manifest](tools/replays.json) lists the expected numbers, input row counts and SHA-256 digests. The 20 compact evidence files use LF line endings for hashing. Source digests refer to the original exports before column selection or aggregation. Tasks 1.26 and 2.11 run their existing printed-table checks only.
+
+Frane’s packs live in `tasks/<ID>/reproduction/`. The [Frane manifest](tools/frane_replays.json) gives each pack’s scope and the SHA-256 of every file, including `replay.py` and its data. Before and after each run, the runner fails on a missing, changed or unlisted file. It runs `python -IB replay.py` without arguments from an empty temporary directory, and only exit status 0 counts as a pass. Each pack checks saved evidence. Task 1.11 covers public fold metrics only. Task 1.22 checks two synthetic comparisons only. `--sources` and `--models` apply to Fabijan’s comparisons only.
 
 To verify the derivation as well, place the exact original exports under a separate folder per task, with the basenames in the manifest. For example, put `paired_by_setting.csv` in `/path/to/exports/1.1/` and run `python3 -B tools/reproduce.py 1.1 --sources /path/to/exports`. The [projection code](tools/replay_sources.py) checks each file hash and rebuilds the compact table in memory. Different runs can agree on scores but have different file hashes. This optional mode checks the archived version exactly.
 
