@@ -19,7 +19,7 @@
 | [3.10 Detect probe wear during scanning](../tasks/3.10/) | Frane | Done | [Negative](../tasks/3.10/RESULTS.md) | P1 · high | Separate missed events by wear type and onset visibility using the saved counts. |
 | [3.12 Screenshot-only microscope control](../tasks/3.12/) | Frane | In progress | [Replayed gain](../tasks/3.12/RESULTS.md) | P1 · high | Separate template source screenshots from evaluation sessions. |
 | [1.4 Molecular structure from AFM](../tasks/1.4/) | Frane | In progress | [Baseline](../tasks/1.4/RESULTS.md) | P2 · high | Develop on PTCDA and TOAT, where the structure is known. |
-| [1.17 Segment grains in oxide films](../tasks/1.17/) | Frane | Paused | [Negative](../tasks/1.17/RESULTS.md) | P2 · high | Obtain independent outlines and confirm the available channel labels. |
+| [1.17 Segment grains in oxide films](../tasks/1.17/) | Frane | Done | [Negative](../tasks/1.17/RESULTS.md) | P2 · high | Obtain independent outlines and confirm the available channel labels. |
 | [1.22 Rank features across microscopy channels](../tasks/1.22/) | Frane | Paused | [Preliminary](../tasks/1.22/RESULTS.md) | P2 · high | Resolve the 10.0585 µm brass landmark discrepancy before trusting any alignment. |
 | [3.5 Map tip and surface interaction energy](../tasks/3.5/) | Frane | Paused | [Baseline](../tasks/3.5/RESULTS.md) | P2 · high | Measure the cost of changing height schedules and test on a separate scan with raw, independent measurements. |
 
