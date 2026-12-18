@@ -367,6 +367,21 @@ def dashboard(tasks, rows):
     return out
 
 
+def confirmed_submissions(tasks):
+    links = []
+    for task in sorted(tasks, key=number):
+        folder = FOLDERS[task]
+        path = ROOT / "tasks" / folder / "submission" / "submission.json"
+        if path.is_file():
+            entry = json.loads(path.read_text())
+            if entry.get("status") == "submitted" and entry.get("submitted_at"):
+                links.append(f"[{task}](tasks/{folder}/submission/submission.json)")
+    if not links:
+        return []
+    return ["**Tally submissions confirmed · Do not resubmit** · " + " · ".join(links),
+            "", "[Submission log and dates](SUBMISSION.md#confirmed-submissions)", ""]
+
+
 def board(tasks, rows):
     out = ["# Machine Learning for Microscopy · Graz 2026", "",
            f"Our team worked on {len(tasks)} challenges at the third Machine Learning for Microscopy Hackathon. "
@@ -380,7 +395,7 @@ def board(tasks, rows):
                   "Its `RESULTS.md` links the evidence. Start with [aspirin diffraction](tasks/1.1/), "
                   "[graphene spectra](tasks/2.3/) or [virtual microscope control](tasks/3.22/).", "",
                   "[Fabijan](team/FABIJAN.md) · [Frane](team/FRANE.md) · [Lovro](team/LOVRO.md)", "",
-                  dashboard(tasks, rows)[0], "",
+                  dashboard(tasks, rows)[0], "", *confirmed_submissions(tasks),
                   "Progress tracks team work. A completed analysis can have a negative result, depend on external files or still need submission.", "",
                   "## Reproduce a result", "",
                   "Use Python 3.10 or later at the repository root. The first command shows five comparisons. "
