@@ -23,7 +23,7 @@ class HandoverTests(unittest.TestCase):
             self.assertEqual((board.ROOT / path).read_text(), content, path)
 
     def test_one_row_per_task_and_one_worklist(self):
-        pattern = r"(?m)^\| \[(\d+\.\d+) [^\]]+\]\((?:\.\./)?tasks/\1-(?:fabijan|frane|lovro|held)/\) \| "
+        pattern = r"(?m)^\| \[(\d+\.\d+) [^\]]+\]\((?:\.\./)?tasks/\1/\) \| "
         expected = Counter(self.tasks.keys())
         self.assertEqual(len(expected), 62)
         self.assertEqual(Counter(re.findall(pattern, self.pages["README.md"])), expected)
@@ -37,10 +37,11 @@ class HandoverTests(unittest.TestCase):
         self.assertIn(f"(../tasks/{board.FOLDERS['1.2']}/)", "\n".join(pages["team/LOVRO.md"]))
         self.assertNotIn(f"(../tasks/{board.FOLDERS['1.2']}/)", "\n".join(pages["team/UNASSIGNED.md"]))
 
-    def test_owner_suffix(self):
+    def test_numeric_paths_survive_reassignment(self):
         for task, row in self.tasks.items():
-            expected = (row["owner"] or "held").lower()
-            self.assertEqual(board.FOLDERS[task], f"{task}-{expected}")
+            self.assertEqual(board.FOLDERS[task], task)
+            self.assertEqual(board.folder_name(task, row["owner"]), task)
+        self.assertEqual(board.folder_name("1.2", "Lovro"), "1.2")
         with self.assertRaises(ValueError):
             board.folder_name("1.11", "Fabijan")
         with self.assertRaises(ValueError):

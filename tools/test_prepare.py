@@ -14,20 +14,20 @@ class PrepareTests(unittest.TestCase):
         self.root = Path(tmp.name).resolve() / "repo"
         self.out = self.root.parent / "fresh"
         self.paths = {
-            "lovro-overnight/t3.13/run.py": "tasks/3.13-frane/solutions/lovro/run.py",
-            "fam/main.py": "tasks/3.13-frane/baseline/main.py",
+            "lovro-overnight/t3.13/run.py": "tasks/3.13/solutions/lovro/run.py",
+            "fam/main.py": "tasks/3.13/baseline/main.py",
             "fam/common.py": "shared/fam/common.py",
-            "fam/other.py": "tasks/3.1-frane/baseline/other.py",
+            "fam/other.py": "tasks/3.1/baseline/other.py",
             "fam/blocked.py": "archive/held/fam/blocked.py",
-            "fam/h.py": "tasks/2.11-frane/solutions/h.py",
-            "recon-a/fill12/common.py": "tasks/1.2-frane/solutions/fill12/common.py",
+            "fam/h.py": "tasks/2.11/solutions/h.py",
+            "recon-a/fill12/common.py": "tasks/1.2/solutions/fill12/common.py",
         }
         for name in ("jar1.txt", "cj.txt", "badger.json", "cookies.txt"):
             self.paths["fam/" + name] = "shared/fam/" + name
         for path in self.paths.values():
             self.put(path, "raise RuntimeError")
         for task in ("3.13", "1.20", "2.11", "1.26"):
-            self.put(f"tasks/{task}-frane/task.json", "{}")
+            self.put(f"tasks/{task}/task.json", "{}")
         self.put("tools/sources.json", '{"families":{"fam":"3.13"}}')
         self.put("archive/swarm/results.jsonl", '{"task":"3.13"}\n{"task":"3.1"}\n')
         self.put("archive/swarm/methods.jsonl", '{"tasks_it_fits":["3.13","2.11"]}\n')
@@ -61,7 +61,7 @@ class PrepareTests(unittest.TestCase):
         for out in (Path("relative"), self.root / "tmp", self.out / ".." / "escape"):
             with self.assertRaises(ValueError):
                 self.build(out=out)
-        self.paths["../escape"] = "tasks/3.13-frane/baseline/main.py"
+        self.paths["../escape"] = "tasks/3.13/baseline/main.py"
         with self.assertRaises(ValueError):
             self.build()
         self.assertFalse(self.out.exists())

@@ -17,7 +17,7 @@ Specs: 1920x1080, 30 fps, H.264 with AAC, loudness -16 LUFS (the kit sets all of
 
 ## Steps
 
-Work in `tasks/<id>-<owner>/submission/video/`.
+Work in `tasks/<id>/submission/video/`.
 
 1. **Storyboard.** Fill `storyboard.md`: one row per shot with time, visual, on-screen text and the source file of every number. Keep the beat order (title, problem, approach, result, limits, end). The Narration column is the owner's. Done when every on-screen number has a source.
 2. **Scenes.** Write `scenes.py` that renders one mp4 per storyboard shot into `clips/`, using `matplotlib.animation` with `FFMpegWriter(fps=30)` after `mic3style.use("video")` (import it from `shared/submission-kit/`). Reuse the data and drawing code of `paper/figures/make.py` so paper and video show the same results. Run it with `uv run --with matplotlib --with numpy python3 scenes.py`. Each clip lasts as long as its storyboard row.

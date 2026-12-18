@@ -25,7 +25,7 @@ Organizer rules, from the live form (https://tally.so/r/rD64k2) and https://kali
 
 ## Who does what
 
-The **task owner** (folder suffix in `tasks/<id>-<owner>/`) decides to submit, writes all prose (`\owner{}` slots, the 500-character description, the narration), records the voice, says yes before anything goes public, uploads to YouTube and presses submit on the form.
+The **task owner** (the `owner` field in `tasks/<id>/task.json`) decides to submit, writes all prose (`\owner{}` slots, the 500-character description, the narration), records the voice, says yes before anything goes public, uploads to YouTube and presses submit on the form.
 
 The **agent** builds everything else: numbers, figures, tables, animations, cards, references, disclosure and credit lists, the public repo export, and the checks. Where prose belongs, the agent leaves the facts the owner needs beside the slot.
 
@@ -42,7 +42,7 @@ These bind every number in the paper, video, README and form.
 
 ## Steps
 
-1. **Scaffold.** `python3 tools/submission.py new <id>` creates `tasks/<id>-<owner>/submission/` with `submission.json`, `paper/` and `video/`. Done when the folder exists and is committed.
+1. **Scaffold.** `python3 tools/submission.py new <id>` creates `tasks/<id>/submission/` with `submission.json`, `paper/` and `video/`. Done when the folder exists and is committed.
 2. **Freeze.** Fill `submission.json`: `results_commit`, `headline` (metric, baseline, ours, cases, scorer), `prior_work`, `credits`, `ai_tools`, `modality_tags` (from the form list in `tools/submission.py`, include "Claude API credits" when used), `keywords`. Done when each headline value is traceable to a file line at `results_commit`.
 3. **Three lanes in parallel.** Each lane writes only its own paths and reads `submission.json` and `paper/figures/` as shared inputs, so separate agents or threads can run them at once.
    - Paper lane: skill `mic3-paper`, writes `submission/paper/`.

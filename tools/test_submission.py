@@ -13,13 +13,13 @@ import submission
 class SubmissionTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
-        task = self.tmp / "tasks/1.20-fabijan"
+        task = self.tmp / "tasks/1.20"
         task.mkdir(parents=True)
-        shutil.copy(board.ROOT / "tasks/1.20-fabijan/task.json", task)
+        shutil.copy(board.ROOT / "tasks/1.20/task.json", task)
         shutil.copytree(board.ROOT / "shared/submission-kit", self.tmp / "shared/submission-kit")
         self.patches = [mock.patch.object(submission, "ROOT", self.tmp),
                         mock.patch.object(submission, "KIT", self.tmp / "shared/submission-kit"),
-                        mock.patch.object(board, "FOLDERS", {"1.20": "1.20-fabijan", "9.9": "9.9-held"})]
+                        mock.patch.object(board, "FOLDERS", {"1.20": "1.20", "9.9": "9.9"})]
         for p in self.patches:
             p.start()
 
@@ -30,7 +30,7 @@ class SubmissionTests(unittest.TestCase):
 
     def test_new_scaffolds_and_check_lists_every_gap(self):
         submission.new("1.20")
-        sub = self.tmp / "tasks/1.20-fabijan/submission"
+        sub = self.tmp / "tasks/1.20/submission"
         tex = (sub / "paper/main.tex").read_text()
         self.assertIn("Measure interatomic distances in STEM", tex)
         self.assertIn("\\owner{", tex)
@@ -47,7 +47,7 @@ class SubmissionTests(unittest.TestCase):
 
     def test_description_limit(self):
         submission.new("1.20")
-        path = self.tmp / "tasks/1.20-fabijan/submission/submission.json"
+        path = self.tmp / "tasks/1.20/submission/submission.json"
         info = json.loads(path.read_text())
         info["description"] = "x" * 501
         path.write_text(json.dumps(info))

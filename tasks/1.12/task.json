@@ -1,0 +1,30 @@
+{
+  "id": "1.12",
+  "title": "Grade silicon AFM scans",
+  "owner": "Fabijan",
+  "priority": "P2",
+  "effort": "high",
+  "evidence": "preliminary",
+  "goal": "Grade silicon AFM scan quality as an offline optimization reward. Report possible tip wear separately with uncertainty.",
+  "scoring": "Assess whether a quality score rewards reproducible silicon surface detail and penalizes noise or artifacts. Use aligned repeat measurements as real evidence and describe their limitations. Scores on injected defects and on synthetic fixtures are separate diagnostics. No organizer quality or tip-wear labels or numeric scorer are documented.",
+  "best": "Across 40 silicon scans, the candidate assigned lower quality to every one of 280 blur-then-noise alterations and preserved all 480 prior ordering checks. The fixed scorer incorrectly rewarded 276 alterations. All 35 same-location repeat pairs aligned.",
+  "findings": "Hillclimb mean pass rate over seven checks rose from 0.857 to 0.960 on validation and 0.799 to 0.915 on the nominal holdout. All 40 scans were seen in design. Four changes followed verifier results on both splits. The detail component correlated with repeat reproducibility at 0.85 to 0.89 across 30 scans. Twelve of 28 holdout repeat-ranking checks failed for both scorers. Stripe sensitivity and physical wear remain unresolved. Prior team limits on starts, compute time, downloads and thresholds applied only to historical experiments.",
+  "data": "The official Google Drive listing and the two Karla raw directories matched on all 40 filenames and byte lengths, totaling 902,502,480 bytes. Albert, Clara and Diana have eight scans each and Bob has 16. The 500 × 500 WaveMode scans cover 1 µm square in both directions. Use item_name and scanner offsets within session to identify repeats. The meanings of the series names and probe history are unconfirmed. Fabijan sent the separate public-figure permission request on 17 December at 13:22 CET. No reply was located in the checked FER Outlook thread.",
+  "reproduce": "On Karla use restart/README.md in silicon-scan-quality and results/REPORT.md for all-scan scores, 35 pair records, 880 usable signal records, exposure and verifier details. The first review and scan-derived images are private.",
+  "next": [
+    "Fabijan can decide how strongly the reward should penalize feedback lag and row stripes, and whether to use the feedback channel only as a diagnostic."
+  ],
+  "submission": "Private offline package complete with quality scores, repeats, uncertainty, limitations and replay. No wear labels were available. Session lag trends could also reflect drift or loop settling. Keep scan-derived figures private pending public-use permission.",
+  "sources": [
+    "tasks/1.12/RESTART.md",
+    "tasks/1.12/results/restart-verification.md",
+    "shared/nanosurf/BASELINE.md",
+    "tasks/1.12/baseline/t112_quality.py",
+    "archive/swarm/DEFERRED.md",
+    "archive/swarm/karla-reports/Selection.md",
+    "shared/nanosurf/NEW_DATA_2026-12-17.md",
+    "tasks/1.12/solutions/silicon/README.md",
+    "tasks/1.12/solutions/silicon/review.json"
+  ],
+  "progress": "done"
+}

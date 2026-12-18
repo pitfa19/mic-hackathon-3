@@ -14,6 +14,7 @@ narration.{wav,m4a,mp3} in the same folder. It writes video/build/final.mp4.
 import json
 from pathlib import Path
 import subprocess
+import re
 import sys
 import tempfile
 
@@ -27,10 +28,10 @@ W, H, FPS = S.VIDEO["width"], S.VIDEO["height"], S.VIDEO["fps"]
 
 
 def task_dir(task):
-    hits = [p.parent for p in ROOT.glob(f"tasks/{task}-*/task.json")]
-    if len(hits) != 1:
-        sys.exit(f"No unique task folder for {task}")
-    return hits[0] / "submission"
+    folder = ROOT / "tasks" / task
+    if not re.fullmatch(r"[123]\.\d+", task) or not (folder / "task.json").is_file():
+        sys.exit(f"Unknown task {task}")
+    return folder / "submission"
 
 
 def run(*cmd):

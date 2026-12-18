@@ -33,7 +33,7 @@ class LayoutTests(unittest.TestCase):
             self.assertTrue((board.ROOT / "tasks" / board.FOLDERS[task] / "solutions/lovro").is_dir())
         for task in board.INDEX["frane_dirs"].values():
             self.assertTrue((board.ROOT / "tasks" / board.FOLDERS[task] / "solutions/frane").is_dir())
-        self.assertIn("tasks/1.11-frane/solutions/frane/HANDOFF.md", self.paths.values())
+        self.assertIn("tasks/1.11/solutions/frane/HANDOFF.md", self.paths.values())
 
     def test_compatibility_coverage(self):
         for t in self.tasks:

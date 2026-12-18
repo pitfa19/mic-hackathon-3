@@ -1,0 +1,26 @@
+{
+  "id": "3.3",
+  "title": "Measure features in a simulated SEM",
+  "owner": "Lovro",
+  "priority": "P2",
+  "effort": "high",
+  "evidence": "blocked",
+  "goal": "Return accurate dimensions for 16 requests across four virtual specimens.",
+  "scoring": "The starter allows 180 actions and 600 simulated seconds. Outside the 1% to 4% task tolerance the answer scores zero. Time and stage contacts matter.",
+  "best": "16 measurement prompts documented. No simulator result yet. Access works since 17 Dec, 10:50.",
+  "findings": "Team rule clarified by the organisers on 15 and 16 Dec: one scored answer per operator per task, up to four operators, the best answer counts.",
+  "data": "The measurement list is local. Our team is registered; joining is described in shared/sem-agents/ACCESS.md.",
+  "reproduce": "The baseline documents request types and tolerances. No local practice episode is available for reproducing a measurement.",
+  "next": [
+    "Fabijan and Lovro: join team anpit and get your own keys, see shared/sem-agents/ACCESS.md.",
+    "Frane's agents build the program and practise (started 17 Dec, 10:50). Code follows on branch frane.",
+    "No scored run without the key owner's yes."
+  ],
+  "submission": "Provide an autonomous measurement agent and numerical outputs for all commands. No scored attempts are approved.",
+  "sources": [
+    "shared/sem-agents/ACCESS.md",
+    "shared/sem-agents/BASELINE.md",
+    "tasks/3.3/research/dossier.md",
+    "archive/swarm/DEFERRED.md"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "2.3",
+  "title": "Match graphene cascades",
+  "owner": "Fabijan",
+  "priority": "P0",
+  "effort": "medium",
+  "evidence": "verified",
+  "goal": "Match tunnelling spectra to simulated graphene cascades and identify where the theory fails.",
+  "scoring": "Weight easy, medium and hard near hits by 1, 2 and 3. The pinned scorer accepts angle error up to 0.021°, screening error up to 1.0001 and coupling-ratio error below 0.000001.",
+  "best": "Replacement public development set, all 60 cases previously exposed. Exact parameter triples: full matcher 60/60, fixed matcher 56/60, nearest template 43/60. Full and fixed tied at 120/120 weighted near hits. Blind predictions cover 240 cases and remain unscored.",
+  "findings": "In Wong, Oh and Choi, theory followed parts of the outer cascade but overpredicted spectral weight near zero bias around charge neutrality. Paired measurements from Wong and Oh did not identify one common parameter triple. The off-grid solver improved Wong and Choi slightly and worsened Oh. It converged at 16 of 17 fillings and the failed filling was excluded. Historical evidence: The mini and Karla reproduced 120/120 weighted and 60/60 exact on the original public development set for both the fixed and tuned approaches. The three experimental residuals lay beyond the simulated development range. Frozen old IDs and 12 starts in 60 minutes were internal limits.",
+  "data": "Cascade Hunters supplies 86 theoretical templates, QMC references, an open IPT simulator, 60 public development cases, 240 unlabelled pseudo-experiments and three published experimental comparisons. Wong and Oh refer to the same device. The host confirmed the prize task includes both pseudo-experiments and real data.",
+  "reproduce": "In the Karla graphene-spectra project follow run/README.md. Independent replay reproduced all 240 rows of run/results/predictions.csv including uncertainties, byte for byte. See run/results/replay_receipt.json and run/REPORT.md.",
+  "next": [
+    "The organizer-format CSV and experimental residual analysis are ready for owner review. Blind accuracy remains unscored."
+  ],
+  "submission": "Prepare both organizer deliverables and a reproducible parameter and residual analysis.",
+  "sources": [
+    "tasks/2.3/RESTART.md",
+    "shared/llm-ml/BASELINE.md",
+    "tasks/2.3/baseline/t23_run_baseline.py",
+    "tasks/2.3/research/recovery/2.3-2.md",
+    "archive/swarm/karla-reports/reviews/25.md",
+    "tasks/2.3/research/experiments/2.3-r4.md",
+    "tasks/2.3/research/zou47-audit-0235.json",
+    "tasks/2.3/research/zou47-audit-0257.json",
+    "tasks/2.3/research/zou47-audit-0328.json",
+    "tasks/2.3/research/zou47-audit-0401.json",
+    "tasks/2.3/research/zou47-audit-0435.json",
+    "tasks/2.3/research/zou47-audit-0517.json",
+    "tasks/2.3/research/zou47-audit-0604.json",
+    "tasks/2.3/research/zou47-audit-0652.json",
+    "tasks/2.3/solutions/cascade/README.md",
+    "tasks/2.3/solutions/cascade/review.json"
+  ],
+  "progress": "done"
+}

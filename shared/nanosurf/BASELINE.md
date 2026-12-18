@@ -2,7 +2,7 @@
 
 Run date: 2026-12-14. Machine: laptop (macOS), venv `.venv` (Python 3.12, uv). Nothing outbound was sent.
 
-**1.12 update, 17 December.** The original SharePoint and polymer findings below describe the laptop feasibility run. All 40 organizer silicon scans are now available on Karla. See the [current silicon task](../../tasks/1.12-fabijan/README.md).
+**1.12 update, 17 December.** The original SharePoint and polymer findings below describe the laptop feasibility run. All 40 organizer silicon scans are now available on Karla. See the [current silicon task](../../tasks/1.12/README.md).
 
 ## Data access (applies to 1.12-1.15)
 

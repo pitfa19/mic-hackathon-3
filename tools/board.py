@@ -40,17 +40,17 @@ def folder_name(task, owner):
     require(re.fullmatch(r"[123]\.\d+", task), f"Invalid ID {task}")
     if task in HOLD:
         require(owner is None, f"{task} must remain held")
-        return task + "-held"
+        return task
     require(owner in TEAM[:3], f"{task} requires one named owner")
     require(task != "1.11" or owner == "Frane", "Preserve Frane's reservation")
-    return f"{task}-{owner.lower()}"
+    return task
 
 
 def folders():
     result = {}
     for p in ROOT.glob("tasks/*/task.json"):
         name = p.parent.name
-        task = name.split("-")[0]
+        task = name
         require(task not in result, f"Duplicate task {task}")
         result[task] = name
     return result
@@ -116,7 +116,7 @@ def records():
             set_progress(x, x["progress"])
         require(x["priority"] in ("P0", "P1", "P2") and x["evidence"] in STATUS, f"{t} status")
         require(x["effort"] in ("low", "medium", "high", "unknown"), f"{t} effort")
-        require(FOLDERS[t] == folder_name(t, x["owner"]), f"{t} folder mismatch, run python3 tools/owners.py")
+        require(FOLDERS[t] == folder_name(t, x["owner"]), f"{t} folder must match its task ID")
         require(t != "1.11" or x["owner"] == "Frane", "Preserve Frane's reservation")
         require(t not in HOLD or (x["owner"] is None and x["evidence"] == "held"), f"{t} safety hold")
         require(isinstance(x["next"], list) and len(x["next"]) in (1, 3), f"{t} next actions")
@@ -162,7 +162,7 @@ def inventory(tasks):
         rel = p.relative_to(ROOT)
         if rel.parts[0] == "tasks":
             _, directory, _, category, *parts = rel.parts
-            task = directory.split("-")[0]
+            task = directory
         else:
             task = None
             category, *parts = p.relative_to(ROOT / ARCH).parts
@@ -369,7 +369,7 @@ def board(tasks, refs, rows):
            *dashboard(tasks, rows),
            "The archived swarm export records the earlier pause. Current task pages carry the latest owner decisions and links to approved restart briefs.", "",
            "## Workspace", "",
-           "Open [tasks](tasks/) for code, results and research. Folders show the task ID and owner. [Shared](shared/) contains cross-task dependencies, "
+           "Open [tasks](tasks/) for code, results and research. Folders use the task ID. The team board lists owners. [Shared](shared/) contains cross-task dependencies, "
            "briefs and family baselines. [Archive](archive/) preserves previous coordination records and independent reviews.", "",
            "Open a **task** for its goal, scoring rule, inputs, reproduction steps and next decision. "
            "Open **evidence** for the underlying code, comparisons and independent checks.", "",
@@ -438,7 +438,7 @@ def team_pages(tasks):
         "Commit the task record and regenerated files together, including `team/progress.svg`. "
         "The shared dashboard reflects changes merged into main. Status edits never start jobs, change evidence or submit results.", "",
         "## Editing and checks", "",
-        "Edit `tasks/<id>-<owner>/task.json` in your branch. Set `owner` to `Fabijan`, `Frane` or `Lovro`. After changing an owner run `python3 tools/owners.py` in a clean checkout with only that record edited. It uses Git to rename the folder and updates links. Stage the remaining edits with the rename. "
+        "Edit `tasks/<id>/task.json` in your branch. Set `owner` to `Fabijan`, `Frane` or `Lovro`. Changing an owner keeps the task path stable. Rebuild the board after editing the record. "
         "Update the result, comparison conditions, next steps and tracked sources together. Use a single stop reason or three prioritized actions.", "",
         "```sh", "python3 tools/board.py", "python3 tools/board.py --check", "python3 -m unittest discover -s tools", "```", "",
         "Use Python 3.10 or later from the repository root. Commit the edited records with the regenerated pages. "
@@ -520,10 +520,7 @@ def build(tasks=None):
     for t, x in tasks.items():
         pages[f"tasks/{FOLDERS[t]}/README.md"] = task_page(x, refs[t])
         pages[f"tasks/{FOLDERS[t]}/RESULTS.md"] = history(x, refs[t])
-    # Stable task IDs in editorial links always resolve to the current owner.
-    def resolve_ids(content):
-        return re.sub(r"(?<=tasks/)([123]\.\d+)(?=/)", lambda m: FOLDERS[m[1]], content)
-    rendered = {path: resolve_ids("\n".join(content + ["", AUTO, ""])) for path, content in pages.items()}
+    rendered = {path: "\n".join(content + ["", AUTO, ""]) for path, content in pages.items()}
     rendered["team/progress.svg"] = progress_svg(rows)
     return rendered
 

@@ -160,7 +160,7 @@ def main(argv=None):
         board.require(args.task, f"{args.command} needs a task ID")
         (new if args.command == "new" else form)(args.task)
         return 0
-    tasks = sorted((p.parent.parent.name.split("-")[0] for p in ROOT.glob("tasks/*/submission/submission.json")),
+    tasks = sorted((p.parent.parent.name for p in ROOT.glob("tasks/*/submission/submission.json")),
                    key=board.number) if args.all else [args.task]
     failed = 0
     for task in tasks:

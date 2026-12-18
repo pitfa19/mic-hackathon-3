@@ -11,17 +11,17 @@ Fabijan released all six remaining tasks concurrently on 17 December. T3 acknowl
 
 | Brief | Primary question or deliverable | Prepared scope |
 |---|---|---|
-| [1.21](../tasks/1.21-fabijan/RESTART.md) | Compare how the development method changes steel phase segmentation | Organizer task |
-| [1.24](../tasks/1.24-fabijan/RESTART.md) | Recover defect and local-background current across both fields and sweep directions | Organizer task |
-| [1.25](../tasks/1.25-fabijan/RESTART.md) | Determine when direct detection works from sparse STEM observations | Organizer task |
-| [1.26](../tasks/1.26-fabijan/RESTART.md) | Verify the published aggregate evidence for the viral-attachment task | Aggregate reporting QA |
-| [2.1](../tasks/2.1-fabijan/RESTART.md) | Extract measurable relationships in ferroelectric domain-wall motion | Organizer task |
-| [2.3](../tasks/2.3-fabijan/RESTART.md) | Infer graphene parameters and explain where the real spectra depart from theory | Organizer task |
-| [2.5](../tasks/2.5-fabijan/RESTART.md) | Generate a full atomic-resolution TEM image from a specimen description | Organizer task |
-| [2.6](../tasks/2.6-fabijan/RESTART.md) | Learn image descriptors that distinguish physical regimes under changed interactions | Organizer task |
-| [2.11](../tasks/2.11-fabijan/RESTART.md) | Check which pooled results the published kinetics table supports | Aggregate reporting QA |
-| [3.20](../tasks/3.20-fabijan/RESTART.md) | Decide when a holographic phase or gradient measurement deserves another acquisition | Organizer task |
-| [3.22](../tasks/3.22-fabijan/RESTART.md) | Operate the UCF virtual TEM through its visible controls and verify a microscopy goal | Organizer task |
+| [1.21](../tasks/1.21/RESTART.md) | Compare how the development method changes steel phase segmentation | Organizer task |
+| [1.24](../tasks/1.24/RESTART.md) | Recover defect and local-background current across both fields and sweep directions | Organizer task |
+| [1.25](../tasks/1.25/RESTART.md) | Determine when direct detection works from sparse STEM observations | Organizer task |
+| [1.26](../tasks/1.26/RESTART.md) | Verify the published aggregate evidence for the viral-attachment task | Aggregate reporting QA |
+| [2.1](../tasks/2.1/RESTART.md) | Extract measurable relationships in ferroelectric domain-wall motion | Organizer task |
+| [2.3](../tasks/2.3/RESTART.md) | Infer graphene parameters and explain where the real spectra depart from theory | Organizer task |
+| [2.5](../tasks/2.5/RESTART.md) | Generate a full atomic-resolution TEM image from a specimen description | Organizer task |
+| [2.6](../tasks/2.6/RESTART.md) | Learn image descriptors that distinguish physical regimes under changed interactions | Organizer task |
+| [2.11](../tasks/2.11/RESTART.md) | Check which pooled results the published kinetics table supports | Aggregate reporting QA |
+| [3.20](../tasks/3.20/RESTART.md) | Decide when a holographic phase or gradient measurement deserves another acquisition | Organizer task |
+| [3.22](../tasks/3.22/RESTART.md) | Operate the UCF virtual TEM through its visible controls and verify a microscopy goal | Organizer task |
 
 ## Worker instructions
 

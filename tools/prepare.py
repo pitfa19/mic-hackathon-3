@@ -34,10 +34,9 @@ def source(root, path):
 def selection(root, task):
     if not re.fullmatch(r"[123]\.\d+", task) or task in HOLD:
         raise ValueError("Unknown task or safety hold")
-    records = list(root.glob(f"tasks/{task}-*/task.json"))
-    if len(records) != 1:
-        raise ValueError("Missing or duplicate task directory")
-    folder = records[0].parent.name
+    folder = task
+    if not (root / "tasks" / task / "task.json").is_file():
+        raise ValueError("Missing task directory")
     paths = json.loads(source(root, "tools/paths.json").read_text())
     index = json.loads(source(root, "tools/sources.json").read_text())
     families = {f for f, ids in index["families"].items() if task in ids.split()}
