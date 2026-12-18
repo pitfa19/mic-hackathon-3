@@ -1,0 +1,24 @@
+{
+  "problem_number": "1.23",
+  "title": "Fast strain mapping",
+  "description": "Median times 0.151 vs 0.395 s and displacement RMSE 0.063 vs 0.080 px, hybrid then DIC. Ratios are medians of paired ratios. Scores include retained numeric estimates at flagged points.",
+  "modality_tags": [
+    "SEM/TEM/STEM",
+    "Student team",
+    "Claude API credits"
+  ],
+  "keywords": [
+    "optical flow",
+    "digital image correlation",
+    "strain"
+  ],
+  "links": {
+    "repo": "https://github.com/pitfa19/mic-hackathon-3/tree/812266885083d4838e9f3ba4ec76b5a7655f4aca/tasks/1.23/reproduction",
+    "video": "https://drive.google.com/file/d/1XF5CTBbYFlhjla_2agll-eoApgvdO51u/view",
+    "paper": "https://drive.google.com/file/d/1MBKVhhrbcTB02Ntj4xfOwfZd7exK0WIn/view"
+  },
+  "results_commit": "812266885083d4838e9f3ba4ec76b5a7655f4aca",
+  "status": "submitted",
+  "submitted_by": "Frane",
+  "submitted_at": "2026-12-18T06:00:34+01:00"
+}

@@ -57,15 +57,15 @@
 <rect x="299.68" y="47" width="3.98" height="16" rx="0.95" fill="#16af79"/>
 <rect x="304.42" y="47" width="3.98" height="16" rx="0.95" fill="#16af79"/>
 <rect x="309.16" y="47" width="3.98" height="16" rx="0.95" fill="#16af79"/>
-<text x="440" y="60" text-anchor="middle" class="strong">43</text>
-<rect x="313.90" y="47" width="3.98" height="16" rx="0.95" fill="#3286f6"/>
+<rect x="313.90" y="47" width="3.98" height="16" rx="0.95" fill="#16af79"/>
+<text x="440" y="60" text-anchor="middle" class="strong">44</text>
 <rect x="318.65" y="47" width="3.98" height="16" rx="0.95" fill="#3286f6"/>
+<rect x="323.39" y="47" width="3.98" height="16" rx="0.95" fill="#3286f6"/>
 <text x="521" y="60" text-anchor="middle" class="strong">2</text>
-<rect x="323.39" y="47" width="3.98" height="16" rx="0.95" fill="#9167df"/>
 <rect x="328.13" y="47" width="3.98" height="16" rx="0.95" fill="#9167df"/>
 <rect x="332.87" y="47" width="3.98" height="16" rx="0.95" fill="#9167df"/>
 <rect x="337.61" y="47" width="3.98" height="16" rx="0.95" fill="#9167df"/>
-<text x="602" y="60" text-anchor="middle" class="strong">4</text>
+<text x="602" y="60" text-anchor="middle" class="strong">3</text>
 <rect x="342.35" y="47" width="3.98" height="16" rx="0.95" fill="#91a4ba"/>
 <rect x="347.10" y="47" width="3.98" height="16" rx="0.95" fill="#91a4ba"/>
 <rect x="351.84" y="47" width="3.98" height="16" rx="0.95" fill="#91a4ba"/>
@@ -123,12 +123,12 @@
 <rect x="227.60" y="129" width="12.35" height="16" rx="2.94" fill="#16af79"/>
 <rect x="242.30" y="129" width="12.35" height="16" rx="2.94" fill="#16af79"/>
 <rect x="257.00" y="129" width="12.35" height="16" rx="2.94" fill="#16af79"/>
-<text x="440" y="142" text-anchor="middle" class="">11</text>
-<rect x="271.70" y="129" width="12.35" height="16" rx="2.94" fill="#3286f6"/>
+<rect x="271.70" y="129" width="12.35" height="16" rx="2.94" fill="#16af79"/>
+<text x="440" y="142" text-anchor="middle" class="">12</text>
 <rect x="286.40" y="129" width="12.35" height="16" rx="2.94" fill="#3286f6"/>
+<rect x="301.10" y="129" width="12.35" height="16" rx="2.94" fill="#3286f6"/>
 <text x="521" y="142" text-anchor="middle" class="">2</text>
-<rect x="301.10" y="129" width="12.35" height="16" rx="2.94" fill="#9167df"/>
-<text x="602" y="142" text-anchor="middle" class="">1</text>
+<text x="602" y="142" text-anchor="middle" class="">0</text>
 <rect x="315.80" y="129" width="12.35" height="16" rx="2.94" fill="#91a4ba"/>
 <rect x="330.50" y="129" width="12.35" height="16" rx="2.94" fill="#91a4ba"/>
 <text x="683" y="142" text-anchor="middle" class="">2</text>
