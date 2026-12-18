@@ -15,6 +15,7 @@ Check this table and the team tracker before opening Tally. Keep confirmation ID
 | [1.14 · AFM force curve reconstruction](tasks/1.14/submission/submission.json) | Frane | 18 Dec 2026, 05:49 | Submitted · do not resubmit |
 | [3.13 · Repairing a C2 Aperture Alignment Skill](tasks/3.13/submission/submission.json) | Frane | 18 Dec 2026, 05:53 | Submitted · do not resubmit |
 | [3.19 · Choosing SEM Scan Times for Carbide Measurements](tasks/3.19/submission/submission.json) | Frane | 18 Dec 2026, 05:53 | Submitted · do not resubmit |
+| [1.15 · Detecting First Contact in AFM Force Curves](tasks/1.15/submission/submission.json) | Frane | 18 Dec 2026, 05:54 | Submitted · do not resubmit |
 
 ## Before opening the form
 
