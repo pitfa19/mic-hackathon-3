@@ -14,9 +14,9 @@ Each numbered folder contains the task brief, scoring rule, data requirements an
 
 [Fabijan](team/FABIJAN.md) · [Frane](team/FRANE.md) · [Lovro](team/LOVRO.md)
 
-![Team 38 done, 5 in progress, 4 reviewed, 6 open, 9 waiting. Fabijan 21 done, 0 in progress, 0 reviewed, 1 open, 0 waiting. Frane 6 done, 5 in progress, 1 reviewed, 4 open, 4 waiting. Lovro 11 done, 0 in progress, 3 reviewed, 1 open, 5 waiting](team/progress.svg)
+![Team 39 done, 5 in progress, 4 reviewed, 5 open, 9 waiting. Fabijan 21 done, 0 in progress, 0 reviewed, 1 open, 0 waiting. Frane 7 done, 5 in progress, 1 reviewed, 3 open, 4 waiting. Lovro 11 done, 0 in progress, 3 reviewed, 1 open, 5 waiting](team/progress.svg)
 
-**Tally submissions confirmed · Do not resubmit** · [1.14](tasks/1.14/submission/submission.json) · [1.15](tasks/1.15/submission/submission.json) · [2.7](tasks/2.7/submission/submission.json) · [2.10](tasks/2.10/submission/submission.json) · [3.13](tasks/3.13/submission/submission.json) · [3.19](tasks/3.19/submission/submission.json)
+**Tally submissions confirmed · Do not resubmit** · [1.14](tasks/1.14/submission/submission.json) · [1.15](tasks/1.15/submission/submission.json) · [2.7](tasks/2.7/submission/submission.json) · [2.9](tasks/2.9/submission/submission.json) · [2.10](tasks/2.10/submission/submission.json) · [3.13](tasks/3.13/submission/submission.json) · [3.19](tasks/3.19/submission/submission.json)
 
 [Submission log and dates](SUBMISSION.md#confirmed-submissions)
 
