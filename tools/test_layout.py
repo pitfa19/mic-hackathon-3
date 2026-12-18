@@ -1,5 +1,6 @@
 """Verify the physical layout and the compatibility map without importing any solution."""
 import json
+import re
 from pathlib import Path
 import unicodedata
 import unittest
@@ -25,7 +26,18 @@ class LayoutTests(unittest.TestCase):
             self.assertEqual(path, board.ROOT / new)
             if new.startswith("tasks/"):
                 self.assertIn(new.split("/")[1], board.FOLDERS.values())
-        self.assertEqual(len(names), 2496)
+        self.assertEqual(len(names), 2491)
+
+    def test_access_files_excluded(self):
+        for name in (*self.paths.keys(), *self.paths.values()):
+            self.assertFalse(prepare.PRIVATE.search(Path(name).name), name)
+            self.assertFalse(name.endswith("/d11/files.json"), name)
+
+    def test_brief_urls_exclude_access_tokens(self):
+        for name in ("links.json", "link_status.json", "problems.md"):
+            content = (board.ROOT / "shared/brief" / name).read_text()
+            if re.search(r"(?i)[?&](?:access_token|token|tempauth)=[^\s&]{16,}", content):
+                self.fail(f"Remove embedded access parameters from {name}")
 
     def test_contributions(self):
         for folder in board.INDEX["lovro_dirs"]:

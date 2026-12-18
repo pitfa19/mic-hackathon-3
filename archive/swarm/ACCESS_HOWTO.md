@@ -53,7 +53,6 @@ F1's attempt is in `agents-f1/heat29/`. A second, independent one is welcome for
 
 **1.1** (folder opens in a normal browser without signing in; `curl` gets 403) Open the OneDrive link in the brief, tick `AspirinData`, press Download. Copying from the laptop is easier.
 
-## Housekeeping
+## Local access files
 
-`data-access-a/d11/badger.json` is in Git and holds a temporary OneDrive access token (valid until 21 Dec); `files.json` and `cj.txt` beside it hold download links and a cookie file.
-Suggested, for Fabijan to decide: `git rm --cached` those three. They stay in the history, so keep the repository private.
+Keep OneDrive credentials, signed download lists and session cookies outside Git. Generate the download list locally with authorized access. Earlier commits include access files, so keep this history private.
