@@ -1,5 +1,10 @@
 # Task 1.17 — recorded-result reproduction (scramble test of candidate grain counts on AFM height maps)
 
+[Six-counter solver and calibration source](../solutions/frane-release/) · [Direct scramble test](../solutions/frane-release/scramble_test.py)
+
+The offline replay below requires no additional inputs. The measured-data driver needs the original licensed TIFFs and the original plan files for its historical freeze check. The included Park reader comes from this repository's baseline. The independent scramble test accepts a 2D array and a counter. The reported counts are candidate statistics only.
+
+
 Run from anywhere, no arguments, Python 3.10+ standard library only:
 
 ```

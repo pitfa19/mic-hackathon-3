@@ -6,7 +6,7 @@
 
 Identify individual grains and compare size distributions across three oxide compositions.
 
-[Baseline](../../tasks/1.17/baseline) · [Data](../../tasks/1.17/data) · [Research](../../tasks/1.17/research) · [data-access-a notes](../../shared/data-access-a/BASELINE.md)
+[Baseline](../../tasks/1.17/baseline) · [Solutions](../../tasks/1.17/solutions) · [Data](../../tasks/1.17/data) · [Research](../../tasks/1.17/research) · [data-access-a notes](../../shared/data-access-a/BASELINE.md)
 
 **Local evidence** · No stability wins across nine fields. Grain accuracy remains unknown.
 
