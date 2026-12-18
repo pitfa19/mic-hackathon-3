@@ -1,0 +1,84 @@
+[
+  {
+    "id": 3,
+    "key": "03-IM-10-06",
+    "field": "SearchMap_20250628_230339",
+    "file": "Tile_29474979_35_dyn_s_R2A_10-png_patch_1_0_s_R2A_10_png.rf.4619edd22059029d249331b1c98f8185.jpg",
+    "raw": "assets/tilebac-ULDM-tiles/raw_png/r2a/SearchMap_20250628_230339/Tile_29474979_35.png",
+    "montage": "assets/tilebac-stitched-montage/dynorm_png/r2a/SearchMap_dyn_20250628_230339.png",
+    "ends_raw": [
+      [
+        759.9869433129617,
+        2717.0641825291596
+      ],
+      [
+        802.1899352589984,
+        2694.428830565881
+      ]
+    ],
+    "ends_montage": [
+      [
+        10542.494287699421,
+        7996.715579856507
+      ],
+      [
+        10560.958096675811,
+        7986.812613372573
+      ]
+    ],
+    "arc_raw_px": 47.961030378849266,
+    "arc_nm": 102.06833932482813,
+    "raw_crop_origin": [
+      671,
+      2596
+    ],
+    "raw_crop_width": 220,
+    "montage_crop_origin": [
+      10475,
+      7915
+    ],
+    "montage_crop_width": 154,
+    "adjacent_id": null
+  },
+  {
+    "id": 6,
+    "key": "06-OM-crop",
+    "field": "SearchMap_20250628_230339",
+    "file": "Tile_29474867_27_dyn_s_R2A_10-png_patch_1_1_s_R2A_10_png.rf.6e0891e7cab08a48a865f8438ebf5ae1.jpg",
+    "raw": "assets/tilebac-ULDM-tiles/raw_png/r2a/SearchMap_20250628_230339/Tile_29474867_27.png",
+    "montage": "assets/tilebac-stitched-montage/dynorm_png/r2a/SearchMap_dyn_20250628_230339.png",
+    "ends_raw": [
+      [
+        2051.768068006098,
+        3315.382482477803
+      ],
+      [
+        2056.935823185635,
+        3764.4642220519854
+      ]
+    ],
+    "ends_montage": [
+      [
+        9404.648529752667,
+        6556.479836084039
+      ],
+      [
+        9406.909422643716,
+        6752.953097147743
+      ]
+    ],
+    "arc_raw_px": 456.4678337807132,
+    "arc_nm": 971.432710706432,
+    "raw_crop_origin": [
+      1674,
+      3160
+    ],
+    "raw_crop_width": 760,
+    "montage_crop_origin": [
+      9140,
+      6389
+    ],
+    "montage_crop_width": 532,
+    "adjacent_id": 17
+  }
+]

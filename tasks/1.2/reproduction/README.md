@@ -20,6 +20,7 @@ Use Python 3.11.16 with NumPy 1.26.4, SciPy 1.11.4, scikit-image 0.22.0, pandas 
 echo 'cc497b621a5a376f8034efb9854403f6  Images.zip' | md5sum -c -
 python3 src/inventory.py Images.zip data/archive/Images results/inventory
 python3 -c 'from fillgaps.data import build_frames; build_frames()'
+echo '2698bfc8abbe7e3569e04f2d4d49734bd4e01558e51c1400834115dc00fffad4  results/inventory/frames.csv' | sha256sum -c -
 mkdir hillclimb
 ```
 
@@ -33,14 +34,26 @@ python3 scripts/fit_calibration.py --methods linear bridge2d structured unet --r
 python3 scripts/freeze.py
 ```
 
-Run one of the following checks after selecting the original or newly trained model. The first is a short check at 25% of rows. The second covers all budgets and static masks.
+Run the five calibration checks first. They test measured pixels, access to future data, row counts, interpolation and organizer masks. Then choose the short replay at 25% of rows or the full run across all budgets and static masks. On Linux, increase `--workers` to parallelize the run if memory permits.
 
 ```sh
+python3 -B tests/test_invariants.py
 python3 scripts/reproduce.py --split heldout --out short --workers 1 --only replay --recons linear --policies adaptive uniform --fractions 0.25
 python3 scripts/reproduce.py --split heldout --out full --workers 1
 ```
 
 Use `full/replay_heldout.csv` for scheduling results. Within each sequence, budget, reconstructor and policy, average finite PSNR values, then compare the adaptive mean to the largest fixed mean. The static scores live in a different table.
+
+### Check the full outputs
+
+With the original weights, calibration and software, check both exported tables against the archived SHA-256 digests on Linux.
+
+```sh
+echo '5cbe37fa52d6a245f602c79948c59a93ba0c24d628ec30a6a1318f617706e408  full/static_heldout.csv' | sha256sum -c -
+echo '23ee447c96fb6470bc64e30d04ce6317337f8ca0fbcfde4a2cfb24bafac60e96  full/replay_heldout.csv' | sha256sum -c -
+```
+
+Different hardware or libraries can change floating-point results. If you have the original run directory, use `python3 scripts/compare_runs.py full /path/to/heldout_a` to compare each row and report the largest numerical difference.
 
 ## Verification scope
 

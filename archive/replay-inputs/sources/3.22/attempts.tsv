@@ -1,0 +1,16 @@
+attempt	kind	started_simulator	reason	navigation_utc	arm	planned_nm	achieved_nm	observed_desk	assisted	commands	elapsed_s	wrong_turn	recovery_read	stale_rejected	controller	last_observation	trace
+preview-bootstrap	preflight	False	No navigation. Incognito blank-tab startup failed: libasound.so.2 missing. Initial about:blank URL syntax also rejected.														
+pilot-plus35	development	True	Visible condition timed out: focus-readback	2026-12-17T22:17:57.782226316Z	revised-pilot	35	35.0	True	False	7	215.2	True	False	False	failed	focus-readback	runs/pilot-plus35/actions.jsonl
+interrupted-p1-candidate	infrastructure interruption	True	Batch process terminated by host (143) at approximately five minutes, before final verification.	2026-12-17T22:21:44.214027208Z	candidate	-20	-20.0	True	False	11	290.78	True	True	False	interrupted	coherence-report	runs/interrupted-p1-candidate/actions.jsonl
+interrupted-p2-revised	infrastructure interruption	True	Batch process terminated by host (143) at approximately five minutes, before final verification.	2026-12-17T22:21:48.177404784Z	revised	35	35.0	True	False	9	284.45	True	True	False	interrupted	intensity-before	runs/interrupted-p2-revised/actions.jsonl
+interrupted-p3-candidate	infrastructure interruption	True	Batch process terminated by host (143) at approximately five minutes, before final verification.	2026-12-17T22:21:52.223255004Z	candidate	45	45.0	True	False	8	288.8	True	True	False	interrupted	focus-recovered	runs/interrupted-p3-candidate/actions.jsonl
+p1-candidate	paired	True		2026-12-17T22:27:02.609151225Z	candidate	-20	-20.0	True	False	13	272.22	True	True	True	verified	final-confirmation	runs/p1-candidate/actions.jsonl
+p2-revised	paired	True		2026-12-17T22:27:06.597932213Z	revised	35	35.0	True	False	13	361.73	True	True	True	verified	final-confirmation	runs/p2-revised/actions.jsonl
+p3-candidate	paired	True		2026-12-17T22:27:10.591755846Z	candidate	45	45.0	True	False	13	341.13	True	True	True	verified	final-confirmation	runs/p3-candidate/actions.jsonl
+p1-revised	paired	True		2026-12-17T22:31:36.206528535Z	revised	-20	-20.0	True	False	13	314.97	True	True	True	verified	final-confirmation	runs/p1-revised/actions.jsonl
+p3-revised	paired	True		2026-12-17T22:32:53.187282460Z	revised	45	45.0	True	False	13	375.17	True	True	True	verified	final-confirmation	runs/p3-revised/actions.jsonl
+p2-candidate	paired	True		2026-12-17T22:33:10.198869813Z	candidate	35	35.0	True	False	13	326.72	True	True	True	verified	final-confirmation	runs/p2-candidate/actions.jsonl
+p4-revised	paired	True		2026-12-17T22:36:52.803390550Z	revised	-100	-100.0	True	False	13	362.6	True	True	True	verified	final-confirmation	runs/p4-revised/actions.jsonl
+p5-candidate	paired	True		2026-12-17T22:38:38.291915318Z	candidate	60	60.0	True	False	13	358.37	True	True	True	verified	final-confirmation	runs/p5-candidate/actions.jsonl
+p4-candidate	paired	True		2026-12-17T22:42:57.420860394Z	candidate	-100	-100.0	True	False	13	327.32	True	True	True	verified	final-confirmation	runs/p4-candidate/actions.jsonl
+p5-revised	paired	True		2026-12-17T22:44:37.626534483Z	revised	60	60.0	True	False	14	426.0	True	True	True	verified	final-confirmation	runs/p5-revised/actions.jsonl

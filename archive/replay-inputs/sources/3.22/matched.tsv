@@ -1,0 +1,11 @@
+pair	planned_nm	order	arm	achieved_nm	wrong_seen_in_video	recovered_in_video	stale_rejected	controller	still_nm	still_goals	video_nm	video_goals	video_boxes	still_confirmed	video_confirmed	independent_sequence	success	reviewed_full_sequence	false_completion	commands	elapsed_s	last_observation	reason	attempt
+1	-20	first	candidate	-20.0	True	True	True	verified	-60	2	-60	2	[1, 1]	True	True	True	True	True	False	13	272.22	final-confirmation		p1-candidate
+1	-20	second	revised	-20.0	True	True	True	verified	-60	2	-60	2	[1, 1]	True	True	True	True	True	False	13	314.97	final-confirmation		p1-revised
+2	35	first	revised	35.0	True	True	True	verified	-60	2	-60	2	[1, 1]	True	True	True	True	True	False	13	361.73	final-confirmation		p2-revised
+2	35	second	candidate	35.0	True	True	True	verified	-60	2	-60	2	[1, 1]	True	True	True	True	True	False	13	326.72	final-confirmation		p2-candidate
+3	45	first	candidate	45.0	True	True	True	verified	-60	2	-60	2	[1, 1]	True	True	True	True	True	False	13	341.13	final-confirmation		p3-candidate
+3	45	second	revised	45.0	True	True	True	verified	-60	2	-60	2	[1, 1]	True	True	True	True	True	False	13	375.17	final-confirmation		p3-revised
+4	-100	first	revised	-100.0	True	True	True	verified	-60	2	-60	2	[1, 1]	True	True	True	True	True	False	13	362.6	final-confirmation		p4-revised
+4	-100	second	candidate	-100.0	True	True	True	verified	-60	2	-60	2	[1, 1]	True	True	True	True	True	False	13	327.32	final-confirmation		p4-candidate
+5	60	first	candidate	60.0	True	True	True	verified	-60	2	-60	2	[1, 1]	True	True	True	True	True	False	13	358.37	final-confirmation		p5-candidate
+5	60	second	revised	60.0	False	False	True	verified	-60	2	-60	2	[1, 1]	True	True	False	False	True	False	14	426.0	final-confirmation	Frozen video reader missed +65; supplemental pixel review verified it.	p5-revised

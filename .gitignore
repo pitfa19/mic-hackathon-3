@@ -101,3 +101,6 @@ tasks/1.5/reproduction/run/*/
 !tasks/1.5/reproduction/run/src/
 !tasks/*/reproduction/evidence.csv
 tasks/*/reproduction/**/profile/
+
+# Exact replay inputs for tools/reproduce.py --sources/--models (see REPRODUCIBILITY.md)
+!archive/replay-inputs/**

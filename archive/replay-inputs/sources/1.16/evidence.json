@@ -1,0 +1,210 @@
+{
+  "pattern": 1,
+  "crop_xywh": [
+    90,
+    55,
+    60,
+    48
+  ],
+  "field": "synthetic-stripes",
+  "source_sha256": {
+    "unchanged": "ba66fec2202876b8832d892f75797c31faaec7a68b9c7cad5a35b2820a657068",
+    "extension": "ba66fec2202876b8832d892f75797c31faaec7a68b9c7cad5a35b2820a657068"
+  },
+  "subsets": {
+    "A": {
+      "declaration": {
+        "pattern": 1,
+        "source_manifest_sha256": "a496211ed8b57e0ff28aa28e387f57a3e98a8c80c4ddbcc8198465b1d4e9a901",
+        "frame_ids": {
+          "500v": [
+            1
+          ]
+        },
+        "total_per_field": 1,
+        "fields": {
+          "synthetic-stripes": [
+            112,
+            160
+          ]
+        },
+        "selected_stack_sha256": {
+          "500v/synthetic-stripes.npy": "59f9d8b9ed338181eeab15c676a6268b968cdeb5e1bb90be20aafaf1d2ede4e5"
+        }
+      },
+      "raw_declaration": {
+        "500v": [
+          1
+        ]
+      },
+      "methods": {
+        "unchanged": {
+          "pattern": 1,
+          "frame_ids": {
+            "500v": [
+              1
+            ]
+          },
+          "defects": {
+            "synthetic-stripes": [
+              [
+                120,
+                76
+              ]
+            ]
+          },
+          "fields": {
+            "synthetic-stripes": [
+              112,
+              160
+            ]
+          },
+          "prediction_sha256": "26430578f2103a2c70ab9d0bd7f03a5ece135454fc193b20ecb1920779f3b4fe"
+        },
+        "extension": {
+          "pattern": 1,
+          "frame_ids": {
+            "500v": [
+              1
+            ]
+          },
+          "defects": {
+            "synthetic-stripes": [
+              [
+                120,
+                76
+              ]
+            ]
+          },
+          "fields": {
+            "synthetic-stripes": [
+              112,
+              160
+            ]
+          },
+          "prediction_sha256": "26430578f2103a2c70ab9d0bd7f03a5ece135454fc193b20ecb1920779f3b4fe"
+        }
+      }
+    },
+    "B": {
+      "declaration": {
+        "pattern": 1,
+        "source_manifest_sha256": "a496211ed8b57e0ff28aa28e387f57a3e98a8c80c4ddbcc8198465b1d4e9a901",
+        "frame_ids": {
+          "500v": [
+            3
+          ]
+        },
+        "total_per_field": 1,
+        "fields": {
+          "synthetic-stripes": [
+            112,
+            160
+          ]
+        },
+        "selected_stack_sha256": {
+          "500v/synthetic-stripes.npy": "2db4e7f5cae978d38cb1d01c8c594fa7122faafab16927210b2b7d5aa38e1c8e"
+        }
+      },
+      "raw_declaration": {
+        "500v": [
+          3
+        ]
+      },
+      "methods": {
+        "unchanged": {
+          "pattern": 1,
+          "frame_ids": {
+            "500v": [
+              3
+            ]
+          },
+          "defects": {
+            "synthetic-stripes": [
+              [
+                120,
+                76
+              ]
+            ]
+          },
+          "fields": {
+            "synthetic-stripes": [
+              112,
+              160
+            ]
+          },
+          "prediction_sha256": "07a1e0f1d5368b577797cc88bb7c7bac701f449cd957a6dda65fa40387e3a0b9"
+        },
+        "extension": {
+          "pattern": 1,
+          "frame_ids": {
+            "500v": [
+              3
+            ]
+          },
+          "defects": {
+            "synthetic-stripes": [
+              [
+                120,
+                76
+              ]
+            ]
+          },
+          "fields": {
+            "synthetic-stripes": [
+              112,
+              160
+            ]
+          },
+          "prediction_sha256": "07a1e0f1d5368b577797cc88bb7c7bac701f449cd957a6dda65fa40387e3a0b9"
+        }
+      }
+    }
+  },
+  "comparison_note": "Source archives identical. Packaging rehearsal only.",
+  "display_window": [
+    0.018957374319434166,
+    0.9103105878829957
+  ],
+  "radius_px": 4,
+  "recurrence": {
+    "unchanged": {
+      "synthetic-stripes": {
+        "pairs": [
+          {
+            "a": [
+              120,
+              76
+            ],
+            "b": [
+              120,
+              76
+            ],
+            "distance_px": 0.0
+          }
+        ],
+        "unmatched_a": 0,
+        "unmatched_b": 0
+      }
+    },
+    "extension": {
+      "synthetic-stripes": {
+        "pairs": [
+          {
+            "a": [
+              120,
+              76
+            ],
+            "b": [
+              120,
+              76
+            ],
+            "distance_px": 0.0
+          }
+        ],
+        "unmatched_a": 0,
+        "unmatched_b": 0
+      }
+    }
+  }
+}

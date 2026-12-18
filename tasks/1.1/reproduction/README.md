@@ -42,4 +42,4 @@ The driver compares all three methods on both the common frames and their own se
 
 ## Verification scope
 
-Starting at the trusted integration output reproduced both reflection tables and all six model CIFs byte for byte. The three-way comparison solved 10 distinct tables with 16 seeds per table, reusing identical tables across the two populations. All 64 paired rows matched the original export byte for byte.
+Starting from all 664 original TIFFs reproduced both reflection tables and all six model CIFs byte for byte. The separate three-way comparison solved 10 distinct tables with 16 seeds per table, reusing identical tables across the two populations. All 64 paired rows matched the original export byte for byte.
