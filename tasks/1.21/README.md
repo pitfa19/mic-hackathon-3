@@ -26,6 +26,10 @@ The SKKU brief asks for reproducible phase maps and ferrite and martensite area 
 
 [Checkout requirements](../../REPRODUCIBILITY.md#task-1-21) · [Submission checklist](../../SUBMISSION.md)
 
+From the repository root run `python3 -B tools/reproduce.py 1.21 --details`. [Replay files and scope](reproduction/)
+
+**Original run notes**
+
 On Slavica verify steel-1.21-slavica.tar.gz with its SHA-256 file in steel-phase-segmentation. A clean extraction reproduced all 54 frozen B0 and B2 maps. Follow wave1/slavica/REPORT.md and the bundled replay commands.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.21 /absolute/new/folder`. External inputs are separate.

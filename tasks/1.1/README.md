@@ -26,6 +26,10 @@ Karla contains all 666 entries in the saved OneDrive inventory: 664 TIFFs, datai
 
 [Checkout requirements](../../REPRODUCIBILITY.md#task-1-1) · [Submission checklist](../../SUBMISSION.md)
 
+From the repository root run `python3 -B tools/reproduce.py 1.1 --details`. [Replay files and scope](reproduction/)
+
+**Original run notes**
+
 On Karla run ./replay.sh runs/NAME in the aspirin-recovery run directory. The frozen package includes both axis settings, per-frame status, merged intensities and the post-freeze reference comparison.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.1 /absolute/new/folder`. External inputs are separate.

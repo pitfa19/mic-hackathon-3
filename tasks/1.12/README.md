@@ -26,6 +26,10 @@ The official Google Drive listing and the two Karla raw directories matched on a
 
 [Checkout requirements](../../REPRODUCIBILITY.md#task-1-12) · [Submission checklist](../../SUBMISSION.md)
 
+From the repository root run `python3 -B tools/reproduce.py 1.12 --details`. [Replay files and scope](reproduction/)
+
+**Original run notes**
+
 On Karla use restart/README.md in silicon-scan-quality and results/REPORT.md for all-scan scores, 35 pair records, 880 usable signal records, exposure and verifier details. The first review and scan-derived images are private.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.12 /absolute/new/folder`. External inputs are separate.

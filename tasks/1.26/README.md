@@ -26,6 +26,10 @@ The organizer asks about differences in attachment behavior from tracking data. 
 
 [Checkout requirements](../../REPRODUCIBILITY.md#task-1-26) · [Submission checklist](../../SUBMISSION.md)
 
+From the repository root run `python3 -B tools/reproduce.py 1.26 --details`. [Replay files and scope](results/score-check/)
+
+**Original run notes**
+
 On Karla, open reporting/REPORT.md in the aggregate-score-audit project for frozen inputs, rounding bounds, fixtures, checker output and replay commands. The earlier repository arithmetic check remains in results/score-check/.
 
 ## Next decision

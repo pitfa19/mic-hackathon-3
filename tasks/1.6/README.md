@@ -26,6 +26,10 @@ All four organizer archives on Karla passed the publisher MD5 checks, including 
 
 [Checkout requirements](../../REPRODUCIBILITY.md#task-1-6) · [Submission checklist](../../SUBMISSION.md)
 
+From the repository root run `python3 -B tools/reproduce.py 1.6 --details`. [Replay files and scope](reproduction/)
+
+**Original run notes**
+
 In the private Karla followup-297bee64-tomogram-placement project see METHODS.md for physical conventions and replay, results.csv for the 14 scans, and FIRST_REVIEW.md for the TS006 alternatives. The multiscale-registration project retains the original bundle.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.6 /absolute/new/folder`. External inputs are separate.

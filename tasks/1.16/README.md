@@ -26,6 +26,10 @@ The authenticated portal releases six 500 V and five 1 kV frames per Pattern 1 f
 
 [Checkout requirements](../../REPRODUCIBILITY.md#task-1-16) · [Submission checklist](../../SUBMISSION.md)
 
+From the repository root run `python3 -B tools/reproduce.py 1.16 --details`. [Replay files and scope](reproduction/)
+
+**Original run notes**
+
 Run `python3 spare_pattern1_v1.py --inputs inputs.json --output prediction.zip` on the Pattern 1 frames from the portal. It needs only NumPy. The older synthetic example is spare16.py. The archived comparator at local packaging commit 26d8e44 reproduced the organizer synthetic center [120, 76] using slot 1 and separately slot 3. Its relationship to submission 25 is unverified.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.16 /absolute/new/folder`. External inputs are separate.

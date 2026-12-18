@@ -26,6 +26,10 @@ Karla holds all 15 organizer files from UW Zenodo 24968106. Use the UW helpers a
 
 [Checkout requirements](../../REPRODUCIBILITY.md#task-1-5) · [Submission checklist](../../SUBMISSION.md)
 
+From the repository root run `python3 -B tools/reproduce.py 1.5 --details`. [Replay files and scope](reproduction/)
+
+**Original run notes**
+
 Follow review_run.sh and FINDINGS.md in the Karla pl-brightness-review-20261217T1640Z run. From all 15 organizer files, run stages 01–07 followed by 11, 10, 08 and 09. The fresh run matched 167 arrays, seven JSON reports, 12 deliverables and seven figures. run_all.sh alone omits required stages.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.5 /absolute/new/folder`. External inputs are separate.

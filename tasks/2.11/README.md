@@ -26,6 +26,10 @@ The organizer’s scientific task concerns single-bond kinetics from particle di
 
 [Checkout requirements](../../REPRODUCIBILITY.md#task-2-11) · [Submission checklist](../../SUBMISSION.md)
 
+From the repository root run `python3 -B tools/reproduce.py 2.11 --details`. [Replay files and scope](results/score-check/)
+
+**Original run notes**
+
 In the Karla pooled-arithmetic-audit project, see reporting/REPORT.md, reporting/replay_check.py and reporting/reviewer/REVIEW.md. The Karla snapshot lacked the historical checker. The new checker used the preserved printed table. Hillclimb verified four of four rows twice. The reviewer passed three replay runs and both implementations passed seven arithmetic fixtures. The earlier repository checker remains linked below.
 
 ## Next decision

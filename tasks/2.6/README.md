@@ -26,6 +26,10 @@ Both organizer notebooks were recovered, including the spatiotemporal extension.
 
 [Checkout requirements](../../REPRODUCIBILITY.md#task-2-6) · [Submission checklist](../../SUBMISSION.md)
 
+From the repository root run `python3 -B tools/reproduce.py 2.6 --details`. [Replay files and scope](reproduction/)
+
+**Original run notes**
+
 In the Karla physical-regime-descriptors project, follow run/README.md. The final report is run/REPORT.md and the matched-image review is run/results/FIRST_REVIEW.md. Independent implementations reproduced all 688 checked image decisions. Hillclimb returned identical scores on repeat runs.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 2.6 /absolute/new/folder`. External inputs are separate.

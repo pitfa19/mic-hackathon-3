@@ -26,6 +26,10 @@ The organizer supplies PZT time series CC, DD and HH, a PFM analysis notebook, r
 
 [Checkout requirements](../../REPRODUCIBILITY.md#task-2-1) · [Submission checklist](../../SUBMISSION.md)
 
+From the repository root run `python3 -B tools/reproduce.py 2.1 --details`. [Replay files and scope](reproduction/)
+
+**Original run notes**
+
 In the Karla ferroelectric-domain-motion project, follow native-run/README.md. A clean CPU rebuild reproduced the scientific tables and figures. The first review and spatial comparison are under native-run/outputs.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 2.1 /absolute/new/folder`. External inputs are separate.

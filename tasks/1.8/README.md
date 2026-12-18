@@ -26,6 +26,10 @@ Karla holds the extracted 169-image SEM dataset with four masks per image, index
 
 [Checkout requirements](../../REPRODUCIBILITY.md#task-1-8) · [Submission checklist](../../SUBMISSION.md)
 
+From the repository root run `python3 -B tools/reproduce.py 1.8 --details`. [Replay files and scope](reproduction/)
+
+**Original run notes**
+
 In the Karla followup-297bee64-volume-mask-ranking project, follow REPLAY.md. REPORT.md records all three datasets and FIRST_REVIEW.md explains the original inversion. Exported ranks for all 1,252 masks survived two order shuffles and 12 original Hillclimb checks reproduced.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.8 /absolute/new/folder`. External inputs are separate.

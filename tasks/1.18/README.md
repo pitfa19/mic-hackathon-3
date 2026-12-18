@@ -26,6 +26,10 @@ All eight Zenodo files passed published size and MD5 checks. The Wei HDF5 matche
 
 [Checkout requirements](../../REPRODUCIBILITY.md#task-1-18) · [Submission checklist](../../SUBMISSION.md)
 
+From the repository root run `python3 -B tools/reproduce.py 1.18 --details`. [Replay files and scope](reproduction/)
+
+**Original run notes**
+
 In the private Karla followup-297bee64-denoising-false-columns directory see README.md, REPORT.md, FIRST_REVIEW.md and results/per-acquisition-replay.csv. Fresh inference reproduced coordinates, ranks and counts on all 6,104 images. A separate recount verified the matched-workload comparison. Earlier image-confidence results are in trustworthy-atoms.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.18 /absolute/new/folder`. External inputs are separate.

@@ -26,6 +26,10 @@ All 16,743 release paths passed checksum verification on Karla, including 44 mod
 
 [Checkout requirements](../../REPRODUCIBILITY.md#task-1-19) · [Submission checklist](../../SUBMISSION.md)
 
+From the repository root run `python3 -B tools/reproduce.py 1.19 --details`. [Replay files and scope](reproduction/)
+
+**Original run notes**
+
 On Karla use REPLAY.md in tilebac-membranes. REPORT.md gives counts, traced lengths, exclusions and uncertainties. review/independent/report.md documents the fourth-field replay. Run artifacts and scan-derived overlays remain private on Karla.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.19 /absolute/new/folder`. External inputs are separate.

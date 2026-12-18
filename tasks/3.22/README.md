@@ -26,6 +26,10 @@ The public UCF TEM twin and its normal operator controls are the input. The orga
 
 [Checkout requirements](../../REPRODUCIBILITY.md#task-3-22) · [Submission checklist](../../SUBMISSION.md)
 
+From the repository root run `python3 -B tools/reproduce.py 3.22 --details`. [Replay files and scope](reproduction/)
+
+**Original run notes**
+
 In the private Karla followup-297bee64-virtual-tem-repeatability directory use RUN.md. REPORT.md, matched.tsv, attempts.tsv and gold-demo.mp4 record the paired outcomes. FIRST_REVIEW.md documents the old panel-reading error, the revised reader and the developmental timeout.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.22 /absolute/new/folder`. External inputs are separate.

@@ -26,6 +26,10 @@ The organizers point to 107 WSe₂ images and bounding boxes from EMSeek, with s
 
 [Checkout requirements](../../REPRODUCIBILITY.md#task-1-25) · [Submission checklist](../../SUBMISSION.md)
 
+From the repository root run `python3 -B tools/reproduce.py 1.25 --details`. [Replay files and scope](reproduction/)
+
+**Original run notes**
+
 In the Slavica sparse-stem-detection project, open slavica/RESULTS.md and the executed slavica/comparison.ipynb. The sparse-stem-results.tar.gz bundle contains masks, predictions and timings. Independent replay verified all 2,400 outputs, Hillclimb reproduced the 10% scores, and all 543 transferred files passed their final hash check.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.25 /absolute/new/folder`. External inputs are separate.

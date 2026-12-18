@@ -26,6 +26,10 @@ The linked Drive lists one training archive. The mini and Karla have the 1,000 b
 
 [Checkout requirements](../../REPRODUCIBILITY.md#task-1-20) · [Submission checklist](../../SUBMISSION.md)
 
+From the repository root run `python3 -B tools/reproduce.py 1.20 --details`. [Replay files and scope](reproduction/)
+
+**Original run notes**
+
 Use RESULTS.md in the mini run se-bias-20261217T164050Z and REVIEW.md in its sibling independent review directory. Replay includes matches, three spacing classes, directed site errors and grouped intervals.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.20 /absolute/new/folder`. External inputs are separate.

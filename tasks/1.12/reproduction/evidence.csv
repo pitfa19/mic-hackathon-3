@@ -1,0 +1,8 @@
+condition,scans,frozen,candidate
+blurnoise1,40,40,0
+blurnoise2,40,40,0
+sweep0.005,40,40,0
+sweep0.01,40,40,0
+sweep0.02,40,40,0
+sweep0.04,40,40,0
+sweep0.08,40,36,0

@@ -26,6 +26,10 @@ Cascade Hunters supplies 86 theoretical templates, QMC references, an open IPT s
 
 [Checkout requirements](../../REPRODUCIBILITY.md#task-2-3) · [Submission checklist](../../SUBMISSION.md)
 
+From the repository root run `python3 -B tools/reproduce.py 2.3 --details`. [Replay files and scope](reproduction/)
+
+**Original run notes**
+
 In the Karla graphene-spectra project follow run/README.md. Independent replay reproduced all 240 rows of run/results/predictions.csv including uncertainties, byte for byte. See run/results/replay_receipt.json and run/REPORT.md.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 2.3 /absolute/new/folder`. External inputs are separate.

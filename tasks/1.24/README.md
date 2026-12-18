@@ -26,6 +26,10 @@ All four UC Merced sweeps, 328 native IBWs and 328 rendered references verified 
 
 [Checkout requirements](../../REPRODUCIBILITY.md#task-1-24) · [Submission checklist](../../SUBMISSION.md)
 
+From the repository root run `python3 -B tools/reproduce.py 1.24 --details`. [Replay files and scope](reproduction/)
+
+**Original run notes**
+
 Use wave1/REPORT.md, results/per-sweep-iv.csv and provenance/replay.log in the Karla mos2-defect-tracking project. Frozen assignment achieved 0.090205 nA on the historical 45 paired readings, versus 0.091690 nA with automatic anchors.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.24 /absolute/new/folder`. External inputs are separate.

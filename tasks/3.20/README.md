@@ -26,6 +26,10 @@ The public DL4EM starter supplies a simulator with known truth, a Fourier baseli
 
 [Checkout requirements](../../REPRODUCIBILITY.md#task-3-20) · [Submission checklist](../../SUBMISSION.md)
 
+From the repository root run `python3 -B tools/reproduce.py 3.20 --details`. [Replay files and scope](reproduction/)
+
+**Original run notes**
+
 In the Karla holography-acquisition-review project, open run/RESULTS.md and run/Acquisition review.ipynb. Independent replay reproduced 905 simulator stopping decisions and 20 experimental split comparisons. All 18 files from the three releases passed checksum verification.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 3.20 /absolute/new/folder`. External inputs are separate.

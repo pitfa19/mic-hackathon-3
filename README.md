@@ -20,9 +20,11 @@ Progress tracks team work. A completed analysis can have a negative result, depe
 
 ## Reproduce a result
 
-From the repository root with Python 3.10 or later, try this offline example. It recalculates focus and corrector scores from saved episodes. The final line reports the paired comparison.
+Use Python 3.10 or later at the repository root. The first command shows five comparisons. The second checks all 22 of Fabijan’s recorded results offline. The third replays Lovro’s focus and corrector scores.
 
 ```sh
+python3 -B tools/reproduce.py 1.1 1.8 1.2 2.3 3.22 --details
+python3 -B tools/reproduce.py --all
 python3 -B tasks/3.8/research/replay-1217/check.py
 ```
 

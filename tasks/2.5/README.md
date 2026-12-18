@@ -26,6 +26,10 @@ Slavica retained, hashed and decoded all 13,600 listed NeXus patches across 17 s
 
 [Checkout requirements](../../REPRODUCIBILITY.md#task-2-5) · [Submission checklist](../../SUBMISSION.md)
 
+From the repository root run `python3 -B tools/reproduce.py 2.5 --details`. [Replay files and scope](reproduction/)
+
+**Original run notes**
+
 In the Slavica atomic-tem-generation project, open runs/20261217T184636Z/REPORT.md, generator.zip, metrics/comparison.csv and source/intake.csv under the same run. Independent reconstruction from the original files reproduced all 510 frozen outputs. Hillclimb confirmed both replay scores.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 2.5 /absolute/new/folder`. External inputs are separate.

@@ -13,6 +13,7 @@ else:
     import prepare
 
 ROOT = Path(__file__).resolve().parents[1]
+REPLAYS = json.loads((ROOT / "tools/replays.json").read_text())
 GH = "https://github.com/pitfa19/mic-hackathon-3"
 ARCH = "archive/swarm/karla-reports"
 TRACKS = ("Data analysis & reconstruction", "Physics discovery", "Active experiment")
@@ -266,7 +267,12 @@ def task_page(x, ref):
            f"**{state(x)}** · [{owner}](../../team/{owner.upper()}.md) · {x['priority']} · {x['effort']} effort · {STATUS[x['evidence']]}", "",
            x["goal"], "", *([code_links(t, ref), ""] if t not in HOLD else []), f"**Local evidence** · {x['best']}", "", x["findings"], "", review_summary(ref, x), "",
            "## Scoring", "", x["scoring"], "", "## Data and access", "", x["data"], "",
-           "## Reproduction", "", f"[Checkout requirements](../../REPRODUCIBILITY.md#task-{t.replace('.', '-')}) · [Submission checklist](../../SUBMISSION.md)", "", x["reproduce"], ""]
+           "## Reproduction", "", f"[Checkout requirements](../../REPRODUCIBILITY.md#task-{t.replace('.', '-')}) · [Submission checklist](../../SUBMISSION.md)", ""]
+    if t in REPLAYS:
+        target = "reproduction/" if "records" in REPLAYS[t] else "results/score-check/"
+        out += [f"From the repository root run `python3 -B tools/reproduce.py {t} --details`. "
+                f"[Replay files and scope]({target})", "", "**Original run notes**", ""]
+    out += [x["reproduce"], ""]
     if t not in HOLD and t not in prepare.HOLD:
         out += ["Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) "
                 f"with `python3 tools/prepare.py {t} /absolute/new/folder`. External inputs are separate.", ""]
@@ -376,9 +382,10 @@ def board(tasks, rows):
                   dashboard(tasks, rows)[0], "",
                   "Progress tracks team work. A completed analysis can have a negative result, depend on external files or still need submission.", "",
                   "## Reproduce a result", "",
-                  "From the repository root with Python 3.10 or later, try this offline example. It recalculates focus and corrector "
-                  "scores from saved episodes. The final line reports the paired comparison.", "",
-                  "```sh", "python3 -B tasks/3.8/research/replay-1217/check.py", "```", "",
+                  "Use Python 3.10 or later at the repository root. The first command shows five comparisons. "
+                  "The second checks all 22 of Fabijan’s recorded results offline. The third replays Lovro’s focus and corrector scores.", "",
+                  "```sh", "python3 -B tools/reproduce.py 1.1 1.8 1.2 2.3 3.22 --details",
+                  "python3 -B tools/reproduce.py --all", "python3 -B tasks/3.8/research/replay-1217/check.py", "```", "",
                   "Check the [task-by-task audit](REPRODUCIBILITY.md) before attempting a full run. "
                   "Some experiments need separate data, weights, simulator versions or run packages. "
                   "The [source guide](SOURCES.md) explains older paths and the archive.", "",

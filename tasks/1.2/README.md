@@ -26,6 +26,10 @@ Karla holds the complete organizer release, 590 image entries in Zenodo 24306933
 
 [Checkout requirements](../../REPRODUCIBILITY.md#task-1-2) · [Submission checklist](../../SUBMISSION.md)
 
+From the repository root run `python3 -B tools/reproduce.py 1.2 --details`. [Replay files and scope](reproduction/)
+
+**Original run notes**
+
 In the Karla sicm-fill-the-gaps project, follow README.md and review/final/REVIEW.md. runs/final/compare_heldout_a_b.txt reports exact agreement between two runs on 23,072 replay rows and 8,712 static rows. The archived 590-image baseline reproduced at 37.88 dB.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.2 /absolute/new/folder`. External inputs are separate.

@@ -80,3 +80,24 @@ tasks/*/data/local/
 !tasks/*/submission/paper/figures/*.png
 tasks/*/submission/video/build/
 tasks/*/submission/video/clips/
+
+# Allow the reviewed replay sources and small tables. Never collect run outputs,
+# local datasets, third-party checkouts or browser profiles with a broad add.
+tasks/*/reproduction/*/
+!tasks/*/reproduction/asprec/
+!tasks/*/reproduction/solve/
+!tasks/*/reproduction/comparison/
+!tasks/*/reproduction/code/
+!tasks/*/reproduction/scripts/
+!tasks/*/reproduction/analysis/
+!tasks/*/reproduction/fillgaps/
+!tasks/*/reproduction/src/
+!tasks/*/reproduction/tests/
+!tasks/*/reproduction/restart/
+!tasks/*/reproduction/model/
+!tasks/*/reproduction/source/
+!tasks/1.5/reproduction/run/
+tasks/1.5/reproduction/run/*/
+!tasks/1.5/reproduction/run/src/
+!tasks/*/reproduction/evidence.csv
+tasks/*/reproduction/**/profile/

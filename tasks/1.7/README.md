@@ -26,6 +26,10 @@ All six organizer ZIPs from Zenodo 25072419, 25104872 and 25104929 are present o
 
 [Checkout requirements](../../REPRODUCIBILITY.md#task-1-7) · [Submission checklist](../../SUBMISSION.md)
 
+From the repository root run `python3 -B tools/reproduce.py 1.7 --details`. [Replay files and scope](reproduction/)
+
+**Original run notes**
+
 Follow REPLAY.md in the cross-modal-registration project on Karla. The final audit checked 251 proposal and control scores on both grids, all transforms and 50 registered views. Frozen score tables and the audit receipt are linked in the evidence record.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 1.7 /absolute/new/folder`. External inputs are separate.
