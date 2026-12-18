@@ -16,8 +16,9 @@ smoothing, and a stack that covers the measured relief.
 """
 import time
 import numpy as np
+import cv2
 from scipy import ndimage as ndi
-from mlm3.sem import grab
+from mlm3.sem import grab, image_angle_deg
 from dff import focus_measure, depth
 from spheres import fuse, segment, disks, render
 
@@ -33,10 +34,28 @@ def global_sharp(im):
     return float(np.clip(g[(k > 0.08) & (k < 0.35)] - floor, 0, None).sum() / max(g[(k > 0.01) & (k < 0.06)].sum(), 1e-12))
 
 
+def sharp_offset(st, hs, z, lo=-12.0, hi=12.0, step=0.25):
+    """Offset c (um) between a height map z and the WD scale of a focus stack (frames st at heights hs): the c that
+    makes the frame nearest z + c the sharpest on average (local Laplacian energy, log), on a 2x-binned grid."""
+    F = []
+    for f in st:
+        g = f.astype(np.float32).reshape(f.shape[0] // 2, 2, f.shape[1] // 2, 2).mean((1, 3))
+        g = cv2.GaussianBlur(g, (0, 0), 1.0)
+        F.append(np.log(cv2.blur(cv2.Laplacian(g, cv2.CV_32F) ** 2, (15, 15)) + 1e-3))
+    F = np.array(F); F -= F.max(0, keepdims=True)
+    zz = z.reshape(z.shape[0] // 2, 2, z.shape[1] // 2, 2).mean((1, 3))
+    cs = np.arange(lo, hi + 1e-9, step); sc = []
+    for c in cs:
+        k = np.abs((zz + c)[None] - np.asarray(hs)[:, None, None]).argmin(0)
+        sc.append(float(np.take_along_axis(F, k[None], 0).mean()))
+    return float(cs[int(np.argmax(sc))])
+
+
 class S2Tool:
     def __init__(self, twin, task_cfg, dof_um, log=print, rate=3, step_frac=0.4):
         self.tw, self.T, self.dof, self.log, self.rate, self.step_frac = twin, task_cfg, dof_um, log, rate, step_frac
         self.px_um = FIELD_MM * 1e-3 / task_cfg["mag"] / 2048 * 1e6
+        self.phi = image_angle_deg(twin)                   # image axes -> stage axes (deg), for the tilt stereo
 
     def frame(self, wd, store="2048 * 1536", rate=None):
         self.tw.Set("DP_IMAGE_STORE", store); self.tw.Execute("CMD_SCANRATE%d" % (self.rate if rate is None else rate))
@@ -112,3 +131,81 @@ class S2Tool:
         height = ndi.median_filter(hs_, 9)
         idx = np.abs(height[..., None] - hs[None, None, :]).argmin(-1)
         return dict(height_um=height, focus_wd_m=wds[idx], image=np.take_along_axis(st, idx[None], 0)[0], n_frames=len(hs))
+
+    # ------------------------------------------------------------------ paper, second method: tilt stereo + network
+    def run_paper_stereo(self, WD0, task, tilts=(8.0, -4.0), model=None, offset="dff", refine=True, step_dof=0.8):
+        """Silk paper from a stage-tilt stereo pair, not from focus. The field of S2 sits at the tilt pivot, so a
+        point at height z moves by z tan T on the rectified pair (stereo.py): semi-global matching gives the heights
+        of the fibre edges; a small U-Net trained on practice seeds (paper_net.py, seeds 101+) fills the smooth fibre
+        tops (cylinders) and the textureless tape; a second, shallow U-Net at full resolution (paper_refine.py)
+        sharpens the steps at the fibre silhouettes. Then frames at tilt 0 every ``step_dof`` DOF over the relief
+        (the last grab is the task field); every pixel takes the frame nearest its height. The read-back offset of
+        the WD is measured by depth from focus on those frames (a median over the field)."""
+        import torch
+        from paper_feat import task_features, PREP, ZSCALE
+        from paper_net import UNet, predict
+        T = self.T
+        self.tw.Set("AP_MAG", T["mag"]); self.tw.Execute("CMD_SCANRATE%d" % self.rate)
+        _, sx, sy, sz, _, _, _ = self.tw.GetStagePosition()
+        P = PREP[task]
+        hts_t = (30.0,) if not P["fuse"] else (10.0, 30.0, 50.0)
+        tstore = "2048 * 1536" if P["pre_t"] == 1 else "1024 * 768"
+        tilted = {}
+        for tl in tilts:
+            self.tw.MoveStage(sx, sy, sz, tl, 0.0)
+            tilted[tl] = [self.frame(WD0 - h * 1e-6, tstore) for h in hts_t]
+        self.tw.MoveStage(sx, sy, sz, 0.0, 0.0)
+        frames, hs = {}, []
+        for h in hts_t:
+            frames[h] = self.frame(WD0 - h * 1e-6)
+        hl = sorted(frames)
+        extra = {}
+        feat = task_features(task, [frames[h] for h in hl], hl, tilted, hts_t, self.phi, self.px_um, extra=extra)
+        dev = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
+        if model is None:
+            from pathlib import Path
+            model = UNet(feat.shape[0]).to(dev)
+            model.load_state_dict(torch.load(Path(__file__).resolve().parent / f"paper_unet_{task}.pt", map_location=dev))
+        z = predict(model, feat, dev) * ZSCALE
+        # absolute level from the stereo heights (z from the stub surface): median over the matched pixels
+        zs = np.concatenate([feat[1 + 2 * k][feat[2 + 2 * k] > 0.9] for k in range(len(tilts))]) * ZSCALE
+        zn = np.concatenate([z[feat[2 + 2 * k] > 0.9] for k in range(len(tilts))])
+        z = z + float(np.median(zs - zn))
+        H, W = frames[hl[0]].shape
+        zf = cv2.resize(z.astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR)
+        from pathlib import Path
+        fr = Path(__file__).resolve().parent / f"paper_refine_{task}.pt"
+        if refine and fr.exists():                     # second stage at full resolution (fibre silhouettes)
+            from paper_feat import refine_inputs
+            from paper_refine import Refine
+            r_in = refine_inputs(extra["image"], z, extra["stereo"])
+            rm = Refine(r_in.shape[0]).to(dev); rm.load_state_dict(torch.load(fr, map_location=dev))
+            zf = (predict(rm, r_in, dev) * ZSCALE).astype(np.float32)
+            zf += float(np.median(zs - np.concatenate([cv2.resize(zf, (z.shape[1], z.shape[0]), interpolation=cv2.INTER_AREA)[feat[2 + 2 * k] > 0.9] for k in range(len(tilts))])))
+        # frames over the relief, step ~0.8 DOF (the read-back offset is a few um: margin)
+        step = step_dof * self.dof
+        lo, hi = np.percentile(zf, 0.2) - 4.0, np.percentile(zf, 99.8) + 4.0
+        need = list(np.arange(lo + 0.5 * step, hi - 0.5 * step + 1e-9, step)) or [0.5 * (lo + hi)]
+        if hi - (need[-1] + 0.5 * step) > 0: need.append(need[-1] + step)
+        for h in need:
+            if min(abs(h - g) for g in frames) > 0.3 * step:
+                frames[float(h)] = self.frame(WD0 - h * 1e-6)
+        # every grab since the stage came back to tilt 0 is of the task field: the last one is scored
+        hs = np.array(sorted(frames)); st = np.array([frames[h] for h in hs])
+        cs = dict(none=0.0)
+        if len(hs) >= 3:
+            cs["sharp"] = sharp_offset(st, hs, zf)
+            wds = WD0 - hs * 1e-6; o = np.argsort(wds)
+            wd, k, conf = depth(st[o], wds[o], 1.0, 31, "gauss")
+            hd = -(wd - WD0) * 1e6
+            inside = (k > 0) & (k < len(hs) - 1) & (conf > np.percentile(conf, 50))
+            if inside.sum() > 1000:
+                cs["dff"] = float(np.median((hd - zf)[inside]))
+        c = cs.get(offset, 0.0)
+        wds = WD0 - hs * 1e-6
+        alt = {n: wds[np.abs((zf + v)[..., None] - hs[None, None, :]).argmin(-1)] for n, v in cs.items()}
+        idx = np.abs((zf + c)[..., None] - hs[None, None, :]).argmin(-1)
+        self.log("paper stereo: %d tilt-0 frames %.1f..%.1f um, offsets %s (used %s)" % (
+            len(hs), hs[0], hs[-1], " ".join("%s %.2f" % kv for kv in cs.items()), offset))
+        return dict(height_um=zf, focus_wd_m=wds[idx], image=np.take_along_axis(st, idx[None], 0)[0],
+                    n_frames=len(hs) + sum(len(v) for v in tilted.values()), offset_um=c, focus_alt=alt)

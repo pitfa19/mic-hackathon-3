@@ -9,7 +9,7 @@ Usage (from gyms-data/): .venv/bin/python scripts_local/sem_search.py 128 [coord
 """
 import sys, time
 import numpy as np, cv2
-REPO = "/Users/fabijanpitlovic/Documents/mic-hackathon-3/gyms-data/SEM-FASTGym"
+REPO = str(__import__("pathlib").Path(__file__).resolve().parent.parent / "ext" / "SEM-FASTGym")
 sys.path.insert(0, REPO)
 from sem_fastgym import evaluate_controller
 ROOT = REPO + "/data/sem_fastgym_v1"; VOLS = ["vol_01", "vol_02", "vol_05", "vol_09"]
