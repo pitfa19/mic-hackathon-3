@@ -4,6 +4,14 @@
 
 **Deadline** Thursday 17 December 2026 at 23:59 EST, Friday 18 December at 05:59 in Zagreb. Submit once per team per challenge. Combine multiple solutions to the same challenge. A specialist leaderboard entry alone does not enter the global competition.
 
+## Confirmed submissions
+
+Check this table and the team tracker before opening Tally. Keep confirmation IDs private.
+
+| Task | Submitted by | Confirmed in Zagreb | Status |
+|---|---|---|---|
+| [2.10 · Thermal drift](tasks/2.10/submission/submission.json) | Frane | 18 Dec 2026, 05:40 | Submitted · do not resubmit |
+
 ## Before opening the form
 
 1. Open the numbered task. Check **Delivery requirements** and the organizer brief. Agree who will submit and check for an existing receipt.

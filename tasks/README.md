@@ -52,7 +52,7 @@ Open a task for its instructions or the evidence link for its results. Replayed 
 | [2.7 Simulate AFM scanning](../tasks/2.7/) | Frane | Paused | [Negative](../tasks/2.7/RESULTS.md) | P1 · medium | 0/30 paired simulations passed both criteria. Correcting force worsened height error on 29 pairs. |
 | [2.8 Recover crystals from STEM](../tasks/2.8/) | Lovro | Done | [Baseline](../tasks/2.8/RESULTS.md) | P2 · high | Formula-grouped training split, 620 held-out rows. Mean lattice length error fell from 0.438 to 0.373 Å. Tight matches fell from 190 to 94. On Lovro's formula-grouped dev split (638 rows), the learned ranker got 172 tight matches (27.0%) against 155 for formula fusion, +17 with a paired interval of [1, 33]. |
 | [2.9 Laser pulse heating in TEM](../tasks/2.9/) | Frane | Paused | [Preliminary](../tasks/2.9/RESULTS.md) | P1 · medium | Frane’s model predicts MoSe₂ medians of 605 K at 10 ms and 536 K at 300 µs, both at 9.2 mW. |
-| [2.10 Simulate thermal drift in AFM](../tasks/2.10/) | Frane | In progress | [Replayed gain](../tasks/2.10/RESULTS.md) | P0 · medium | Two-lag estimator cut synthetic rescan error from 1.399 to 0.287 nm on power programme B. |
+| [2.10 Simulate thermal drift in AFM](../tasks/2.10/) | Frane | Done | [Replayed gain](../tasks/2.10/RESULTS.md) | P0 · medium | Two-lag estimator cut synthetic rescan error from 1.399 to 0.287 nm on power programme B. |
 | [2.11 Single-bond kinetics](../tasks/2.11/) | Fabijan | Done | [Preliminary](../tasks/2.11/RESULTS.md) | P2 · low | Independent replay confirmed all four printed pooled changes. Row 03 gained 9.299 percentage points over the refitted rolling control (reported as 9.30), or 9.095 points with equal movie weights. |
 
 <a id="track-3"></a>

@@ -14,7 +14,7 @@ Each numbered folder contains the task brief, scoring rule, data requirements an
 
 [Fabijan](team/FABIJAN.md) · [Frane](team/FRANE.md) · [Lovro](team/LOVRO.md)
 
-![Team 32 done, 10 in progress, 5 reviewed, 6 open, 9 waiting. Fabijan 21 done, 0 in progress, 0 reviewed, 1 open, 0 waiting. Frane 0 done, 10 in progress, 2 reviewed, 4 open, 4 waiting. Lovro 11 done, 0 in progress, 3 reviewed, 1 open, 5 waiting](team/progress.svg)
+![Team 33 done, 9 in progress, 5 reviewed, 6 open, 9 waiting. Fabijan 21 done, 0 in progress, 0 reviewed, 1 open, 0 waiting. Frane 1 done, 9 in progress, 2 reviewed, 4 open, 4 waiting. Lovro 11 done, 0 in progress, 3 reviewed, 1 open, 5 waiting](team/progress.svg)
 
 Progress tracks team work. A completed analysis can have a negative result, depend on external files or still need submission.
 
