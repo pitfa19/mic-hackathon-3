@@ -1,0 +1,20 @@
+{
+  "problem_number": "3.16",
+  "title": "Checking AFM Tip Locations with Extra Contacts",
+  "description": "The offline replay reused 27 targets from one scan, with 200 searches per condition. Outside the search area, 0, 3 and 8 requested checks yielded 109, 13 and 1 wrong declarations. Three checks missed the cap of 12.",
+  "modality_tags": [
+    "SPM/AFM",
+    "Student team",
+    "Claude API credits"
+  ],
+  "keywords": [],
+  "links": {
+    "repo": "https://github.com/pitfa19/mic-hackathon-3/tree/90cb294c857f33314dc136cde728b26b919ce823/tasks/3.16/reproduction",
+    "video": "https://drive.google.com/file/d/1XJS3FufZnWEVI6zHh9ULzJYR8qdpVZs1/view",
+    "paper": "https://drive.google.com/file/d/1InUZ38x9G1xPaMZJ4KUVQfP4J_DjcxU0/view"
+  },
+  "results_commit": "90cb294c857f33314dc136cde728b26b919ce823",
+  "status": "submitted",
+  "submitted_by": "Frane",
+  "submitted_at": "2026-12-18T06:03:04+01:00"
+}

@@ -48,6 +48,7 @@ Check this table and the team tracker before opening Tally. Keep confirmation ID
 | [3.12 · Screenshot-only microscope control](tasks/3.12/submission/submission.json) | Frane | 18 Dec 2026, 06:00 | Submitted · do not resubmit |
 | [3.17 · Reconstructing Simulated Walls from Sparse Measurements](tasks/3.17/submission/submission.json) | Frane | 18 Dec 2026, 06:02 | Submitted · do not resubmit |
 | [3.15 · Predicting Lag and Following Error in Paired AFM Scans](tasks/3.15/submission/submission.json) | Frane | 18 Dec 2026, 06:03 | Submitted · do not resubmit |
+| [3.16 · Checking AFM Tip Locations with Extra Contacts](tasks/3.16/submission/submission.json) | Frane | 18 Dec 2026, 06:03 | Submitted · do not resubmit |
 
 ## Before opening the form
 
