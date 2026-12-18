@@ -1,0 +1,24 @@
+{
+  "problem_number": "1.22",
+  "title": "Synthetic ranking controls",
+  "description": "Synthetic ranking controls. The mean regret difference is −0.000276 on the 12-field panel, with six candidate wins. The separate top-40 switch difference is −0.000878, and its reported interval includes zero. A pass checks the published rounded differences and file digest only.",
+  "modality_tags": [
+    "SPM/AFM",
+    "Student team",
+    "Claude API credits"
+  ],
+  "keywords": [
+    "synthetic ranking",
+    "regret",
+    "top-40 switch"
+  ],
+  "links": {
+    "repo": "https://github.com/pitfa19/mic-hackathon-3/tree/90cb294c857f33314dc136cde728b26b919ce823/tasks/1.22/reproduction",
+    "paper": "https://drive.google.com/file/d/1uLnlFHiKTvvcOCB3AGXDPqYLqj0NDGAF/view",
+    "video": "https://drive.google.com/file/d/1XljAe8_HkpYxMGUaTY5iP042pY5SVNYP/view"
+  },
+  "results_commit": "90cb294c857f33314dc136cde728b26b919ce823",
+  "status": "submitted",
+  "submitted_by": "Frane",
+  "submitted_at": "2026-12-18T06:05:35+01:00"
+}
