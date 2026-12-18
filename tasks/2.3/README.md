@@ -4,7 +4,7 @@
 
 **Done** · [Fabijan](../../team/FABIJAN.md) · P0 · medium effort · Replayed gain
 
-Match tunnelling spectra to simulated graphene cascades and identify where the theory fails.
+**Submitted by Fabijan for team anpit on 18 December 2026** · Cascade Hunters Task 2. We matched 240 simulated tunnelling spectra to graphene theory templates. To regenerate the submitted CSV, follow `reproduction/README.md` and run `bash run.sh test`.
 
 [Baseline](../../tasks/2.3/baseline) · [Solutions](../../tasks/2.3/solutions) · [Data](../../tasks/2.3/data) · [Research](../../tasks/2.3/research) · [llm-ml notes](../../shared/llm-ml/BASELINE.md)
 
@@ -30,17 +30,17 @@ From the repository root run `python3 -B tools/reproduce.py 2.3 --details`. [Rep
 
 **Original run notes**
 
-In the Karla graphene-spectra project follow run/README.md. Independent replay reproduced all 240 rows of run/results/predictions.csv including uncertainties, byte for byte. See run/results/replay_receipt.json and run/REPORT.md.
+The offline check above covers the 60 development cases. For the submitted file, run `bash run.sh test` from the prepared reproduction directory. It fits the full matcher, writes `results/blind-predictions.csv` and checks all seven columns against the submitted file’s SHA-256 digest.
 
 Older commands use the original folder layout. [Prepare a local copy](../../SOURCES.md#reproduction) with `python3 tools/prepare.py 2.3 /absolute/new/folder`. External inputs are separate.
 
 ## Next decision
 
-1. The organizer-format CSV and experimental residual analysis are ready for owner review. Blind accuracy remains unscored.
+1. Await the organizer score for the 240 submitted predictions. The separate real-data analysis has no blind score.
 
 ## Delivery requirements
 
-Prepare both organizer deliverables and a reproducible parameter and residual analysis.
+Cascade Hunters Task 2 was submitted separately from the global MIC3 form. This record confirms only the 240-row prediction submission.
 
 [Open result history](RESULTS.md) · [Edit task record](task.json)
 
