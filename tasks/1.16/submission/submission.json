@@ -1,10 +1,12 @@
 {
   "problem_number": "1.16",
   "title": "SPARE low-exposure SEM recovery",
-  "description": "",
+  "description": "We estimated the repeating stripe profile of a patterned film from low-exposure SEM data and searched the residual for defects. The anpit Pattern 1 entry (SPARE ID 25) scored 95.41/100 using one 500 V frame. A separate synthetic stress test missed all 30 weak defects, so sensitivity at low contrast remains a limitation.",
   "modality_tags": [
-    "Student team",
-    "SEM/TEM/STEM"
+    "SEM/TEM/STEM",
+    "AI agents",
+    "Claude API credits",
+    "Student team"
   ],
   "keywords": [
     "SPARE",
@@ -12,9 +14,9 @@
     "defect localization"
   ],
   "links": {
-    "repo": "",
-    "video": "",
-    "paper": ""
+    "repo": "https://github.com/pitfa19/mic-hackathon-3/tree/main/tasks/1.16",
+    "video": "https://drive.google.com/file/d/1kE0aEF2LqojTSv-8tUYc_Z_VIgzitHIg/view",
+    "paper": "https://drive.google.com/file/d/1TOFyV0B2GYyGwpjT0hGatpsiskAyQHbh/view"
   },
   "results_commit": "4874f7bd9d0f01ce17e8440d3d00b5f19d5b4369",
   "headline": {
@@ -34,5 +36,7 @@
   "ai_tools": [
     "Codex (Astra 6.3), private evidence and package preparation"
   ],
-  "status": "draft"
+  "status": "submitted",
+  "submitted_by": "Fabijan",
+  "submitted_at": "2026-12-18T05:53:25+01:00"
 }

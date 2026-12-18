@@ -40,7 +40,7 @@ Older commands use the original folder layout. [Prepare a local copy](../../SOUR
 
 ## Delivery requirements
 
-Cascade Hunters Task 2 was submitted separately from the global MIC3 form. This record confirms only the 240-row prediction submission.
+Both submissions are confirmed. Fabijan submitted the 240 predictions to Cascade Hunters Task 2. Tally separately confirmed the global MIC3 project entry on 18 December 2026.
 
 [Open result history](RESULTS.md) · [Edit task record](task.json)
 

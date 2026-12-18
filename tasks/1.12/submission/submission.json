@@ -1,10 +1,12 @@
 {
   "problem_number": "1.12",
   "title": "Grade silicon AFM scans",
-  "description": "",
+  "description": "We tested whether an AFM quality score can reward damaged images by applying seven combinations of blur and noise to each of 40 silicon scans. The original score preferred the damaged copy in 276 of 280 comparisons, while the revised score preferred it in none. All 40 scans informed the design, and the test does not establish physical tip wear.",
   "modality_tags": [
-    "Student team",
-    "SPM/AFM"
+    "SPM/AFM",
+    "AI agents",
+    "Claude API credits",
+    "Student team"
   ],
   "keywords": [
     "silicon",
@@ -12,9 +14,9 @@
     "registration"
   ],
   "links": {
-    "repo": "",
-    "video": "",
-    "paper": ""
+    "repo": "https://github.com/pitfa19/mic-hackathon-3/tree/main/tasks/1.12",
+    "video": "https://drive.google.com/file/d/1NkKPT-8N0eNdchus2H7jlVHGx7fSZK-4/view",
+    "paper": "https://drive.google.com/file/d/1-_bfTvWM_7l-vBTfiW_6sH2Dwv5uhr4b/view"
   },
   "results_commit": "4874f7bd9d0f01ce17e8440d3d00b5f19d5b4369",
   "headline": {
@@ -34,5 +36,7 @@
   "ai_tools": [
     "Codex (Astra 6.3), private evidence and package preparation"
   ],
-  "status": "draft"
+  "status": "submitted",
+  "submitted_by": "Fabijan",
+  "submitted_at": "2026-12-18T05:52:57+01:00"
 }

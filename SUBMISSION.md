@@ -17,6 +17,28 @@ Check this table and the team tracker before opening Tally. Keep confirmation ID
 | [3.19 · Choosing SEM Scan Times for Carbide Measurements](tasks/3.19/submission/submission.json) | Frane | 18 Dec 2026, 05:53 | Submitted · do not resubmit |
 | [1.15 · Detecting First Contact in AFM Force Curves](tasks/1.15/submission/submission.json) | Frane | 18 Dec 2026, 05:54 | Submitted · do not resubmit |
 | [2.9 · Laser Pulse Duration and Thin Film Heating](tasks/2.9/submission/submission.json) | Frane | 18 Dec 2026, 05:54 | Submitted · do not resubmit |
+| [1.1 · Aspirin diffraction indexing](tasks/1.1/submission/submission.json) | Fabijan | 18 Dec 2026, 05:51 | Submitted · do not resubmit |
+| [1.2 · Fill missing scan lines](tasks/1.2/submission/submission.json) | Fabijan | 18 Dec 2026, 05:51 | Submitted · do not resubmit |
+| [2.3 · Match graphene cascades](tasks/2.3/submission/submission.json) | Fabijan | 18 Dec 2026, 05:51 | Submitted · do not resubmit |
+| [3.22 · Browser-based virtual TEM agent](tasks/3.22/submission/submission.json) | Fabijan | 18 Dec 2026, 05:51 | Submitted · do not resubmit |
+| [2.5 · Fast TEM image simulation](tasks/2.5/submission/submission.json) | Fabijan | 18 Dec 2026, 05:52 | Submitted · do not resubmit |
+| [1.25 · Locate defects from sparse STEM samples](tasks/1.25/submission/submission.json) | Fabijan | 18 Dec 2026, 05:52 | Submitted · do not resubmit |
+| [1.5 · Predict nanoscale light emission](tasks/1.5/submission/submission.json) | Fabijan | 18 Dec 2026, 05:52 | Submitted · do not resubmit |
+| [1.20 · Measure interatomic distances in STEM](tasks/1.20/submission/submission.json) | Fabijan | 18 Dec 2026, 05:52 | Submitted · do not resubmit |
+| [1.24 · Track MoS₂ defects across voltages](tasks/1.24/submission/submission.json) | Fabijan | 18 Dec 2026, 05:52 | Submitted · do not resubmit |
+| [3.20 · Reliable holographic phase measurements](tasks/3.20/submission/submission.json) | Fabijan | 18 Dec 2026, 05:52 | Submitted · do not resubmit |
+| [1.18 · Check atomic measurements after denoising](tasks/1.18/submission/submission.json) | Fabijan | 18 Dec 2026, 05:52 | Submitted · do not resubmit |
+| [1.12 · Grade silicon AFM scans](tasks/1.12/submission/submission.json) | Fabijan | 18 Dec 2026, 05:52 | Submitted · do not resubmit |
+| [2.1 · Ferroelectric domain motion](tasks/2.1/submission/submission.json) | Fabijan | 18 Dec 2026, 05:52 | Submitted · do not resubmit |
+| [2.6 · Learn symmetry-aware image features](tasks/2.6/submission/submission.json) | Fabijan | 18 Dec 2026, 05:52 | Submitted · do not resubmit |
+| [1.21 · Compare agent designs for steel segmentation](tasks/1.21/submission/submission.json) | Fabijan | 18 Dec 2026, 05:52 | Submitted · do not resubmit |
+| [1.6 · Align multiscale tomograms](tasks/1.6/submission/submission.json) | Fabijan | 18 Dec 2026, 05:53 | Submitted · do not resubmit |
+| [1.16 · SPARE low-exposure SEM recovery](tasks/1.16/submission/submission.json) | Fabijan | 18 Dec 2026, 05:53 | Submitted · do not resubmit |
+| [1.19 · TileBac membrane image assessment](tasks/1.19/submission/submission.json) | Fabijan | 18 Dec 2026, 05:53 | Submitted · do not resubmit |
+| [1.7 · Align X-ray and electron volumes](tasks/1.7/submission/submission.json) | Fabijan | 18 Dec 2026, 05:53 | Submitted · do not resubmit |
+| [1.26 · Viral attachment: audit of published aggregate scores](tasks/1.26/submission/submission.json) | Fabijan | 18 Dec 2026, 05:53 | Submitted · do not resubmit |
+| [2.11 · Single-bond kinetics: audit of pooled scores](tasks/2.11/submission/submission.json) | Fabijan | 18 Dec 2026, 05:53 | Submitted · do not resubmit |
+| [1.8 · Ranking segmentation masks from disputed pixels](tasks/1.8/submission/submission.json) | Fabijan | 18 Dec 2026, 05:53 | Submitted · do not resubmit |
 
 ## Before opening the form
 
@@ -54,7 +76,7 @@ Every row uses the global form. Include task outputs with the code or link them 
 | [1.25](tasks/1.25/) | Matched sparse inputs, detections, quality curves and processing times. |
 | [1.26](tasks/1.26/) | Printed aggregate arithmetic only. Disclose the unanswered scientific question. |
 | [2.1](tasks/2.1/) | Wall tracks, calibrated displacements, unmatched intervals and forecast errors. |
-| [2.3](tasks/2.3/) | **Also submit the [Cascade Hunters form](https://forms.gle/fUJh65WQHAHHuTGy5)** for its prize. Supply the 240-row blind CSV and public reproducing code. Include experimental fits in the global package. [CSV specification](https://github.com/omniscale-ai/cascade-hunters/tree/main/submissions) · [Organizer confirmation](https://mic-hackathon.slack.com/archives/C0CTN6TAUL8/p1797431546165739). |
+| [2.3](tasks/2.3/) | **Cascade Hunters Task 2 submitted separately.** Fabijan confirmed the 240-row prediction entry. [Reproduction steps](tasks/2.3/reproduction/README.md). [CSV specification](https://github.com/omniscale-ai/cascade-hunters/tree/main/submissions) · [Organizer confirmation](https://mic-hackathon.slack.com/archives/C0CTN6TAUL8/p1797431546165739). |
 | [2.5](tasks/2.5/) | Runnable generator, specimen scores, seams, memory use and comparable timing. |
 | [2.6](tasks/2.6/) | Feature extractor, baseline comparisons and simulator changes by regime. |
 | [2.11](tasks/2.11/) | Printed pooled arithmetic only. Explain weighting and unknown counts. |
