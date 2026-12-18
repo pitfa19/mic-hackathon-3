@@ -11,6 +11,7 @@ Check this table and the team tracker before opening Tally. Keep confirmation ID
 | Task | Submitted by | Confirmed in Zagreb | Status |
 |---|---|---|---|
 | [2.10 · Thermal drift](tasks/2.10/submission/submission.json) | Frane | 18 Dec 2026, 05:40 | Submitted · do not resubmit |
+| [2.7 · Testing Feedback and Energy Balance in AFM Simulations](tasks/2.7/submission/submission.json) | Frane | 18 Dec 2026, 05:49 | Submitted · do not resubmit |
 
 ## Before opening the form
 
