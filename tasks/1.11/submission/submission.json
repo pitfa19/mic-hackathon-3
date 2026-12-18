@@ -1,0 +1,25 @@
+{
+  "problem_number": "1.11",
+  "title": "Lung basement membrane segmentation",
+  "description": "Segment basement membranes in lung micrographs and quantify thickness, gaps and continuity. Frane’s ensemble averaged 0.6782 Dice on nine TEM masks. External SBF-SEM check fell to 0.0422. The best single TEM model scored 0.6738. The six-model ensemble reached 0.8231 centerline Dice. The separate four-model test on another microscope failed, making those morphology estimates unreliable. The nine masks do not establish independent specimen generalization.",
+  "modality_tags": [
+    "SEM/TEM/STEM",
+    "Student team",
+    "Claude API credits"
+  ],
+  "keywords": [
+    "TEM",
+    "basement membrane",
+    "segmentation",
+    "Dice"
+  ],
+  "links": {
+    "repo": "https://github.com/pitfa19/mic-hackathon-3/tree/90cb294c857f33314dc136cde728b26b919ce823/tasks/1.11/reproduction",
+    "video": "https://drive.google.com/file/d/1Ig6sqVaj8BflUQkjgl3JOqC5rSul2Hut/view",
+    "paper": "https://drive.google.com/file/d/1BEgGccQDpmqosfbuTDmdasdHkiFejfjG/view"
+  },
+  "results_commit": "90cb294c857f33314dc136cde728b26b919ce823",
+  "status": "submitted",
+  "submitted_by": "Frane",
+  "submitted_at": "2026-12-18T06:06:33+01:00"
+}

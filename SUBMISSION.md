@@ -51,6 +51,7 @@ Check this table and the team tracker before opening Tally. Keep confirmation ID
 | [3.16 · Checking AFM Tip Locations with Extra Contacts](tasks/3.16/submission/submission.json) | Frane | 18 Dec 2026, 06:03 | Submitted · do not resubmit |
 | [3.5 · Sampling Frequency Shifts Near the Surface](tasks/3.5/submission/submission.json) | Frane | 18 Dec 2026, 06:04 | Submitted · do not resubmit |
 | [1.22 · Synthetic ranking controls](tasks/1.22/submission/submission.json) | Frane | 18 Dec 2026, 06:05 | Submitted · do not resubmit |
+| [1.11 · Lung basement membrane segmentation](tasks/1.11/submission/submission.json) | Frane | 18 Dec 2026, 06:06 | Submitted · do not resubmit |
 
 ## Before opening the form
 
