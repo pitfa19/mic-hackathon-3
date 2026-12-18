@@ -10,7 +10,7 @@
 | [2.10 Simulate thermal drift in AFM](../tasks/2.10/) | Frane | Done | [Replayed gain](../tasks/2.10/RESULTS.md) | P0 · medium | Plot sensor lag and vertical displacement throughout both true temperature holds. |
 | [3.6 Estimate nanotube diameter distributions](../tasks/3.6/) | Frane | In progress | [Replayed gain](../tasks/3.6/RESULTS.md) | P0 · medium | Compare a specimen-specific image method against the same shared image at matched time. |
 | [3.13 Reusable microscopy skills](../tasks/3.13/) | Frane | Done | [Replayed gain](../tasks/3.13/RESULTS.md) | P0 · medium | Freeze the two raster thresholds and replay all five skills on new specimens with the current calibration reset. |
-| [3.19 When to stop SEM imaging](../tasks/3.19/) | Frane | In progress | [Preliminary](../tasks/3.19/RESULTS.md) | P0 · medium | Freeze the single-view rule before any new specimen. |
+| [3.19 When to stop SEM imaging](../tasks/3.19/) | Frane | Done | [Preliminary](../tasks/3.19/RESULTS.md) | P0 · medium | Freeze the single-view rule before any new specimen. |
 | [1.13 Segment force spectroscopy maps](../tasks/1.13/) | Frane | In progress | [Negative](../tasks/1.13/RESULTS.md) | P1 · medium | Compare direction agreement at fixed cluster counts before selecting the count. |
 | [1.15 Detect first contact on force curves](../tasks/1.15/) | Frane | In progress | [Replayed gain](../tasks/1.15/RESULTS.md) | P1 · medium | Check timing error against independently marked contacts on another acquisition. |
 | [1.23 Estimate displacement and strain faster](../tasks/1.23/) | Frane | Paused | [Negative](../tasks/1.23/RESULTS.md) | P1 · high | Check subpixel shifts and strain gradients against known synthetic deformations. |

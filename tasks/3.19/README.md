@@ -2,7 +2,7 @@
 
 [All tasks](../README.md) · [Organizer brief](https://github.com/pitfa19/mic-hackathon-3/blob/ac4cb489bc9821a829febac1a54ca8b8f413fc85/_brief/problems.md#L881-L895) · [Evidence and code](RESULTS.md) · [Handoff](../../TEAM.md)
 
-**In progress** · [Frane](../../team/FRANE.md) · P0 · medium effort · Preliminary
+**Done** · [Frane](../../team/FRANE.md) · P0 · medium effort · Preliminary
 
 Estimate carbide area fraction and decide whether to accept, request a second view or abstain.
 
