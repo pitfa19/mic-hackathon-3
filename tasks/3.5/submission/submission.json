@@ -1,0 +1,24 @@
+{
+  "problem_number": "3.5",
+  "title": "Sampling Frequency Shifts Near the Surface",
+  "description": "The independent implementation used 31 heights at all 40,000 pixels. Near-surface spacing reduced interpolation error from 0.03365 to 0.01284 Hz. Some distant heights regressed.",
+  "modality_tags": [
+    "SPM/AFM",
+    "Student team",
+    "Claude API credits"
+  ],
+  "keywords": [
+    "AFM",
+    "frequency-shift interpolation",
+    "PCHIP"
+  ],
+  "links": {
+    "repo": "https://github.com/pitfa19/mic-hackathon-3/tree/90cb294c857f33314dc136cde728b26b919ce823/tasks/3.5/research/public-1217",
+    "video": "https://drive.google.com/file/d/1GxwtFy_DL1dS-yaExXiIfesD6XBOZez-/view",
+    "paper": "https://drive.google.com/file/d/1gEsAZrtDuRFDqxoaehd_cldL0gPXLaMA/view"
+  },
+  "results_commit": "90cb294c857f33314dc136cde728b26b919ce823",
+  "status": "submitted",
+  "submitted_by": "Frane",
+  "submitted_at": "2026-12-18T06:04:18.961700+01:00"
+}
