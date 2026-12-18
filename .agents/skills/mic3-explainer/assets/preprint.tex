@@ -30,10 +30,10 @@
 \section{Methods}
 \textbf{Data and inputs.} \owner{source citations, units, independent samples, splits and exposure}
 
-\textbf{Baseline.} \owner{what the comparator sees and returns}
+\textbf{Baseline.} \owner{closest matched method, what it already did, and its result on this case}
 \end{columntext}\hfill
 \begin{columntext}
-\textbf{Method.} \owner{mechanism, intermediate quantity and its meaning}
+\textbf{Method.} \owner{team change, architecture or decision rule and a visible intermediate}
 
 \textbf{Development.} \owner{learning or calibration, alternatives, how decisions were made}
 
@@ -42,14 +42,14 @@
 \par\vspace{6pt}
 % Use a matched multi-panel image, e.g. input, operation, output, reference.
 \IfFileExists{figures/method.png}{\includegraphics[width=\linewidth]{figures/method.png}}{\owner{method figure}}
-\par{\small\textbf{Figure 1.} \owner{case ID, scale, what each mark means, worked change and remaining error}\par}
+\par{\small\textbf{Figure 1.} \owner{same region and scale, marks tied to panel labels, operation, immediate gain and remaining error}\par}
 
 \newpage
 \begin{columntext}
 \textbf{Evaluation.} \owner{test unit, score direction, aggregation, controls, denominators and missing cases}
 
 \section{Results}
-\owner{matched baseline and method, uncertainty where supported, strongest counterexample}
+\owner{increment over the closest control, coverage, uncertainty and counterexample}
 % Add an ablation or sensitivity result here if measured.
 \end{columntext}\hfill
 \begin{columntext}

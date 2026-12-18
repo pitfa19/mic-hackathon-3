@@ -12,7 +12,6 @@ const fps = 30, rate = 24000, samples = rate / fps;
 const canvas = createCanvas(1920, 1080), c = canvas.getContext('2d');
 const white = '#fbfbfb', gray = '#c5c5c5', gold = '#ffd054', blue = '#67d7f0';
 const images = new Map();
-const clamp = t => Math.max(0, Math.min(1, t));
 
 function label(s, x, y, size, color, width, align = 'center', font = 'Helvetica Neue') {
   c.fillStyle = color;
@@ -23,36 +22,60 @@ function label(s, x, y, size, color, width, align = 'center', font = 'Helvetica 
   c.fillText(s, x, y);
 }
 
+// Coordinates stay in the original image, including during a paired zoom.
+const full = [0, 0, 1, 1];
+function checkRect(r, name) {
+  if (!Array.isArray(r) || r.length !== 4 || !r.every(Number.isFinite) ||
+      r[0] < 0 || r[1] < 0 || r[2] <= 0 || r[3] <= 0 ||
+      r[0] + r[2] > 1 || r[1] + r[3] > 1) {
+    throw Error('Expected [left, top, width, height] inside the image: ' + name);
+  }
+}
+
 function draw(scene, frame) {
   c.setTransform(1.5, 0, 0, 1.5, 0, 0);
   c.fillStyle = 'black';
   c.fillRect(0, 0, 1280, 720);
   label(scene.title, 56, 54, 30, white, 1168, 'left');
   const step = scene.cues.findLastIndex(cue => cue.start <= frame);
+  const active = scene.cues[step];
   const slot = 1180 / scene.panels.length;
+  const crop = active.crop ?? full;
+  const prior = scene.cues[step - 1]?.crop ?? full;
+  const t = Math.min(1, (frame - active.start + 1) / Math.min(12, active.speechEnd - active.start));
+  const [u, v, a, b] = crop.map((p, i) => prior[i] + (p - prior[i]) * t*t*(3-2*t));
   scene.panels.forEach((p, j) => {
     const cue = scene.cues[p.at ?? 0];
-    const elapsed = frame - cue.start;
-    if (elapsed < 0) return;
+    if (frame < cue.start) return;
     const im = images.get(p.image);
-    const scale = Math.min((slot - 32) / im.width, 390 / im.height);
-    const w = im.width * scale, h = im.height * scale;
-    const x = 50 + slot * (j + 0.5), left = x - w / 2, top = 347 - h / 2;
+    const sw = im.width * a, sh = im.height * b;
+    const scale = Math.min((slot - 32) / sw, 350 / sh);
+    const w = sw * scale, h = sh * scale;
+    const x = 50 + slot * (j + 0.5), left = x - w / 2, top = 300 - h / 2;
     c.save();
-    c.globalAlpha = clamp((elapsed + 1) / 10);
-    label(p.label, x, 114, 24, white, slot - 16);
-    c.drawImage(im, left, top, w, h);
-    if (p.focus && elapsed >= 10) {
-      const [u, v, a, b] = p.focus;
-      c.strokeStyle = gold;
-      c.lineWidth = 2;
-      c.strokeRect(left + u * w, top + v * h, a * w, b * h);
+    const selected = active.panels == null || active.panels.includes(j);
+    label(p.label, x, 101, 24, active.panels ? (selected ? gold : gray) : white, slot - 16);
+    c.drawImage(im, im.width * u, im.height * v, sw, sh, left, top, w, h);
+    const focus = active.focus === undefined ? p.focus : active.focus;
+    if (focus && selected) {
+      const [fx, fy, fw, fh] = focus;
+      const box = [left + (fx-u)*w/a, top + (fy-v)*h/b, fw*w/a, fh*h/b];
+      c.save();
+      c.beginPath();
+      c.rect(left, top, w, h);
+      c.clip();
+      for (const [color, width] of [['#101018', 5], [gold, 2.5]]) {
+        c.strokeStyle = color;
+        c.lineWidth = width;
+        c.strokeRect(...box);
+      }
+      c.restore();
     }
-    if (p.value != null) label(String(p.value), x, 578, 35, blue, slot - 12, 'center', 'Times New Roman');
+    if (p.value != null && step >= (p.valueAt ?? 0))
+      label(String(p.value), x, 508, 32, blue, slot - 12, 'center', 'Times New Roman');
     c.restore();
   });
-  const note = scene.cues[step].note;
-  if (note) label(note, 640, 645, 22, gray, 1160);
+  if (active.note) label(active.note, 640, 554, 22, gray, 1160);
 }
 
 function stamp(frame) {
@@ -66,10 +89,28 @@ async function main() {
   for (const scene of scenes) {
     if (!scene.cues.length || !scene.panels.length) throw Error('Empty scene: ' + scene.title);
     for (const p of scene.panels) {
-      if (!scene.cues[p.at ?? 0]) throw Error('Unknown cue for ' + p.label);
+      for (const at of [p.at ?? 0, p.valueAt ?? p.at ?? 0]) {
+        if (!Number.isInteger(at) || !scene.cues[at] || at < (p.at ?? 0))
+          throw Error('Invalid reveal cue for ' + p.label);
+      }
+      if (p.focus != null) checkRect(p.focus, p.label);
       if (!images.has(p.image)) images.set(p.image, await loadImage(p.image));
     }
     for (const cue of scene.cues) {
+      const step = scene.cues.indexOf(cue);
+      const [x,y,w,h] = cue.crop ?? full;
+      checkRect(cue.crop ?? full, scene.title);
+      if (cue.panels != null && (!Array.isArray(cue.panels) || !cue.panels.length ||
+          cue.panels.some(i => !Number.isInteger(i) || !scene.panels[i] || (scene.panels[i].at ?? 0) > step)))
+        throw Error('Pointing to an unrevealed panel: ' + cue.text);
+      scene.panels.forEach((p, i) => {
+        if ((p.at ?? 0) > step || (cue.panels && !cue.panels.includes(i))) return;
+        const r = cue.focus === undefined ? p.focus : cue.focus;
+        if (r == null) return;
+        checkRect(r, cue.text);
+        if (r[0] < x || r[1] < y || r[0]+r[2] > x+w || r[1]+r[3] > y+h)
+          throw Error('Focus outside final crop: ' + cue.text);
+      });
       // Normalize each recording to mono 16-bit PCM. Time every reveal from actual speech.
       const pcm = execFileSync('ffmpeg', ['-v', 'error', '-i', cue.audio, '-vn',
         '-ac', '1', '-ar', String(rate), '-f', 's16le', '-'], {maxBuffer: 32 << 20});
@@ -82,6 +123,8 @@ async function main() {
       pcm.copy(padded, lead * 2 * samples);
       audio.push(padded);
       const first = frame + lead;
+      cue.speechStart = first;
+      cue.speechEnd = first + n;
       captions.push(++index + '\n' + stamp(first) + ' --> ' + stamp(first + n) + '\n' + cue.text.trim() + '\n');
       frame = cue.end = first + n + tail;
     }
@@ -92,7 +135,9 @@ async function main() {
   console.log(frame + ' frames, ' + (frame / fps).toFixed(2) + ' seconds');
   if (proof) {
     for (const scene of scenes) for (const cue of scene.cues) {
-      draw(scene, cue.end - 1);
+      draw(scene, cue.speechStart);
+      fs.writeFileSync('build/onset-' + cue.start + '.png', canvas.toBuffer('image/png'));
+      draw(scene, cue.speechEnd - 1);
       fs.writeFileSync('build/proof-' + cue.start + '.png', canvas.toBuffer('image/png'));
     }
     return;
